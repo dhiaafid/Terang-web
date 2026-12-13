@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Konsultasi Karir Gratis | Terang Consulting</title>
+<meta name="description" content="Daftar konsultasi karir gratis bersama psikolog Terang Consulting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8F2;--surface:#FFFFFF;--ink:#141A2B;--muted:#525A6E;--hair:#E3DCCD;--navy:#142B5C;--deep:#0E1A35;--orange:#E06A1B;--sun:#F5B82E;--sky:#DCE6F7}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+nav{background:var(--deep)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;max-width:1100px}
+.logo{display:inline-flex;background:#FBF8F2;border-radius:12px;padding:5px 12px}
+.logo img{height:38px;width:auto;display:block}
+.back{color:rgba(251,248,242,.88);font-weight:600;font-size:.92rem;text-decoration:none}
+.hero{background:var(--deep);color:#FBF8F2;text-align:center;padding:36px 0 120px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;left:50%;top:40px;width:520px;height:520px;transform:translateX(-50%);background:radial-gradient(circle,rgba(245,184,46,.35),rgba(245,184,46,0) 65%);pointer-events:none}
+.trio{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:26px}
+.trio img{border-radius:50%;display:block}
+.face{width:88px;height:88px;box-shadow:0 0 0 4px var(--sun),0 12px 28px -10px rgba(0,0,0,.6)}
+.sun{width:124px;height:124px;object-fit:cover;box-shadow:0 0 0 6px #FBF8F2,0 14px 34px -10px rgba(0,0,0,.6);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+h1{position:relative;font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+h1 span{color:var(--sun)}
+.hero p{position:relative;color:rgba(251,248,242,.8);max-width:46ch;margin:14px auto 0;font-size:1.05rem}
+.card{position:relative;background:var(--surface);border-radius:28px;margin:-84px auto 40px;padding:32px 24px;box-shadow:0 24px 60px -30px rgba(20,26,43,.45)}
+@media(min-width:640px){.card{padding:40px}}
+fieldset{border:0;padding:0;margin:0 0 26px}
+.sec{font-size:1.15rem;font-weight:800;margin-bottom:4px}
+.sec-sub{color:var(--muted);font-size:.95rem;margin-bottom:18px}
+.f{margin-bottom:18px}
+label.t,legend.t{display:block;font-weight:700;margin-bottom:6px}
+.req{color:var(--orange)}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--hair);border-radius:14px;padding:12px 14px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(245,184,46,.45)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.chip span{display:inline-block;padding:10px 16px;border-radius:999px;border:1.5px solid var(--hair);background:var(--bg);font-weight:600;font-size:.95rem;transition:all .15s}
+.chip input:checked+span{background:var(--navy);border-color:var(--navy);color:#FBF8F2}
+.chip input:focus-visible+span{box-shadow:0 0 0 3px rgba(245,184,46,.6)}
+.agree{display:flex;gap:12px;align-items:flex-start;background:var(--sky);border-radius:16px;padding:14px 16px}
+.agree input{width:22px;height:22px;margin-top:2px;accent-color:var(--navy);flex:none}
+.hp{position:absolute;left:-9999px}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:54px;border:0;border-radius:999px;background:var(--sun);color:#141A2B;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;box-shadow:0 10px 26px -12px rgba(245,184,46,.9);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.err{display:none;color:#B42318;font-weight:600;margin-top:12px;text-align:center}
+.done{display:none;text-align:center;padding:12px 0}
+.done img{width:132px;height:132px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px var(--sky);margin-bottom:18px}
+.done h2{font-size:1.6rem;font-weight:800;line-height:1.2}
+.done p{color:var(--muted);margin:10px auto 22px;max-width:40ch}
+.ghost{display:inline-flex;min-height:48px;align-items:center;padding:0 24px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink);font-weight:700;text-decoration:none}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 0 40px}
+@media(prefers-reduced-motion:reduce){.sun{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><img src="logo.png" alt="Terang Consulting" width="84" height="38"></a>
+  <a class="back" href="index.html">Kembali ke web</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="trio">
+      <img class="face" src="wajah-1.png" alt="" width="88" height="88">
+      <img class="sun" src="maskot-4.jpg" alt="Maskot matahari Terang" width="124" height="124">
+      <img class="face" src="wajah-2.png" alt="" width="88" height="88">
+    </div>
+    <h1>Bingung arah karir?<br><span>Mari temukan bersama.</span></h1>
+    <p>Konsultasi karir gratis bersama psikolog Terang. Isi form ini, lalu kami hubungi lewat WhatsApp untuk mengatur jadwal.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <form id="form" novalidate>
+      <fieldset>
+        <p class="sec">Siapa kamu?</p>
+        <p class="sec-sub">Agar kami dapat menghubungimu.</p>
+        <div class="f"><label class="t" for="nama">Nama lengkap <span class="req">*</span></label><input type="text" id="nama" name="nama" autocomplete="name" required></div>
+        <div class="f"><label class="t" for="wa">Nomor WhatsApp <span class="req">*</span></label><input type="tel" id="wa" name="wa" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required></div>
+        <div class="f"><label class="t" for="email">Email</label><input type="email" id="email" name="email" autocomplete="email"></div>
+        <div class="f"><label class="t" for="kota">Kota domisili</label><input type="text" id="kota" name="kota" autocomplete="address-level2"></div>
+      </fieldset>
+
+      <fieldset>
+        <p class="sec">Di mana posisimu sekarang?</p>
+        <p class="sec-sub">Agar sesi kita sesuai dengan kebutuhanmu.</p>
+        <div class="f"><p class="t" style="font-weight:700;margin-bottom:6px">Status saat ini <span class="req">*</span></p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="status" value="Baru lulus" required><span>Baru lulus</span></label>
+            <label class="chip"><input type="radio" name="status" value="Sedang mencari kerja"><span>Sedang mencari kerja</span></label>
+            <label class="chip"><input type="radio" name="status" value="Sudah bekerja tetapi ragu dengan arah karir"><span>Sudah bekerja tetapi ragu dengan arah karir</span></label>
+          </div>
+        </div>
+        <div class="f"><label class="t" for="pendidikan">Pendidikan terakhir</label>
+          <select id="pendidikan" name="pendidikan">
+            <option value="">Pilih salah satu</option><option>SMA atau SMK</option><option>D3</option><option>S1 atau D4</option><option>S2</option><option>Lainnya</option>
+          </select></div>
+        <div class="f"><label class="t" for="jurusan">Jurusan</label><input type="text" id="jurusan" name="jurusan"></div>
+      </fieldset>
+
+      <fieldset>
+        <p class="sec">Apa yang ingin kamu bahas?</p>
+        <p class="sec-sub">Boleh pilih lebih dari satu.</p>
+        <div class="f"><div class="chips">
+          <label class="chip"><input type="checkbox" name="bantuan" value="Tes minat bakat"><span>Tes minat bakat</span></label>
+          <label class="chip"><input type="checkbox" name="bantuan" value="Review CV"><span>Review CV</span></label>
+          <label class="chip"><input type="checkbox" name="bantuan" value="Simulasi wawancara"><span>Simulasi wawancara</span></label>
+          <label class="chip"><input type="checkbox" name="bantuan" value="Konsultasi arah karir"><span>Konsultasi arah karir</span></label>
+        </div></div>
+        <div class="f"><label class="t" for="cerita">Ceritakan singkat yang sedang kamu rasakan atau bingungkan</label><textarea id="cerita" name="cerita" maxlength="2000"></textarea></div>
+      </fieldset>
+
+      <fieldset>
+        <p class="sec">Sedikit lagi</p>
+        <div class="f"><label class="t" for="sumber">Tahu Terang dari mana?</label>
+          <select id="sumber" name="sumber">
+            <option value="">Pilih salah satu</option><option>Instagram</option><option>LinkedIn</option><option>TikTok</option><option>Teman atau keluarga</option><option>Lainnya</option>
+          </select></div>
+        <div class="f"><p class="t" style="font-weight:700;margin-bottom:6px">Bersedia bergabung di komunitas Terang?</p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="komunitas" value="Ya"><span>Ya</span></label>
+            <label class="chip"><input type="radio" name="komunitas" value="Tidak"><span>Tidak</span></label>
+          </div></div>
+        <label class="agree"><input type="checkbox" name="setuju" value="ya" required><span>Saya bersedia dihubungi lewat WhatsApp untuk mengatur jadwal sesi. <span class="req">*</span></span></label>
+      </fieldset>
+
+      <input type="hidden" name="jenis_form" value="karir">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit" id="kirim">Daftar sekarang</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+
+    <div class="done" id="done" role="status">
+      <img src="maskot-4.jpg" alt="" width="132" height="132">
+      <h2>Terima kasih, pendaftaranmu sudah kami terima.</h2>
+      <p>Kami akan menghubungimu lewat WhatsApp untuk mengatur jadwal sesi. Sampai bertemu!</p>
+      <a class="ghost" href="index.html">Kembali ke web Terang</a>
+    </div>
+  </div>
+</main>
+
+<footer>© 2026 Terang Consulting · Semarang</footer>
+
+<script>
+// Ganti dengan alamat web app Apps Script setelah diterbitkan (diakhiri /exec).
+const ALAMAT_PENERIMA = 'TEMPEL_ALAMAT_EXEC_DI_SINI';
+
+const form = document.getElementById('form');
+const err = document.getElementById('err');
+const tombol = document.getElementById('kirim');
+
+function salah(pesan, el){
+  err.textContent = pesan; err.style.display = 'block';
+  if (el) el.focus();
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  err.style.display = 'none';
+  const d = new FormData(form);
+  if (!d.get('nama').trim()) return salah('Nama lengkap wajib diisi.', form.nama);
+  if (d.get('wa').replace(/\D/g,'').length < 9) return salah('Nomor WhatsApp belum lengkap.', form.wa);
+  if (!d.get('status')) return salah('Pilih status kamu saat ini.');
+  if (!d.get('setuju')) return salah('Centang persetujuan dihubungi lewat WhatsApp terlebih dahulu.', form.setuju);
+
+  tombol.disabled = true; tombol.textContent = 'Mengirim...';
+  try {
+    await fetch(ALAMAT_PENERIMA, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) });
+    form.style.display = 'none';
+    document.getElementById('done').style.display = 'block';
+    window.scrollTo({ top: document.querySelector('.card').offsetTop - 20, behavior: 'smooth' });
+  } catch (x) {
+    salah('Pendaftaran belum terkirim. Periksa koneksi internetmu lalu coba lagi.');
+    tombol.disabled = false; tombol.textContent = 'Daftar sekarang';
+  }
+});
+</script>
+</body>
+</html>

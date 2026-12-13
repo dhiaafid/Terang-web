@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terang Consulting</title>
+<meta name="description" content="Terang Consulting, konsultan psikologi di Semarang untuk UMKM, perusahaan besar, instansi, sekolah, kampus, dan lulusan baru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF8F2;--surface:#FFFFFF;--ink:#141A2B;--muted:#525A6E;--hair:#E9E3D7;
+  --navy:#142B5C;--deep:#0E1A35;--orange:#E06A1B;--sun:#F5B82E;--sky:#DCE6F7;--cream:#FBF8F2;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1420;--surface:#171D2B;--ink:#EDE9E0;--muted:#A9B0BF;--hair:#262E40;--sky:#243049}}
+:root[data-theme="dark"]{--bg:#0F1420;--surface:#171D2B;--ink:#EDE9E0;--muted:#A9B0BF;--hair:#262E40;--sky:#243049}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-.02em}
+p{text-wrap:pretty}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:0;transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn-sun{background:var(--sun);color:#141A2B;box-shadow:0 8px 24px -10px rgba(245,184,46,.8)}
+.btn-orange{background:var(--orange);color:#FFFFFF}
+.btn-ghost{background:transparent;color:#FBF8F2;box-shadow:inset 0 0 0 1.5px rgba(251,248,242,.5)}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.navlink{text-decoration:none;color:rgba(251,248,242,.88);font-weight:600;font-size:.95rem}
+.navlink:hover{color:#FFFFFF}
+@media (max-width:860px){.hide-sm{display:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:.95;transform:scale(1.04)}}
+@keyframes waverun{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <nav style="background:#0E1A35;position:sticky;top:0;z-index:20">
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px">
+      <a href="#" style="display:inline-flex;align-items:center;background:#FBF8F2;border-radius:12px;padding:5px 12px;text-decoration:none">
+        <img src="logo.png" alt="Terang Consulting" width="88" height="40" style="height:40px;width:auto">
+      </a>
+      <div style="display:flex;align-items:center;gap:28px">
+        <a class="navlink hide-sm" href="#untuk">Untuk siapa</a>
+        <a class="navlink hide-sm" href="#layanan">Layanan</a>
+        <a class="navlink hide-sm" href="#karir">Konsultasi karir</a>
+        <a class="btn btn-sun" href="kerjasama.html" style="min-height:42px;padding:8px 20px;font-size:.92rem">Hubungi kami</a>
+      </div>
+    </div>
+  </nav>
+
+  <div style="position:relative;overflow:hidden;background:#2A2118">
+    <img src="hero.jpg" srcset="hero-1200.jpg 1200w, hero.jpg 2000w" sizes="100vw" alt="Enam orang dari berbagai peran berdiri bersama di pasar pagi dan menoleh ke arah cahaya matahari" width="2000" height="1000" style="width:100%;height:clamp(520px,50vw,860px);object-fit:cover;object-position:40% 0%">
+    <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,22,40,.72) 0%,rgba(14,22,40,.35) 30%,rgba(14,22,40,0) 52%)"></div>
+    <div aria-hidden="true" style="position:absolute;right:-8%;top:-20%;width:62%;height:120%;background:radial-gradient(closest-side,rgba(255,214,140,.55),rgba(255,214,140,0));mix-blend-mode:screen;animation:breathe 6s ease-in-out infinite"></div>
+    <div style="position:absolute;left:0;right:0;top:0">
+      <div class="wrap" style="padding-top:clamp(28px,3.6vw,56px)">
+        <h1 style="font-size:clamp(2.5rem,4.6vw,5rem);line-height:1.02;font-weight:800;letter-spacing:-.035em;color:#FBF8F2;text-shadow:0 2px 24px rgba(14,22,40,.35);animation:rise .6s cubic-bezier(.2,.8,.2,1) both">Bersama, temukan<br><span style="color:#F5B82E">titik terangmu.</span></h1>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.band{background:#0E1A35;color:#FBF8F2;text-align:center;padding:84px 0 120px}
+.band h2{font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.12;font-weight:800;max-width:22ch;margin:0 auto}
+.band p{color:rgba(251,248,242,.78);font-size:1.12rem;max-width:62ch;margin:18px auto 30px}
+.band .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.band-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;text-align:left}
+.band-grid h2,.band-grid p{margin-left:0}
+.band-grid .btns{justify-content:flex-start}
+.halo{position:relative;width:min(100%,320px);aspect-ratio:1;justify-self:center}
+.halo::before{content:"";position:absolute;inset:-28px;border-radius:50%;background:radial-gradient(closest-side,rgba(245,184,46,.45),rgba(245,184,46,0));animation:breathe 3.5s ease-in-out infinite}
+.halo img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){.halo img,.halo::before{animation:none}}
+@media (max-width:860px){.band-grid{grid-template-columns:1fr;text-align:center;gap:28px}.band-grid h2,.band-grid p{margin-left:auto}.band-grid .btns{justify-content:center}.halo{order:-1;width:190px}}
+.sheet{position:relative;margin-top:-64px;background:var(--bg);border-radius:48px 48px 0 0;padding:72px 0 24px}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+@media (max-width:860px){.qs{grid-template-columns:1fr}}
+.q{background:var(--surface);border-radius:24px;padding:28px;box-shadow:0 1px 0 var(--hair),0 18px 40px -28px rgba(20,26,43,.35)}
+.q .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px}
+.q h3{font-size:1.2rem;font-weight:800;line-height:1.3}
+.q p{margin:8px 0 0;color:var(--muted)}
+.h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;font-weight:800}
+.lead{font-size:1.1rem;color:var(--muted);max-width:62ch;margin:14px 0 0}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+</style>
+<section class="band">
+  <div class="wrap band-grid">
+    <div>
+    <h2>Kami membantu individu dan organisasi menemukan titik terangnya.</h2>
+    <p>Terang Consulting adalah konsultan psikologi di Semarang. Kami melayani UMKM sampai perusahaan besar, instansi, sekolah dan kampus, juga setiap individu yang sedang mencari arah karir.</p>
+    <div class="btns">
+      <a class="btn btn-sun" href="kerjasama.html">Hubungi kami</a>
+      <a class="btn btn-ghost" href="#layanan">Lihat layanan</a>
+    </div>
+    </div>
+    <div class="halo"><img src="maskot-halo.jpg" alt="Maskot matahari Terang Consulting melambai" width="320" height="320"></div>
+  </div>
+</section>
+<section class="sheet">
+  <div class="wrap center">
+    <h2 class="h2">Apakah salah satu dari ini terasa akrab?</h2>
+    <div class="qs" style="text-align:left">
+      <div class="q">
+        <div class="ic" style="background:#FDF0D3"><svg viewBox="0 0 256 256" fill="#B9520F" aria-hidden="true" width="28" height="28"><path d="M224,128a95.76,95.76,0,0,1-31.8,71.37A72,72,0,0,0,128,160a40,40,0,1,0-40-40,40,40,0,0,0,40,40,72,72,0,0,0-64.2,39.37h0A96,96,0,1,1,224,128Z" fill="#B9520F" opacity="0.2"/><path d="M253.66,133.66l-24,24a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L216,132.69V128A88,88,0,0,0,56.49,76.67a8,8,0,0,1-13-9.34A104,104,0,0,1,232,128v4.69l10.34-10.35a8,8,0,0,1,11.32,11.32Zm-41.18,55A104,104,0,0,1,24,128v-4.69L13.66,133.66A8,8,0,0,1,2.34,122.34l24-24a8,8,0,0,1,11.32,0l24,24a8,8,0,0,1-11.32,11.32L40,123.31V128a87.62,87.62,0,0,0,22.24,58.41A79.66,79.66,0,0,1,98.3,157.66a48,48,0,1,1,59.4,0,79.59,79.59,0,0,1,36.08,28.78,89.68,89.68,0,0,0,5.71-7.11,8,8,0,0,1,13,9.34ZM128,152a32,32,0,1,0-32-32A32,32,0,0,0,128,152Zm0,64a88.2,88.2,0,0,0,53.92-18.49,64,64,0,0,0-107.84,0A87.57,87.57,0,0,0,128,216Z"/></svg></div>
+        <h3>Karyawan pintar, tetapi berada di posisi yang kurang tepat?</h3>
+        <p>Keputusan rekrutmen dan promosi yang hanya berdasar kesan sering berakhir dengan biaya yang mahal.</p>
+      </div>
+      <div class="q">
+        <div class="ic" style="background:#E3EAF8"><svg viewBox="0 0 256 256" fill="#142B5C" aria-hidden="true" width="28" height="28"><path d="M224,64V208H32V48H208A16,16,0,0,1,224,64Z" fill="#142B5C" opacity="0.2"/><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/></svg></div>
+        <h3>Pelatihan sudah berjalan, tetapi perilaku belum berubah?</h3>
+        <p>Tanpa pendampingan dan pengukuran, hasil pelatihan sering berhenti di ruang kelas.</p>
+      </div>
+      <div class="q">
+        <div class="ic" style="background:#FBE5D6"><svg viewBox="0 0 256 256" fill="#B9520F" aria-hidden="true" width="28" height="28"><path d="M128,32a96,96,0,1,0,96,96A96,96,0,0,0,128,32Zm16,112L80,176l32-64,64-32Z" fill="#B9520F" opacity="0.2"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74ZM138,138,97.89,158.11,118,118l40.15-20.07Z"/></svg></div>
+        <h3>Sudah lulus, tetapi belum tahu ke mana melangkah?</h3>
+        <p>Banyak lulusan baru melamar ke mana saja karena belum mengenali kekuatannya sendiri.</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:36px">Pertanyaan seperti ini dapat muncul di usaha kecil maupun perusahaan besar. Di sinilah kami dapat membantu.</p>
+  </div>
+</section>
+
+<style>
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+@media (max-width:900px){.aud{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(280px,84%);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 24px;scrollbar-width:none}.aud::-webkit-scrollbar{display:none}.aud > *{scroll-snap-align:start}}
+.ac{position:relative;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;text-decoration:none;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+.ac:hover{transform:translateY(-4px)}
+.ac .art{position:relative;aspect-ratio:1/0.86;display:grid;place-items:center;overflow:hidden}
+.ac .art img{width:100%;height:100%;object-fit:cover}
+.ac .body{padding:26px 26px 30px}
+.ac h3{font-size:1.45rem;font-weight:800;line-height:1.2}
+.ac p{margin:8px 0 18px}
+.ac .go{font-weight:700}
+.a1{background:#EFB434;color:#141A2B;box-shadow:0 24px 60px -30px rgba(245,184,46,.9)}
+.a1 p{color:#4A3F1E}
+.a2{background:#162954;color:#FBF8F2;box-shadow:0 24px 60px -30px rgba(20,43,92,.9)}
+.a2 p{color:rgba(251,248,242,.8)}
+.a3{background:#DBE8F9;color:#141A2B;box-shadow:0 24px 60px -30px rgba(90,120,180,.7)}
+.a3 p{color:#46506A}
+.glow{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;filter:blur(2px)}
+.karir-note{margin-top:22px;color:var(--muted)}
+.karir-note a{font-weight:700;color:var(--ink)}
+</style>
+<section id="untuk" style="padding:72px 0 96px">
+  <div class="wrap">
+    <div class="center">
+      <h2 class="h2">Siapa yang dapat bekerja bersama Terang?</h2>
+      <p class="lead">Berapa pun skala organisasinya, kebutuhannya sama: talenta yang tepat dan tumbuh di tempatnya.</p>
+    </div>
+    <div class="aud">
+      <a class="ac a1" href="#layanan">
+        <div class="art"><img src="art-umkm.jpg" alt="Warung kecil dengan toples dan karung di atas meja" width="800" height="688" loading="lazy"></div>
+        <div class="body"><h3>UMKM</h3><p>Rekrutmen yang lebih tepat, pelatihan tim, dan sistem SDM sederhana yang dapat langsung dipakai.</p><span class="go">Lihat layanan &#8594;</span></div>
+      </a>
+      <a class="ac a2" href="#layanan">
+        <div class="art"><img src="art-perusahaan.jpg" alt="Gedung kantor di samping pabrik dengan cerobong" width="800" height="688" loading="lazy"></div>
+        <div class="body"><h3>Perusahaan besar dan instansi</h3><p>Assessment center, pengembangan organisasi, pelatihan berjenjang, sampai dasbor data SDM.</p><span class="go">Lihat layanan &#8594;</span></div>
+      </a>
+      <a class="ac a3" href="#layanan">
+        <div class="art"><img src="art-sekolah.jpg" alt="Gedung sekolah dengan tumpukan buku dan topi wisuda" width="800" height="688" loading="lazy"></div>
+        <div class="body"><h3>Sekolah dan kampus</h3><p>Tes minat bakat dan penjurusan, pemetaan potensi siswa, dan pelatihan tenaga pendidik.</p><span class="go">Lihat layanan &#8594;</span></div>
+      </a>
+    </div>
+    <p class="karir-note center">Baru lulus, sedang mencari kerja, atau ragu dengan karirmu sekarang? <a href="#karir">Ada konsultasi karir gratis untukmu &#8594;</a></p>
+  </div>
+</section>
+
+<style>
+.dark{background:#0E1A35;color:#FBF8F2;padding:96px 0}
+.dark .h2{color:#FBF8F2}
+.dark .lead{color:rgba(251,248,242,.75)}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;align-items:stretch}
+@media (max-width:900px){.cats{grid-template-columns:1fr}}
+.cat{border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.cat .art{aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.cat .art img{width:100%;height:100%;object-fit:cover}
+.cat .art svg{width:38%;filter:drop-shadow(0 14px 18px rgba(20,26,43,.18));transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.cat:hover .art svg{transform:translateY(-4px) scale(1.04)}
+.cat .in{padding:26px 26px 28px;flex:1}
+@media (min-width:901px){.cat .why{min-height:3em}}
+.cat h3{font-size:1.45rem;font-weight:800;margin-bottom:4px}
+.cat .why{margin:0 0 18px;font-weight:600;opacity:.85}
+.cat details{border-radius:16px;margin-top:8px;background:rgba(255,255,255,.28)}
+.c2 details{background:rgba(255,255,255,.16)}
+.cat summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;font-weight:700;min-height:48px}
+.cat summary::-webkit-details-marker{display:none}
+.cat summary::after{content:"+";font-size:1.3rem;font-weight:600;line-height:1;transition:transform .2s}
+.cat details[open] summary::after{transform:rotate(45deg)}
+.cat details p{margin:0;padding:0 16px 14px;font-size:.95rem;opacity:.9}
+.c1{background:#F5B82E;color:#141A2B}
+.c2{background:#E06A1B;color:#FFFFFF}
+.c3{background:#DCE6F7;color:#141A2B}
+.edu{margin-top:20px;border-radius:28px;padding:24px 28px;background:rgba(251,248,242,.06);box-shadow:inset 0 0 0 1px rgba(251,248,242,.14)}
+.edu b{display:block;font-size:1.05rem;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:rgba(251,248,242,.1);border-radius:999px;padding:8px 16px;font-size:.95rem;font-weight:600}
+</style>
+<section id="layanan" class="dark">
+  <div class="wrap">
+    <div class="center">
+      <h2 class="h2" style="max-width:24ch;margin:0 auto">Apa yang dapat kami bantu di organisasi Bapak dan Ibu?</h2>
+      <p class="lead">Untuk setiap skala tadi, kami menemani karyawan sejak direkrut sampai masa purna tugas. Ketuk setiap layanan untuk melihat isinya.</p>
+    </div>
+    <div class="cats">
+      <div class="cat c1">
+        <div class="art" style="background:#EEB437"><svg viewBox="0 0 256 256" fill="#142B5C" aria-hidden="true"><path d="M160,112a32,32,0,1,1-32-32A32,32,0,0,1,160,112Z" fill="#FBF8F2" opacity="1"/><path d="M224,40V76a8,8,0,0,1-16,0V48H180a8,8,0,0,1,0-16h36A8,8,0,0,1,224,40Zm-8,132a8,8,0,0,0-8,8v28H180a8,8,0,0,0,0,16h36a8,8,0,0,0,8-8V180A8,8,0,0,0,216,172ZM76,208H48V180a8,8,0,0,0-16,0v36a8,8,0,0,0,8,8H76a8,8,0,0,0,0-16ZM40,84a8,8,0,0,0,8-8V48H76a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V76A8,8,0,0,0,40,84Zm136,92a8,8,0,0,1-6.41-3.19,52,52,0,0,0-83.2,0,8,8,0,1,1-12.8-9.62A67.94,67.94,0,0,1,101,141.51a40,40,0,1,1,53.94,0,67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,176,176Zm-48-40a24,24,0,1,0-24-24A24,24,0,0,0,128,136Z"/></svg></div>
+        <div class="in">
+          <h3>Memilih talenta</h3>
+          <p class="why">Agar talenta yang tepat masuk dan naik ke posisi yang tepat.</p>
+          <details><summary>Asesmen dan assessment center</summary><p>Psikotes seleksi, asesmen kompetensi, talent review, serta asesmen promosi dan mutasi.</p></details>
+          <details><summary>Rekrutmen</summary><p>Dari awal sampai akhir, psikotes massal daring, dan wawancara berbasis kompetensi.</p></details>
+          <details><summary>Uji kompetensi pejabat</summary><p>Untuk instansi dan BUMD.</p></details>
+        </div>
+      </div>
+      <div class="cat c2">
+        <div class="art" style="background:#D9601A"><svg viewBox="0 0 256 256" fill="#FBF8F2" aria-hidden="true"><path d="M138.54,149.46C106.62,96.25,149.18,43.05,239.63,48.37,245,138.82,191.75,181.39,138.54,149.46ZM16.26,88.26c-3.8,64.61,34.21,95,72.21,72.21C111.27,122.47,80.87,84.46,16.26,88.26Z" fill="#F5B82E" opacity="1"/><path d="M247.63,47.89a8,8,0,0,0-7.52-7.52c-51.76-3-93.32,12.74-111.18,42.22-11.8,19.48-11.78,43.16-.16,65.74a71.37,71.37,0,0,0-14.17,26.95L98.33,159c7.82-16.33,7.52-33.36-1-47.49C84.09,89.73,53.62,78,15.79,80.27a8,8,0,0,0-7.52,7.52c-2.23,37.83,9.46,68.3,31.25,81.5A45.82,45.82,0,0,0,63.44,176,54.58,54.58,0,0,0,87,170.33l25,25V224a8,8,0,0,0,16,0V194.51a55.61,55.61,0,0,1,12.27-35,73.91,73.91,0,0,0,33.31,8.4,60.9,60.9,0,0,0,31.83-8.86C234.89,141.21,250.67,99.65,247.63,47.89ZM86.06,146.74l-24.41-24.4a8,8,0,0,0-11.31,11.31l24.41,24.41c-9.61,3.18-18.93,2.39-26.94-2.46C32.47,146.31,23.79,124.32,24,96c28.31-.25,50.31,8.47,59.6,23.81C88.45,127.82,89.24,137.14,86.06,146.74Zm111.06-1.36c-13.4,8.11-29.15,8.73-45.15,2l53.69-53.7a8,8,0,0,0-11.31-11.32L140.65,136c-6.76-16-6.15-31.76,2-45.15,13.94-23,47-35.8,89.33-34.83C232.94,98.34,220.14,131.44,197.12,145.38Z"/></svg></div>
+        <div class="in">
+          <h3>Mengembangkan talenta</h3>
+          <p class="why">Agar kemampuan tumbuh dan perubahan bertahan.</p>
+          <details><summary>Pelatihan</summary><p>Kepemimpinan, soft skill, Training of Trainers, AI untuk bekerja, team building, onboarding, dan persiapan pensiun.</p></details>
+          <details><summary>Coaching dan mentoring</summary><p>Executive coaching dan pendampingan setelah pelatihan.</p></details>
+          <details><summary>Pengembangan organisasi</summary><p>Analisis jabatan, kamus kompetensi, budaya kerja, sistem kinerja, jalur karir, dan suksesi.</p></details>
+        </div>
+      </div>
+      <div class="cat c3">
+        <div class="art" style="background:#CBDAF2"><svg viewBox="0 0 256 256" fill="#142B5C" aria-hidden="true"><path d="M16,152H48v56H16a8,8,0,0,1-8-8V160A8,8,0,0,1,16,152ZM192.54,40A39.12,39.12,0,0,0,156,64a39.12,39.12,0,0,0-36.54-24C97.67,40,80,58.31,80,80c0,14.56,7,27.71,16.73,40H140a20,20,0,0,1,0,40h4l37.78-8.68C203.82,135.07,232,109.23,232,80,232,58.31,214.33,40,192.54,40Z" fill="#E06A1B" opacity="0.55"/><path d="M230.33,141.06a24.34,24.34,0,0,0-18.61-4.77C230.5,117.33,240,98.48,240,80c0-26.47-21.29-48-47.46-48A47.58,47.58,0,0,0,156,48.75,47.58,47.58,0,0,0,119.46,32C93.29,32,72,53.53,72,80c0,11,3.24,21.69,10.06,33a31.87,31.87,0,0,0-14.75,8.4L44.69,144H16A16,16,0,0,0,0,160v40a16,16,0,0,0,16,16H120a7.93,7.93,0,0,0,1.94-.24l64-16a6.94,6.94,0,0,0,1.19-.4L226,182.82l.44-.2a24.6,24.6,0,0,0,3.93-41.56ZM119.46,48A31.15,31.15,0,0,1,148.6,67a8,8,0,0,0,14.8,0,31.15,31.15,0,0,1,29.14-19C209.59,48,224,62.65,224,80c0,19.51-15.79,41.58-45.66,63.9l-11.09,2.55A28,28,0,0,0,140,112H100.68C92.05,100.36,88,90.12,88,80,88,62.65,102.41,48,119.46,48ZM16,160H40v40H16Zm203.43,8.21-38,16.18L119,200H56V155.31l22.63-22.62A15.86,15.86,0,0,1,89.94,128H140a12,12,0,0,1,0,24H112a8,8,0,0,0,0,16h32a8.32,8.32,0,0,0,1.79-.2l67-15.41.31-.08a8.6,8.6,0,0,1,6.3,15.9Z"/></svg></div>
+        <div class="in">
+          <h3>Menjaga karyawan dan sistem</h3>
+          <p class="why">Agar karyawan sehat dan pekerjaan SDM lebih ringan.</p>
+          <details><summary>Kesejahteraan karyawan</summary><p>Konseling, psikoedukasi kesehatan mental, dan pencegahan burnout.</p></details>
+          <details><summary>Hubungan industrial</summary><p>Pendampingan kasus disiplin dan mediasi konflik kerja.</p></details>
+          <details><summary>Sistem dan data SDM</summary><p>People analytics, dasbor SDM, surat otomatis, dan aplikasi asesmen digital.</p></details>
+          <details><summary>Riset dan alat ukur</summary><p>Survei keterlibatan karyawan dan validasi alat ukur.</p></details>
+        </div>
+      </div>
+    </div>
+    <div class="edu"><b>Untuk sekolah dan kampus</b><div class="chips"><span>Tes minat bakat dan penjurusan</span><span>Tes kesiapan sekolah</span><span>Pemetaan potensi siswa</span><span>Pelatihan guru</span><span>Otomatisasi administrasi kepegawaian</span></div></div>
+    <div class="center" style="margin-top:40px"><a class="btn btn-sun" href="kerjasama.html">Bicarakan kebutuhan Bapak dan Ibu</a></div>
+  </div>
+</section>
+
+<style>
+.why-sec{padding:96px 0}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,31%);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 28px;margin-top:40px;scrollbar-width:thin;scroll-padding:0 20px}
+@media (max-width:700px){.rail{grid-auto-columns:84%}}
+.slide{scroll-snap-align:start;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 50px -34px rgba(20,26,43,.5)}
+.slide .ph{aspect-ratio:4/3;overflow:hidden}
+.slide .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.slide:hover .ph img{transform:scale(1.04)}
+.slide .tx{padding:24px 26px 28px;flex:1}
+.slide h3{font-size:1.35rem;font-weight:800;line-height:1.2}
+.slide p{margin:8px 0 0}
+</style>
+<section class="why-sec">
+  <div class="wrap center">
+    <h2 class="h2">Bekerja bersama Terang itu beda karena...</h2>
+    <p class="lead">Apa pun layanan yang Bapak dan Ibu pilih, ada empat hal yang selalu kami bawa.</p>
+  </div>
+  <div class="rail" style="max-width:1240px;margin-left:auto;margin-right:auto">
+    <article class="slide" style="background:#142B5C;color:#FBF8F2">
+      <div class="ph"><img src="foto-psikolog.jpg" alt="Psikolog mendengarkan cerita seorang karyawan sambil mencatat" width="1000" height="750" loading="lazy" style="object-position:35% 50%"></div>
+      <div class="tx"><h3>Ditangani psikolog berizin</h3><p style="color:rgba(251,248,242,.8)">Setiap kesimpulan psikologis dibuat dan ditandatangani psikolog yang memiliki izin praktik, sesuai Kode Etik Psikologi.</p></div>
+    </article>
+    <article class="slide" style="background:#E06A1B;color:#FFFFFF">
+      <div class="ph"><img src="foto-teknologi.jpg" alt="Tim SDM melihat grafik data di laptop bersama" width="1000" height="750" loading="lazy" style="object-position:50% 40%"></div>
+      <div class="tx"><h3>Teknologi yang meringankan kerja</h3><p style="color:rgba(255,255,255,.88)">Kami membangun sendiri alat kerja SDM, dari aplikasi asesmen sampai dasbor data, dengan alat yang sudah dimiliki organisasi.</p></div>
+    </article>
+    <article class="slide" style="background:#F5B82E;color:#141A2B">
+      <div class="ph"><img src="foto-pelatihan.jpg" alt="Fasilitator memandu peserta pelatihan yang berdiskusi dalam kelompok kecil" width="1000" height="750" loading="lazy" style="object-position:45% 40%"></div>
+      <div class="tx"><h3>Hasil yang terukur</h3><p style="color:#3F3519">Setiap layanan ditutup dengan laporan yang dapat dipakai pimpinan untuk mengambil keputusan, misalnya perbandingan tes awal dan tes akhir.</p></div>
+    </article>
+    <article class="slide" style="background:#DCE6F7;color:#141A2B">
+      <div class="ph"><img src="foto-laporan.jpg" alt="Tangan memasukkan laporan hasil ke dalam map biru tua" width="1000" height="750" loading="lazy" style="object-position:50% 55%"></div>
+      <div class="tx"><h3>Kerahasiaan yang dijaga</h3><p style="color:#46506A">Data peserta hanya dipakai untuk keperluan layanan dan dilindungi sesuai UU Pelindungan Data Pribadi.</p></div>
+    </article>
+  </div>
+</section>
+
+<style>
+.steps-sec{padding:24px 0 110px;overflow:hidden}
+.road{position:relative;margin-top:56px}
+.road .path{position:absolute;left:0;top:0;width:100%;height:240px;pointer-events:none;overflow:visible}
+.road .path path{fill:none;stroke:#E06A1B;stroke-width:4;stroke-dasharray:2 16;stroke-linecap:round;vector-effect:non-scaling-stroke;animation:march 1.6s linear infinite}
+@keyframes march{to{stroke-dashoffset:-36}}
+.stops{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;margin:0;padding:0}
+.stop{display:flex;flex-direction:column;align-items:center;text-align:center}
+.stop:nth-child(even){margin-top:120px}
+.dot{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-size:2rem;font-weight:800;margin-bottom:16px;position:relative;box-shadow:0 0 0 8px var(--bg),0 20px 40px -18px rgba(20,26,43,.6);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.stop:hover .dot{transform:translateY(-6px) rotate(-6deg)}
+.s1 .dot{background:#142B5C;color:#FBF8F2}
+.s2 .dot{background:#E06A1B;color:#FFFFFF}
+.s3 .dot{background:#DCE6F7;color:#142B5C}
+.s4 .dot{background:#F5B82E;color:#141A2B}
+.dot img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.dot .no{position:absolute;right:-4px;top:-4px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:1rem;font-weight:800;background:#E06A1B;color:#FFFFFF;box-shadow:0 0 0 4px var(--bg)}
+.stop:hover .dot img{animation:wiggle .6s ease-in-out}
+@keyframes wiggle{30%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}}
+.s4 .dot::before{content:"";position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(closest-side,rgba(245,184,46,.55),rgba(245,184,46,0));animation:breathe 3.5s ease-in-out infinite;z-index:-1}
+.stop h3{font-size:1.15rem;font-weight:800;margin-bottom:6px}
+.stop p{margin:0;color:var(--muted);max-width:24ch}
+.road .mpath{display:none}
+@media (max-width:860px){
+  .road .path{display:none}
+  .road .mpath{display:block;position:absolute;left:0;top:0;width:100%;height:780px;pointer-events:none;overflow:visible}
+  .stops{grid-template-columns:1fr;gap:0}
+  .stop,.stop:nth-child(even){flex-direction:row;align-items:flex-start;text-align:left;gap:16px;margin-top:0;height:220px}
+  .stop:last-child{height:auto}
+  .stop:nth-child(even){flex-direction:row-reverse;text-align:right}
+  .stop>div{background:var(--bg);border-radius:14px;padding:4px 6px}
+  .dot{flex:none;margin-bottom:0}
+  .stop p{max-width:none}
+}
+</style>
+<section class="steps-sec">
+  <div class="wrap">
+    <div class="center">
+      <h2 class="h2">Bagaimana kami bekerja?</h2>
+      <p class="lead">Keempat hal tadi kami jaga sepanjang jalan, dari obrolan pertama sampai Bapak dan Ibu menemukan titik terangnya.</p>
+    </div>
+    <div class="road">
+      <svg class="path" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C60 120 60 60 125 60C250 60 250 180 375 180S500 60 625 60 750 180 875 180C940 180 940 120 1000 120"/></svg>
+      <svg class="path mpath" viewBox="0 0 100 780" preserveAspectRatio="none" aria-hidden="true"><path d="M14 60C14 170 86 170 86 280S14 390 14 500 86 610 86 720"/></svg>
+      <ol class="stops">
+        <li class="stop s1"><span class="dot"><img src="maskot-1.jpg" alt="Maskot matahari mencatat kebutuhan" width="120" height="120" loading="lazy"><span class="no">1</span></span><div><h3>Memahami kebutuhan</h3><p>Kami menggali masalahnya dulu sebelum menawarkan apa pun.</p></div></li>
+        <li class="stop s2"><span class="dot"><img src="maskot-2.jpg" alt="Maskot matahari membaca peta" width="120" height="120" loading="lazy"><span class="no">2</span></span><div><h3>Merancang program</h3><p>Program, jadwal, dan biaya disepakati secara tertulis.</p></div></li>
+        <li class="stop s3"><span class="dot"><img src="maskot-3.jpg" alt="Maskot matahari membawa kotak perkakas" width="120" height="120" loading="lazy"><span class="no">3</span></span><div><h3>Melaksanakan</h3><p>Dijalankan psikolog dan tim yang menjaga kerahasiaan data.</p></div></li>
+        <li class="stop s4"><span class="dot"><img src="maskot-4.jpg" alt="Maskot matahari bersinar penuh" width="120" height="120" loading="lazy"><span class="no">4</span></span><div><h3>Menemukan titik terang</h3><p>Laporan terukur beserta rekomendasi tindak lanjut.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.karir{background:var(--sky);padding:96px 0;overflow:hidden}
+.karir-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media (max-width:900px){.karir-grid{grid-template-columns:1fr}}
+.badge{display:inline-block;background:var(--orange);color:#FFFFFF;border-radius:999px;padding:6px 16px;font-weight:800;font-size:.85rem;margin-bottom:18px}
+.karir .lead{color:var(--muted)}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+@media (max-width:520px){.tiers{grid-template-columns:1fr}}
+.tier{background:var(--surface);border-radius:18px;padding:16px 18px;box-shadow:0 14px 30px -24px rgba(20,26,43,.5)}
+.tier b{display:block;font-size:.98rem;line-height:1.35}
+.tier span{display:block;margin-top:6px;color:#E06A1B;font-weight:800}
+.stack{position:relative;height:420px;max-width:520px;width:100%;justify-self:center}
+.mc{position:absolute;width:250px;background:#FFFFFF;color:#141A2B;border-radius:24px;padding:22px;box-shadow:0 30px 60px -30px rgba(20,26,43,.45)}
+.mc .t{font-size:.8rem;font-weight:700;color:#525A6E;text-transform:uppercase;letter-spacing:.06em}
+.mc h4{margin:6px 0 14px;font-size:1.15rem;font-weight:800}
+.bar{height:10px;border-radius:999px;background:#EEF1F7;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px}
+.m1{left:0;top:40px;transform:rotate(-7deg)}
+.m2{left:30%;top:0;transform:rotate(3deg);z-index:2}
+.m3{right:0;top:170px;transform:rotate(-2deg);z-index:3}
+@media (max-width:520px){.stack{height:470px}.mc{width:230px}.m1{left:0;top:0}.m2{left:auto;right:0;top:120px}.m3{left:10%;right:auto;top:260px}}
+</style>
+<section id="karir" class="karir">
+  <div class="wrap karir-grid">
+    <div>
+      <span class="badge">Konsultasi karir gratis</span>
+      <h2 class="h2">Sedang mencari arah karir?</h2>
+      <p class="lead">Selain organisasi, kami juga ingin menemani kamu. Ceritakan kebingunganmu tentang karir. Bersama psikolog, kita petakan kekuatanmu, arah yang cocok, dan langkah kecil yang dapat kamu mulai minggu ini.</p>
+      <div class="tiers">
+        <div class="tier"><b>Baru lulus atau sedang mencari kerja</b><span>Gratis, tanpa batas sesi.</span></div>
+        <div class="tier"><b>Sudah bekerja tetapi ragu dengan arahmu</b><span>Sesi pertama gratis.</span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
+        <a class="btn btn-orange" href="daftar.html">Daftar konsultasi gratis</a>
+      </div>
+      <p style="margin:18px 0 0;color:var(--muted);font-size:.95rem">Tersedia juga konseling individu dan psikotes untuk studi lanjut atau beasiswa.</p>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="mc m1"><span class="t">Tes minat bakat</span><h4>Kekuatanmu</h4>
+        <div style="font-size:.85rem">Analitis</div><div class="bar"><i style="width:82%;background:#142B5C"></i></div>
+        <div style="font-size:.85rem;margin-top:10px">Sosial</div><div class="bar"><i style="width:64%;background:#E06A1B"></i></div>
+        <div style="font-size:.85rem;margin-top:10px">Kreatif</div><div class="bar"><i style="width:48%;background:#F5B82E"></i></div>
+      </div>
+      <div class="mc m2"><span class="t">Review CV</span><h4>CV yang dilirik</h4>
+        <div class="bar" style="background:#EEF1F7;height:8px;width:90%"></div><div class="bar" style="height:8px;width:70%"></div><div class="bar" style="height:8px;width:82%"></div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:16px;font-weight:700;font-size:.9rem;color:#142B5C"><span style="width:22px;height:22px;border-radius:50%;background:#F5B82E;display:grid;place-items:center">&#10003;</span>Siap dikirim</div>
+      </div>
+      <div class="mc m3"><span class="t">Simulasi wawancara</span><h4>Latihan dulu, tenang nanti</h4>
+        <div style="background:#F3F5FA;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:.88rem">Ceritakan tentang dirimu.</div>
+        <div style="background:#142B5C;color:#FBF8F2;border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:.88rem;margin-top:8px;margin-left:24px">Saya senang memecahkan masalah dengan data...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.end{position:relative;overflow:hidden;background:#0E1A35;color:#FBF8F2;text-align:center;padding:110px 0 130px}
+.end .h2{color:#FBF8F2}
+.end .lead{color:rgba(251,248,242,.78);margin:16px auto 0}
+.end .light{position:absolute;left:50%;top:-180px;width:640px;height:640px;margin-left:-320px;border-radius:50%;background:radial-gradient(closest-side,rgba(245,184,46,.55),rgba(245,184,46,0));animation:breathe 5s ease-in-out infinite}
+.end .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
+.end .wave{position:absolute;left:0;right:0;bottom:24px;height:48px;overflow:hidden}
+.end .wave svg{display:block;width:200%;height:48px;animation:waverun 18s linear infinite}
+.foot{background:#0A1228;color:rgba(251,248,242,.72);padding:48px 0 36px;font-size:.95rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+.foot b{display:block;color:#FBF8F2;margin-bottom:10px}
+.foot a{text-decoration:none;display:block;margin-bottom:6px}
+.foot a:hover{color:#FFFFFF}
+.foot .base{margin-top:36px;padding-top:20px;box-shadow:inset 0 1px 0 rgba(251,248,242,.12);font-size:.88rem}
+</style>
+<section class="end">
+  <div class="light" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <h2 class="h2" style="max-width:20ch;margin:0 auto">Bagaimana memulai?</h2>
+    <p class="lead">Ceritakan kebutuhan organisasi Bapak dan Ibu, atau kebingungan karirmu. Kami akan membantu merumuskan langkah yang paling sesuai.</p>
+    <div class="btns">
+      <a class="btn btn-sun" href="kerjasama.html">Ceritakan kebutuhan organisasi</a>
+      <a class="btn btn-ghost" href="daftar.html">Daftar konsultasi karir gratis</a>
+    </div>
+  </div>
+  <div class="wave" aria-hidden="true">
+    <svg viewBox="0 0 2400 48" preserveAspectRatio="none"><path d="M0 24q75 -16 150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0" fill="none" stroke="#F5B82E" stroke-width="2" opacity=".55"/></svg>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span style="display:inline-flex;background:#FBF8F2;border-radius:12px;padding:5px 12px"><img src="logo.png" alt="Terang Consulting" width="88" height="40" style="height:40px;width:auto"></span>
+        <p style="margin:16px 0 0;max-width:34ch">Konsultan psikologi di Semarang. Bersama, temukan titik terangmu.</p>
+      </div>
+      <div><b>Untuk siapa</b><a href="#untuk">UMKM</a><a href="#untuk">Perusahaan dan instansi</a><a href="#untuk">Sekolah dan kampus</a><a href="#karir">Konsultasi karir</a></div>
+      <div><b>Layanan</b><a href="#layanan">Memilih talenta</a><a href="#layanan">Mengembangkan talenta</a><a href="#layanan">Menjaga karyawan dan sistem</a></div>
+      <div><b>Hubungi kami</b><a href="kerjasama.html">Ajukan kerja sama</a><a href="daftar.html">Daftar konsultasi karir</a><span>Semarang, Jawa Tengah</span></div>
+    </div>
+    <div class="base">© 2026 Terang Consulting · Ikon oleh Phosphor Icons (lisensi MIT)</div>
+  </div>
+</footer>
+</body>
+</html>
