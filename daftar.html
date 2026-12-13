@@ -61,6 +61,12 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 0 40px}
 @media(prefers-reduced-motion:reduce){.sun{animation:none}}
 .agree a{color:var(--navy);font-weight:700}
 footer a{color:var(--muted)}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1.5px solid var(--hair);border-radius:999px;padding:5px}
+.switch a,.switch span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;color:var(--ink)}
+.switch span{background:var(--navy);color:#FBF8F2}
+.switch a:hover{background:var(--sky)}
+.switch-note{color:var(--muted);font-size:.9rem;text-align:center;margin:10px 0 26px}
+.switch-note a{color:var(--navy);font-weight:700}
 </style>
 </head>
 <body>
@@ -83,6 +89,8 @@ footer a{color:var(--muted)}
 
 <main class="wrap">
   <div class="card">
+    <div id="pindah"><div class="switch" role="navigation" aria-label="Pilih form"><span aria-current="page">Untuk pribadi</span><a href="kerjasama.html">Untuk lembaga</a></div>
+    <p class="switch-note">Mengisi untuk perusahaan, sekolah, atau UMKM? Pilih <a href="kerjasama.html">Untuk lembaga</a>.</p></div>
     <form id="form" novalidate>
       <fieldset>
         <p class="sec">Siapa kamu?</p>
@@ -190,6 +198,7 @@ form.addEventListener('submit', async (e) => {
   try {
     await fetch(ALAMAT_PENERIMA, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) });
     form.style.display = 'none';
+    document.getElementById('pindah').style.display = 'none';
     document.getElementById('done').style.display = 'block';
     window.scrollTo({ top: document.querySelector('.card').offsetTop - 20, behavior: 'smooth' });
   } catch (x) {
