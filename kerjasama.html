@@ -59,6 +59,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 .ghost{display:inline-flex;min-height:48px;align-items:center;padding:0 24px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink);font-weight:700;text-decoration:none}
 footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 0 40px}
 @media(prefers-reduced-motion:reduce){.sun{animation:none}}
+.agree a{color:var(--navy);font-weight:700}
+footer a{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -119,7 +121,8 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 0 40px}
           <select id="sumber" name="sumber">
             <option value="">Pilih salah satu</option><option>Instagram</option><option>LinkedIn</option><option>TikTok</option><option>Rekan atau kenalan</option><option>Lainnya</option>
           </select></div>
-        <label class="agree"><input type="checkbox" name="setuju" value="ya" required><span>Saya bersedia dihubungi lewat WhatsApp atau email untuk mengatur waktu diskusi. <span class="req">*</span></span></label>
+        <div class="f" id="lain-f" hidden><label class="t" for="sumber_lain">Sebutkan dari mana <span class="req">*</span></label><input type="text" id="sumber_lain" maxlength="100"></div>
+        <label class="agree"><input type="checkbox" name="setuju" value="ya" required><span>Saya menyetujui Terang Consulting menyimpan dan menggunakan data di form ini untuk menghubungi saya lewat WhatsApp atau email dan mengatur waktu diskusi, sesuai <a href="privasi.html" target="_blank">Kebijakan Privasi</a>. <span class="req">*</span></span></label>
       </fieldset>
 
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -136,13 +139,18 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 0 40px}
   </div>
 </main>
 
-<footer>© 2026 Terang Consulting · Semarang</footer>
+<footer>© 2026 Terang Consulting · Semarang · <a href="privasi.html">Kebijakan Privasi</a></footer>
 
 <script>
 // Ganti dengan alamat web app Apps Script setelah diterbitkan (diakhiri /exec).
 const ALAMAT_PENERIMA = 'https://script.google.com/macros/s/AKfycbwju9gIehTGsoZ7HNNtXmu6ajaRT5z-PmlJzkauRrUP834dOC7RXZlQ3oKBai2zfjNe/exec';
 
 const form = document.getElementById('form');
+form.sumber.addEventListener('change', () => {
+  const ya = form.sumber.value === 'Lainnya';
+  document.getElementById('lain-f').hidden = !ya;
+  if (ya) form.sumber_lain.focus();
+});
 const err = document.getElementById('err');
 const tombol = document.getElementById('kirim');
 
@@ -159,7 +167,12 @@ form.addEventListener('submit', async (e) => {
   if (!d.get('instansi').trim()) return salah('Nama instansi wajib diisi.', form.instansi);
   if (d.get('wa').replace(/\D/g,'').length < 9) return salah('Nomor WhatsApp belum lengkap.', form.wa);
   if (!d.get('jenis')) return salah('Pilih jenis instansi.');
-  if (!d.get('setuju')) return salah('Centang persetujuan untuk dihubungi terlebih dahulu.', form.setuju);
+  if (d.get('sumber') === 'Lainnya') {
+    const lain = form.sumber_lain.value.trim();
+    if (!lain) return salah('Sebutkan dari mana Bapak atau Ibu tahu Terang.', form.sumber_lain);
+    d.set('sumber', 'Lainnya: ' + lain);
+  }
+  if (!d.get('setuju')) return salah('Centang persetujuan penggunaan data terlebih dahulu.', form.setuju);
 
   tombol.disabled = true; tombol.textContent = 'Mengirim...';
   try {
