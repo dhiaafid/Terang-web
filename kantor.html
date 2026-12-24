@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0E1A35">
+<title>Kantor Terang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{--bg:#FBF8F2;--ink:#141A2B;--muted:#525A6E;--hair:#E3DCCD;--navy:#142B5C;--deep:#0E1A35;--orange:#E06A1B;--sun:#F5B82E;--sky:#DCE6F7;--soft:#FCEBDD}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+header{background:var(--deep);color:#FBF8F2;padding:14px 0 calc(14px + env(safe-area-inset-top,0))}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:inline-flex;background:#FBF8F2;border-radius:10px;padding:4px 10px}
+.logo img{height:30px;display:block}
+.akun{font-size:12.5px;text-align:right;opacity:.9}
+.akun button{background:none;border:1px solid rgba(251,248,242,.4);color:#FBF8F2;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;margin-top:4px;cursor:pointer}
+#masuk{min-height:calc(100vh - 70px);display:flex;align-items:center}
+#masuk .kartu{background:#fff;border-radius:24px;padding:28px 22px;box-shadow:0 20px 50px -30px rgba(20,26,43,.45);text-align:center;width:100%}
+#masuk h1{font-size:1.5rem;margin:0 0 6px}
+#masuk p{color:var(--muted);margin:0 0 18px}
+#tombolGoogle{display:flex;justify-content:center;min-height:44px}
+nav.tab{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--hair);scrollbar-width:none}
+nav.tab button{flex:0 0 auto;border:1.5px solid var(--hair);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;position:relative}
+nav.tab button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+nav.tab .jml{display:inline-block;background:var(--orange);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;margin-left:4px}
+section{display:none;padding:16px 0 40px}
+section.on{display:block}
+h2{font-size:1.1rem;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 12px}
+label{display:block;font-weight:700;margin-top:14px}
+.help{color:var(--muted);font-size:13px;margin:2px 0 6px}
+select,input,textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--hair);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+input[type=file]{padding:8px;font-size:14px}
+.box{background:#fff;border-radius:16px;padding:14px;margin-top:12px;border:1px solid var(--hair)}
+.box .r{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.box .r b{white-space:nowrap}
+.box .tot{border-top:1px solid var(--hair);margin-top:6px;padding-top:6px;color:var(--orange)}
+.note{background:var(--sky);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13.5px}
+.warn{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13.5px}
+.btn{display:block;width:100%;margin-top:16px;border:0;border-radius:999px;background:var(--orange);color:#fff;font:inherit;font-weight:800;padding:13px;cursor:pointer}
+.btn.dua{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.msg{margin-top:10px;font-weight:600}
+.msg.ok{color:#14653a}.msg.err{color:#B42318}
+ul{padding-left:18px;margin:4px 0}
+.pst{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:14px;margin-top:12px}
+.pst .atas{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
+.pst b.yang{display:block;margin:4px 0;font-size:15px}
+.pst .tunggu{font-size:13px;color:var(--navy);font-weight:700}
+.pst .aksi{display:flex;gap:8px;margin-top:10px}
+.pst .aksi button{flex:1;border-radius:999px;padding:10px 6px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;border:1.5px solid var(--hair);background:#fff}
+.pst .aksi .ya{background:var(--navy);border-color:var(--navy);color:#fff}
+.kosong{color:var(--muted);text-align:center;padding:24px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="logo"><img src="logo.png" alt="Terang Consulting"></span>
+  <div class="akun" id="akun" hidden><span id="email"></span><br><button id="keluar">Keluar</button></div>
+</div></header>
+
+<div id="masuk"><div class="wrap"><div class="kartu">
+  <h1>Kantor Terang</h1>
+  <p>Masuk dengan akun Google yang terdaftar untuk membuka tagihan, uang masuk, pengeluaran, dan persetujuan.</p>
+  <div id="tombolGoogle"></div>
+  <div class="msg err" id="masukMsg"></div>
+</div></div></div>
+
+<div id="kantor" hidden>
+<nav class="tab">
+  <button data-t="setuju" class="on">Persetujuan<span class="jml" id="jmlSetuju" hidden></span></button>
+  <button data-t="tagihan">Buat tagihan</button>
+  <button data-t="masukUang">Uang masuk</button>
+  <button data-t="keluarUang">Pengeluaran</button>
+  <button data-t="laporan">Laporan</button>
+</nav>
+<div class="wrap">
+
+<section id="setuju" class="on">
+  <h2>Menunggu persetujuan</h2>
+  <p class="lead">Tagihan, pengeluaran, dan dokumen order yang perlu diputuskan.</p>
+  <div id="daftarSetuju"></div>
+  <div class="msg" id="sMsg"></div>
+</section>
+
+<section id="tagihan">
+  <h2>Buat tagihan ke klien</h2>
+  <p class="lead">Pilih order dan jenis tagihan. Jumlah dan pajak dihitung otomatis.</p>
+  <label for="tOrder">Order</label>
+  <div class="help">Hanya order yang masih punya sisa tagihan.</div>
+  <select id="tOrder"></select>
+  <label for="tJenis">Jenis tagihan</label>
+  <div class="help">Uang muka 50% sebelum persiapan. Pelunasan setelah layanan. Bayar penuh untuk jalur ringkas.</div>
+  <select id="tJenis"><option>Uang muka</option><option>Pelunasan</option><option>Bayar penuh</option></select>
+  <div id="tHasil"></div>
+  <button class="btn" id="tKirim" disabled>Ajukan tagihan untuk disetujui</button>
+  <div class="msg" id="tMsg"></div>
+</section>
+
+<section id="masukUang">
+  <h2>Catat uang masuk</h2>
+  <p class="lead">Pakai setelah klien membayar. Kuitansi dan Buku Kas dibuat otomatis.</p>
+  <label for="mInv">Tagihan yang dibayar</label>
+  <select id="mInv"></select>
+  <label for="mTgl">Tanggal uang masuk</label>
+  <input type="date" id="mTgl">
+  <label for="mDiterima">Uang yang masuk ke rekening (Rp)</label>
+  <div class="help">Lihat di mutasi rekening. Biasanya tagihan dikurangi pajak yang dipotong klien.</div>
+  <input type="number" inputmode="numeric" id="mDiterima" min="0" step="1">
+  <label for="mPph">Pajak yang dipotong klien (Rp)</label>
+  <div class="help">Isi 0 apabila klien membayar penuh. Angka awal adalah perkiraan sistem.</div>
+  <input type="number" inputmode="numeric" id="mPph" min="0" step="1">
+  <label for="mNoBp">Nomor bukti potong</label>
+  <div class="help">Bukti potong adalah surat dari klien yang menyatakan pajak sudah mereka setorkan. Boleh dikosongkan dulu.</div>
+  <input type="text" id="mNoBp">
+  <label for="mTf">Bukti transfer</label>
+  <input type="file" id="mTf" accept="image/*,application/pdf">
+  <label for="mBp">Berkas bukti potong</label>
+  <input type="file" id="mBp" accept="image/*,application/pdf">
+  <div id="mCek"></div>
+  <button class="btn" id="mKirim">Catat sebagai lunas</button>
+  <div class="msg" id="mMsg"></div>
+</section>
+
+<section id="keluarUang">
+  <h2>Catat pengeluaran</h2>
+  <p class="lead">Setiap uang keluar untuk Terang dicatat di sini, termasuk yang dibayar dari rekening pribadi.</p>
+  <label for="kTgl">Tanggal</label>
+  <input type="date" id="kTgl">
+  <label for="kKat">Untuk apa</label>
+  <select id="kKat"></select>
+  <label for="kUraian">Keterangan singkat</label>
+  <input type="text" id="kUraian" placeholder="Contoh: bensin ke kampus klien">
+  <label for="kOrder">Order terkait</label>
+  <div class="help">Boleh dikosongkan apabila bukan untuk order tertentu.</div>
+  <select id="kOrder"></select>
+  <label for="kJumlah">Jumlah (Rp)</label>
+  <input type="number" inputmode="numeric" id="kJumlah" min="0" step="1">
+  <div class="help" id="kBatas"></div>
+  <label for="kNota">Foto nota</label>
+  <input type="file" id="kNota" accept="image/*,application/pdf">
+  <button class="btn" id="kKirim">Catat pengeluaran</button>
+  <div class="msg" id="kMsg"></div>
+</section>
+
+<section id="laporan">
+  <h2>Laporan bulanan</h2>
+  <p class="lead">Ringkasan dari Buku Kas dan daftar tagihan.</p>
+  <label for="lBulan">Bulan</label>
+  <input type="month" id="lBulan">
+  <button class="btn" id="lKirim">Tampilkan laporan</button>
+  <div id="lHasil"></div>
+  <div class="note">Rekap untuk SPT ada di lembar Rekap Pajak. Mengisi dan mengirim SPT di Coretax tetap dilakukan sendiri.</div>
+</section>
+
+</div>
+</div>
+
+<script>
+const ID_KLIEN_GOOGLE = '47933127051-6no39e79gjfq3pedkqejptjp0ia9t5kk.apps.googleusercontent.com';
+const ALAMAT = 'https://script.google.com/macros/s/AKfycbwzf9vQHV1TeO6wQh08FXN0Ivr8mgKsRuvN9wwxu5gMQRbukcv5-GfjfSlgDpsZES8Adg/exec';
+const $ = s => document.querySelector(s);
+const rp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let TOKEN = sessionStorage.getItem('kantorToken') || '';
+let DATA = {orders: [], tagihan: [], kategori: [], persetujuan: []};
+
+function tokenMasihBerlaku(t) {
+  try { const p = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); return p.exp * 1000 > Date.now() + 120000; }
+  catch (e) { return false; }
+}
+function tampilMasuk(pesan) {
+  TOKEN = ''; sessionStorage.removeItem('kantorToken');
+  $('#kantor').hidden = true; $('#akun').hidden = true; $('#masuk').hidden = false;
+  $('#masukMsg').textContent = pesan || '';
+}
+function tampilKantor() { $('#masuk').hidden = true; $('#kantor').hidden = false; $('#akun').hidden = false; }
+
+async function api(fn, arg) {
+  if (!TOKEN || !tokenMasihBerlaku(TOKEN)) { tampilMasuk('Sesi berakhir. Silakan masuk lagi.'); throw new Error('Sesi berakhir.'); }
+  let r;
+  try {
+    const res = await fetch(ALAMAT, {method: 'POST', body: JSON.stringify({aksi: 'kantor', token: TOKEN, fn, arg: arg || {}})});
+    r = await res.json();
+  } catch (e) { throw new Error('Tidak tersambung. Periksa internet lalu coba lagi.'); }
+  if (!r.ok) { if (r.keluar) tampilMasuk(r.pesan); throw new Error(r.pesan || 'Gagal.'); }
+  if (r.email) $('#email').textContent = r.email;
+  return r.hasil;
+}
+
+function saatMasuk(resp) {
+  TOKEN = resp.credential; sessionStorage.setItem('kantorToken', TOKEN);
+  $('#masukMsg').textContent = 'Memeriksa akun...';
+  muat().then(tampilKantor).catch(e => { if (!$('#masuk').hidden) $('#masukMsg').textContent = e.message; });
+}
+function siapkanGoogle() {
+  if (!window.google || !google.accounts) return setTimeout(siapkanGoogle, 200);
+  google.accounts.id.initialize({client_id: ID_KLIEN_GOOGLE, callback: saatMasuk, auto_select: true, ux_mode: 'popup'});
+  google.accounts.id.renderButton($('#tombolGoogle'), {theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', locale: 'id'});
+  if (!TOKEN) google.accounts.id.prompt();
+}
+$('#keluar').onclick = () => { if (window.google) google.accounts.id.disableAutoSelect(); tampilMasuk('Kamu sudah keluar.'); };
+
+document.querySelectorAll('nav.tab button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav.tab button, section').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); $('#' + b.dataset.t).classList.add('on'); window.scrollTo(0, 0);
+});
+
+function pesan(id, teks, ok) { const m = $(id); m.textContent = teks; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
+async function jalankan(fn, arg, tombol, idMsg, setelah) {
+  tombol.disabled = true; pesan(idMsg, 'Memproses...', true);
+  try { const r = await api(fn, arg); pesan(idMsg, r, true); setelah && setelah(); muat().catch(() => {}); }
+  catch (e) { pesan(idMsg, e.message, false); }
+  finally { tombol.disabled = false; }
+}
+function bacaBerkas(input) {
+  return new Promise((ok, gagal) => {
+    const f = input.files[0]; if (!f) return ok(null);
+    if (f.size > 8 * 1024 * 1024) return gagal(new Error('Berkas lebih dari 8 MB. Kecilkan dulu.'));
+    const r = new FileReader();
+    r.onload = () => ok({nama: f.name, tipe: f.type, data: String(r.result).split(',')[1]});
+    r.onerror = () => gagal(new Error('Berkas tidak terbaca.'));
+    r.readAsDataURL(f);
+  });
+}
+
+function isiPersetujuan() {
+  const d = DATA.persetujuan || [], milikku = d.filter(p => p.bolehKamu).length;
+  $('#jmlSetuju').hidden = !milikku; $('#jmlSetuju').textContent = milikku;
+  $('#daftarSetuju').innerHTML = d.length ? d.map(p => `<div class="pst" data-id="${esc(p.id)}">
+    <div class="atas"><span>${esc(p.jenis)} · ${esc(p.rujukan)}</span><span>${esc(p.tanggal)}</span></div>
+    <b class="yang">${esc(p.yang)}</b>
+    <div class="tunggu">Menunggu: ${esc(p.menunggu)}</div>
+    ${p.bolehKamu ? `<textarea rows="2" placeholder="Catatan, wajib apabila minta perbaikan atau menolak"></textarea>
+    <div class="aksi"><button class="ya" data-k="Setuju">Setuju</button><button data-k="Minta perbaikan">Perbaiki</button><button data-k="Tolak">Tolak</button></div>` : ''}
+  </div>`).join('') : '<div class="kosong">Tidak ada yang menunggu persetujuan.</div>';
+  document.querySelectorAll('.pst .aksi button').forEach(b => b.onclick = () => {
+    const kartu = b.closest('.pst');
+    jalankan('putuskan', {id: kartu.dataset.id, keputusan: b.dataset.k, catatan: kartu.querySelector('textarea').value}, b, '#sMsg');
+  });
+}
+
+function isiPilihan() {
+  $('#tOrder').innerHTML = DATA.orders.length ? DATA.orders.map(o => `<option value="${esc(o.id)}">${esc(o.id)} · ${esc(o.klien)} · sisa ${rp(o.sisa)}</option>`).join('')
+    : '<option value="">Tidak ada order dengan sisa tagihan</option>';
+  $('#mInv').innerHTML = DATA.tagihan.length ? DATA.tagihan.map(t => `<option value="${esc(t.no)}">${esc(t.no)} · ${rp(t.jumlah)}</option>`).join('')
+    : '<option value="">Tidak ada tagihan yang menunggu bayar</option>';
+  $('#kKat').innerHTML = DATA.kategori.map(k => `<option value="${esc(k[0])}">${esc(k[1])}</option>`).join('');
+  $('#kOrder').innerHTML = '<option value="">Tidak terkait order</option>' + DATA.orders.map(o => `<option>${esc(o.id)}</option>`).join('');
+  $('#kBatas').textContent = 'Pengeluaran di atas ' + rp(DATA.batasPersetujuan) + ' perlu disetujui dulu sebelum masuk Buku Kas.';
+  isiPersetujuan(); hitungTagihan(); isiMasuk();
+}
+
+async function hitungTagihan() {
+  const id = $('#tOrder').value; $('#tKirim').disabled = true; $('#tHasil').innerHTML = '';
+  if (!id) return;
+  try {
+    const h = await api('hitung', {order: id, jenis: $('#tJenis').value});
+    $('#tHasil').innerHTML = `<div class="box">
+      <div class="r"><span>Jumlah tagihan</span><b>${rp(h.tagih)}</b></div>
+      <div class="r"><span>Perkiraan pajak dipotong klien ${h.jenisPph ? '(' + esc(h.jenisPph) + ')' : ''}</span><b>${rp(h.pph)}</b></div>
+      <div class="r tot"><span>Perkiraan uang diterima</span><b>${rp(h.bersih)}</b></div></div>
+      <div class="note">${esc(h.keterangan)} Tidak ada PPN karena Terang belum PKP.</div>
+      ${h.meterai ? '<div class="warn">Kuitansinya nanti perlu meterai Rp10.000 karena di atas Rp5 juta.</div>' : ''}`;
+    $('#tKirim').disabled = false;
+  } catch (e) { $('#tHasil').innerHTML = `<div class="warn">${esc(e.message)}</div>`; }
+}
+$('#tOrder').onchange = hitungTagihan; $('#tJenis').onchange = hitungTagihan;
+$('#tKirim').onclick = () => jalankan('tagih', {order: $('#tOrder').value, jenis: $('#tJenis').value}, $('#tKirim'), '#tMsg');
+
+function isiMasuk() {
+  const t = DATA.tagihan.find(x => x.no === $('#mInv').value);
+  if (!t) return;
+  $('#mPph').value = t.perkiraanPph; $('#mDiterima').value = t.jumlah - t.perkiraanPph; cekSelisih();
+}
+function cekSelisih() {
+  const t = DATA.tagihan.find(x => x.no === $('#mInv').value); if (!t) return;
+  const s = t.jumlah - Number($('#mPph').value || 0) - Number($('#mDiterima').value || 0);
+  $('#mCek').innerHTML = s === 0 ? '<div class="note">Cocok: tagihan dikurangi pajak sama dengan uang yang masuk.</div>'
+    : `<div class="warn">Ada selisih ${rp(s)}. Periksa lagi mutasi rekening atau bukti potong sebelum dicatat.</div>`;
+}
+$('#mInv').onchange = isiMasuk; $('#mPph').oninput = cekSelisih; $('#mDiterima').oninput = cekSelisih;
+$('#mKirim').onclick = async () => {
+  try {
+    const d = {noInvoice: $('#mInv').value, tanggal: $('#mTgl').value, diterima: $('#mDiterima').value, pph: $('#mPph').value,
+      noBuktiPotong: $('#mNoBp').value.trim(), buktiTransfer: await bacaBerkas($('#mTf')), buktiPotong: await bacaBerkas($('#mBp'))};
+    if (!d.noInvoice) return pesan('#mMsg', 'Belum ada tagihan yang dipilih.', false);
+    jalankan('masuk', d, $('#mKirim'), '#mMsg', () => { $('#mTf').value = ''; $('#mBp').value = ''; $('#mNoBp').value = ''; });
+  } catch (e) { pesan('#mMsg', e.message, false); }
+};
+
+$('#kKirim').onclick = async () => {
+  try {
+    const d = {tanggal: $('#kTgl').value, kategori: $('#kKat').value, uraian: $('#kUraian').value.trim(), order: $('#kOrder').value,
+      jumlah: $('#kJumlah').value, nota: await bacaBerkas($('#kNota'))};
+    jalankan('keluar', d, $('#kKirim'), '#kMsg', () => { $('#kUraian').value = ''; $('#kJumlah').value = ''; $('#kNota').value = ''; });
+  } catch (e) { pesan('#kMsg', e.message, false); }
+};
+
+$('#lKirim').onclick = async () => {
+  const [th, bl] = ($('#lBulan').value || '').split('-').map(Number);
+  if (!th) return;
+  $('#lHasil').innerHTML = '<div class="note">Memuat...</div>';
+  try {
+    const l = await api('laporan', {tahun: th, bulan: bl});
+    const kat = Object.entries(l.perKategori).map(([k, v]) => `<div class="r"><span>${esc(k)}</span><b>${rp(v)}</b></div>`).join('');
+    $('#lHasil').innerHTML = `<div class="box">
+      <div class="r"><span>Uang masuk</span><b>${rp(l.masuk)}</b></div>
+      <div class="r"><span>Uang keluar</span><b>${rp(l.keluar)}</b></div>${kat}
+      <div class="r tot"><span>Saldo akhir bulan</span><b>${rp(l.saldo)}</b></div></div>
+      ${l.piutang.length ? `<div class="warn"><b>Tagihan belum dibayar</b><ul>${l.piutang.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>` : '<div class="note">Tidak ada tagihan yang belum dibayar.</div>'}
+      ${l.tanpaBuktiPotong.length ? `<div class="warn">Bukti potong belum diterima untuk: ${l.tanpaBuktiPotong.map(esc).join(', ')}</div>` : ''}
+      ${l.tanpaNota ? `<div class="warn">${l.tanpaNota} transaksi bulan ini belum ada nota.</div>` : ''}`;
+  } catch (e) { $('#lHasil').innerHTML = `<div class="warn">${esc(e.message)}</div>`; }
+};
+
+async function muat() { DATA = await api('data'); isiPilihan(); }
+const hari = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString();
+$('#mTgl').value = hari.slice(0, 10); $('#kTgl').value = hari.slice(0, 10); $('#lBulan').value = hari.slice(0, 7);
+
+if (TOKEN && tokenMasihBerlaku(TOKEN)) { tampilKantor(); muat().catch(e => pesan('#sMsg', e.message, false)); }
+else tampilMasuk();
+siapkanGoogle();
+</script>
+</body>
+</html>
