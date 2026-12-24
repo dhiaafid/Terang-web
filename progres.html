@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Progres Kerja Sama | Terang Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8F2;--surface:#FFFFFF;--ink:#141A2B;--muted:#525A6E;--hair:#E3DCCD;--navy:#142B5C;--deep:#0E1A35;--orange:#E06A1B;--sun:#F5B82E;--sky:#DCE6F7;--soft:#FCEBDD}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+nav{background:var(--deep)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;max-width:1100px}
+.logo{display:inline-flex;background:#FBF8F2;border-radius:12px;padding:5px 12px}
+.logo img{height:38px;width:auto;display:block}
+.tag{color:rgba(251,248,242,.85);font-weight:600;font-size:.9rem}
+.hero{background:var(--deep);color:#FBF8F2;padding:34px 0 110px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-120px;top:-60px;width:460px;height:460px;background:radial-gradient(circle,rgba(245,184,46,.30),rgba(245,184,46,0) 65%);pointer-events:none}
+.eyebrow{position:relative;color:var(--sun);font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
+h1{position:relative;font-size:clamp(1.7rem,5.5vw,2.5rem);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+h1 .klien{color:var(--orange);display:block}
+.hero p{position:relative;color:rgba(251,248,242,.8);margin-top:10px;max-width:52ch}
+.bar{position:relative;margin-top:22px;height:10px;border-radius:999px;background:rgba(251,248,242,.15);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sun),var(--orange));width:0;transition:width .8s ease}
+.barlbl{position:relative;margin-top:8px;font-size:.9rem;color:rgba(251,248,242,.85)}
+main{margin-top:-78px;position:relative}
+.card{background:var(--surface);border-radius:24px;padding:24px;margin-bottom:18px;box-shadow:0 20px 50px -30px rgba(20,26,43,.45)}
+@media(min-width:640px){.card{padding:30px 32px}}
+.card h2{font-size:1.1rem;font-weight:800;margin-bottom:12px}
+.wait{background:var(--soft);border:1.5px solid var(--orange)}
+.wait h2{color:var(--orange)}
+.wait p{font-weight:600}
+.kabar p{color:var(--ink)}
+.kabar small{display:block;color:var(--muted);margin-top:8px}
+ol.tl{list-style:none;padding:0;position:relative}
+ol.tl li{position:relative;padding:0 0 18px 44px}
+ol.tl li:before{content:"";position:absolute;left:15px;top:30px;bottom:0;width:2px;background:var(--hair)}
+ol.tl li:last-child:before{display:none}
+.dot{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;background:var(--bg);color:var(--muted);box-shadow:inset 0 0 0 2px var(--hair)}
+.selesai .dot{background:var(--navy);color:#FBF8F2;box-shadow:none}
+.selesai:before{background:var(--navy)!important}
+.dilewati .dot{background:var(--sky);color:var(--navy);box-shadow:none}
+.berjalan .dot{background:var(--orange);color:#fff;box-shadow:0 0 0 5px rgba(224,106,27,.2)}
+.tl b{display:block;font-weight:700}
+.tl .k{color:var(--muted);font-size:.93rem}
+.tl .tg{font-size:.82rem;color:var(--muted);font-weight:600}
+.berjalan b{color:var(--orange)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--hair)}
+.row:first-of-type{border-top:0}
+.row .m{font-weight:700}
+.row .s{color:var(--muted);font-size:.88rem}
+.pill{flex:none;font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--sky);color:var(--navy)}
+.pill.lunas{background:var(--navy);color:#FBF8F2}
+.pill.tunggu{background:var(--orange);color:#fff}
+.amt{font-weight:800;white-space:nowrap}
+.empty{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--orange);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.form{display:none;margin-top:12px;background:var(--bg);border-radius:16px;padding:16px}
+.form label{display:block;font-weight:700;margin:0 0 6px}
+.form input,.form textarea{width:100%;font:inherit;border:1.5px solid var(--hair);border-radius:12px;padding:10px 12px;background:#fff;margin-bottom:12px}
+.form .acts{display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:.85rem;color:var(--muted);margin-top:8px}
+.state{text-align:center;padding:40px 10px}
+.state img{width:110px;height:110px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px var(--sky);margin-bottom:16px}
+.demo{background:var(--sun);color:var(--ink);text-align:center;font-weight:700;font-size:.88rem;padding:6px}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:10px 0 40px}
+footer a{color:var(--navy);font-weight:700}
+.sk{background:linear-gradient(90deg,#eee8dc,#f7f3ea,#eee8dc);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:12px;height:18px;margin:10px 0}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}.sk{animation:none}}
+</style>
+</head>
+<body>
+<div id="demo" class="demo" hidden>Contoh tampilan dengan data rekaan</div>
+<nav><div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="Terang Consulting"></a><span class="tag">Progres kerja sama</span></div></nav>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow" id="idOrder">Memuat</div>
+  <h1>Progres kerja sama<span class="klien" id="klien">&nbsp;</span></h1>
+  <p id="layanan"></p>
+  <div class="bar"><i id="barIsi"></i></div>
+  <div class="barlbl" id="barLbl"></div>
+</div></section>
+<main class="wrap" id="isi">
+  <div class="card"><div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:40%"></div></div>
+</main>
+<footer>Ada pertanyaan? Silakan hubungi tim Terang yang mendampingi Bapak/Ibu.<br>Halaman ini khusus untuk Bapak/Ibu. Mohon tidak membagikan tautannya.</footer>
+
+<script>
+// Alamat /exec Apps Script Buku Order. Diisi setelah Mas memasang dan menerapkan skripnya.
+const ALAMAT_DATA = 'https://script.google.com/macros/s/AKfycbwzf9vQHV1TeO6wQh08FXN0Ivr8mgKsRuvN9wwxu5gMQRbukcv5-GfjfSlgDpsZES8Adg/exec';
+
+const CONTOH = {ok:true,
+  order:{id:'ORD-2027-002',layanan:'Asesmen potensi untuk promosi supervisor, 24 peserta',klien:'Universitas Contoh Semarang',psikolog:'Annita, M.Psi., Psikolog',
+    ditunggu:'Daftar nama peserta dan jadwal ruang tes paling lambat Jumat, 15 Januari 2027.',
+    kabar:'Materi tes sudah kami sesuaikan dengan profil jabatan supervisor yang Bapak/Ibu kirimkan.'},
+  tahap:[['Kebutuhan','selesai','04/01/2027'],['Penawaran','selesai','06/01/2027'],['Perjanjian','selesai','08/01/2027'],['Uang muka','selesai','11/01/2027'],['Persiapan','berjalan',''],['Pelaksanaan','belum',''],['Berita Acara','belum',''],['Laporan','belum',''],['Pelunasan','belum',''],['Arsip','belum','']]
+    .map((t,i)=>({no:i+1,nama:t[0],status:t[1],tanggal:t[2],kalimat:['Kami memahami kebutuhan Bapak/Ibu.','Penawaran kami siapkan sesuai kebutuhan tersebut.','Kesepakatan kerja sama dituangkan dalam perjanjian.','Uang muka diterima, persiapan dapat dimulai.','Materi dan alat kami sesuaikan dengan hasil analisis kebutuhan.','Kegiatan berlangsung bersama peserta.','Pelaksanaan dicatat dalam berita acara.','Laporan disusun dan diperiksa psikolog penanggung jawab.','Pelunasan diterima.','Seluruh dokumen diarsipkan. Terima kasih atas kepercayaan Bapak/Ibu.'][i]})),
+  invoice:[{no:'001/INV/TC/I/2027',jenis:'Uang muka',jumlah:9000000,jatuhTempo:'22/01/2027',status:'Lunas',lunas:'11/01/2027'}],
+  persetujuan:[{id:'PST-contoh',yang:'Perjanjian kerja sama',status:'Disetujui',giliranKlien:false},{id:'PST-contoh2',yang:'Jadwal dan susunan tes',status:'Menunggu Bapak/Ibu',giliranKlien:true}]};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp = n => 'Rp' + Number(n||0).toLocaleString('id-ID');
+const kode = new URLSearchParams(location.search).get('k') || '';
+const demo = kode === 'contoh' || !ALAMAT_DATA.startsWith('https://');
+
+function gagal(teks){
+  $('#idOrder').textContent = 'Terang Consulting';
+  $('#isi').innerHTML = `<div class="card state"><img src="maskot-halo.jpg" alt=""><h2>${esc(teks)}</h2><p class="note">Apabila Bapak/Ibu merasa ini keliru, silakan hubungi tim Terang yang mendampingi Bapak/Ibu.</p></div>`;
+}
+
+function tampil(d){
+  if (!d.ok) return gagal(d.pesan || 'Tautan tidak dikenal.');
+  const o = d.order;
+  document.title = 'Progres ' + o.klien + ' | Terang Consulting';
+  $('#idOrder').textContent = o.id;
+  $('#klien').textContent = o.klien;
+  $('#layanan').textContent = o.layanan + (o.psikolog ? '. Psikolog penanggung jawab: ' + o.psikolog + '.' : '');
+  const sel = d.tahap.filter(t => t.status !== 'belum' && t.status !== 'berjalan').length;
+  const skr = d.tahap.find(t => t.status === 'berjalan');
+  requestAnimationFrame(() => $('#barIsi').style.width = (sel / 10 * 100) + '%');
+  $('#barLbl').textContent = skr ? `Tahap ${skr.no} dari 10: ${skr.nama}` : 'Seluruh tahap selesai';
+
+  let h = '';
+  if (o.ditunggu) h += `<div class="card wait"><h2>Yang kami tunggu dari Bapak/Ibu</h2><p>${esc(o.ditunggu)}</p></div>`;
+  const giliran = d.persetujuan.filter(p => p.giliranKlien);
+  if (giliran.length) h += `<div class="card wait"><h2>Menunggu persetujuan Bapak/Ibu</h2>${giliran.map(p => `
+    <div class="row"><div><div class="m">${esc(p.yang)}</div><div class="s">Dokumen dikirim terpisah oleh tim Terang</div></div>
+    <button class="btn" data-buka="${esc(p.id)}">Tinjau</button></div>
+    <div class="form" id="f-${esc(p.id)}"><label for="n-${esc(p.id)}">Nama Bapak/Ibu</label><input id="n-${esc(p.id)}" maxlength="80" autocomplete="name">
+    <label for="c-${esc(p.id)}">Catatan (tidak wajib)</label><textarea id="c-${esc(p.id)}" rows="2" maxlength="500"></textarea>
+    <div class="acts"><button class="btn" data-kirim="${esc(p.id)}" data-k="Setuju">Setuju</button><button class="btn alt" data-kirim="${esc(p.id)}" data-k="Minta perbaikan">Minta perbaikan</button></div>
+    <p class="note" id="m-${esc(p.id)}"></p></div>`).join('')}</div>`;
+  if (o.kabar) h += `<div class="card kabar"><h2>Kabar terbaru</h2><p>${esc(o.kabar)}</p></div>`;
+  h += `<div class="card"><h2>Perjalanan kerja sama</h2><ol class="tl">${d.tahap.map(t => `
+    <li class="${t.status}"><span class="dot">${t.status === 'selesai' ? '&#10003;' : t.no}</span>
+    <b>${esc(t.nama)}</b><div class="k">${t.status === 'dilewati' ? 'Tidak diperlukan untuk kerja sama ini.' : esc(t.kalimat)}</div>
+    ${t.tanggal ? `<div class="tg">${esc(t.tanggal)}</div>` : ''}</li>`).join('')}</ol></div>`;
+  h += `<div class="card"><h2>Tagihan</h2>${d.invoice.length ? d.invoice.map(v => `
+    <div class="row"><div><div class="m">${esc(v.jenis)} · ${esc(v.no)}</div><div class="s">${v.status === 'Lunas' ? 'Dibayar ' + esc(v.lunas) : 'Jatuh tempo ' + esc(v.jatuhTempo)}</div></div>
+    <div style="text-align:right"><div class="amt">${rp(v.jumlah)}</div><span class="pill ${v.status === 'Lunas' ? 'lunas' : 'tunggu'}">${v.status === 'Lunas' ? 'Lunas' : 'Belum dibayar'}</span></div></div>`).join('')
+    : '<p class="empty">Belum ada tagihan untuk kerja sama ini.</p>'}</div>`;
+  const lain = d.persetujuan.filter(p => !p.giliranKlien);
+  if (lain.length) h += `<div class="card"><h2>Persetujuan dokumen</h2>${lain.map(p => `
+    <div class="row"><div class="m">${esc(p.yang)}</div><span class="pill ${p.status === 'Disetujui' ? 'lunas' : ''}">${esc(p.status)}</span></div>`).join('')}</div>`;
+  $('#isi').innerHTML = h;
+
+  document.querySelectorAll('[data-buka]').forEach(b => b.onclick = () => { const f = $('#f-' + b.dataset.buka); f.style.display = f.style.display === 'block' ? 'none' : 'block'; });
+  document.querySelectorAll('[data-kirim]').forEach(b => b.onclick = async () => {
+    const id = b.dataset.kirim, nama = $('#n-' + id).value.trim(), m = $('#m-' + id);
+    if (!nama) { m.textContent = 'Mohon isi nama Bapak/Ibu terlebih dahulu.'; return; }
+    b.disabled = true; m.textContent = 'Mengirim...';
+    if (demo) { m.textContent = 'Ini contoh tampilan. Pada halaman sebenarnya keputusan Bapak/Ibu tercatat di sistem Terang.'; b.disabled = false; return; }
+    try {
+      const r = await fetch(ALAMAT_DATA, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({k:kode, id, keputusan:b.dataset.k, nama, catatan:$('#c-' + id).value.trim()})});
+      const j = await r.json(); m.textContent = j.pesan;
+      if (j.ok) setTimeout(muat, 1200); else b.disabled = false;
+    } catch(e) { m.textContent = 'Koneksi terputus. Silakan coba lagi.'; b.disabled = false; }
+  });
+}
+
+async function muat(){
+  if (demo) { $('#demo').hidden = false; return tampil(CONTOH); }
+  if (!/^[a-f0-9]{32}$/.test(kode)) return gagal('Tautan ini tidak lengkap.');
+  try {
+    const r = await fetch(ALAMAT_DATA + '?k=' + encodeURIComponent(kode));
+    tampil(await r.json());
+  } catch(e) { gagal('Halaman belum dapat dimuat. Silakan muat ulang beberapa saat lagi.'); }
+}
+muat();
+</script>
+</body>
+</html>
