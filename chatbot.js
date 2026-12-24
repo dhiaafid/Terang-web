@@ -3,8 +3,7 @@
 {
 const WA_NO = "6285157781125";
 const WA_URL = "https://wa.me/" + WA_NO + "?text=" + encodeURIComponent("Halo Terang");
-const LAMA = /https?:\/\/(?:dhiaafid\.github\.io\/Terang-web\/|(?:www\.)?terang\.consulting\/)/gi;
-const LABEL = {"daftar.html":"Isi form konsultasi karir","kerjasama.html":"Isi form kerja sama lembaga","privasi.html":"Baca kebijakan privasi"};
+const LABEL = {"daftar":"Isi form konsultasi karir","kerjasama":"Isi form kerja sama lembaga","privasi":"Baca kebijakan privasi"};
 /* Cadangan apabila kolom tujuan di sheet kosong */
 const CADANGAN = {KARIR:{5:"CERITA"},UMUM:{5:"U_PRIVASI"}};
 /* Kode yang diteruskan ke manusia. Di web, pengunjung diarahkan ke WA. */
@@ -133,10 +132,12 @@ document.body.append(panel, sapa, bot, wa);
 function tulisPesan(teks) {
   const m = el("div", "tb-msg bot");
   const tombol = [];
-  const bersih = teks.replace(LAMA, "").split("\n").map(b => {
-    const u = b.match(/(\S+?\.html)(?:[?#]\S*)?\s*$/i);
-    if (u && LABEL[u[1].toLowerCase()]) { tombol.push(u[1].toLowerCase()); return null; }
-    return b;
+  const bersih = teks.split("\n").map(b => {
+    /* Alamat form di akhir baris (bentuk bersih atau .html) jadi tombol */
+    const u = b.match(/(?:https?:\/\/(?:dhiaafid\.github\.io\/Terang-web\/|(?:www\.)?terang\.consulting\/)([a-z]+)(?:\.html)?|\b([a-z]+)\.html)\/?(?:[?#]\S*)?\s*$/i);
+    const k = u && (u[1] || u[2]).toLowerCase();
+    if (k && LABEL[k]) { tombol.push(k); return null; }
+    return b.replace(/https?:\/\/dhiaafid\.github\.io\/Terang-web\//gi, "https://terang.consulting/");
   }).filter(b => b !== null).join("\n").replace(/\n{3,}/g, "\n\n").trim();
   const pola = /(https?:\/\/[^\s]+|www\.[^\s]+|[\w.+-]+@[\w-]+\.[\w.]+)/g;
   let akhir = 0, t;
@@ -167,7 +168,7 @@ function tampil(kode) {
     ketik.remove();
     const forms = tulisPesan(r.teks);
     const pil = el("div", "tb-pil");
-    for (const f of forms) { const a = el("a", "tb-form", LABEL[f]); a.href = f; pil.append(a); }
+    for (const f of forms) { const a = el("a", "tb-form", LABEL[f]); a.href = "/" + f; pil.append(a); }
     if (teruskan.has(kode)) { const a = el("a", "tb-hijau"); a.href = WA_URL; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = IKON_WA; a.append("Lanjut ke WhatsApp"); pil.append(a); }
     for (const p of r.pilihan) {
       const b = el("button", null, p.label); b.type = "button";
