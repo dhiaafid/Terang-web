@@ -3,7 +3,7 @@
 {
 const WA_NO = "6285157781125";
 const WA_URL = "https://wa.me/" + WA_NO + "?text=" + encodeURIComponent("Halo Terang");
-const LAMA = /https?:\/\/dhiaafid\.github\.io\/Terang-web\//gi;
+const LAMA = /https?:\/\/(?:dhiaafid\.github\.io\/Terang-web\/|(?:www\.)?terang\.consulting\/)/gi;
 const LABEL = {"daftar.html":"Isi form konsultasi karir","kerjasama.html":"Isi form kerja sama lembaga","privasi.html":"Baca kebijakan privasi"};
 /* Cadangan apabila kolom tujuan di sheet kosong */
 const CADANGAN = {KARIR:{5:"CERITA"},UMUM:{5:"U_PRIVASI"}};
@@ -134,18 +134,18 @@ function tulisPesan(teks) {
   const m = el("div", "tb-msg bot");
   const tombol = [];
   const bersih = teks.replace(LAMA, "").split("\n").map(b => {
-    const u = b.match(/(\S+\.html)\s*$/);
-    if (u && LABEL[u[1]]) { tombol.push(u[1]); return null; }
+    const u = b.match(/(\S+?\.html)(?:[?#]\S*)?\s*$/i);
+    if (u && LABEL[u[1].toLowerCase()]) { tombol.push(u[1].toLowerCase()); return null; }
     return b;
   }).filter(b => b !== null).join("\n").replace(/\n{3,}/g, "\n\n").trim();
-  const pola = /(www\.[^\s]+|[\w.+-]+@[\w-]+\.[\w.]+)/g;
+  const pola = /(https?:\/\/[^\s]+|www\.[^\s]+|[\w.+-]+@[\w-]+\.[\w.]+)/g;
   let akhir = 0, t;
   while ((t = pola.exec(bersih))) {
     m.append(bersih.slice(akhir, t.index));
     const s = t[0].replace(/[.,]$/, "");
     const a = el("a", null, s);
-    a.href = s.includes("@") ? "mailto:" + s : "https://" + s;
-    if (!s.includes("@")) { a.target = "_blank"; a.rel = "noopener"; }
+    a.href = s.includes("@") && !/^https?:/i.test(s) ? "mailto:" + s : (/^https?:/i.test(s) ? s : "https://" + s);
+    if (!a.href.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noopener"; }
     m.append(a);
     akhir = t.index + s.length;
   }
