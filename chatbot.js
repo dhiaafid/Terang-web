@@ -37,7 +37,7 @@ const krisisTeks = () => (data.KRISIS?.teks || "").split("\n\n")[0];
 const TEKS_WEB = {
   TIM: "Silakan lanjut chat dengan tim Terang lewat WhatsApp. Kami akan membalas langsung.",
   PSIKOTES_STUDI: "Terang melayani psikotes untuk studi lanjut atau beasiswa. Untuk jadwal dan biayanya, silakan lanjut chat dengan tim Terang lewat WhatsApp.",
-  CERITA: "Terima kasih sudah mau bercerita. Agar ditangani dengan tepat, silakan lanjut chat langsung dengan psikolog Terang lewat WhatsApp."
+  CERITA: "Terima kasih sudah bercerita. Agar ditangani dengan tepat, silakan lanjut chat langsung dengan psikolog Terang lewat WhatsApp."
 };
 
 function urai(kode) {

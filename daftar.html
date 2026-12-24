@@ -95,7 +95,7 @@ footer a{color:var(--muted)}
     <p class="switch-note">Mengisi untuk perusahaan, sekolah, atau UMKM? Pilih <a href="/kerjasama">Untuk lembaga</a>.</p></div>
     <form id="form" novalidate>
       <fieldset>
-        <p class="sec">Siapa kamu?</p>
+        <p class="sec">Boleh kenalan dulu?</p>
         <p class="sec-sub">Agar kami dapat menghubungimu.</p>
         <div class="f"><label class="t" for="nama">Nama lengkap <span class="req">*</span></label><input type="text" id="nama" name="nama" autocomplete="name" required></div>
         <div class="f"><label class="t" for="wa">Nomor WhatsApp <span class="req">*</span></label><input type="tel" id="wa" name="wa" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required></div>
@@ -129,7 +129,7 @@ footer a{color:var(--muted)}
           <label class="chip"><input type="checkbox" name="bantuan" value="Simulasi wawancara"><span>Simulasi wawancara</span></label>
           <label class="chip"><input type="checkbox" name="bantuan" value="Konsultasi arah karir"><span>Konsultasi arah karir</span></label>
         </div></div>
-        <div class="f"><label class="t" for="cerita">Ceritakan singkat yang sedang kamu rasakan atau bingungkan</label><textarea id="cerita" name="cerita" maxlength="2000"></textarea></div>
+        <div class="f"><label class="t" for="cerita">Ceritakan singkat apa yang sedang membuatmu bingung soal karir</label><textarea id="cerita" name="cerita" maxlength="2000"></textarea></div>
       </fieldset>
 
       <fieldset>
@@ -139,7 +139,7 @@ footer a{color:var(--muted)}
             <option value="">Pilih salah satu</option><option>Instagram</option><option>LinkedIn</option><option>TikTok</option><option>Teman atau keluarga</option><option>Lainnya</option>
           </select></div>
         <div class="f" id="lain-f" hidden><label class="t" for="sumber_lain">Sebutkan dari mana <span class="req">*</span></label><input type="text" id="sumber_lain" maxlength="100"></div>
-        <div class="f"><p class="t" style="font-weight:700;margin-bottom:6px">Bersedia bergabung di komunitas Terang?</p>
+        <div class="f"><p class="t" style="font-weight:700;margin-bottom:6px">Mau kami undang ke komunitas Terang?</p>
           <div class="chips">
             <label class="chip"><input type="radio" name="komunitas" value="Ya"><span>Ya</span></label>
             <label class="chip"><input type="radio" name="komunitas" value="Tidak"><span>Tidak</span></label>
@@ -209,7 +209,7 @@ form.addEventListener('submit', async (e) => {
   }
 });
 </script>
-<script src="chatbot-data.js?v=4"></script>
-<script src="chatbot.js?v=4"></script>
+<script src="chatbot-data.js?v=5"></script>
+<script src="chatbot.js?v=5"></script>
 </body>
 </html>
