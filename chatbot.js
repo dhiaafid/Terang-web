@@ -5,20 +5,40 @@ const WA_NO = "6285157781125";
 const WA_URL = "https://wa.me/" + WA_NO + "?text=" + encodeURIComponent("Halo Terang");
 const LAMA = /https?:\/\/dhiaafid\.github\.io\/Terang-web\//gi;
 const LABEL = {"daftar.html":"Isi form konsultasi karir","kerjasama.html":"Isi form kerja sama lembaga","privasi.html":"Baca kebijakan privasi"};
-/* Pilihan yang belum punya kode tujuan di sheet */
+/* Cadangan apabila kolom tujuan di sheet kosong */
 const CADANGAN = {KARIR:{5:"CERITA"},UMUM:{5:"U_PRIVASI"}};
 /* Kode yang diteruskan ke manusia. Di web, pengunjung diarahkan ke WA. */
 const KE_WA = ["TIM","CERITA","PSIKOTES_STUDI","KRISIS","TIDAK_PAHAM"];
 
-const rows = window.TERANG_BOT_DATA || [];
-const data = {};
-for (const r of rows) data[r[0]] = {teks: r[1] || "", ke: r.slice(2)};
+/* Jawaban dibaca langsung dari Buku Jawaban lewat Apps Script. Salinan di chatbot-data.js dipakai apabila sheet tidak terjangkau. */
+const SUMBER = "https://script.google.com/macros/s/AKfycbwju9gIehTGsoZ7HNNtXmu6ajaRT5z-PmlJzkauRrUP834dOC7RXZlQ3oKBai2zfjNe/exec?bot=menu";
+let data = {};
+const teruskan = new Set(KE_WA);
+for (const r of (window.TERANG_BOT_DATA || [])) data[r[0]] = {teks: r[1] || "", ke: r.slice(2)};
 
-const krisis = (data.KRISIS?.teks || "").split("\n\n")[0];
+const siap = (async () => {
+  try {
+    const ctl = new AbortController();
+    const batas = setTimeout(() => ctl.abort(), 6000);
+    const res = await fetch(SUMBER, {signal: ctl.signal});
+    clearTimeout(batas);
+    const j = await res.json();
+    if (!j || !j.ok || !j.menu || !j.menu.MENU) return;
+    const baru = {};
+    teruskan.clear();
+    for (const [k, m] of Object.entries(j.menu)) {
+      baru[k] = {teks: String(m.isi || ""), ke: (m.pilihan || []).map(String)};
+      if (m.teruskan) teruskan.add(k);
+    }
+    data = baru;
+  } catch (e) {}
+})();
+
+const krisisTeks = () => (data.KRISIS?.teks || "").split("\n\n")[0];
 const TEKS_WEB = {
   TIM: "Silakan lanjut chat dengan tim Terang lewat WhatsApp. Kami akan membalas langsung.",
   PSIKOTES_STUDI: "Terang melayani psikotes untuk studi lanjut atau beasiswa. Untuk jadwal dan biayanya, silakan lanjut chat dengan tim Terang lewat WhatsApp.",
-  CERITA: "Terima kasih sudah mau bercerita. Agar ditangani dengan tepat, silakan lanjut chat langsung dengan psikolog Terang lewat WhatsApp." + (krisis ? "\n\n" + krisis : "")
+  CERITA: "Terima kasih sudah mau bercerita. Agar ditangani dengan tepat, silakan lanjut chat langsung dengan psikolog Terang lewat WhatsApp."
 };
 
 function urai(kode) {
@@ -32,7 +52,10 @@ function urai(kode) {
       if (ke && data[ke]) pilihan.push({label: m[2], ke});
     } else if (!/^balas dengan angka/i.test(b.trim())) isi.push(b);
   }
-  return {teks: (TEKS_WEB[kode] || isi.join("\n")).replace(/\n{3,}/g, "\n\n").trim(), pilihan};
+  let teks = TEKS_WEB[kode] || isi.join("\n");
+  if (kode === "CERITA" && krisisTeks()) teks += "\n\n" + krisisTeks();
+  if (teruskan.has(kode) && !TEKS_WEB[kode]) teks = teks.replace(/[^.]*teruskan[^.]*\.\s*/gi, "").replace(/Mohon tunggu[^.]*\.\s*/gi, "").trim() + "\n\nSilakan lanjut chat dengan tim Terang lewat WhatsApp.";
+  return {teks: teks.replace(/\n{3,}/g, "\n\n").trim(), pilihan};
 }
 
 const css = `
@@ -145,7 +168,7 @@ function tampil(kode) {
     const forms = tulisPesan(r.teks);
     const pil = el("div", "tb-pil");
     for (const f of forms) { const a = el("a", "tb-form", LABEL[f]); a.href = f; pil.append(a); }
-    if (KE_WA.includes(kode)) { const a = el("a", "tb-hijau"); a.href = WA_URL; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = IKON_WA; a.append("Lanjut ke WhatsApp"); pil.append(a); }
+    if (teruskan.has(kode)) { const a = el("a", "tb-hijau"); a.href = WA_URL; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = IKON_WA; a.append("Lanjut ke WhatsApp"); pil.append(a); }
     for (const p of r.pilihan) {
       const b = el("button", null, p.label); b.type = "button";
       b.onclick = () => pilih(p, kode);
@@ -179,10 +202,15 @@ function kembali() {
   tampil(ke);
 }
 
+function tampilSetelahSiap() {
+  const ketik = el("div", "tb-ketik"); ketik.innerHTML = "<i></i><i></i><i></i>"; isi.append(ketik);
+  Promise.race([siap, new Promise(r => setTimeout(r, 2500))]).then(() => { ketik.remove(); tampil("MENU"); });
+}
+
 function buka() {
   panel.hidden = false; sapa.hidden = true;
   bot.setAttribute("aria-expanded", "true");
-  if (!isi.childElementCount) { riwayat = ["MENU"]; tampil("MENU"); }
+  if (!isi.childElementCount) { riwayat = ["MENU"]; tampilSetelahSiap(); }
   else panel.querySelector(".tb-tutup").focus();
 }
 function tutup() { panel.hidden = true; bot.setAttribute("aria-expanded", "false"); bot.focus(); }
