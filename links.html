@@ -74,12 +74,21 @@ a.tombol.utama{background:var(--sun);color:#141A2B;box-shadow:0 10px 26px -10px 
 .th{background:#2B2B2B}
 a.tombol span{flex:1;text-align:center;margin-right:40px}
 
+.lb{background:var(--navy)}
+.wa{background:#25A35A}
+.ikon{display:flex;justify-content:center;gap:14px;margin-top:18px}
+.ikon a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--navy);text-decoration:none;box-shadow:0 10px 22px -14px rgba(20,26,43,.6);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.ikon a:hover{transform:translateY(-3px)}
+.ikon a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.ikon svg{width:22px;height:22px}
+.ikon .ig{background:linear-gradient(135deg,#F5B82E,#E06A1B 55%,#C13584)}
+.ikon .tt{background:#141A2B}.ikon .yt{background:#E0322B}.ikon .th{background:#2B2B2B}
 /* stiker di sekitar tombol */
 .st.matahari{right:-8px;top:-28px;width:50px;height:50px;--r:-8deg;z-index:2;animation-delay:-1.5s}
 .st.kilau2{right:-4px;top:132px;width:30px;height:30px;--r:10deg;z-index:2;animation-delay:-2.5s}
 .st.bunga{left:-6px;bottom:-40px;width:44px;height:44px;--r:6deg;z-index:2;animation-delay:-.5s}
 
-footer{text-align:center;color:var(--muted);font-size:.92rem;padding:44px 20px 48px}
+footer{text-align:center;color:var(--muted);font-size:.92rem;padding:36px 20px 48px}
 footer b{display:inline-block;background:var(--sun);color:#141A2B;padding:4px 14px;border-radius:999px;transform:rotate(-2deg);font-weight:700}
 
 @media (prefers-reduced-motion: reduce){*,*:before{animation:none!important;transition:none!important}}
@@ -114,24 +123,28 @@ footer b{display:inline-block;background:var(--sun);color:#141A2B;padding:4px 14
   <span class="st kilau2" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M14 1c1.5 8 4.5 11 13 13-8.5 2-11.5 5-13 13-1.5-8-4.5-11-13-13 8.5-2 11.5-5 13-13z" fill="#E06A1B" stroke="#fff" stroke-width="2"/></svg></span>
   <span class="st bunga" aria-hidden="true"><svg viewBox="0 0 44 44"><g fill="#DCE6F7" stroke="#fff" stroke-width="2.5"><circle cx="22" cy="10" r="8"/><circle cx="34" cy="22" r="8"/><circle cx="22" cy="34" r="8"/><circle cx="10" cy="22" r="8"/></g><circle cx="22" cy="22" r="6" fill="#F5B82E"/></svg></span>
   <ul>
-    <li><a class="tombol utama" href="https://dhiaafid.github.io/Terang-web/" target="_blank" rel="noopener">
-      <i class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i>
+    <li><a class="tombol" href="https://dhiaafid.github.io/Terang-web/" target="_blank" rel="noopener">
+      <i class="ik lb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i>
       <span>Website Terang Consulting</span></a></li>
-    <li><a class="tombol" href="https://instagram.com/terang.consulting" target="_blank" rel="noopener">
-      <i class="ik ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></i>
-      <span>Instagram</span></a></li>
-    <li><a class="tombol" href="https://tiktok.com/@terang.consulting" target="_blank" rel="noopener">
-      <i class="ik tt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3a5 5 0 0 0 5 5"/></svg></i>
-      <span>TikTok</span></a></li>
-    <li><a class="tombol" href="https://youtube.com/@terangconsulting" target="_blank" rel="noopener">
-      <i class="ik yt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></i>
-      <span>YouTube</span></a></li>
-    <li><a class="tombol" href="https://threads.net/@terang.consulting" target="_blank" rel="noopener">
-      <i class="ik th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.4 7"/></svg></i>
-      <span>Threads</span></a></li>
+    <li><a class="tombol utama" href="https://dhiaafid.github.io/Terang-web/daftar.html" target="_blank" rel="noopener">
+      <i class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></i>
+      <span>Daftar Konsultasi Karir Gratis</span></a></li>
+    <li><a class="tombol" href="https://dhiaafid.github.io/Terang-web/kerjasama.html" target="_blank" rel="noopener">
+      <i class="ik lb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M8 11h.01M16 11h.01"/></svg></i>
+      <span>Ajukan Kerja Sama Lembaga</span></a></li>
+    <li><a class="tombol" href="https://wa.me/6285157781125?text=Halo%20Terang" target="_blank" rel="noopener">
+      <i class="ik wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg></i>
+      <span>Chat WA Terang</span></a></li>
   </ul>
 </main>
 
-<footer><b>Belum siap bercerita? Ikuti konten Titik Terang dulu.</b></footer>
+<footer><b>Belum siap bercerita? Ikuti konten Titik Terang dulu.</b>
+  <nav class="ikon" aria-label="Media sosial">
+    <a class="ig" href="https://instagram.com/terang.consulting" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+    <a class="tt" href="https://tiktok.com/@terang.consulting" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3a5 5 0 0 0 5 5"/></svg></a>
+    <a class="yt" href="https://youtube.com/@terangconsulting" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a>
+    <a class="th" href="https://threads.net/@terang.consulting" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.4 7"/></svg></a>
+  </nav>
+</footer>
 </body>
 </html>
