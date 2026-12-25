@@ -87,6 +87,22 @@ footer a{color:var(--navy);font-weight:700}
 .msg{margin-top:10px;font-weight:600}.msg.err{color:#B42318}
 .kecil{font-size:.88rem;color:var(--muted)}
 .link{color:var(--navy);font-weight:700}
+.lt-asli{background:var(--bg);border-left:4px solid var(--hair);border-radius:10px;padding:10px 14px;margin:10px 0;color:var(--muted)}
+.lt-baru{background:var(--soft);border-left:4px solid var(--orange);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:600}
+.lt-q{font-weight:700;margin:14px 0 6px}
+.lt-j{background:var(--sky);color:var(--navy);border-radius:14px;padding:8px 12px;margin:6px 0 6px auto;max-width:85%;width:fit-content}
+.lt-in{width:100%;font:inherit;border:1.5px solid var(--hair);border-radius:12px;padding:10px 12px;background:#fff;min-height:48px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.acts2{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn.kc{min-height:38px;padding:0 14px;font-size:.92rem}
+.lt-list{padding:10px 0;border-top:1px solid var(--hair)}
+.lt-list:first-of-type{border-top:0}
+.sy{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--hair)}
+.sy .i{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;background:var(--bg);color:var(--muted);box-shadow:inset 0 0 0 2px var(--hair)}
+.sy .i.v{background:var(--navy);color:#fff;box-shadow:none}
+.sy .t{flex:1}
+.besar{font-size:1.25rem;font-weight:800;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -119,7 +135,8 @@ const tanggal = iso => new Intl.DateTimeFormat('id-ID', {timeZone: 'Asia/Jakarta
 const jam = iso => { const p = {}; new Intl.DateTimeFormat('id-ID', {timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date(iso)).forEach(x => { p[x.type] = x.value; }); return p.hour + '.' + p.minute; };
 const TAHAP = ['Pendaftaran diterima', 'Persiapan', 'Pilih jadwal', 'Sesi terjadwal', 'Langkah kecil', 'Selesai'];
 const LABEL = {'Pendaftaran diterima': 'Pendaftaran diterima', 'Persiapan': 'Persiapan', 'Pilih jadwal': 'Pilih jadwal', 'Sesi terjadwal': 'Sesi', 'Langkah kecil': 'Langkah kecil', 'Selesai': 'Selesai'};
-let D = null;
+let D = null, L = null;
+const LT = {id: '', qi: 0, jawab: {}, susun: '', pernah: ''};
 
 const CONTOH_DASAR = {namaDepan: 'Rina', tahap: 'Pilih jadwal', keadaan: 'Aktif', sesiKe: 0, masuk: '20/12/2026', pj: 'Annita', refleksi: true, cv: true,
   pertanyaan: ['Bagaimana keadaanmu sekarang soal karir? Ceritakan apa yang sedang kamu jalani.', 'Pilihan apa saja yang sedang kamu timbang?', 'Apa yang sudah kamu coba sejauh ini?', 'Apa yang ingin kamu bawa pulang dari sesi nanti?'],
@@ -133,6 +150,56 @@ const CONTOH_TAHAP = {
   selesai: {tahap: 'Selesai', keadaan: 'Selesai', sesiKe: 2, usulan: []}
 };
 const CONTOH = Object.assign({}, CONTOH_DASAR, CONTOH_TAHAP[new URLSearchParams(location.search).get('t')] || {});
+CONTOH.cvLatihan = CONTOH.cv ? {ada: true, dibuka: false, selesai: 0, total: 3, kiriman: CONTOH.tahap === 'Langkah kecil' ? {waktu: '2027-01-02T05:00:00.000Z', kuat: ['Pengalaman magang HR sudah relevan dengan tujuanmu'], kalimat: [{asli: 'Saya bertanggung jawab atas acara seminar di himpunan mahasiswa.', baru: 'Memimpin 12 panitia seminar karier himpunan mahasiswa, dihadiri 150 mahasiswa tingkat akhir.'}], perbaikan: [{teks: 'Urutkan pengalaman dari yang terbaru di atas.', selesai: false}]} : null} : null;
+const CONTOH_LATIHAN = {ada: true, terbaca: true, kiriman: CONTOH.cvLatihan && CONTOH.cvLatihan.kiriman,
+  temuan: [
+    {id: 't1', jenis: 'lemah', kriteria: 'Isi poin', asli: 'Saya bertanggung jawab atas acara seminar di himpunan mahasiswa.', alasan: 'Poin ini dibuka dengan "bertanggung jawab atas", sehingga yang kamu kerjakan belum terlihat.', pilihan: ['Memimpin', 'Mengelola', 'Mengoordinasikan'],
+      tanya: [{k: 'kerja', t: 'Apa yang paling banyak kamu kerjakan? Mulai dengan kata kerja.', p: 'Contoh: Memimpin panitia'}, {k: 'besar', t: 'Seberapa besar? Tulis angkanya, misalnya berapa orang, berapa kegiatan, atau berapa lama.', p: 'Contoh: 12'}, {k: 'untuk', t: 'Kegiatan apa, dan untuk siapa?', p: 'Dari CV-mu: acara seminar di himpunan mahasiswa.'}, {k: 'hasil', t: 'Apa hasilnya? Misalnya jumlah peserta, dana, atau penilaian. Boleh dilewati.', p: 'Contoh: 150 peserta datang'}], jawab: {}, kalimat: '', status: 'baru'},
+    {id: 't2', jenis: 'angka', kriteria: 'Isi poin', asli: 'Menyusun laporan pertanggungjawaban kegiatan himpunan untuk fakultas.', alasan: 'Poin ini belum memuat angka atau hasil.', pilihan: [],
+      tanya: [{k: 'besar', t: 'Poin ini belum punya angka. Seberapa besar? Tulis angkanya, misalnya berapa orang, berapa kegiatan, atau berapa lama.', p: 'Contoh: 12'}, {k: 'hasil', t: 'Apa hasilnya? Misalnya jumlah peserta, dana, atau penilaian. Boleh dilewati.', p: 'Contoh: 150 peserta datang'}], jawab: {}, kalimat: '', status: 'baru'},
+    {id: 't3', jenis: 'celah', kriteria: 'Celah waktu', asli: 'Sekitar 10 bulan antara September 2023 dan Juli 2024', alasan: 'Jeda yang tidak dijelaskan sering ditanyakan perekrut.', pilihan: [],
+      tanya: [{k: 'celah', t: 'Ada jeda sekitar 10 bulan antara September 2023 dan Juli 2024. Apa yang kamu lakukan saat itu? Jawabanmu jadi bahan sesi, tidak langsung ditulis ke CV.', p: 'Contoh: kursus, merawat keluarga, mencari kerja'}], jawab: {}, kalimat: '', status: 'baru'}],
+  catatan: [{kriteria: 'Urutan', teks: 'Pengalaman belum berurutan dari yang terbaru di atas.'}, {kriteria: 'Isi poin', teks: 'Kata saya atau aku muncul di 1 poin. Poin CV biasanya langsung dibuka kata kerja.'}],
+  lowongan: null};
+const CONTOH_LOWONGAN = {terlihat: 4, total: 5, syarat: [
+  {id: 's1', teks: 'S1 Psikologi atau Manajemen SDM', jenis: 'Pendidikan', terlihat: true, cocok: ['sarjana', 'psikologi'], jawab: '', isi: ''},
+  {id: 's2', teks: 'Fresh graduate dipersilakan melamar', jenis: 'Pengalaman', terlihat: null, cocok: [], jawab: '', isi: ''},
+  {id: 's3', teks: 'Menguasai Microsoft Excel', jenis: 'Skills', terlihat: true, cocok: ['excel', 'microsoft'], jawab: '', isi: ''},
+  {id: 's4', teks: 'Mampu berkomunikasi dengan baik', jenis: 'Skills', terlihat: false, cocok: [], jawab: '', isi: ''},
+  {id: 's5', teks: 'Memahami proses talent acquisition', jenis: 'Skills', terlihat: true, cocok: ['rekrutmen'], jawab: '', isi: ''},
+  {id: 's6', teks: 'Bahasa Inggris aktif', jenis: 'Skills', terlihat: true, cocok: ['bahasa inggris'], jawab: '', isi: ''}]};
+
+// Pola kalimat dari jawaban peserta. Sama persis dengan susunKalimatCv_ di sistem Kantor.
+function susunKalimat(t, j) {
+  const besarAwal = s => { s = String(s || '').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; };
+  const bersih = s => String(s || '').replace(/^[\s\u2022\u25CF\u25AA\u25E6\u00B7\u2013\u2014\-\*\u27A2\u2713\u25A0\u25A1>]+/, '').replace(/^\d{1,2}[.)]\s+/, '').trim();
+  let dasar = t.jenis === 'angka' ? bersih(t.asli).replace(/[.;,\s]+$/, '') : besarAwal(String(j.kerja || '').replace(/^(saya|aku)\s+/i, '').trim());
+  if (!dasar) return '';
+  const w = dasar.split(/\s+/), besar = String(j.besar || '').trim();
+  if (besar) dasar = /^\d+([.,]\d+)?$/.test(besar) && w.length >= 2 ? w[0] + ' ' + besar + ' ' + w.slice(1).join(' ') : dasar + ' (' + besar + ')';
+  if (t.jenis !== 'angka' && String(j.untuk || '').trim()) dasar += ' ' + String(j.untuk).trim();
+  if (String(j.hasil || '').trim()) dasar += ', hasilnya ' + String(j.hasil).trim().replace(/^hasilnya\s+/i, '');
+  return besarAwal(dasar.replace(/\s+/g, ' ').replace(/[.\s]+$/, '')) + '.';
+}
+async function kirimLatihan(aksiKarir, data, tombol) {
+  if (demo) { demoLatihan(aksiKarir, data || {}); tampil(); return true; }
+  if (tombol) { tombol.disabled = true; if (aksiKarir === 'latihan' || aksiKarir === 'lowongan') tombol.textContent = 'Membaca, tunggu sebentar...'; }
+  try {
+    const r = await fetch(ALAMAT_DATA, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({aksi: 'karir', k: kode, aksiKarir}, data || {}))});
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.pesan || 'Belum berhasil. Coba lagi, ya.');
+    D = j.data; if (j.latihan) L = j.latihan; tampil(); return true;
+  } catch (e) { pesan(e.message, true); if (tombol) { tombol.disabled = false; } return false; }
+}
+function demoLatihan(aksi, d) {
+  if (aksi === 'latihan') L = JSON.parse(JSON.stringify(CONTOH_LATIHAN));
+  if (aksi === 'latihanJawab') { const t = L.temuan.find(x => x.id === d.id); t.status = d.status; t.jawab = d.jawab || {}; t.kalimat = d.status === 'selesai' && t.jenis !== 'celah' ? (d.kalimat || susunKalimat(t, t.jawab)) : ''; }
+  if (aksi === 'lowongan') L.lowongan = JSON.parse(JSON.stringify(CONTOH_LOWONGAN));
+  if (aksi === 'lowonganJawab') { const s = L.lowongan.syarat.find(x => x.id === d.id); s.jawab = d.jawab; s.isi = d.isi || ''; }
+  if (aksi === 'lowonganHapus') L.lowongan = null;
+  if (aksi === 'cvCentang') { const k = D.cvLatihan.kiriman; k.perbaikan[d.nomor].selesai = d.selesai; }
+}
+
 async function kirim(aksiKarir, data, tombol) {
   if (demo) { pesan('Ini halaman contoh, jadi tidak ada yang tersimpan.'); return; }
   if (tombol) tombol.disabled = true;
@@ -156,11 +223,13 @@ function tampil() {
   if (d.keadaan === 'Dijeda') h += `<div class="card wait"><h2>Konsultasimu sedang dijeda</h2><p>Belum ada kabar darimu beberapa waktu ini, jadi kami menjedanya. Kamu dapat melanjutkan kapan saja.</p><div class="msg"></div><p style="margin-top:12px"><button class="btn" id="bLanjut">Lanjutkan</button></p></div>`;
   else if (d.keadaan === 'Berhenti') h += `<div class="card"><h2>Konsultasimu sudah dihentikan</h2><p>Terima kasih sudah mencoba. Apabila kamu ingin mulai lagi, daftar ulang lewat web Terang.</p></div>`;
   else h += langkahSekarang(d);
+  if (d.keadaan !== 'Berhenti' && d.cvLatihan && d.cvLatihan.kiriman) h += kartuKiriman(d.cvLatihan.kiriman);
+  if (d.keadaan === 'Aktif' && d.cv && d.tahap !== 'Selesai') h += kartuLatihan(d);
   h += `<div class="card"><h2>Tahapanmu</h2><ol class="tl">` + TAHAP.map((t, i) => {
     const kelas = d.keadaan === 'Selesai' || i < idx ? 'selesai' : i === idx ? 'berjalan' : '';
     return `<li class="${kelas}"><span class="dot">${kelas === 'selesai' ? '&#10003;' : i + 1}</span><b>${LABEL[t]}</b>${i === idx && d.keadaan === 'Aktif' ? '<span class="tg">sekarang</span>' : ''}</li>`;
   }).join('') + `</ol></div>`;
-  h += `<div class="card"><h2>Datamu</h2><p class="kecil">${d.dihapus ? 'CV dan jawaban refleksimu sudah dihapus pada ' + esc(d.dihapus) + '.' : 'CV dan jawaban refleksimu hanya dibaca psikolog yang menemanimu, dan dihapus ' + esc(d.bulanHapus) + ' bulan setelah konsultasi selesai. Catatan psikolog tidak ditampilkan di halaman ini.'}</p>
+  h += `<div class="card"><h2>Datamu</h2><p class="kecil">${d.dihapus ? 'CV dan jawaban refleksimu sudah dihapus pada ' + esc(d.dihapus) + '.' : 'CV dan jawaban refleksimu hanya dibaca psikolog yang menemanimu. CV juga dibaca program pemeriksa CV milik Terang, tanpa AI, untuk menyiapkan Latihan CV. Semuanya dihapus ' + esc(d.bulanHapus) + ' bulan setelah konsultasi selesai. Catatan psikolog tidak ditampilkan di halaman ini.'}</p>
     <div class="msg"></div><p style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">${d.dihapus ? '' : '<button class="btn alt" id="bHapus">Hapus dataku</button>'}${d.keadaan === 'Aktif' || d.keadaan === 'Dijeda' ? '<button class="btn alt" id="bBerhenti">Berhenti dari konsultasi</button>' : ''}</p></div>`;
   $('#isi').innerHTML = h;
   pasang(d);
@@ -201,6 +270,69 @@ function langkahSekarang(d) {
   return '';
 }
 
+function kartuKiriman(k) {
+  return `<div class="card wait"><h2>Langkah kecilmu: perbaiki CV</h2><p class="kecil">Dari psikologmu setelah sesi. Pakai kalimat-kalimat ini di CV barumu, lalu unggah CV yang sudah diperbaiki.</p>
+    ${(k.kuat || []).length ? `<p style="margin-top:10px"><b>Yang sudah kuat</b></p>${k.kuat.map(s => `<p class="kecil">&#10003; ${esc(s)}</p>`).join('')}` : ''}
+    ${(k.kalimat || []).map(x => `<div class="lt-asli">${esc(x.asli)}</div><div class="lt-baru">${esc(x.baru)}</div>`).join('')}
+    ${(k.perbaikan || []).length ? `<p style="margin-top:10px"><b>Perbaikan lainnya</b></p>` + k.perbaikan.map((p, i) => `<div class="lk"><input type="checkbox" data-pb="${i}" ${p.selesai ? 'checked' : ''} aria-label="Tandai perbaikan ${i + 1}"><div class="t ${p.selesai ? 'done' : ''}">${esc(p.teks)}</div></div>`).join('') : ''}
+    <div class="msg"></div></div>`;
+}
+function kartuLatihan(d) {
+  const r = d.cvLatihan || {};
+  if (!L) return `<div class="card"><h2>Latihan CV</h2><p>Bot Terang membaca CV-mu, lalu menanyakan beberapa hal agar kalimatnya lebih kuat. Jawabanmu disusun menjadi kalimat baru yang nanti dirapikan bersama psikologmu saat sesi.</p>
+    <p class="kecil" style="margin-top:8px">Tidak wajib, sekitar 10 menit. Bot ini memakai aturan, bukan AI, dan hasilnya hanya dibaca psikologmu.${r.ada && r.total ? ' Sudah ' + r.selesai + ' dari ' + r.total + ' kalimat dikerjakan.' : ''}</p>
+    <div class="msg"></div><p style="margin-top:12px"><button class="btn" id="bLatihan">${r.ada && r.dibuka ? 'Lanjutkan Latihan CV' : 'Mulai Latihan CV'}</button></p></div>`;
+  if (!L.terbaca) return `<div class="card"><h2>Latihan CV</h2><p>Teks CV-mu belum dapat dibaca bot. Biasanya ini terjadi pada CV dua kolom, CV berbentuk gambar, atau desain dengan banyak grafis.</p><p class="kecil" style="margin-top:8px">Apabila sempat, unggah versi satu kolom yang dibuat dari Word atau Google Docs. Kalau tidak, tidak apa-apa, psikologmu tetap membahas CV-mu saat sesi.</p></div>`;
+  const ts = L.temuan || [], belum = ts.filter(t => t.status === 'baru'), cur = ts.find(t => t.id === LT.id) || belum[0];
+  if (cur && LT.id !== cur.id) { LT.id = cur.id; LT.qi = 0; LT.jawab = Object.assign({}, cur.jawab || {}); LT.susun = ''; }
+  let h = `<div class="card"><h2>Latihan CV</h2>`;
+  if (!ts.length) h += `<p>Bot tidak menemukan kalimat yang perlu ditanyakan. Bagus! Lihat catatan di bawah, lalu kita rapikan bersama saat sesi.</p>`;
+  else if (cur) {
+    const no = ts.indexOf(cur) + 1, q = cur.tanya[LT.qi];
+    h += `<p class="kecil">Kalimat ${no} dari ${ts.length} · ${esc(cur.kriteria)}</p>`;
+    h += cur.jenis === 'celah' ? `<div class="lt-asli">${esc(cur.asli)}</div>` : `<p style="margin-top:8px">Kalimat ini dari CV-mu:</p><div class="lt-asli">${esc(cur.asli)}</div>`;
+    h += `<p class="kecil">${esc(cur.alasan)}</p>`;
+    cur.tanya.slice(0, LT.qi).forEach(x => { h += `<div class="lt-q">${esc(x.t)}</div><div class="lt-j">${LT.jawab[x.k] ? esc(LT.jawab[x.k]) : '<i>dilewati</i>'}</div>`; });
+    if (q) {
+      h += `<div class="lt-q"><label for="ltIn">${esc(q.t)}</label></div>`;
+      if (q.k === 'kerja' && (cur.pilihan || []).length) h += `<div class="chips">${cur.pilihan.map(v => `<button class="chip" data-verba="${esc(v)}">${esc(v)}</button>`).join('')}</div>`;
+      h += `<textarea class="lt-in" id="ltIn" maxlength="300" placeholder="${esc(q.p)}">${esc(LT.jawab[q.k] || '')}</textarea>
+        <div class="msg"></div><div class="acts2"><button class="btn kc" id="ltLanjut">${LT.qi === cur.tanya.length - 1 && cur.jenis === 'celah' ? 'Simpan' : 'Lanjut'}</button>${q.k === 'kerja' ? '' : '<button class="btn alt kc" id="ltLewatiQ">Lewati pertanyaan</button>'}</div>`;
+    } else {
+      if (!LT.susun) LT.susun = susunKalimat(cur, LT.jawab);
+      h += `<div class="lt-q"><label for="ltKal">Ini susunan kalimatnya. Ubah apabila ada yang kurang pas:</label></div><textarea class="lt-in" id="ltKal" maxlength="400" style="min-height:84px">${esc(LT.susun)}</textarea>
+        <p class="kecil">Psikologmu akan merapikannya bersamamu saat sesi.</p><div class="msg"></div><div class="acts2"><button class="btn kc" id="ltSimpan">Simpan kalimat</button><button class="btn alt kc" id="ltUlang">Ulangi pertanyaan</button></div>`;
+    }
+    h += `<div class="acts2" style="margin-top:16px;border-top:1px solid var(--hair);padding-top:12px"><button class="btn alt kc" id="ltTidak">${cur.jenis === 'celah' ? 'Tidak perlu dibahas' : 'Kalimat ini sudah pas'}</button><button class="btn alt kc" id="ltNanti">Lewati dulu</button></div>`;
+  } else h += `<p class="ok">&#10003; Latihanmu selesai. Psikologmu akan merapikan kalimat-kalimat ini bersamamu saat sesi.</p>`;
+  const sudah = ts.filter(t => t.status !== 'baru');
+  if (sudah.length) h += `<p style="margin-top:16px"><b>Sudah dikerjakan</b></p>` + sudah.map(t => `<div class="lt-list"><div class="kecil">${esc(t.asli)}</div>${t.kalimat ? `<div class="lt-baru">${esc(t.kalimat)}</div>` : `<div class="kecil"><i>${t.status === 'tidak perlu' ? (t.jenis === 'celah' ? 'tidak perlu dibahas' : 'sudah pas') : t.status === 'dilewati' ? 'dilewati, dibahas saat sesi' : 'jawabanmu tersimpan untuk sesi'}</i></div>`}<button class="chip" style="margin-top:6px" data-ubah="${esc(t.id)}">Ubah</button></div>`).join('');
+  if ((L.catatan || []).length) h += `<p style="margin-top:16px"><b>Catatan lain dari bot</b></p>` + L.catatan.map(c => `<p class="kecil" style="margin:6px 0">&#9675; ${esc(c.teks)}</p>`).join('');
+  h += `</div>` + kartuLowongan();
+  return h;
+}
+function kartuLowongan() {
+  const lw = L.lowongan;
+  if (!lw) return `<div class="card"><h2>Cocokkan dengan lowongan</h2><p>Punya lowongan yang ingin kamu lamar? Tempel teksnya di sini. Bot akan menandai syarat mana yang sudah terlihat di CV-mu, lalu menanyakan yang belum.</p>
+    <div class="form" style="display:block"><label for="lwTeks">Teks lowongan, terutama bagian kualifikasi atau persyaratan</label><textarea id="lwTeks" maxlength="6000" style="min-height:140px"></textarea>
+    <label for="lwGambar">Atau unggah gambar lowongan (JPG atau PNG, paling besar 3 MB)</label><input type="file" id="lwGambar" accept="image/png,image/jpeg">
+    <div class="msg"></div><div class="acts"><button class="btn" id="bLowongan">Cocokkan</button></div></div>
+    <p class="kecil" style="margin-top:8px">Tidak wajib. Belum punya lowongan tujuan? Lewati saja, arah pekerjaanmu kita bahas saat sesi.</p></div>`;
+  let h = `<div class="card"><h2>Cocokkan dengan lowongan</h2><p><span class="besar">${lw.terlihat} dari ${lw.total}</span> syarat sudah terlihat di CV-mu.</p>
+    <p class="kecil">Ini hitungan kata yang sama atau sepadan, bukan penilaian cocok atau tidak. Psikologmu akan membahasnya bersamamu.</p>`;
+  h += lw.syarat.map(s => {
+    let isi = '';
+    if (s.terlihat === true) isi = `<div class="kecil">Terlihat dari kata: ${esc((s.cocok || []).join(', '))}</div>`;
+    else if (s.terlihat === null) isi = `<div class="kecil">Tidak dapat terlihat dari CV. Kita bahas saat sesi.</div>`;
+    else if (s.jawab === 'pernah') isi = `<div class="lt-baru">${esc(s.isi)}</div><button class="chip" data-syubah="${esc(s.id)}">Ubah</button>`;
+    else if (s.jawab === 'belum') isi = `<div class="kecil">Belum pernah. Kita bahas saat sesi, dan tidak ditulis ke CV.</div><button class="chip" data-syubah="${esc(s.id)}">Ubah</button>`;
+    else if (LT.pernah === s.id) isi = `<label class="kecil" for="syIn">Untuk apa, di mana, dan apa hasilnya? Mulai dengan kata kerja.</label><textarea class="lt-in" id="syIn" maxlength="400" placeholder="Contoh: Membuat rekap absensi 40 anggota himpunan dengan Excel setiap bulan"></textarea><div class="msg"></div><div class="acts2"><button class="btn kc" data-sysimpan="${esc(s.id)}">Simpan</button></div>`;
+    else isi = `<div class="kecil">Belum terlihat di CV-mu. Pernah melakukan atau mempelajarinya?</div><div class="chips"><button class="chip" data-sypernah="${esc(s.id)}">Pernah</button><button class="chip" data-sybelum="${esc(s.id)}">Belum pernah</button></div>`;
+    return `<div class="sy"><span class="i ${s.terlihat === true ? 'v' : ''}">${s.terlihat === true ? '&#10003;' : s.terlihat === null ? '&middot;' : '&#9675;'}</span><div class="t"><b>${esc(s.teks)}</b> <span class="kecil">${esc(s.jenis)}</span>${isi}</div></div>`;
+  }).join('');
+  return h + `<div class="msg"></div><p style="margin-top:12px"><button class="btn alt kc" id="bLowonganGanti">Ganti lowongan</button></p></div>`;
+}
+
 function pasang(d) {
   const on = (s, f) => { const el = $(s); if (el) el.onclick = () => f(el); };
   on('#bLanjut', b => kirim('lanjutkan', {}, b));
@@ -222,6 +354,37 @@ function pasang(d) {
     kirim('langkah', {nomor: i, selesai: c.checked, catatan: cat ? cat.value : ''}, c);
   });
   on('#bSesi', b => kirim('sesiLanjut', {}, b));
+  on('#bLatihan', b => kirimLatihan('latihan', {}, b));
+  const cur = L && (L.temuan || []).find(t => t.id === LT.id);
+  const simpanQ = () => { const el = $('#ltIn'); if (el && cur) LT.jawab[cur.tanya[LT.qi].k] = el.value.trim(); };
+  document.querySelectorAll('[data-verba]').forEach(c => c.onclick = () => { const el = $('#ltIn'); el.value = c.dataset.verba + ' '; el.focus(); });
+  on('#ltLanjut', b => {
+    simpanQ(); const q = cur.tanya[LT.qi];
+    if (q.k === 'kerja' && LT.jawab.kerja.split(/\s+/).filter(String).length < 2) return pesan('Tulis kata kerja dan apa yang kamu kerjakan, misalnya Memimpin panitia.', true);
+    if (cur.jenis === 'celah') return kirimLatihan('latihanJawab', {id: cur.id, status: 'selesai', jawab: LT.jawab}, b);
+    LT.qi++; tampil();
+  });
+  on('#ltLewatiQ', () => { LT.jawab[cur.tanya[LT.qi].k] = ''; if (cur.jenis === 'celah') return kirimLatihan('latihanJawab', {id: cur.id, status: 'dilewati', jawab: {}}); LT.qi++; tampil(); });
+  on('#ltSimpan', b => { LT.susun = $('#ltKal').value.trim(); if (LT.susun.length < 5) return pesan('Kalimatnya masih kosong.', true); kirimLatihan('latihanJawab', {id: cur.id, status: 'selesai', jawab: LT.jawab, kalimat: LT.susun}, b).then(ok => { if (ok) LT.id = ''; }); });
+  on('#ltUlang', () => { LT.qi = 0; LT.susun = ''; tampil(); });
+  on('#ltTidak', b => kirimLatihan('latihanJawab', {id: cur.id, status: 'tidak perlu', jawab: {}}, b).then(ok => { if (ok) LT.id = ''; }));
+  on('#ltNanti', b => kirimLatihan('latihanJawab', {id: cur.id, status: 'dilewati', jawab: LT.jawab}, b).then(ok => { if (ok) LT.id = ''; }));
+  document.querySelectorAll('[data-ubah]').forEach(c => c.onclick = () => { const t = L.temuan.find(x => x.id === c.dataset.ubah); t.status = 'baru'; LT.id = t.id; LT.qi = 0; LT.jawab = Object.assign({}, t.jawab || {}); LT.susun = ''; tampil(); $('#ltIn') && $('#ltIn').scrollIntoView({block: 'center'}); });
+  on('#bLowongan', b => {
+    const f = $('#lwGambar').files[0], teks = $('#lwTeks').value.trim();
+    if (f) {
+      if (f.size > 3 * 1024 * 1024) return pesan('Ukuran gambar paling besar 3 MB.', true);
+      const rd = new FileReader(); rd.onload = () => kirimLatihan('lowongan', {gambar: String(rd.result).split(',')[1]}, b); rd.readAsDataURL(f); return;
+    }
+    if (teks.length < 40) return pesan('Tempel teks lowongannya dulu, minimal bagian persyaratannya.', true);
+    kirimLatihan('lowongan', {teks}, b);
+  });
+  on('#bLowonganGanti', b => kirimLatihan('lowonganHapus', {}, b));
+  document.querySelectorAll('[data-sypernah]').forEach(c => c.onclick = () => { LT.pernah = c.dataset.sypernah; tampil(); $('#syIn') && $('#syIn').focus(); });
+  document.querySelectorAll('[data-sybelum]').forEach(c => c.onclick = () => kirimLatihan('lowonganJawab', {id: c.dataset.sybelum, jawab: 'belum'}, c));
+  document.querySelectorAll('[data-sysimpan]').forEach(c => c.onclick = () => { const v = $('#syIn').value.trim(); if (v.length < 5) return pesan('Ceritakan singkat untuk apa dan di mana, ya.', true); kirimLatihan('lowonganJawab', {id: c.dataset.sysimpan, jawab: 'pernah', isi: v}, c).then(ok => { if (ok) LT.pernah = ''; }); });
+  document.querySelectorAll('[data-syubah]').forEach(c => c.onclick = () => { const s = L.lowongan.syarat.find(x => x.id === c.dataset.syubah); s.jawab = ''; LT.pernah = ''; tampil(); });
+  document.querySelectorAll('[data-pb]').forEach(c => c.onchange = () => kirimLatihan('cvCentang', {nomor: Number(c.dataset.pb), selesai: c.checked}, c));
   on('#bHapus', b => { if (b.dataset.yakin) return kirim('hapus', {}, b); b.dataset.yakin = 1; b.textContent = 'Tekan sekali lagi untuk menghapus'; });
   on('#bBerhenti', b => { if (b.dataset.yakin) return kirim('berhenti', {}, b); b.dataset.yakin = 1; b.textContent = 'Tekan sekali lagi untuk berhenti'; });
 }

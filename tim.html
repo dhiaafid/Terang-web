@@ -187,6 +187,7 @@ async function muatLaporan() {
 }
 
 let KR = null;
+const panggilBahan = arg => api('karirAksi', arg);
 const waktuKr = iso => iso ? new Date(iso).toLocaleString('id-ID', {timeZone: 'Asia/Jakarta', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}) : '';
 async function muatKarir() {
   KR = await api('karir');
@@ -202,10 +203,10 @@ async function muatKarir() {
       <button class="btn" data-sesi="${i}">Sesi selesai</button>`;
     if (x.tahap === 'Langkah kecil') aksi = `<div class="help">Langkah sesi ${x.sesiKe}: ${x.langkah.map(l => (l.selesai ? '&#10003; ' : '&#9675; ') + esc(l.teks)).join('; ')}</div>`;
     return `<div class="pst"><div class="atas"><span>${esc(x.nama)}</span><span class="lencana">${esc(x.keadaan === 'Aktif' ? x.tahap : x.keadaan)}</span></div>
-      <div class="help">${esc(x.status)}${x.bantuan ? ' · ' + esc(x.bantuan) : ''} · refleksi ${x.refleksi ? '&#10003;' : 'belum'} · CV ${x.cv ? '&#10003;' : 'belum'}</div>${aksi}
+      <div class="help">${esc(x.status)}${x.bantuan ? ' · ' + esc(x.bantuan) : ''} · refleksi ${x.refleksi ? '&#10003;' : 'belum'} · CV ${x.cv ? '&#10003;' : 'belum'}${x.latihan ? ' · Latihan CV ' + (x.latihan.dibuka ? x.latihan.selesai + ' dari ' + x.latihan.total + ' dikerjakan' : 'belum dibuka') + (x.latihan.lowongan ? ' · lowongan ' + esc(x.latihan.lowongan) + ' syarat terlihat' : '') : ''}</div>${aksi}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="kecil" data-pembuka="${i}">Salin pesan pembuka</button>
       ${wa ? `<a class="kecil" href="https://wa.me/${wa}" target="_blank" rel="noopener">Buka WhatsApp</a>` : ''}
-      ${x.refleksi ? `<button class="kecil" data-ref="${i}">Baca refleksi</button>` : ''}${x.cv ? `<button class="kecil" data-cv="${i}">Unduh CV</button>` : ''}
+      ${x.refleksi ? `<button class="kecil" data-ref="${i}">Baca refleksi</button>` : ''}${x.cv ? `<button class="kecil" data-cv="${i}">Unduh CV</button><button class="kecil" data-bahan="${i}">Bahan CV</button>` : ''}
       ${x.keadaan === 'Aktif' ? `<button class="kecil" data-tutup="${i}">Tutup konsultasi</button>` : ''}</div><div id="krIsi${i}"></div></div>`;
   }).join('');
   const aksiKr = async (i, arg, b) => { b.disabled = true; try { await api('karirAksi', Object.assign({kode: KR.daftar[i].kode}, arg)); pesan('#kMsg', 'Tersimpan.', true); await muatKarir(); } catch (e) { pesan('#kMsg', e.message, false); b.disabled = false; } };
@@ -221,6 +222,7 @@ async function muatKarir() {
   document.querySelectorAll('[data-cv]').forEach(b => b.onclick = async () => { const i = Number(b.dataset.cv);
     try { const r = await api('karirAksi', {kode: KR.daftar[i].kode, aksi: 'cv'}); const bin = atob(r.isi), u8 = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([u8], {type: r.mime})); a.download = r.nama; a.click(); } catch (e) { pesan('#kMsg', e.message, false); } });
+  document.querySelectorAll('[data-bahan]').forEach(b => b.onclick = () => bukaBahan(Number(b.dataset.bahan), b));
 }
 
 async function muat() {
@@ -253,5 +255,6 @@ if (TOKEN && tokenMasihBerlaku(TOKEN)) { tampilKantor(); muat().catch(e => pesan
 else tampilMasuk();
 siapkanGoogle();
 </script>
+<script src="bahan-cv.js?v=1"></script>
 </body>
 </html>

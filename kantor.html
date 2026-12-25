@@ -538,7 +538,7 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
 
 <section id="karir">
   <h2>Konsultasi karir</h2>
-  <p class="lead">Pendaftar konsultasi karir gratis. Tahap bergerak sendiri dari tindakan pendaftar di halaman perjalanannya. Pendaftar memilih sendiri Sabtu dan jamnya. Di sini cukup mengisi tautan Zoom setiap Sabtu, menetapkan penanggung jawab, dan menandai sesi selesai.</p>
+  <p class="lead">Pendaftar konsultasi karir gratis. Tahap bergerak sendiri dari tindakan pendaftar di halaman perjalanannya. Pendaftar memilih sendiri Sabtu dan jamnya, dan mengerjakan Latihan CV sebelum sesi. Di sini cukup mengisi tautan Zoom setiap Sabtu, menetapkan penanggung jawab, membuka Bahan CV saat sesi, dan menandai sesi selesai.</p>
   <div class="msg" id="krMsg"></div>
   <div id="krSabtu"></div>
   <div id="krDaftar"></div>
@@ -1698,6 +1698,7 @@ async function muatBulanMutasi() {
 
 /* ---- Konsultasi karir ---- */
 let KR = null;
+const panggilBahan = arg => api('krAksi', arg);
 async function muatKarir() { KR = await api('krDaftar'); gambarKarir(); }
 function waktuKr(iso) { return iso ? new Date(iso).toLocaleString('id-ID', {timeZone: 'Asia/Jakarta', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}) : ''; }
 function tglKr(iso) { return new Date(iso).toLocaleDateString('id-ID', {timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long'}); }
@@ -1731,13 +1732,13 @@ function gambarKarir() {
     return `<div class="box" style="margin-bottom:12px">
       <div class="r"><span><b>${esc(x.nama)}</b> <span class="help">${esc(x.status)}${x.bantuan ? ' · ' + esc(x.bantuan) : ''}</span></span><b>${esc(x.keadaan === 'Aktif' ? x.tahap : x.keadaan)}</b></div>
       <div class="help">Daftar ${esc(x.masuk)} · gerak terakhir ${esc(x.gerak)} · ${x.pjNama ? 'ditemani ' + esc(x.pjNama) : 'belum ada penanggung jawab'} · pesan otomatis ${x.setujuWa === 'Ya' ? 'disetujui' : 'tidak disetujui'}${x.sesiKe ? ' · sesi ' + x.sesiKe : ''}</div>
-      <div class="help">Refleksi ${x.refleksi ? '&#10003;' : 'belum'} · CV ${x.cv ? '&#10003;' : 'belum'}${x.dihapus ? ' · data dihapus ' + esc(x.dihapus) : ''}</div>
+      <div class="help">Refleksi ${x.refleksi ? '&#10003;' : 'belum'} · CV ${x.cv ? '&#10003;' : 'belum'}${x.latihan ? ' · Latihan CV ' + (x.latihan.dibuka ? x.latihan.selesai + ' dari ' + x.latihan.total + ' dikerjakan' : 'belum dibuka') + (x.latihan.lowongan ? ' · lowongan ' + esc(x.latihan.lowongan) + ' syarat terlihat' : '') + (x.latihan.terkirim ? ' · perbaikan CV terkirim' : '') : ''}${x.dihapus ? ' · data dihapus ' + esc(x.dihapus) : ''}</div>
       ${aksi}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         <button class="kecil" data-pembuka="${i}">Salin pesan pembuka</button>
         ${wa ? `<a class="kecil" href="https://wa.me/${wa}" target="_blank" rel="noopener">Buka WhatsApp</a>` : ''}
         ${x.refleksi ? `<button class="kecil" data-ref="${i}">Baca refleksi</button>` : ''}
-        ${x.cv ? `<button class="kecil" data-cv="${i}">Unduh CV</button>` : ''}
+        ${x.cv ? `<button class="kecil" data-cv="${i}">Unduh CV</button><button class="kecil" data-bahan="${i}">Bahan CV</button>` : ''}
         ${x.keadaan === 'Dijeda' ? `<button class="kecil" data-lanjut="${i}">Lanjutkan</button>` : ''}
         ${x.keadaan === 'Aktif' ? `<button class="kecil" data-tutup="${i}">Tutup konsultasi</button>` : ''}
       </div><div class="msg" id="krm${i}"></div><div id="krIsi${i}"></div></div>`;
@@ -1777,6 +1778,8 @@ function gambarKarir() {
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([u8], {type: r.mime})); a.download = r.nama; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     } catch (e) { pesan('#krm' + i, e.message, false); }
   });
+  document.querySelectorAll('[data-bahan]').forEach(b => b.onclick = () => bukaBahan(Number(b.dataset.bahan), b));
+
 }
 
 async function muat() {
@@ -1804,5 +1807,6 @@ if (TOKEN && tokenMasihBerlaku(TOKEN)) { tampilKantor(); muat().catch(e => pesan
 else tampilMasuk();
 siapkanGoogle();
 </script>
+<script src="bahan-cv.js?v=1"></script>
 </body>
 </html>
