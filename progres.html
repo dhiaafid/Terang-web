@@ -102,7 +102,8 @@ const CONTOH = {ok:true,
   tahap:[['Kebutuhan','selesai','04/01/2027'],['Penawaran','selesai','06/01/2027'],['Perjanjian','selesai','08/01/2027'],['Uang muka','selesai','11/01/2027'],['Persiapan','berjalan',''],['Pelaksanaan','belum',''],['Berita Acara','belum',''],['Laporan','belum',''],['Pelunasan','belum',''],['Arsip','belum','']]
     .map((t,i)=>({no:i+1,nama:t[0],status:t[1],tanggal:t[2],kalimat:['Kami memahami kebutuhan Bapak/Ibu.','Penawaran kami siapkan sesuai kebutuhan tersebut.','Kesepakatan kerja sama dituangkan dalam perjanjian.','Uang muka diterima, persiapan dapat dimulai.','Materi dan alat kami sesuaikan dengan hasil analisis kebutuhan.','Kegiatan berlangsung bersama peserta.','Pelaksanaan dicatat dalam berita acara.','Laporan disusun dan diperiksa psikolog penanggung jawab.','Pelunasan diterima.','Seluruh dokumen diarsipkan. Terima kasih atas kepercayaan Bapak/Ibu.'][i]})),
   invoice:[{no:'001/INV/TC/I/2027',jenis:'Uang muka',jumlah:9000000,jatuhTempo:'22/01/2027',status:'Lunas',lunas:'11/01/2027'}],
-  persetujuan:[{id:'PST-contoh',yang:'Perjanjian kerja sama',status:'Disetujui',giliranKlien:false},{id:'PST-contoh2',yang:'Jadwal dan susunan tes',status:'Menunggu Bapak/Ibu',giliranKlien:true}]};
+  persetujuan:[{id:'PST-contoh',yang:'Perjanjian kerja sama',status:'Disetujui',giliranKlien:false},{id:'PST-contoh2',yang:'Jadwal dan susunan tes',status:'Menunggu Bapak/Ibu',giliranKlien:true}],
+  asesmen:{peserta:24,dites:0,laporanDiserahkan:0,batasLaporan:'05/02/2027'}};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -142,6 +143,11 @@ function tampil(d){
     <li class="${t.status}"><span class="dot">${t.status === 'selesai' ? '&#10003;' : t.no}</span>
     <b>${esc(t.nama)}</b><div class="k">${t.status === 'dilewati' ? 'Tidak diperlukan untuk kerja sama ini.' : esc(t.kalimat)}</div>
     ${t.tanggal ? `<div class="tg">${esc(t.tanggal)}</div>` : ''}</li>`).join('')}</ol></div>`;
+  if (d.asesmen) { const a = d.asesmen; h += `<div class="card"><h2>Peserta asesmen</h2>
+    <div class="row"><div class="m">Peserta yang menyetujui</div><div class="amt">${a.peserta}</div></div>
+    <div class="row"><div class="m">Sudah mengikuti tes</div><div class="amt">${a.dites}</div></div>
+    <div class="row"><div><div class="m">Laporan diserahkan</div>${a.batasLaporan ? `<div class="s">Batas laporan ${esc(a.batasLaporan)}</div>` : ''}</div><div class="amt">${a.laporanDiserahkan}</div></div>
+    <p class="note">Nama dan hasil peserta tidak ditampilkan di halaman ini. Laporan diserahkan langsung oleh psikolog penanggung jawab.</p></div>`; }
   h += `<div class="card"><h2>Tagihan</h2>${d.invoice.length ? d.invoice.map(v => `
     <div class="row"><div><div class="m">${esc(v.jenis)} · ${esc(v.no)}</div><div class="s">${v.status === 'Lunas' ? 'Dibayar ' + esc(v.lunas) : 'Jatuh tempo ' + esc(v.jatuhTempo)}</div></div>
     <div style="text-align:right"><div class="amt">${rp(v.jumlah)}</div><span class="pill ${v.status === 'Lunas' ? 'lunas' : 'tunggu'}">${v.status === 'Lunas' ? 'Lunas' : 'Belum dibayar'}</span></div></div>`).join('')

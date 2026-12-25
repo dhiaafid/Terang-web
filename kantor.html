@@ -91,6 +91,7 @@ ul{padding-left:18px;margin:4px 0}
   <button data-t="masukUang">Uang masuk</button>
   <button data-t="keluarUang">Pengeluaran</button>
   <button data-t="tim">Tim</button>
+  <button data-t="asesmen">Asesmen</button>
   <button data-t="laporan">Laporan</button>
 </nav>
 <div class="wrap">
@@ -250,6 +251,136 @@ ul{padding-left:18px;margin:4px 0}
   </div>
 </section>
 
+<section id="asesmen">
+  <h2>Alat tes, pelaksanaan, dan laporan</h2>
+  <p class="lead">Di sini hanya ada kode peserta dan status. Nama, jawaban, dan isi laporan disimpan di Lemari Data Peserta.</p>
+  <div id="aPengingat"></div>
+  <div class="sub">
+    <button data-b="aRencana" class="on">Rencana</button>
+    <button data-b="aPeserta">Peserta dan laporan</button>
+    <button data-b="aAlat">Alat tes</button>
+    <button data-b="aStok">Stok</button>
+    <button data-b="aCatatan">Catatan dan lemari</button>
+  </div>
+
+  <div class="bag on" id="aRencana">
+    <div id="aDaftarRencana"></div>
+    <h2 style="margin-top:22px">Buat atau ubah rencana</h2>
+    <label for="rOrder">Order</label><select id="rOrder"></select>
+    <label for="rTujuan">Tujuan asesmen</label><input type="text" id="rTujuan" placeholder="Contoh: seleksi supervisor produksi">
+    <label for="rPosisi">Posisi yang dituju</label><input type="text" id="rPosisi">
+    <label for="rKompetensi">Kompetensi dan level</label><input type="text" id="rKompetensi" placeholder="Contoh: kepemimpinan level 3, kerja sama level 2">
+    <label for="rMetode">Metode</label><input type="text" id="rMetode" placeholder="Contoh: psikotes, wawancara, studi kasus">
+    <label>Alat tes dari katalog</label><div class="chips" id="rAlat"></div>
+    <div class="dua-kol">
+      <div><label for="rJumlah">Jumlah peserta</label><input type="number" inputmode="numeric" id="rJumlah" min="1" step="1"></div>
+      <div><label for="rUmpan">Umpan balik peserta</label><select id="rUmpan"><option>Tidak</option><option>Ya</option></select></div>
+    </div>
+    <div class="dua-kol">
+      <div><label for="rMulai">Mulai</label><input type="date" id="rMulai"></div>
+      <div><label for="rSelesai">Selesai</label><input type="date" id="rSelesai"></div>
+    </div>
+    <label for="rBatas">Batas laporan</label><input type="date" id="rBatas">
+    <label for="rBentuk">Bentuk laporan</label><input type="text" id="rBentuk" placeholder="Contoh: laporan individu dan rekap kelompok">
+    <label for="rRekap">Rekap hasil kelompok</label><select id="rRekap"><option>Belum</option><option>Tidak diminta</option></select>
+    <button class="btn" id="rKirim">Simpan rencana</button>
+    <div class="msg" id="rMsg"></div>
+  </div>
+
+  <div class="bag" id="aPeserta">
+    <label for="pOrder">Order</label><select id="pOrder"></select>
+    <div id="pRingkas"></div>
+    <div id="pDaftar"></div>
+    <div id="pAksi" hidden>
+      <label for="pKolom">Ubah yang dipilih</label>
+      <div class="dua-kol">
+        <select id="pKolom"><option value="persetujuan">Persetujuan peserta</option><option value="kehadiran">Kehadiran</option><option value="tahap">Tahap laporan</option></select>
+        <select id="pNilai"></select>
+      </div>
+      <input type="text" id="pAlasan" placeholder="Alasan, apabila laporan dikembalikan ke draf">
+      <button class="btn" id="pKirim">Simpan perubahan</button>
+      <div class="dua-kol">
+        <button class="btn dua" id="pPakai">Catat pemakaian stok</button>
+        <button class="btn dua" id="pLaporan">Ajukan tahap 8</button>
+      </div>
+      <label for="pRekap">Rekap hasil kelompok</label>
+      <div class="dua-kol"><select id="pRekap"></select><button class="btn dua" id="pRekapKirim" style="margin-top:0">Simpan</button></div>
+    </div>
+    <div class="msg" id="pMsg"></div>
+  </div>
+
+  <div class="bag" id="aAlat">
+    <div id="aDaftarAlat"></div>
+    <h2 style="margin-top:22px">Tambah atau ubah alat tes</h2>
+    <label for="kPilih">Alat yang diubah</label><select id="kPilih"></select>
+    <label for="kNama">Nama alat</label><input type="text" id="kNama">
+    <div class="dua-kol">
+      <div><label for="kJenis">Jenis</label><select id="kJenis"></select></div>
+      <div><label for="kLisensi">Bentuk lisensi</label><select id="kLisensi"></select></div>
+    </div>
+    <label for="kPemilik">Pemilik atau penerbit</label><input type="text" id="kPemilik">
+    <label for="kBoleh">Yang boleh memberikan</label><select id="kBoleh"></select>
+    <label for="kKompetensi">Kompetensi yang diukur</label><input type="text" id="kKompetensi">
+    <label for="kNorma">Versi norma</label><input type="text" id="kNorma">
+    <div class="dua-kol">
+      <div><label for="kSatuan">Satuan stok</label><select id="kSatuan"></select></div>
+      <div><label for="kStatus">Status</label><select id="kStatus"><option>Aktif</option><option>Tidak dipakai</option></select></div>
+    </div>
+    <div class="dua-kol">
+      <div><label for="kBiaya">Biaya per pemakaian (Rp)</label><input type="number" inputmode="numeric" id="kBiaya" min="0" step="1"></div>
+      <div><label for="kMin">Stok minimum</label><input type="number" inputmode="numeric" id="kMin" min="0" step="1"></div>
+    </div>
+    <label for="kCatatan">Catatan</label><input type="text" id="kCatatan">
+    <button class="btn" id="kaKirim">Simpan alat tes</button>
+    <div class="msg" id="kaMsg"></div>
+  </div>
+
+  <div class="bag" id="aStok">
+    <div id="aDaftarStok"></div>
+    <h2 style="margin-top:22px">Catat gerakan stok</h2>
+    <label for="sAlat">Alat tes</label><select id="sAlat"></select>
+    <div class="dua-kol">
+      <div><label for="sGerak">Gerakan</label><select id="sGerak"></select></div>
+      <div><label for="sJumlah">Jumlah</label><input type="number" inputmode="numeric" id="sJumlah" min="1" step="1"></div>
+    </div>
+    <label for="sOrder">Untuk order</label><select id="sOrder"></select>
+    <label for="sEks">Nomor eksemplar</label><input type="text" id="sEks" placeholder="Untuk buku soal, contoh: 01 sampai 20">
+    <label for="sTgl">Tanggal</label><input type="date" id="sTgl">
+    <label for="sCatatan">Catatan</label><input type="text" id="sCatatan">
+    <button class="btn" id="sKirim">Simpan gerakan stok</button>
+    <div class="msg" id="sMsgStok"></div>
+  </div>
+
+  <div class="bag" id="aCatatan">
+    <div class="note" id="cInfoAturan"></div>
+    <h2 style="margin-top:14px">Catat kejadian</h2>
+    <label for="cJenis">Jenis</label><select id="cJenis"><option>Insiden pelaksanaan</option><option>Permintaan peserta</option><option>Buku soal tidak kembali</option></select>
+    <label for="cOrder">Order</label><select id="cOrder"></select>
+    <label for="cKode">Kode peserta</label><input type="text" id="cKode" placeholder="Kosongkan apabila tidak terkait satu peserta">
+    <label for="cUraian">Uraian</label><div class="help">Tulis tanpa nama peserta.</div><input type="text" id="cUraian">
+    <button class="btn" id="cKirim">Simpan catatan</button>
+    <div class="msg" id="cMsg"></div>
+    <div id="cDaftar"></div>
+    <div id="cLemari" hidden>
+      <h2 style="margin-top:22px">Akses lemari</h2>
+      <p class="lead">Membuka folder satu order untuk satu anggota tim. Google mengirim pemberitahuan ke Gmail-nya.</p>
+      <label for="lOrder2">Order</label><select id="lOrder2"></select>
+      <label for="lOrang">Anggota</label><select id="lOrang"></select>
+      <div class="dua-kol">
+        <button class="btn dua" id="lBuka">Buka akses</button>
+        <button class="btn dua" id="lCabut">Cabut akses</button>
+      </div>
+      <div class="msg" id="lMsg"></div>
+      <h2 style="margin-top:22px">Musnahkan data order</h2>
+      <p class="lead">Memindahkan folder order ke sampah Drive. Setelah 30 hari, Google menghapusnya permanen.</p>
+      <label for="mOrder2">Order</label><select id="mOrder2"></select>
+      <label for="mKonfirmasi">Ketik kode order untuk memastikan</label><input type="text" id="mKonfirmasi">
+      <button class="btn" id="mnKirim">Musnahkan</button>
+      <div class="msg" id="mMsg2"></div>
+    </div>
+  </div>
+</section>
+
 <section id="laporan">
   <h2>Laporan bulanan</h2>
   <p class="lead">Ringkasan dari Buku Kas dan daftar tagihan.</p>
@@ -314,6 +445,7 @@ document.querySelectorAll('nav.tab button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav.tab button, section').forEach(x => x.classList.remove('on'));
   b.classList.add('on'); $('#' + b.dataset.t).classList.add('on'); window.scrollTo(0, 0);
   if (b.dataset.t === 'tim') muatTim().catch(e => pesan('#gMsg', e.message, false));
+  if (b.dataset.t === 'asesmen') muatAsesmen().catch(e => pesan('#rMsg', e.message, false));
 });
 
 function pesan(id, teks, ok) { const m = $(id); m.textContent = teks; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
@@ -426,8 +558,10 @@ $('#lKirim').onclick = async () => {
 
 
 document.querySelectorAll('.sub button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.sub button, .bag').forEach(x => x.classList.remove('on'));
+  const bagian = b.closest('section');
+  bagian.querySelectorAll('.sub button, .bag').forEach(x => x.classList.remove('on'));
   b.classList.add('on'); $('#' + b.dataset.b).classList.add('on');
+  if (b.dataset.b === 'aPeserta') muatPeserta();
 });
 let TIM = null;
 async function muatTim() {
@@ -532,8 +666,14 @@ function isiOrang() {
     const tarif = TIM.tarif.filter(t => t.id === o.id).map(t => `${esc(t.peran)} ${rp(t.tarif)} ${esc(t.satuan.toLowerCase())}`).join(', ');
     return `<div class="pst"><div class="atas"><span>${esc(o.id)}</span><span class="lencana">${esc(o.status)}</span></div>
       <b class="yang">${esc(o.nama)}</b><div class="tunggu">${esc(o.peran)}</div>
-      <div class="help">${esc(o.gmail || 'Gmail belum diisi')}${tarif ? ' · ' + tarif : ''}${o.sipp ? ' · ' + esc(o.sipp) : ''}</div></div>`;
+      <div class="help">${esc(o.gmail || 'Gmail belum diisi')}${tarif ? ' · ' + tarif : ''}${o.sipp ? ' · ' + esc(o.sipp) : ''}</div>
+      ${o.pendiri ? '' : (o.kerahasiaan ? `<div class="help">Pernyataan kerahasiaan (08) ditandatangani ${esc(o.kerahasiaan)}</div>`
+        : `<div class="dua-kol" style="margin-top:8px"><input type="date" data-rahasia="${esc(o.id)}"><button class="btn dua" style="margin-top:0" data-rahasia-kirim="${esc(o.id)}">Catat pernyataan 08</button></div>`)}</div>`;
   }).join('');
+  document.querySelectorAll('[data-rahasia-kirim]').forEach(t => t.onclick = () => {
+    const id = t.dataset.rahasiaKirim;
+    jalankanTim('timKerahasiaan', {id, tanggal: document.querySelector(`[data-rahasia="${id}"]`).value}, t, '#oMsg');
+  });
 }
 $('#oKirim').onclick = () => jalankanTim('timOrang', {nama: $('#oNama').value.trim(), peran: [...document.querySelectorAll('#oPeran input:checked')].map(i => i.value),
   gmail: $('#oGmail').value.trim(), wa: $('#oWa').value.trim(), sipp: $('#oSipp').value.trim(), sippSampai: $('#oSampai').value, keahlian: $('#oKeahlian').value.trim()},
@@ -549,13 +689,131 @@ $('#labaKirim').onclick = async () => {
       <div class="r"><span>Nilai order</span><b>${rp(x.nilai)}</b></div>
       <div class="r"><span>Honor tim</span><b>${rp(x.honor)}</b></div>
       <div class="r"><span>Pengeluaran order</span><b>${rp(x.pengeluaran)}</b></div>
+      ${x.alatTes ? `<div class="r"><span>Alat tes terpakai</span><b>${rp(x.alatTes)}</b></div>` : ''}
       <div class="r tot"><span>Laba (${x.persen}%)</span><b>${rp(x.laba)}</b></div></div>`).join('') : '<div class="note">Belum ada order dengan nilai.</div>';
   } catch (e) { $('#labaHasil').innerHTML = `<div class="warn">${esc(e.message)}</div>`; }
 };
 
+/* ---------- Asesmen ---------- */
+let AS = null, PS = null;
+const opsi = (arr, pilih) => arr.map(x => `<option${x === pilih ? ' selected' : ''}>${esc(x)}</option>`).join('');
+async function muatAsesmen() {
+  AS = await api('asesmen');
+  $('#aPengingat').innerHTML = AS.pengingat.length ? `<div class="warn">${AS.pengingat.map(p => `<div>${esc(p.teks)}</div>`).join('')}</div>` : '';
+  const opsiOrder = AS.orders.map(o => `<option value="${esc(o.id)}">${esc(o.id)} · ${esc(o.layanan)}</option>`).join('');
+  const denganRencana = AS.rencana.map(r => `<option value="${esc(r.order)}">${esc(r.order)}</option>`).join('') || '<option value="">Belum ada rencana</option>';
+  $('#rOrder').innerHTML = opsiOrder || '<option value="">Belum ada order</option>';
+  ['#pOrder', '#cOrder', '#lOrder2', '#mOrder2'].forEach(s => { const lama = $(s).value; $(s).innerHTML = denganRencana; if (lama) $(s).value = lama; });
+  $('#sOrder').innerHTML = '<option value="">Tidak terkait order</option>' + AS.rencana.map(r => `<option value="${esc(r.order)}">${esc(r.order)}</option>`).join('');
+  const aktif = AS.katalog.filter(a => a.status === 'Aktif');
+  $('#rAlat').innerHTML = aktif.length ? aktif.map(a => `<label><input type="checkbox" value="${esc(a.id)}">${esc(a.nama)}</label>`).join('') : '<div class="help">Katalog alat tes masih kosong. Isi dulu di bagian Alat tes.</div>';
+  $('#kJenis').innerHTML = opsi(AS.opsi.jenis); $('#kLisensi').innerHTML = opsi(AS.opsi.lisensi); $('#kBoleh').innerHTML = opsi(AS.opsi.boleh); $('#kSatuan').innerHTML = opsi(AS.opsi.satuan);
+  $('#kPilih').innerHTML = '<option value="">Alat baru</option>' + AS.katalog.map(a => `<option value="${esc(a.id)}">${esc(a.id)} · ${esc(a.nama)}</option>`).join('');
+  $('#sAlat').innerHTML = AS.katalog.filter(a => a.satuan !== 'Tidak ada stok').map(a => `<option value="${esc(a.id)}">${esc(a.nama)} (${esc(a.satuan.toLowerCase())})</option>`).join('') || '<option value="">Belum ada alat dengan stok</option>';
+  $('#sGerak').innerHTML = opsi(AS.opsi.gerak.filter(g => g !== 'Dipesan' && g !== 'Batal pesan'));
+  $('#pRekap').innerHTML = opsi(AS.opsi.rekap);
+  $('#cInfoAturan').textContent = `Masa simpan data peserta ${AS.pengaturan.masaSimpan} tahun setelah laporan diserahkan. Apabila pendiri lain berhalangan, cek mutu: ${AS.pengaturan.cekMutu.toLowerCase()}. Keduanya dapat diubah di lembar Pengaturan.`;
+  $('#cLemari').hidden = AS.siapa !== 'dhia';
+  $('#lOrang').innerHTML = AS.tim.filter(o => o.gmail).map(o => `<option value="${esc(o.id)}">${esc(o.nama)}${o.kerahasiaan ? '' : ' (08 belum)'}</option>`).join('');
+  isiRencana(); isiAlat(); isiStok(); isiCatatan(); isiFormRencana();
+}
+function isiRencana() {
+  $('#aDaftarRencana').innerHTML = AS.rencana.length ? AS.rencana.map(r => `<div class="pst">
+    <div class="atas"><span>${esc(r.order)} · ${esc(r.mulai)} sampai ${esc(r.selesai)}</span><span class="lencana ${r.status === 'Draf' ? 'oranye' : ''}">${esc(r.status)}</span></div>
+    <b class="yang">${esc(r.tujuan)}</b>
+    <div class="help">${r.peserta} kode peserta · ${r.setuju} setuju · ${r.hadir} hadir · ${r.ditandatangani} laporan ditandatangani · ${r.terserah} diserahkan. Batas laporan ${esc(r.batas)}.</div>
+    ${r.belumJawab ? `<div class="help">${r.belumJawab} peserta belum menjawab persetujuan (04).</div>` : ''}
+    ${r.musnah ? `<div class="help">${r.dimusnahkan ? 'Data sudah dimusnahkan.' : 'Data disimpan sampai ' + esc(r.musnah) + '.'}</div>` : ''}
+    ${r.status === 'Draf' ? `<div class="aksi"><button class="ya" data-ajukan="${esc(r.order)}">Ajukan materi final (tahap 5)</button></div>` : ''}</div>`).join('') : '<div class="kosong">Belum ada rencana asesmen.</div>';
+  document.querySelectorAll('[data-ajukan]').forEach(t => t.onclick = () => jalankanAs('asAjukan', {order: t.dataset.ajukan}, t, '#rMsg'));
+}
+function isiFormRencana() {
+  const r = AS.rencana.find(x => x.order === $('#rOrder').value);
+  $('#rTujuan').value = r ? r.tujuan : ''; $('#rPosisi').value = r ? r.posisi : ''; $('#rKompetensi').value = r ? r.kompetensi : '';
+  $('#rMetode').value = r ? r.metode : ''; $('#rJumlah').value = r ? r.jumlah : ''; $('#rUmpan').value = r ? (r.umpan || 'Tidak') : 'Tidak';
+  $('#rMulai').value = r ? r.iso.mulai : ''; $('#rSelesai').value = r ? r.iso.selesai : ''; $('#rBatas').value = r ? r.iso.batas : '';
+  $('#rBentuk').value = r ? r.bentuk : ''; $('#rRekap').value = r && r.rekap === 'Tidak diminta' ? 'Tidak diminta' : 'Belum';
+  const dipilih = r ? r.alat.split(',').map(s => s.trim()) : [];
+  document.querySelectorAll('#rAlat input').forEach(i => i.checked = dipilih.includes(i.value));
+  $('#rKirim').textContent = r ? 'Simpan perubahan rencana' : 'Simpan rencana';
+}
+$('#rOrder').onchange = isiFormRencana;
+$('#rKirim').onclick = () => jalankanAs('asRencana', {order: $('#rOrder').value, tujuan: $('#rTujuan').value.trim(), posisi: $('#rPosisi').value.trim(),
+  kompetensi: $('#rKompetensi').value.trim(), metode: $('#rMetode').value.trim(), alat: [...document.querySelectorAll('#rAlat input:checked')].map(i => i.value),
+  jumlah: $('#rJumlah').value, umpan: $('#rUmpan').value, mulai: $('#rMulai').value, selesai: $('#rSelesai').value, batas: $('#rBatas').value,
+  bentuk: $('#rBentuk').value.trim(), rekap: $('#rRekap').value}, $('#rKirim'), '#rMsg');
+async function jalankanAs(fn, arg, tombol, idMsg, setelah) {
+  tombol.disabled = true; pesan(idMsg, 'Memproses...', true);
+  try { const r = await api(fn, arg); pesan(idMsg, r, true); setelah && setelah(); await muatAsesmen(); if ($('#aPeserta').classList.contains('on')) await muatPeserta(); muat().catch(() => {}); }
+  catch (e) { pesan(idMsg, e.message, false); }
+  finally { tombol.disabled = false; }
+}
+async function muatPeserta() {
+  const ord = $('#pOrder').value;
+  if (!ord) { $('#pDaftar').innerHTML = '<div class="kosong">Belum ada rencana asesmen.</div>'; $('#pAksi').hidden = true; return; }
+  $('#pDaftar').innerHTML = '<div class="note">Memuat...</div>';
+  try { PS = await api('asPeserta', {order: ord}); } catch (e) { $('#pDaftar').innerHTML = `<div class="warn">${esc(e.message)}</div>`; return; }
+  const r = AS.rencana.find(x => x.order === ord) || {};
+  $('#pRingkas').innerHTML = `<div class="note">Rencana ${esc(PS.status)}. Rekap kelompok: ${esc(r.rekap || '')}.</div>`;
+  $('#pDaftar').innerHTML = `<label style="margin-top:8px"><input type="checkbox" id="pSemua" style="width:auto"> Pilih semua</label>` + PS.peserta.map(x => `<div class="pst">
+    <div class="atas"><label style="margin:0"><input type="checkbox" class="pPilih" value="${esc(x.kode)}" style="width:auto"> <b>${esc(x.kode)}</b></label><span class="lencana">${esc(x.tahap)}</span></div>
+    <div class="help">Persetujuan: ${esc(x.setuju)} · Kehadiran: ${esc(x.hadir)}${x.cek ? ' · Cek mutu: ' + esc(x.cek) : ''}${x.ttd ? ' · Ditandatangani: ' + esc(x.ttd) : ''} · ${esc(x.tgl)}</div></div>`).join('');
+  $('#pSemua').onchange = e => document.querySelectorAll('.pPilih').forEach(i => i.checked = e.target.checked);
+  $('#pRekap').value = r.rekap || 'Belum';
+  $('#pAksi').hidden = false; isiNilaiPeserta();
+}
+function isiNilaiPeserta() {
+  const k = $('#pKolom').value;
+  const daftar = k === 'persetujuan' ? ['Setuju', 'Tidak setuju', 'Belum'] : k === 'kehadiran' ? ['Hadir', 'Tidak hadir', 'Mundur', 'Belum'] : AS.opsi.tahap.filter(t => t !== 'Belum mulai' && (t !== 'Umpan balik selesai' || (PS && PS.umpan === 'Ya')));
+  $('#pNilai').innerHTML = opsi(daftar);
+  $('#pAlasan').hidden = k !== 'tahap';
+}
+$('#pOrder').onchange = muatPeserta; $('#pKolom').onchange = isiNilaiPeserta;
+$('#pKirim').onclick = () => jalankanAs('asPesertaUbah', {order: $('#pOrder').value, kode: [...document.querySelectorAll('.pPilih:checked')].map(i => i.value),
+  kolom: $('#pKolom').value, nilai: $('#pNilai').value, alasan: $('#pAlasan').value.trim()}, $('#pKirim'), '#pMsg', () => { $('#pAlasan').value = ''; });
+$('#pPakai').onclick = () => jalankanAs('asPakai', {order: $('#pOrder').value}, $('#pPakai'), '#pMsg');
+$('#pLaporan').onclick = () => jalankanAs('asLaporan', {order: $('#pOrder').value}, $('#pLaporan'), '#pMsg');
+$('#pRekapKirim').onclick = () => jalankanAs('asRekap', {order: $('#pOrder').value, nilai: $('#pRekap').value}, $('#pRekapKirim'), '#pMsg');
+function isiAlat() {
+  $('#aDaftarAlat').innerHTML = AS.katalog.length ? AS.katalog.map(a => `<div class="pst"><div class="atas"><span>${esc(a.id)} · ${esc(a.jenis)}</span><span class="lencana">${esc(a.status)}</span></div>
+    <b class="yang">${esc(a.nama)}</b><div class="help">${esc(a.lisensi)} · ${esc(a.boleh)}${a.biaya ? ' · ' + rp(a.biaya) + ' per pemakaian' : ''}${a.norma ? ' · Norma ' + esc(a.norma) : ''}</div></div>`).join('')
+    : '<div class="kosong">Katalog alat tes masih kosong.</div>';
+}
+$('#kPilih').onchange = () => {
+  const a = AS.katalog.find(x => x.id === $('#kPilih').value) || {};
+  $('#kNama').value = a.nama || ''; $('#kPemilik').value = a.pemilik || ''; $('#kKompetensi').value = a.kompetensi || ''; $('#kNorma').value = a.norma || '';
+  $('#kBiaya').value = a.biaya || ''; $('#kMin').value = a.min || ''; $('#kCatatan').value = a.catatan || '';
+  if (a.jenis) $('#kJenis').value = a.jenis; if (a.lisensi) $('#kLisensi').value = a.lisensi; if (a.boleh) $('#kBoleh').value = a.boleh;
+  if (a.satuan) $('#kSatuan').value = a.satuan; $('#kStatus').value = a.status || 'Aktif';
+};
+$('#kaKirim').onclick = () => jalankanAs('asKatalog', {id: $('#kPilih').value, nama: $('#kNama').value.trim(), jenis: $('#kJenis').value, lisensi: $('#kLisensi').value,
+  pemilik: $('#kPemilik').value.trim(), boleh: $('#kBoleh').value, kompetensi: $('#kKompetensi').value.trim(), norma: $('#kNorma').value.trim(),
+  satuan: $('#kSatuan').value, status: $('#kStatus').value, biaya: $('#kBiaya').value, min: $('#kMin').value, catatan: $('#kCatatan').value.trim()}, $('#kaKirim'), '#kaMsg');
+function isiStok() {
+  const s = AS.stok.filter(x => x.satuan !== 'Tidak ada stok');
+  $('#aDaftarStok').innerHTML = s.length ? `<div class="box">${s.map(x => `<div class="r"><span>${esc(x.nama)} (${esc(x.satuan.toLowerCase())})</span><b>${x.tersedia} ada${x.dipesan ? ', ' + x.dipesan + ' dipesan' : ''}</b></div>`).join('')}</div>`
+    : '<div class="kosong">Belum ada alat tes yang memakai stok.</div>';
+}
+$('#sKirim').onclick = () => jalankanAs('asStok', {alat: $('#sAlat').value, gerakan: $('#sGerak').value, jumlah: $('#sJumlah').value, order: $('#sOrder').value,
+  eksemplar: $('#sEks').value.trim(), tanggal: $('#sTgl').value, catatan: $('#sCatatan').value.trim()}, $('#sKirim'), '#sMsgStok', () => { $('#sJumlah').value = ''; $('#sEks').value = ''; $('#sCatatan').value = ''; });
+function isiCatatan() {
+  $('#cDaftar').innerHTML = AS.catatan.length ? '<h2 style="margin-top:22px">Catatan terakhir</h2>' + AS.catatan.map(c => `<div class="pst"><div class="atas"><span>${esc(c.id)} · ${esc(c.tanggal)}${c.order ? ' · ' + esc(c.order) : ''}</span><span class="lencana ${c.status === 'Terbuka' ? 'oranye' : ''}">${esc(c.status)}</span></div>
+    <b class="yang">${esc(c.jenis)}${c.kode ? ' · ' + esc(c.kode) : ''}</b><div class="help">${esc(c.uraian)}</div>
+    ${c.status === 'Terbuka' ? `<div class="dua-kol" style="margin-top:8px"><input type="text" data-selesai="${esc(c.id)}" placeholder="Bagaimana diselesaikan"><button class="btn dua" style="margin-top:0" data-selesai-kirim="${esc(c.id)}">Selesai</button></div>` : ''}</div>`).join('') : '';
+  document.querySelectorAll('[data-selesai-kirim]').forEach(t => t.onclick = () => {
+    const id = t.dataset.selesaiKirim;
+    jalankanAs('asCatatanSelesai', {id, hasil: document.querySelector(`[data-selesai="${id}"]`).value.trim()}, t, '#cMsg');
+  });
+}
+$('#cKirim').onclick = () => jalankanAs('asCatatan', {jenis: $('#cJenis').value, order: $('#cOrder').value, kode: $('#cKode').value.trim(), uraian: $('#cUraian').value.trim()},
+  $('#cKirim'), '#cMsg', () => { $('#cKode').value = ''; $('#cUraian').value = ''; });
+$('#lBuka').onclick = () => jalankanAs('asAkses', {aksi: 'buka', order: $('#lOrder2').value, tim: $('#lOrang').value}, $('#lBuka'), '#lMsg');
+$('#lCabut').onclick = () => jalankanAs('asAkses', {aksi: 'cabut', order: $('#lOrder2').value, tim: $('#lOrang').value}, $('#lCabut'), '#lMsg');
+$('#mnKirim').onclick = () => jalankanAs('asMusnah', {order: $('#mOrder2').value, konfirmasi: $('#mKonfirmasi').value.trim()}, $('#mnKirim'), '#mMsg2', () => { $('#mKonfirmasi').value = ''; });
+
 async function muat() { DATA = await api('data'); isiPilihan(); }
 const hari = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString();
-$('#mTgl').value = hari.slice(0, 10); $('#kTgl').value = hari.slice(0, 10); $('#gTgl').value = hari.slice(0, 10); $('#lBulan').value = hari.slice(0, 7);
+$('#mTgl').value = hari.slice(0, 10); $('#kTgl').value = hari.slice(0, 10); $('#gTgl').value = hari.slice(0, 10); $('#sTgl').value = hari.slice(0, 10); $('#lBulan').value = hari.slice(0, 7);
 
 if (TOKEN && tokenMasihBerlaku(TOKEN)) { tampilKantor(); muat().catch(e => pesan('#sMsg', e.message, false)); }
 else tampilMasuk();
