@@ -96,6 +96,7 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
   <button data-t="asesmen">Asesmen</button>
   <button data-t="klienTab">Klien</button>
   <button data-t="laporan">Laporan</button>
+  <button data-t="pemilik" id="tabPemilik" hidden>Pemilik</button>
 </nav>
 <div class="wrap">
 
@@ -520,6 +521,17 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
   </div>
 </section>
 
+<section id="pemilik">
+  <h2>Laporan pemilik</h2>
+  <p class="lead">Keadaan Terang dalam satu halaman. Hanya untuk Mas Dhia dan Annita.</p>
+  <div class="dua-kol">
+    <div><label for="pmPeriode">Periode</label><select id="pmPeriode"><option value="bulan">Bulan</option><option value="kuartal">Kuartal</option><option value="tahun">Tahun</option></select></div>
+    <div><label for="pmBulan">Bulan</label><input type="month" id="pmBulan"></div>
+  </div>
+  <div class="msg" id="pmMsg"></div>
+  <div id="pmIsi"></div>
+</section>
+
 <section id="laporan">
   <h2>Laporan bulanan</h2>
   <p class="lead">Ringkasan dari Buku Kas dan daftar tagihan.</p>
@@ -543,6 +555,7 @@ const rp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let TOKEN = sessionStorage.getItem('kantorToken') || '';
 let DATA = {orders: [], tagihan: [], kategori: [], persetujuan: []};
+let NAMA = '';
 
 function tokenMasihBerlaku(t) {
   try { const p = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); return p.exp * 1000 > Date.now() + 120000; }
@@ -564,6 +577,7 @@ async function api(fn, arg) {
   } catch (e) { throw new Error('Tidak tersambung. Periksa internet lalu coba lagi.'); }
   if (!r.ok) { if (r.keluar) tampilMasuk(r.pesan); throw new Error(r.pesan || 'Gagal.'); }
   if (r.email) $('#email').textContent = r.email;
+  if (r.nama) { NAMA = r.nama; $('#tabPemilik').hidden = !['dhia', 'annita'].includes(NAMA); }
   return r.hasil;
 }
 
@@ -586,6 +600,7 @@ document.querySelectorAll('nav.tab button').forEach(b => b.onclick = () => {
   if (b.dataset.t === 'tim') muatTim().catch(e => pesan('#gMsg', e.message, false));
   if (b.dataset.t === 'asesmen') muatAsesmen().catch(e => pesan('#rMsg', e.message, false));
   if (b.dataset.t === 'klienTab') muatKlien().catch(e => pesan('#kTarikMsg', e.message, false));
+  if (b.dataset.t === 'pemilik') muatPemilik();
 });
 
 function pesan(id, teks, ok) { const m = $(id); m.textContent = teks; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
@@ -1115,6 +1130,72 @@ $('#lyPilih').onchange = () => {
 };
 $('#lyKirim').onclick = () => jalankanKl('klLayanan', {kode: $('#lyPilih').value, nama: $('#lyNama').value.trim(), kategori: $('#lyKategori').value, satuan: $('#lySatuan').value.trim(),
   hargaK: $('#lyHk').value, hargaI: $('#lyHi').value, min: $('#lyMin').value, status: $('#lyStatus').value, diperiksa: $('#lyDiperiksa').checked}, $('#lyKirim'), '#lyMsg');
+
+/* ---------- Laporan pemilik ---------- */
+const bagian = (judul, isi) => `<h2 style="margin-top:22px">${judul}</h2>${isi}`;
+const baris = (k, v, cls) => `<div class="r${cls ? ' ' + cls : ''}"><span>${k}</span><b>${v}</b></div>`;
+async function muatPemilik() {
+  if (!$('#pmBulan').value) $('#pmBulan').value = tglHariIni().slice(0, 7);
+  const [th, bl] = $('#pmBulan').value.split('-');
+  pesan('#pmMsg', 'Memuat...', true);
+  try {
+    const d = await api('pemilik', {periode: $('#pmPeriode').value, tahun: th, bulan: bl});
+    $('#pmMsg').textContent = ''; $('#pmMsg').className = 'msg';
+    tampilPemilik(d);
+  } catch (e) { pesan('#pmMsg', e.message, false); $('#pmIsi').innerHTML = ''; }
+}
+$('#pmPeriode').onchange = muatPemilik; $('#pmBulan').onchange = muatPemilik;
+function tampilPemilik(d) {
+  const t = d.target, c = d.capaian;
+  const capai = (label, nilai, tgt, uang) => tgt === null || tgt === undefined
+    ? baris(label, (uang ? rp(nilai) : nilai) + ' <span class="help">target belum diisi</span>')
+    : `<div class="r"><span>${label}</span><b>${uang ? rp(nilai) : nilai} dari ${uang ? rp(tgt) : tgt}${tgt > 0 ? ' (' + Math.round(nilai / tgt * 100) + '%)' : ''}</b></div>
+       <div style="height:6px;background:var(--hair);border-radius:99px;margin:2px 0 8px"><div style="height:6px;border-radius:99px;background:var(--orange);width:${tgt > 0 ? Math.min(100, Math.round(nilai / tgt * 100)) : 0}%"></div></div>`;
+  let h = `<div class="note">${esc(d.periode.label)} · diperbarui ${esc(d.diperbarui)}</div>`;
+  h += bagian('Capaian terhadap target', t ? `<div class="box">${capai('Uang diterima', c.diterima, t.diterima, true)}${capai('Order baru', c.order, t.order)}${capai('Laba kas', c.laba, t.laba, true)}</div>`
+    : `<div class="box">${baris('Uang diterima', rp(c.diterima))}${baris('Order baru', c.order)}${baris('Laba kas', rp(c.laba))}</div><div class="help">Target belum diisi. Isi di lembar Target pada Buku Order.</div>`);
+  const tp = d.tahap;
+  h += bagian('Uang dalam empat tahap', `<div class="box">${baris('Diterima', tp.diterima ? rp(tp.diterima) : 'Belum ada', 'tot')}
+    ${baris('Ditagih, belum dibayar', tp.ditagih ? rp(tp.ditagih) : 'Belum ada piutang')}${baris('Disepakati, belum ditagih', tp.belumDitagih ? rp(tp.belumDitagih) : 'Tidak ada')}
+    ${baris('Penawaran terbuka', tp.terbuka ? rp(tp.terbuka) : 'Tidak ada')}</div><div class="help">Hanya angka Diterima yang sudah menjadi uang. Keempat angka tidak dijumlahkan.</div>`);
+  const k = d.kas, kat = Object.keys(k.perKategori).sort((a, b) => k.perKategori[b] - k.perKategori[a]);
+  h += bagian('Kas', `<div class="box">${baris('Saldo kas sekarang', rp(k.saldoSekarang), 'tot')}${baris('Uang masuk dari layanan', k.diterima ? rp(k.diterima) : 'Belum ada')}
+    ${k.masukLain ? baris('Uang masuk lain', rp(k.masukLain)) : ''}${k.modal ? baris('Modal pendiri (tidak dihitung laba)', rp(k.modal)) : ''}
+    ${baris('Uang keluar', k.keluar ? rp(k.keluar) : 'Belum ada')}${kat.map(x => baris('&nbsp;&nbsp;' + esc(x), rp(k.perKategori[x]))).join('')}
+    ${baris('Laba kas', rp(k.laba))}${baris('Honor yang harus dibayar', k.honor ? rp(k.honor) : 'Tidak ada')}${baris('Perkiraan kas 90 hari', rp(k.perkiraan90))}</div>
+    ${k.sebelum ? `<div class="help">Periode sebelumnya, uang masuk dari layanan ${rp(k.sebelum)}.</div>` : ''}
+    <div class="help">Perkiraan 90 hari = saldo sekarang + piutang yang jatuh tempo dalam 90 hari − honor yang harus dibayar. Penawaran tidak ikut dihitung.</div>`);
+  const bulanBerisi = k.tren.filter(x => x.ada).length;
+  if (bulanBerisi >= 3) { const mx = Math.max(1, ...k.tren.map(x => Math.max(x.diterima, x.keluar)));
+    h += bagian('Enam bulan terakhir', `<div class="box">${k.tren.map(x => `<div class="r"><span>${esc(x.bulan)}</span><b>${rp(x.diterima)} / ${rp(x.keluar)}</b></div>
+      <div style="display:flex;gap:4px;margin:2px 0 8px"><div style="height:6px;border-radius:99px;background:var(--navy);width:${Math.round(x.diterima / mx * 100)}%"></div></div>`).join('')}</div><div class="help">Uang masuk dari layanan / uang keluar.</div>`); }
+  const tin = d.tindakan, item = [];
+  tin.lewatTempo.forEach(x => item.push('Invoice ' + x));
+  d.belumDitagih.forEach(x => item.push(`Order ${x.order} ${x.klien} belum ditagih ${rp(x.sisa)}`));
+  if (tin.tanpaBuktiPotong.length) item.push('Bukti potong belum ada: ' + tin.tanpaBuktiPotong.join(', '));
+  if (tin.tanpaNota) item.push(tin.tanpaNota + ' pengeluaran di Buku Kas belum ada notanya');
+  h += bagian('Yang perlu ditindaklanjuti', item.length ? `<div class="warn">${item.map(x => `<div>${esc(x)}</div>`).join('')}</div>` : '<div class="kosong">Tidak ada yang perlu ditindaklanjuti.</div>');
+  if (d.piutang.length) h += bagian('Piutang', `<div class="box">${d.piutang.map(x => baris(esc(x.no) + ' · ' + esc(x.order) + (x.lewat ? ' · lewat ' + x.hari + ' hari' : ' · jatuh tempo ' + esc(x.tempo)), rp(x.jumlah))).join('')}</div>`);
+  h += bagian('Laba per proyek', d.proyek.length ? d.proyek.map(p => `<div class="pst"><div class="atas"><span>${esc(p.id)} · ${esc(p.kategori)}</span><span class="lencana ${p.sementara ? 'oranye' : ''}">${p.sementara ? 'Sementara' : 'Final'}</span></div>
+      <b class="yang">${esc(p.klien)}</b><div class="tunggu">${esc(p.layanan)}</div>
+      <div class="box">${p.normal > p.nilai ? baris('Nilai normal', rp(p.normal)) + baris('Potongan', '-' + rp(p.normal - p.nilai)) : ''}${baris('Nilai akhir', rp(p.nilai))}
+      ${baris('Honor', p.honor ? '-' + rp(p.honor) : 'Belum tercatat')}${baris('Pengeluaran', p.pengeluaran ? '-' + rp(p.pengeluaran) : 'Belum tercatat')}${p.alatTes ? baris('Alat tes', '-' + rp(p.alatTes)) : ''}
+      ${baris('Laba', rp(p.laba) + ' (' + p.persen + '%)', 'tot')}</div></div>`).join('') : '<div class="kosong">Belum ada proyek pada periode ini.</div>');
+  const jn = Object.keys(d.perJenis);
+  if (jn.length > 1) h += bagian('Laba per jenis layanan', `<div class="box">${jn.map(j => baris(esc(j) + ' (' + d.perJenis[j].jumlah + ' order)', rp(d.perJenis[j].laba) + ' dari ' + rp(d.perJenis[j].nilai))).join('')}</div>`);
+  if (d.potongan.jumlah) h += `<div class="help">Potongan yang diberikan pada proyek periode ini: ${rp(d.potongan.jumlah)} dari nilai normal ${rp(d.potongan.normal)}.</div>`;
+  const pw = d.penawaran;
+  h += bagian('Penawaran dan klien', `<div class="box">${baris('Kebutuhan masuk dari web', d.klien.kebutuhan || 'Belum ada')}${baris('Penawaran terkirim', pw.kirimPeriode || 'Belum ada')}${baris('Penawaran disetujui', pw.setujuPeriode || 'Belum ada')}
+    ${baris('Penawaran terbuka', d.terbuka.length ? d.terbuka.length + ' penawaran, ' + rp(tp.terbuka) : 'Tidak ada')}
+    ${pw.persen === null ? '' : baris('Disetujui dari yang terkirim', pw.disetujui + ' dari ' + pw.terkirim + ' (' + pw.persen + '%)')}</div>
+    ${pw.persen === null ? `<div class="help">Persentase disetujui tampil setelah ada lima penawaran terkirim (sekarang ${pw.terkirim}).</div>` : ''}`);
+  const pj = d.pajak;
+  h += bagian('Pajak ' + pj.tahun, `<div class="box">${baris('Omzet bruto dari invoice lunas', pj.omzet ? rp(pj.omzet) : 'Belum ada')}${baris('PPh dipotong klien', pj.pph ? rp(pj.pph) : 'Tidak ada')}
+    ${baris('Bukti potong belum ada', pj.tanpaBuktiPotong.length || 'Tidak ada')}</div>
+    ${pj.tanpaInvoice ? `<div class="help">${rp(pj.tanpaInvoice)} pendapatan di Buku Kas tahun ini tidak lewat invoice, jadi belum masuk omzet di atas. Periksa sebelum mengisi SPT.</div>` : ''}`);
+  if (d.honor.length) h += bagian('Honor yang harus dibayar', `<div class="box">${d.honor.map(x => baris(esc(x.nama) + ' · ' + esc(x.status), rp(x.jumlah))).join('')}</div>`);
+  $('#pmIsi').innerHTML = h;
+}
 
 async function muat() {
   DATA = await api('data');
