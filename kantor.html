@@ -97,6 +97,7 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
   <button data-t="klienTab">Klien</button>
   <button data-t="laporan">Laporan</button>
   <button data-t="pemilik" id="tabPemilik" hidden>Pemilik</button>
+  <button data-t="mutasi" id="tabMutasi" hidden>Mutasi bank</button>
 </nav>
 <div class="wrap">
 
@@ -532,6 +533,31 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
   <div id="pmIsi"></div>
 </section>
 
+<section id="mutasi">
+  <h2>Mutasi bank</h2>
+  <p class="lead">File mutasi dibaca di perangkat ini saja dan tidak diunggah. Yang dikirim ke sistem hanya transaksi milik Terang.</p>
+  <div class="sub"><button data-b="mtCocok" class="on">Cocokkan</button><button data-b="mtTutup">Tutup bulan</button></div>
+  <div class="bag on" id="mtCocok">
+    <label for="mtFormat">Rekening</label><select id="mtFormat"></select>
+    <div id="mtFormatBaru" hidden>
+      <label for="mtNama">Nama rekening</label><input id="mtNama" maxlength="40" placeholder="Misalnya nama bank">
+      <label for="mtEmpat">Empat digit terakhir nomor rekening</label><input id="mtEmpat" maxlength="4" inputmode="numeric"><div class="help">Hanya sebagai penanda. Nomor rekening lengkap tidak disimpan.</div>
+      <label for="mtJenis">Jenis rekening</label><select id="mtJenis"><option>Campur dengan pribadi</option><option>Khusus Terang</option></select>
+      <div class="help">Rekening campur: transaksi yang tidak cocok otomatis ditandai pribadi dan tidak dikirim.</div>
+    </div>
+    <label for="mtFile">File mutasi (CSV atau Excel .xlsx)</label><input type="file" id="mtFile" accept=".csv,.txt,.xlsx,text/csv">
+    <div class="help">Unduh dari internet banking. File PDF tidak dapat dibaca.</div>
+    <div id="mtPeta" class="box" hidden></div>
+    <div class="msg" id="mtMsg"></div>
+    <div id="mtHasil"></div>
+    <button class="btn" id="mtSimpan" hidden>Sahkan dan simpan</button>
+  </div>
+  <div class="bag" id="mtTutup">
+    <p class="help">Bulan siap ditutup apabila mutasinya lengkap, semua transaksi Terang sudah cocok atau ditandai, dan setiap baris Buku Kas sudah punya pasangan atau ditandai tunai.</p>
+    <div class="msg" id="mtBulanMsg"></div><div id="mtBulanIsi"></div>
+  </div>
+</section>
+
 <section id="laporan">
   <h2>Laporan bulanan</h2>
   <p class="lead">Ringkasan dari Buku Kas dan daftar tagihan.</p>
@@ -577,7 +603,7 @@ async function api(fn, arg) {
   } catch (e) { throw new Error('Tidak tersambung. Periksa internet lalu coba lagi.'); }
   if (!r.ok) { if (r.keluar) tampilMasuk(r.pesan); throw new Error(r.pesan || 'Gagal.'); }
   if (r.email) $('#email').textContent = r.email;
-  if (r.nama) { NAMA = r.nama; $('#tabPemilik').hidden = !['dhia', 'annita'].includes(NAMA); }
+  if (r.nama) { NAMA = r.nama; $('#tabPemilik').hidden = $('#tabMutasi').hidden = !['dhia', 'annita'].includes(NAMA); }
   return r.hasil;
 }
 
@@ -601,6 +627,7 @@ document.querySelectorAll('nav.tab button').forEach(b => b.onclick = () => {
   if (b.dataset.t === 'asesmen') muatAsesmen().catch(e => pesan('#rMsg', e.message, false));
   if (b.dataset.t === 'klienTab') muatKlien().catch(e => pesan('#kTarikMsg', e.message, false));
   if (b.dataset.t === 'pemilik') muatPemilik();
+  if (b.dataset.t === 'mutasi') muatMutasi();
 });
 
 function pesan(id, teks, ok) { const m = $(id); m.textContent = teks; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
@@ -1160,7 +1187,7 @@ function tampilPemilik(d) {
     ${baris('Penawaran terbuka', tp.terbuka ? rp(tp.terbuka) : 'Tidak ada')}</div><div class="help">Hanya angka Diterima yang sudah menjadi uang. Keempat angka tidak dijumlahkan.</div>`);
   const k = d.kas, kat = Object.keys(k.perKategori).sort((a, b) => k.perKategori[b] - k.perKategori[a]);
   h += bagian('Kas', `<div class="box">${baris('Saldo kas sekarang', rp(k.saldoSekarang), 'tot')}${baris('Uang masuk dari layanan', k.diterima ? rp(k.diterima) : 'Belum ada')}
-    ${k.masukLain ? baris('Uang masuk lain', rp(k.masukLain)) : ''}${k.modal ? baris('Modal pendiri (tidak dihitung laba)', rp(k.modal)) : ''}
+    ${k.masukLain ? baris('Uang masuk lain', rp(k.masukLain)) : ''}${k.modal ? baris('Modal pendiri (tidak dihitung laba)', rp(k.modal)) : ''}${k.prive ? baris('Prive (tidak dihitung laba)', rp(k.prive)) : ''}
     ${baris('Uang keluar', k.keluar ? rp(k.keluar) : 'Belum ada')}${kat.map(x => baris('&nbsp;&nbsp;' + esc(x), rp(k.perKategori[x]))).join('')}
     ${baris('Laba kas', rp(k.laba))}${baris('Honor yang harus dibayar', k.honor ? rp(k.honor) : 'Tidak ada')}${baris('Perkiraan kas 90 hari', rp(k.perkiraan90))}</div>
     ${k.sebelum ? `<div class="help">Periode sebelumnya, uang masuk dari layanan ${rp(k.sebelum)}.</div>` : ''}
@@ -1174,6 +1201,7 @@ function tampilPemilik(d) {
   d.belumDitagih.forEach(x => item.push(`Order ${x.order} ${x.klien} belum ditagih ${rp(x.sisa)}`));
   if (tin.tanpaBuktiPotong.length) item.push('Bukti potong belum ada: ' + tin.tanpaBuktiPotong.join(', '));
   if (tin.tanpaNota) item.push(tin.tanpaNota + ' pengeluaran di Buku Kas belum ada notanya');
+  (tin.tutupBulan || []).forEach(x => item.push('Buku ' + x));
   h += bagian('Yang perlu ditindaklanjuti', item.length ? `<div class="warn">${item.map(x => `<div>${esc(x)}</div>`).join('')}</div>` : '<div class="kosong">Tidak ada yang perlu ditindaklanjuti.</div>');
   if (d.piutang.length) h += bagian('Piutang', `<div class="box">${d.piutang.map(x => baris(esc(x.no) + ' · ' + esc(x.order) + (x.lewat ? ' · lewat ' + x.hari + ' hari' : ' · jatuh tempo ' + esc(x.tempo)), rp(x.jumlah))).join('')}</div>`);
   h += bagian('Laba per proyek', d.proyek.length ? d.proyek.map(p => `<div class="pst"><div class="atas"><span>${esc(p.id)} · ${esc(p.kategori)}</span><span class="lencana ${p.sementara ? 'oranye' : ''}">${p.sementara ? 'Sementara' : 'Final'}</span></div>
@@ -1195,6 +1223,465 @@ function tampilPemilik(d) {
     ${pj.tanpaInvoice ? `<div class="help">${rp(pj.tanpaInvoice)} pendapatan di Buku Kas tahun ini tidak lewat invoice, jadi belum masuk omzet di atas. Periksa sebelum mengisi SPT.</div>` : ''}`);
   if (d.honor.length) h += bagian('Honor yang harus dibayar', `<div class="box">${d.honor.map(x => baris(esc(x.nama) + ' · ' + esc(x.status), rp(x.jumlah))).join('')}</div>`);
   $('#pmIsi').innerHTML = h;
+}
+
+// MUTASI-MULAI: fungsi murni pembaca dan pencocok mutasi. Berjalan di browser, file tidak dikirim ke mana pun.
+const MT = (() => {
+  const BULAN = {jan:1,feb:2,peb:2,mar:3,apr:4,mei:5,may:5,jun:6,jul:7,agu:8,agt:8,ags:8,aug:8,sep:9,okt:10,oct:10,nov:11,nop:11,des:12,dec:12};
+  const norm = s => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const keTgl = s => { const p = String(s).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+
+  function bacaCsv(teks) {
+    teks = String(teks).replace(/^\uFEFF/, '');
+    const contoh = teks.split(/\r?\n/).slice(0, 15).join('\n');
+    const pemisah = [',', ';', '\t', '|'].map(c => [c, contoh.split(c).length]).sort((a, b) => b[1] - a[1])[0][0];
+    const baris = []; let sel = '', row = [], kutip = false;
+    for (let i = 0; i < teks.length; i++) {
+      const c = teks[i];
+      if (kutip) { if (c === '"') { if (teks[i + 1] === '"') { sel += '"'; i++; } else kutip = false; } else sel += c; continue; }
+      if (c === '"') kutip = true;
+      else if (c === pemisah) { row.push(sel); sel = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && teks[i + 1] === '\n') i++; row.push(sel); baris.push(row); row = []; sel = ''; }
+      else sel += c;
+    }
+    if (sel !== '' || row.length) { row.push(sel); baris.push(row); }
+    return baris.map(r => r.map(x => x.trim())).filter(r => r.some(x => x !== ''));
+  }
+
+  // Pembaca xlsx tanpa pustaka luar: membuka zip dengan DecompressionStream lalu membaca XML lembar pertama
+  async function bacaXlsx(buf) {
+    const u8 = new Uint8Array(buf), dv = new DataView(buf);
+    let eocd = -1;
+    for (let i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    if (eocd < 0) throw new Error('File Excel tidak terbaca. Simpan ulang sebagai .xlsx atau .csv.');
+    const jml = dv.getUint16(eocd + 10, true); let p = dv.getUint32(eocd + 16, true);
+    const isi = {}, dek = new TextDecoder();
+    for (let n = 0; n < jml; n++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      const metode = dv.getUint16(p + 10, true), uk = dv.getUint32(p + 20, true), pn = dv.getUint16(p + 28, true), pe = dv.getUint16(p + 30, true), pk = dv.getUint16(p + 32, true), lok = dv.getUint32(p + 42, true);
+      const nama = dek.decode(u8.subarray(p + 46, p + 46 + pn));
+      isi[nama] = {metode, uk, lok}; p += 46 + pn + pe + pk;
+    }
+    const ambil = async nama => {
+      const e = isi[nama]; if (!e) return null;
+      const awal = e.lok + 30 + dv.getUint16(e.lok + 26, true) + dv.getUint16(e.lok + 28, true), data = u8.subarray(awal, awal + e.uk);
+      if (e.metode === 0) return dek.decode(data);
+      if (e.metode !== 8) throw new Error('File Excel memakai kompresi yang tidak dikenal.');
+      const s = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      return dek.decode(await new Response(s).arrayBuffer());
+    };
+    const ent = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (m, d) => String.fromCharCode(d)).replace(/&amp;/g, '&');
+    const teksT = x => [...x.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(m => ent(m[1])).join('');
+    const ss = await ambil('xl/sharedStrings.xml'), kata = ss ? [...ss.matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m => teksT(m[1])) : [];
+    const namaLembar = isi['xl/worksheets/sheet1.xml'] ? 'xl/worksheets/sheet1.xml' : Object.keys(isi).filter(k => /^xl\/worksheets\/[^/]+\.xml$/.test(k)).sort()[0];
+    if (!namaLembar) throw new Error('Lembar di file Excel tidak ditemukan.');
+    const xml = await ambil(namaLembar), hasil = [];
+    const kolom = h => [...h].reduce((s, c) => s * 26 + c.charCodeAt(0) - 64, 0) - 1;
+    for (const m of xml.matchAll(/<c r="([A-Z]+)(\d+)"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const r = Number(m[2]) - 1, c = kolom(m[1]), atr = m[3] || '', dalam = m[4] || '';
+      const t = (atr.match(/\bt="([^"]+)"/) || [])[1];
+      let v = (dalam.match(/<v>([\s\S]*?)<\/v>/) || [])[1];
+      if (t === 's') v = kata[Number(v)] ?? ''; else if (t === 'inlineStr') v = teksT(dalam); else v = v === undefined ? '' : ent(v);
+      (hasil[r] = hasil[r] || [])[c] = String(v).trim();
+    }
+    return hasil.filter(Boolean).map(r => Array.from(r, x => x ?? '')).filter(r => r.some(x => x !== ''));
+  }
+
+  function cariJudul(rows) {
+    for (let i = 0; i < Math.min(rows.length, 40); i++) {
+      const isi = rows[i].filter(x => x !== '');
+      if (isi.length >= 3 && rows[i].some(x => /tanggal|tgl|date/i.test(x)) && isi.filter(x => /[a-z]/i.test(x)).length >= 3) return i;
+    }
+    return -1;
+  }
+  function tebakPeta(judul) {
+    const cari = re => judul.find(h => re.test(h)) || '';
+    const debit = cari(/debet|debit|keluar|mutasi\s*db|^db$/i), kredit = cari(/kredit|credit|masuk|mutasi\s*cr|^cr$/i);
+    const kolTgl = cari(/tanggal|tgl|date/i);
+    const uraian = judul.find(h => h !== kolTgl && /keterangan|uraian|deskripsi|description|remark|berita/i.test(h)) || judul.find(h => h !== kolTgl && /transaksi/i.test(h)) || '';
+    const peta = {judul: judul.join('|'), tanggal: kolTgl, uraian,
+      saldo: cari(/saldo|balance/i), fmtTgl: 'auto'};
+    if (debit && kredit && debit !== kredit) Object.assign(peta, {cara: 'dk', debit, kredit});
+    else Object.assign(peta, {cara: 'arah', nominal: cari(/jumlah|nominal|amount|mutasi/i), arah: cari(/^(db\/cr|d\/k|cr\/db|dk|tipe|type|jenis)$/i) || cari(/jumlah|nominal|amount|mutasi/i), arahMasuk: 'CR'});
+    return peta;
+  }
+
+  function angka(v) {
+    let s = String(v ?? '').trim().toUpperCase(), tanda = null;
+    if (!s) return {n: 0, tanda};
+    if (/\b(CR|K|KREDIT|CREDIT)\s*$/.test(s)) tanda = 'Masuk'; else if (/\b(DB|D|DEBIT|DEBET)\s*$/.test(s)) tanda = 'Keluar';
+    let neg = /^-|^\(.*\)$|-\s*$/.test(s);
+    s = s.replace(/[^0-9.,]/g, '');
+    if (!s) return {n: 0, tanda};
+    const titik = s.lastIndexOf('.'), koma = s.lastIndexOf(',');
+    let desimal = '';
+    if (titik >= 0 && koma >= 0) desimal = titik > koma ? '.' : ',';
+    else { const pos = Math.max(titik, koma); if (pos >= 0 && s.length - pos - 1 <= 2 && s.split(s[pos]).length === 2) desimal = s[pos]; }
+    const bulat = desimal ? s.slice(0, s.lastIndexOf(desimal)).replace(/[.,]/g, '') : s.replace(/[.,]/g, '');
+    const pecahan = desimal ? s.slice(s.lastIndexOf(desimal) + 1) : '';
+    let n = Number(bulat + (pecahan ? '.' + pecahan : ''));
+    if (!isFinite(n)) n = 0;
+    if (neg) { n = -n; if (!tanda) tanda = 'Keluar'; }
+    return {n, tanda};
+  }
+
+  function tanggal(v, fmt, acuan) {
+    const s = String(v ?? '').trim();
+    if (!s || /pend/i.test(s)) return null;
+    const jadi = (y, m, d) => { if (y < 100) y += 2000; const t = new Date(y, m - 1, d); return t.getFullYear() === y && t.getMonth() === m - 1 && t.getDate() === d ? iso(t) : null; };
+    if (/^\d{5}(\.\d+)?$/.test(s)) { const n = Number(s); if (n > 20000 && n < 80000) { const t = new Date(Date.UTC(1899, 11, 30) + Math.floor(n) * 864e5); return jadi(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()); } }
+    let m;
+    if ((fmt === 'auto' || fmt === 'yyyy-mm-dd') && (m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/))) return jadi(+m[1], +m[2], +m[3]);
+    if ((m = s.match(/^(\d{1,2})[\s\-/.]([A-Za-z]{3,})[\s\-/.,]*(\d{2,4})/))) { const b = BULAN[m[2].slice(0, 3).toLowerCase()]; return b ? jadi(+m[3], b, +m[1]) : null; }
+    if ((m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/))) return fmt === 'mm/dd/yyyy' ? jadi(+m[3], +m[1], +m[2]) : jadi(+m[3], +m[2], +m[1]);
+    if ((m = s.match(/^(\d{1,2})[-/](\d{1,2})$/))) { // tanpa tahun, misalnya 01/12
+      const a = acuan || new Date(); let y = a.getFullYear(); const mm = fmt === 'mm/dd/yyyy' ? +m[1] : +m[2], dd = fmt === 'mm/dd/yyyy' ? +m[2] : +m[1];
+      if (mm > a.getMonth() + 1) y--; return jadi(y, mm, dd);
+    }
+    return null;
+  }
+
+  function terapkanPeta(rows, peta, acuan) {
+    const iJ = cariJudul(rows); if (iJ < 0) throw new Error('Baris judul kolom tidak ditemukan di file.');
+    const judul = rows[iJ], k = nama => nama ? judul.indexOf(nama) : -1;
+    const iT = k(peta.tanggal), iU = k(peta.uraian), iS = k(peta.saldo);
+    if (iT < 0 || iU < 0) throw new Error('Kolom tanggal atau uraian tidak ditemukan. Tunjuk ulang kolomnya.');
+    const hasil = []; let diabaikan = 0;
+    rows.slice(iJ + 1).forEach((r, urut) => {
+      const tgl = tanggal(r[iT], peta.fmtTgl || 'auto', acuan);
+      let arah = null, nominal = 0;
+      if (peta.cara === 'dk') {
+        const d = angka(r[k(peta.debit)]).n, c = angka(r[k(peta.kredit)]).n;
+        if (Math.abs(c) > 0) { arah = 'Masuk'; nominal = Math.abs(c); } else if (Math.abs(d) > 0) { arah = 'Keluar'; nominal = Math.abs(d); }
+      } else if (peta.cara === 'minus') {
+        const a = angka(r[k(peta.nominal)]); nominal = Math.abs(a.n); arah = a.n < 0 ? 'Keluar' : 'Masuk';
+      } else {
+        const a = angka(r[k(peta.nominal)]); nominal = Math.abs(a.n);
+        const iA = k(peta.arah), nilaiArah = iA >= 0 ? String(r[iA] ?? '').trim().toUpperCase() : '';
+        const masuk = String(peta.arahMasuk || 'CR').toUpperCase();
+        if (iA === k(peta.nominal) && a.tanda) arah = a.tanda;
+        else if (nilaiArah) arah = nilaiArah === masuk || nilaiArah.endsWith(' ' + masuk) ? 'Masuk' : 'Keluar';
+        else arah = a.tanda;
+      }
+      if (!tgl || !arah || !(nominal > 0)) { diabaikan++; return; }
+      hasil.push({tgl, arah, nominal: Math.round(nominal * 100) / 100, uraian: String(r[iU] ?? '').replace(/\s+/g, ' ').trim(), saldo: iS >= 0 && r[iS] !== '' ? angka(r[iS]).n : null, urut});
+    });
+    return {judul, mutasi: hasil, diabaikan};
+  }
+
+  async function sidik(m) {
+    const teks = [m.tgl, m.arah, m.nominal.toFixed(2), m.uraian, m.saldo === null ? '' : Number(m.saldo).toFixed(2)].join('|');
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(teks));
+    return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  // Sama dengan samarkan_ di server
+  const samarkan = s => String(s || '').replace(/\d[\d\s.\-]{6,}\d/g, m => { const d = m.replace(/\D/g, ''); return d.length >= 8 ? '****' + d.slice(-4) : m; })
+    .replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+
+  function hariKerja(a, b) {
+    let x = new Date(Math.min(a, b)), z = new Date(Math.max(a, b)), n = 0;
+    while (x < z) { x = new Date(x.getFullYear(), x.getMonth(), x.getDate() + 1); if (x.getDay() !== 0 && x.getDay() !== 6) n++; }
+    return n;
+  }
+
+  // Mengelompokkan setiap baris mutasi dan memberi keputusan bawaan
+  function cocokkan(mutasi, data, khusus) {
+    const p = data.pengaturan, kas = (data.kas || []).filter(k => !k.cek).map(k => ({...k, d: keTgl(k.tgl), dipakai: false}));
+    const jumlahKas = (k, arah) => arah === 'Masuk' ? k.masuk : k.keluar;
+    const naik = (m, k) => { const u = norm(m.uraian); return [k.pihak, k.order].some(x => norm(x).length >= 4 && u.includes(norm(x))) ? 1 : 0; };
+    mutasi.forEach(m => {
+      m.d = keTgl(m.tgl);
+      const lama = data.sidik && data.sidik[m.sidik];
+      m.kelas = lama && lama.status !== 'Belum diputuskan' ? 'sudah' : null;
+      m.idLama = lama ? lama.id : '';
+    });
+    const kandidat = m => kas.filter(k => !k.dipakai && Math.abs(jumlahKas(k, m.arah) - m.nominal) < 0.5)
+      .map(k => ({k, hk: hariKerja(m.d, k.d), hari: Math.round(Math.abs(m.d - k.d) / 864e5), naik: naik(m, k)}))
+      .filter(c => c.hari <= p.hariMungkin).sort((a, b) => b.naik - a.naik || a.hk - b.hk || a.hari - b.hari);
+    // Putaran 1: pasti cocok, hanya bila satu kandidat dan kandidat itu tidak diperebutkan
+    const klaim = {}, cal = new Map();
+    mutasi.filter(m => !m.kelas).forEach(m => { const c = kandidat(m); cal.set(m, c); c.filter(x => x.hk <= p.hariPasti).forEach(x => { klaim[x.k.baris] = (klaim[x.k.baris] || 0) + 1; }); });
+    mutasi.filter(m => !m.kelas).forEach(m => {
+      const c = cal.get(m);
+      if (c.length === 1 && c[0].hk <= p.hariPasti && klaim[c[0].k.baris] === 1) {
+        m.kelas = 'pasti'; m.kandidat = c.map(x => x.k); m.keputusan = {jenis: 'cocok', kas: [c[0].k.baris]}; c[0].k.dipakai = true;
+      }
+    });
+    // Putaran 2: sisanya
+    const up = s => String(s || '').toUpperCase();
+    mutasi.filter(m => !m.kelas).forEach(m => {
+      const c = kandidat(m);
+      m.kandidat = c.map(x => x.k); m.dobel = c.filter(x => x.hk <= p.hariPasti).length >= 2;
+      if (c.length) { m.kelas = 'mungkin'; m.keputusan = {jenis: 'cocok', kas: [c[0].k.baris]}; c[0].k.dipakai = true; return; }
+      const u = norm(m.uraian);
+      if (m.arah === 'Masuk') {
+        const inv = (data.invoice || []).filter(i => Math.abs(i.bersih - m.nominal) < 0.5 || Math.abs(i.tagih - m.nominal) < 0.5)
+          .sort((a, b) => (u.includes(norm(b.no)) || (norm(b.klien).length >= 4 && u.includes(norm(b.klien))) ? 1 : 0) - (u.includes(norm(a.no)) || (norm(a.klien).length >= 4 && u.includes(norm(a.klien))) ? 1 : 0));
+        if (inv.length) { m.kelas = 'usul'; m.usulan = inv; m.keputusan = {jenis: 'invoice', no: inv[0].no, pph: Math.max(0, Math.round(inv[0].tagih - m.nominal))}; return; }
+      } else {
+        const h = (data.honor || []).filter(x => Math.abs(x.bersih - m.nominal) < 0.5);
+        if (h.length) { m.kelas = 'usul'; m.usulanHonor = h; m.keputusan = {jenis: 'honor', id: h[0].id}; return; }
+        const g = (data.pengeluaran || []).filter(x => Math.abs(x.jumlah - m.nominal) < 0.5);
+        if (g.length) { m.kelas = 'usul'; m.usulanPgl = g; m.keputusan = {jenis: 'pengeluaran', no: g[0].no}; return; }
+      }
+      const a = (data.aturan || []).find(r => r.arah === m.arah && up(m.uraian).includes(r.kata));
+      if (a) { m.kelas = 'bank'; m.keputusan = {jenis: a.jadi === p.bunga ? 'bunga' : 'biaya'}; return; }
+      m.kelas = 'belum'; m.keputusan = {jenis: khusus ? 'tunda' : 'pribadi'};
+    });
+    mutasi.filter(m => m.kelas === 'sudah').forEach(m => { m.keputusan = {jenis: 'lewati'}; m.kandidat = []; });
+    return mutasi;
+  }
+
+  // Isi kiriman ke server: transaksi pribadi tidak ikut, hanya dihitung
+  function buatKiriman(s) {
+    const mundur = s.mutasi.length > 1 && s.mutasi[0].tgl > s.mutasi[s.mutasi.length - 1].tgl; // file dari yang terbaru
+    const urut = s.mutasi.slice().sort((a, b) => a.tgl < b.tgl ? -1 : a.tgl > b.tgl ? 1 : (mundur ? b.urut - a.urut : a.urut - b.urut));
+    const kirim = urut.filter(m => m.kelas !== 'sudah' && m.keputusan.jenis !== 'pribadi');
+    const KUNCI = {cocok: ['kas'], invoice: ['no', 'pph'], honor: ['id'], pengeluaran: ['no'], baru: ['kategori', 'uraianBaru', 'pihak', 'order'], biaya: ['ingat'], bunga: ['ingat'], antarrekening: [], tunda: []};
+    const kiriman = {
+      format: s.format, dari: urut.length ? urut[0].tgl : '', sampai: urut.length ? urut[urut.length - 1].tgl : '',
+      jumlah: s.mutasi.length, pribadi: s.khusus ? 0 : urut.filter(m => m.kelas !== 'sudah' && m.keputusan.jenis === 'pribadi').length,
+      dilewati: urut.filter(m => m.kelas === 'sudah').length,
+      baris: kirim.map(m => {
+        const k = {jenis: m.keputusan.jenis};
+        (KUNCI[k.jenis] || []).forEach(x => { if (m.keputusan[x] !== undefined && m.keputusan[x] !== '') k[x] = m.keputusan[x]; });
+        return {sidik: m.sidik, tgl: m.tgl, arah: m.arah, nominal: m.nominal, uraian: samarkan(m.uraian), keputusan: k};
+      }),
+      tunai: (s.tunai || []).slice()
+    };
+    if (s.khusus && urut.length && urut[0].saldo !== null && urut[urut.length - 1].saldo !== null) {
+      const a = urut[0]; kiriman.saldoAwal = Math.round((a.saldo - (a.arah === 'Masuk' ? a.nominal : -a.nominal)) * 100) / 100;
+      kiriman.saldoAkhir = urut[urut.length - 1].saldo;
+    }
+    return kiriman;
+  }
+
+  return {norm, iso, bacaCsv, bacaXlsx, cariJudul, tebakPeta, angka, tanggal, terapkanPeta, sidik, samarkan, hariKerja, cocokkan, buatKiriman};
+})();
+// MUTASI-SELESAI
+
+/* ---------- Mutasi bank (hanya pendiri) ---------- */
+const MTS = {data: null, rows: null, mutasi: [], format: null, tunai: new Set()};
+const JUDUL_KELAS = {mungkin: 'Mungkin cocok, pilih pasangannya', usul: 'Belum ada di Buku Kas, ada usulan pencatatan', bank: 'Biaya atau bunga bank', belum: 'Belum tercatat', pasti: 'Pasti cocok', pribadi: 'Ditandai pribadi, tidak dikirim', sudah: 'Sudah pernah dicocokkan'};
+document.querySelectorAll('#mutasi .sub button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#mutasi .sub button, #mutasi .bag').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); $('#' + b.dataset.b).classList.add('on');
+  if (b.dataset.b === 'mtTutup') muatBulanMutasi();
+});
+async function muatMutasi() {
+  try { MTS.data = await api('mtData', {}); isiFormatMutasi(); } catch (e) { pesan('#mtMsg', e.message, false); }
+}
+function isiFormatMutasi(pilih) {
+  const f = MTS.data.format || [];
+  $('#mtFormat').innerHTML = f.map(x => `<option value="${esc(x.nama)}">${esc(x.nama)} ****${esc(x.empat)} · ${esc(x.jenis)}</option>`).join('') + '<option value="__baru">Rekening baru</option>';
+  if (pilih) $('#mtFormat').value = pilih;
+  $('#mtFormatBaru').hidden = $('#mtFormat').value !== '__baru';
+}
+$('#mtFormat').onchange = () => { $('#mtFormatBaru').hidden = $('#mtFormat').value !== '__baru'; if (MTS.rows) siapkanPeta(); };
+function formatTerpilih() { return (MTS.data.format || []).find(x => x.nama === $('#mtFormat').value) || null; }
+
+$('#mtFile').onchange = async () => {
+  const f = $('#mtFile').files[0]; $('#mtHasil').innerHTML = ''; $('#mtSimpan').hidden = true; MTS.rows = null;
+  if (!f) return;
+  try {
+    pesan('#mtMsg', 'Membaca file di perangkat ini...', true);
+    if (/\.xls$/i.test(f.name)) throw new Error('Format .xls lama belum dapat dibaca. Simpan ulang sebagai .xlsx atau .csv.');
+    if (f.size > 15 * 1024 * 1024) throw new Error('File lebih dari 15 MB. Unduh mutasi per bulan.');
+    MTS.rows = /\.xlsx$/i.test(f.name) ? await MT.bacaXlsx(await f.arrayBuffer()) : MT.bacaCsv(await f.text());
+    if (MT.cariJudul(MTS.rows) < 0) throw new Error('Judul kolom (misalnya Tanggal, Keterangan) tidak ditemukan di file ini.');
+    pesan('#mtMsg', '', true); siapkanPeta();
+  } catch (e) { pesan('#mtMsg', e.message, false); }
+};
+
+function siapkanPeta() {
+  const judul = MTS.rows[MT.cariJudul(MTS.rows)], f = formatTerpilih();
+  if (f && f.peta && f.peta.judul === judul.join('|')) { $('#mtPeta').hidden = true; return bacaMutasi(f.peta); }
+  const peta = f && f.peta && f.peta.tanggal ? f.peta : MT.tebakPeta(judul);
+  const opsi = (id, nilai, kosong) => `<select id="${id}">${kosong ? '<option value="">Tidak ada</option>' : ''}${judul.filter(Boolean).map(h => `<option ${h === nilai ? 'selected' : ''}>${esc(h)}</option>`).join('')}</select>`;
+  $('#mtPeta').hidden = false;
+  $('#mtPeta').innerHTML = `<b>Tunjuk kolom file ini</b><div class="help">${f ? 'Bentuk file berbeda dari yang tersimpan. ' : ''}Cukup sekali untuk setiap rekening.</div>
+    <label>Kolom tanggal</label>${opsi('mtKTgl', peta.tanggal)}
+    <label>Kolom uraian</label>${opsi('mtKUraian', peta.uraian)}
+    <label>Cara bank menulis nominal</label><select id="mtKCara"><option value="arah">Satu kolom nominal, arah ditulis CR/DB atau di kolom lain</option><option value="dk">Kolom uang masuk dan uang keluar terpisah</option><option value="minus">Satu kolom, uang keluar bertanda minus</option></select>
+    <div id="mtKArahBox"><label>Kolom nominal</label>${opsi('mtKNominal', peta.nominal)}<label>Kolom arah</label>${opsi('mtKArah', peta.arah)}
+      <label>Tulisan untuk uang masuk</label><input id="mtKMasuk" value="${esc(peta.arahMasuk || 'CR')}"><div class="help">Misalnya CR, K, atau Kredit.</div></div>
+    <div id="mtKDkBox"><label>Kolom uang masuk (kredit)</label>${opsi('mtKKredit', peta.kredit)}<label>Kolom uang keluar (debit)</label>${opsi('mtKDebit', peta.debit)}</div>
+    <div id="mtKMinBox"><label>Kolom nominal</label>${opsi('mtKNominal2', peta.nominal)}</div>
+    <label>Kolom saldo</label>${opsi('mtKSaldo', peta.saldo, true)}
+    <label>Bentuk tanggal</label><select id="mtKFmt"><option value="auto">Kenali sendiri (hari dulu)</option><option value="mm/dd/yyyy">Bulan dulu (mm/dd/yyyy)</option></select>
+    <div id="mtContoh"></div><button class="btn dua" id="mtPakaiPeta">Pakai susunan kolom ini</button>`;
+  $('#mtKCara').value = peta.cara || 'arah'; $('#mtKFmt').value = peta.fmtTgl === 'mm/dd/yyyy' ? 'mm/dd/yyyy' : 'auto';
+  const ubah = () => { const c = $('#mtKCara').value; $('#mtKArahBox').hidden = c !== 'arah'; $('#mtKDkBox').hidden = c !== 'dk'; $('#mtKMinBox').hidden = c !== 'minus'; contohPeta(); };
+  $('#mtPeta').querySelectorAll('select,input').forEach(x => x.onchange = ubah); ubah();
+  $('#mtPakaiPeta').onclick = simpanPeta;
+}
+function petaDariIsian() {
+  const c = $('#mtKCara').value, judul = MTS.rows[MT.cariJudul(MTS.rows)];
+  return {judul: judul.join('|'), tanggal: $('#mtKTgl').value, uraian: $('#mtKUraian').value, cara: c, saldo: $('#mtKSaldo').value, fmtTgl: $('#mtKFmt').value,
+    nominal: c === 'minus' ? $('#mtKNominal2').value : $('#mtKNominal').value, arah: $('#mtKArah').value, arahMasuk: $('#mtKMasuk').value.trim(), debit: $('#mtKDebit').value, kredit: $('#mtKKredit').value};
+}
+function contohPeta() {
+  try {
+    const h = MT.terapkanPeta(MTS.rows, petaDariIsian(), new Date());
+    $('#mtContoh').innerHTML = `<div class="note">${h.mutasi.length} transaksi terbaca${h.diabaikan ? ', ' + h.diabaikan + ' baris lain dilewati' : ''}. Tiga yang pertama:${h.mutasi.slice(0, 3).map(m => `<div>${esc(m.tgl)} · ${m.arah === 'Masuk' ? 'masuk' : 'keluar'} ${rp(m.nominal)} · ${esc(m.uraian.slice(0, 40))}</div>`).join('')}</div>`;
+  } catch (e) { $('#mtContoh').innerHTML = `<div class="warn">${esc(e.message)}</div>`; }
+}
+async function simpanPeta() {
+  const b = $('#mtPakaiPeta'), peta = petaDariIsian();
+  let nama, empat, jenis;
+  if ($('#mtFormat').value === '__baru') { nama = $('#mtNama').value.trim(); empat = $('#mtEmpat').value.trim(); jenis = $('#mtJenis').value; }
+  else { const f = formatTerpilih(); nama = f.nama; empat = f.empat; jenis = f.jenis; }
+  b.disabled = true;
+  try {
+    await api('mtFormat', {nama, empat, jenis, peta});
+    MTS.data = await api('mtData', {}); isiFormatMutasi(nama); $('#mtPeta').hidden = true; await bacaMutasi(peta);
+  } catch (e) { pesan('#mtMsg', e.message, false); } finally { b.disabled = false; }
+}
+
+async function bacaMutasi(peta) {
+  try {
+    const h = MT.terapkanPeta(MTS.rows, peta, new Date());
+    if (!h.mutasi.length) throw new Error('Tidak ada transaksi yang terbaca. Periksa susunan kolomnya.');
+    for (const m of h.mutasi) m.sidik = await MT.sidik(m);
+    const tgl = h.mutasi.map(m => m.tgl).sort(), f = formatTerpilih();
+    pesan('#mtMsg', 'Mencocokkan dengan Buku Kas...', true);
+    // Yang dikirim ke server di langkah ini hanya rentang tanggal file
+    MTS.data = await api('mtData', {dari: tgl[0], sampai: tgl[tgl.length - 1]});
+    MTS.format = f; MTS.khusus = f.jenis === 'Khusus Terang'; MTS.diabaikan = h.diabaikan; MTS.tunai = new Set();
+    MTS.mutasi = MT.cocokkan(h.mutasi, MTS.data, MTS.khusus);
+    const tutup = new Set(MTS.data.tutup || []);
+    MTS.mutasi.forEach(m => { if (m.kelas !== 'sudah' && tutup.has(m.tgl.slice(0, 7))) { m.kelas = 'sudah'; m.keputusan = {jenis: 'lewati'}; m.bulanTutup = true; } });
+    pesan('#mtMsg', '', true); tampilMutasi();
+  } catch (e) { pesan('#mtMsg', e.message, false); }
+}
+
+function opsiKeputusan(m) {
+  const o = [], d = MTS.data, p = d.pengaturan;
+  (m.kandidat || []).forEach(k => o.push([`cocok:${k.baris}`, `Pasangkan dengan Buku Kas baris ${k.baris}: ${k.uraian.slice(0, 40)} (${k.tgl.slice(8, 10)}/${k.tgl.slice(5, 7)})`]));
+  if (m.arah === 'Masuk') (d.invoice || []).filter(i => i.tagih >= m.nominal).forEach(i => o.push([`invoice:${i.no}`, `Catat pelunasan invoice ${i.no} (${i.klien || i.order}, ditagih ${rp(i.tagih)})`]));
+  else {
+    (d.honor || []).filter(x => Math.abs(x.bersih - m.nominal) < 0.5).forEach(x => o.push([`honor:${x.id}`, `Catat pembayaran honor ${x.id} ${x.nama}`]));
+    (d.pengeluaran || []).filter(x => Math.abs(x.jumlah - m.nominal) < 0.5).forEach(x => o.push([`pengeluaran:${x.no}`, `Pasangkan dengan pengeluaran ${x.no} yang menunggu persetujuan`]));
+  }
+  o.push(['banyak', 'Pasangkan dengan beberapa baris Buku Kas']);
+  o.push(['baru', 'Catat baru di Buku Kas']);
+  o.push(m.arah === 'Keluar' ? ['biaya', p.biaya] : ['bunga', p.bunga]);
+  if (MTS.khusus) { o.push(['antarrekening', 'Perpindahan antarrekening Terang']); o.push(['tunda', 'Tunda, putuskan nanti']); }
+  else o.push(['pribadi', 'Pribadi, tidak dikirim']);
+  return o;
+}
+function nilaiKeputusan(m) {
+  const k = m.keputusan;
+  if (k.jenis === 'cocok') return k.banyak || k.kas.length !== 1 ? 'banyak' : 'cocok:' + k.kas[0];
+  if (['invoice', 'pengeluaran'].includes(k.jenis)) return k.jenis + ':' + k.no;
+  if (k.jenis === 'honor') return 'honor:' + k.id;
+  return k.jenis;
+}
+function kartuMutasi(m, i) {
+  const opsi = opsiKeputusan(m), v = nilaiKeputusan(m), k = m.keputusan, d = MTS.data;
+  let tambahan = '';
+  if (k.jenis === 'invoice') tambahan = `<label>PPh dipotong klien</label><input type="number" data-f="pph" value="${Number(k.pph || 0)}">`;
+  if (k.jenis === 'baru') {
+    const kat = d.kategori.filter(x => x !== 'Honor tim' && (m.arah === 'Masuk' ? !d.pengaturan.kategoriPengeluaran.includes(x) && x !== d.pengaturan.prive : !['Pendapatan layanan', 'Modal pendiri', d.pengaturan.bunga].includes(x)));
+    tambahan = `<label>Kategori</label><select data-f="kategori">${kat.map(x => `<option ${x === k.kategori ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
+      <label>Uraian di Buku Kas</label><input data-f="uraianBaru" value="${esc(k.uraianBaru ?? MT.samarkan(m.uraian))}">
+      <label>Pihak</label><input data-f="pihak" value="${esc(k.pihak || '')}">
+      <label>ID order (bila biaya untuk satu order)</label><select data-f="order"><option value="">Tidak ada</option>${(d.order || []).map(o => `<option value="${esc(o.id)}" ${o.id === k.order ? 'selected' : ''}>${esc(o.id)} ${esc(o.layanan || '')}</option>`).join('')}</select>
+      ${m.arah === 'Keluar' && d.pengaturan.kategoriPengeluaran.includes(k.kategori || kat[0]) && m.nominal > d.pengaturan.batasPersetujuan ? '<div class="help">Di atas batas persetujuan, jadi menunggu persetujuan pendiri lain dulu.</div>' : ''}`;
+  }
+  if (k.jenis === 'biaya' || k.jenis === 'bunga') tambahan = `<label class="chips"><label><input type="checkbox" data-f="ingatYa" ${k.ingat ? 'checked' : ''}> Ingat untuk bulan berikutnya, kata kunci</label></label><input data-f="ingat" value="${esc(k.ingat || m.uraian.toUpperCase().replace(/[0-9].*$/, '').trim().slice(0, 30))}">`;
+  if (v === 'banyak') {
+    const calon = (d.kas || []).filter(x => !x.cek && (m.arah === 'Masuk' ? x.masuk : x.keluar) > 0);
+    tambahan = `<div class="help">Pilih baris yang jumlahnya ${rp(m.nominal)}.</div><div class="chips">${calon.map(x => `<label><input type="checkbox" data-banyak="${x.baris}" ${k.kas && k.kas.includes(x.baris) ? 'checked' : ''}> ${x.baris}: ${esc(x.uraian.slice(0, 30))} ${rp(m.arah === 'Masuk' ? x.masuk : x.keluar)}</label>`).join('')}</div>`;
+  }
+  return `<div class="pst" data-i="${i}"><div class="atas"><span>${esc(m.tgl.split('-').reverse().join('/'))} · ${m.arah === 'Masuk' ? 'masuk' : 'keluar'}</span><b>${rp(m.nominal)}</b></div>
+    <div class="tunggu" style="font-weight:600;color:var(--ink)">${esc(m.uraian)}</div>
+    ${m.dobel ? '<div class="warn">Ada dua baris Buku Kas dengan jumlah dan tanggal berdekatan. Mungkin dicatat dua kali.</div>' : ''}
+    <select data-f="pilih">${opsi.map(o => `<option value="${esc(o[0])}" ${o[0] === v ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>${tambahan}</div>`;
+}
+function tampilMutasi() {
+  const M = MTS.mutasi, grup = {};
+  M.forEach((m, i) => { const g = m.kelas === 'sudah' ? 'sudah' : m.keputusan.jenis === 'pribadi' ? 'pribadi' : m.kelas; (grup[g] = grup[g] || []).push(i); });
+  const pakaiKas = new Set(M.filter(m => m.keputusan.jenis === 'cocok').flatMap(m => m.keputusan.kas));
+  const dari = M.map(m => m.tgl).sort()[0], sampai = M.map(m => m.tgl).sort().pop();
+  const kasSepi = (MTS.data.kas || []).filter(k => !k.cek && !pakaiKas.has(k.baris) && k.tgl >= dari && k.tgl <= sampai);
+  let h = `<div class="box">${baris('Transaksi terbaca', M.length)}${grup.sudah ? baris('Sudah pernah dicocokkan', grup.sudah.length) : ''}
+    ${baris('Milik Terang yang akan dikirim', M.filter(m => m.kelas !== 'sudah' && m.keputusan.jenis !== 'pribadi').length, 'tot')}
+    ${MTS.khusus ? '' : baris('Pribadi, hanya dihitung', (grup.pribadi || []).length)}</div>
+    ${M.some(m => m.bulanTutup) ? '<div class="help">Transaksi di bulan yang sudah ditutup dilewati.</div>' : ''}`;
+  ['mungkin', 'usul', 'belum', 'bank', 'pasti', 'pribadi'].forEach(g => {
+    if (!grup[g]) return;
+    const terbuka = ['mungkin', 'usul', 'belum', 'bank'].includes(g);
+    h += `<details ${terbuka ? 'open' : ''} style="margin-top:14px"><summary><b>${JUDUL_KELAS[g]} (${grup[g].length})</b></summary>${grup[g].map(i => kartuMutasi(M[i], i)).join('')}</details>`;
+  });
+  if (kasSepi.length) h += `<details open style="margin-top:14px"><summary><b>Baris Buku Kas tanpa pasangan di mutasi (${kasSepi.length})</b></summary>
+    <div class="help">Tandai tunai apabila dibayar atau diterima tanpa lewat rekening ini.</div><div class="chips">${kasSepi.map(k => `<label><input type="checkbox" data-tunai="${k.baris}" ${MTS.tunai.has(k.baris) ? 'checked' : ''}> Tunai · baris ${k.baris}: ${esc(k.uraian.slice(0, 30))} ${rp(k.masuk || k.keluar)}</label>`).join('')}</div></details>`;
+  $('#mtHasil').innerHTML = h;
+  $('#mtSimpan').hidden = false;
+  $('#mtHasil').querySelectorAll('.pst').forEach(el => {
+    const m = M[Number(el.dataset.i)];
+    el.querySelectorAll('[data-f]').forEach(x => x.onchange = () => ubahKeputusan(m, el, x));
+    el.querySelectorAll('[data-banyak]').forEach(x => x.onchange = () => { m.keputusan = {jenis: 'cocok', banyak: true, kas: [...el.querySelectorAll('[data-banyak]:checked')].map(c => Number(c.dataset.banyak))}; });
+  });
+  $('#mtHasil').querySelectorAll('[data-tunai]').forEach(x => x.onchange = () => { const b = Number(x.dataset.tunai); x.checked ? MTS.tunai.add(b) : MTS.tunai.delete(b); });
+}
+function ubahKeputusan(m, el, x) {
+  const f = x.dataset.f, k = m.keputusan;
+  if (f === 'pilih') {
+    const [jenis, ref] = x.value.split(/:(.+)/);
+    if (jenis === 'cocok') m.keputusan = {jenis, kas: [Number(ref)]};
+    else if (jenis === 'banyak') m.keputusan = {jenis: 'cocok', kas: [], banyak: true};
+    else if (jenis === 'invoice') { const inv = MTS.data.invoice.find(i => i.no === ref); m.keputusan = {jenis, no: ref, pph: Math.max(0, Math.round(inv.tagih - m.nominal))}; }
+    else if (jenis === 'honor') m.keputusan = {jenis, id: ref};
+    else if (jenis === 'pengeluaran') m.keputusan = {jenis, no: ref};
+    else if (jenis === 'baru') m.keputusan = {jenis, uraianBaru: MT.samarkan(m.uraian), pihak: '', order: ''};
+    else m.keputusan = {jenis};
+    return tampilMutasi();
+  }
+  if (f === 'ingatYa') { k.ingat = x.checked ? el.querySelector('[data-f="ingat"]').value.trim() : ''; return; }
+  if (f === 'ingat') { if (el.querySelector('[data-f="ingatYa"]').checked) k.ingat = x.value.trim(); return; }
+  k[f] = f === 'pph' ? Number(x.value || 0) : x.value;
+}
+$('#mtSimpan').onclick = async () => {
+  const b = $('#mtSimpan');
+  // Kategori bawaan untuk catatan baru diambil dari pilihan yang tampil
+  $('#mtHasil').querySelectorAll('.pst').forEach(el => { const m = MTS.mutasi[Number(el.dataset.i)], s = el.querySelector('[data-f="kategori"]'); if (s && m.keputusan.jenis === 'baru' && !m.keputusan.kategori) m.keputusan.kategori = s.value; });
+  const kosong = MTS.mutasi.find(m => m.keputusan.jenis === 'cocok' && !m.keputusan.kas.length);
+  if (kosong) return pesan('#mtMsg', 'Ada transaksi yang belum dipilih pasangan Buku Kasnya.', false);
+  const kiriman = MT.buatKiriman({format: MTS.format.nama, khusus: MTS.khusus, mutasi: MTS.mutasi, tunai: [...MTS.tunai]});
+  b.disabled = true; pesan('#mtMsg', 'Menyimpan...', true);
+  try {
+    const r = await api('mtSimpan', kiriman);
+    pesan('#mtMsg', r, true); $('#mtHasil').innerHTML = ''; b.hidden = true; $('#mtFile').value = ''; MTS.rows = null; MTS.mutasi = [];
+  } catch (e) { pesan('#mtMsg', e.message, false); } finally { b.disabled = false; }
+};
+
+async function muatBulanMutasi() {
+  pesan('#mtBulanMsg', 'Memuat...', true);
+  try {
+    const d = await api('mtBulan');
+    $('#mtBulanMsg').textContent = '';
+    $('#mtBulanIsi').innerHTML = d.bulan.map(b => `<div class="pst" data-bulan="${esc(b.bulan)}"><div class="atas"><span>${esc(b.label)}</span>
+        <span class="lencana ${b.status === 'Tutup' ? '' : 'oranye'}">${esc(b.status)}</span></div>
+      ${b.status === 'Tutup' ? '<div class="help">Angka bulan ini terkunci. Koreksi dicatat di bulan berjalan.</div>' : `
+      <div class="tunggu">Batas tutup ${esc(b.batas)}${b.terlambat ? ', sudah lewat' : ''}</div>
+      ${b.saldo ? `<div class="help">Saldo rekening ${rp(b.saldo.rekening)}, saldo Buku Kas ${rp(b.saldo.kas)}.</div>` : ''}
+      ${b.alasan.length ? `<div class="warn">${b.alasan.map(x => `<div>${esc(x)}</div>`).join('')}</div>` : '<div class="note">Semua transaksi sudah cocok atau ditandai.</div>'}
+      ${b.kasBelum.length ? `<details style="margin-top:8px"><summary>Baris Buku Kas tanpa pasangan (${b.kasBelum.length})</summary><div class="chips">${b.kasBelum.map(k => `<label><input type="checkbox" data-tb="${k.baris}"> ${esc(k.tgl)} · baris ${k.baris}: ${esc(k.uraian.slice(0, 30))} ${rp(k.masuk || k.keluar)}</label>`).join('')}</div>
+        <button class="kecil" data-aksi="tunai" style="margin-top:8px">Tandai yang dipilih sebagai tunai</button></details>` : ''}
+      ${b.terbuka.length ? `<details style="margin-top:8px"><summary>Transaksi Terang yang belum selesai (${b.terbuka.length})</summary>${b.terbuka.map(x => `<div class="help">${esc(x.tgl)} · ${x.arah === 'Masuk' ? 'masuk' : 'keluar'} ${rp(x.nominal)} · ${esc(x.uraian)} · ${esc(x.status)}</div>`).join('')}</details>` : ''}
+      ${b.siap ? `<button class="btn" data-aksi="tutup">${d.perluPersetujuan ? 'Ajukan tutup bulan' : 'Tutup bulan'}</button>` : ''}`}
+      <div class="msg"></div></div>`).join('');
+    $('#mtBulanIsi').querySelectorAll('[data-aksi]').forEach(btn => btn.onclick = async () => {
+      const kartu = btn.closest('.pst'), msg = kartu.querySelector('.msg'); btn.disabled = true;
+      try {
+        const r = btn.dataset.aksi === 'tutup' ? await api('mtTutup', {bulan: kartu.dataset.bulan})
+          : await api('mtTunai', {baris: [...kartu.querySelectorAll('[data-tb]:checked')].map(c => Number(c.dataset.tb))});
+        msg.textContent = r; msg.className = 'msg ok'; setTimeout(muatBulanMutasi, 1200);
+      } catch (e) { msg.textContent = e.message; msg.className = 'msg err'; } finally { btn.disabled = false; }
+    });
+  } catch (e) { pesan('#mtBulanMsg', e.message, false); }
 }
 
 async function muat() {
