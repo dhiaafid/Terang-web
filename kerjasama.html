@@ -126,7 +126,13 @@ footer a{color:var(--muted)}
           <label class="chip"><input type="checkbox" name="bantuan" value="Menjaga karyawan dan sistem"><span>Menjaga karyawan dan sistem</span></label>
           <label class="chip"><input type="checkbox" name="bantuan" value="Belum tahu, ingin berdiskusi dulu"><span>Belum tahu, ingin berdiskusi dulu</span></label>
         </div></div>
-        <div class="f"><label class="t" for="cerita">Ceritakan singkat kebutuhan atau tantangan yang sedang dihadapi</label><textarea id="cerita" name="cerita" maxlength="2000"></textarea></div>
+        <div class="f"><label class="t" for="layanan">Jenis layanan yang dibutuhkan</label>
+          <select id="layanan">
+            <option value="">Pilih salah satu</option><option>Asesmen atau psikotes</option><option>Pelatihan</option><option>Pendampingan</option><option>Belum tahu</option>
+          </select></div>
+        <div class="f"><label class="t" for="peserta">Perkiraan jumlah peserta</label><input type="number" id="peserta" inputmode="numeric" min="1" max="10000" step="1" placeholder="Contoh: 20"></div>
+        <div class="f"><label class="t" for="waktu">Perkiraan waktu pelaksanaan</label><input type="text" id="waktu" maxlength="100" placeholder="Contoh: Februari 2027"></div>
+        <div class="f"><label class="t" for="cerita">Ceritakan singkat kebutuhan atau tantangan yang sedang dihadapi</label><textarea id="cerita" name="cerita" maxlength="1800"></textarea></div>
         <div class="f"><label class="t" for="sumber">Tahu Terang dari mana?</label>
           <select id="sumber" name="sumber">
             <option value="">Pilih salah satu</option><option>Instagram</option><option>LinkedIn</option><option>TikTok</option><option>Rekan atau kenalan</option><option>Lainnya</option>
@@ -182,6 +188,9 @@ form.addEventListener('submit', async (e) => {
     if (!lain) return salah('Sebutkan dari mana Bapak atau Ibu tahu Terang.', form.sumber_lain);
     d.set('sumber', 'Lainnya: ' + lain);
   }
+  const rinci = [['Jenis layanan', form.layanan.value], ['Perkiraan peserta', form.peserta.value.trim()], ['Perkiraan waktu', form.waktu.value.trim()]]
+    .filter(x => x[1]).map(x => x[0] + ': ' + x[1].replace(/\s+/g, ' ')).join('\n');
+  if (rinci) d.set('cerita', rinci + '\n' + (d.get('cerita') || '').trim());
   if (!d.get('setuju')) return salah('Centang persetujuan penggunaan data terlebih dahulu.', form.setuju);
 
   tombol.disabled = true; tombol.textContent = 'Mengirim...';

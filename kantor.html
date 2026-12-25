@@ -69,6 +69,8 @@ ul{padding-left:18px;margin:4px 0}
 .chips input{width:auto}
 .lencana{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--sky);color:var(--navy)}
 .lencana.oranye{background:var(--soft);color:#9a4310}
+button.kecil{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10px;font:inherit;font-size:14px}
 </style>
 </head>
 <body>
@@ -92,6 +94,7 @@ ul{padding-left:18px;margin:4px 0}
   <button data-t="keluarUang">Pengeluaran</button>
   <button data-t="tim">Tim</button>
   <button data-t="asesmen">Asesmen</button>
+  <button data-t="klienTab">Klien</button>
   <button data-t="laporan">Laporan</button>
 </nav>
 <div class="wrap">
@@ -381,6 +384,142 @@ ul{padding-left:18px;margin:4px 0}
   </div>
 </section>
 
+<section id="klienTab">
+  <h2>Klien dan penawaran</h2>
+  <p class="lead">Lembaga, percakapan, dan penawaran. Pesan ke lembaga dikirim sendiri lewat tombol WhatsApp atau Email.</p>
+  <div id="kRingkas"></div>
+  <div id="kPengingat"></div>
+  <div class="sub">
+    <button data-b="kLembaga" class="on">Lembaga</button>
+    <button data-b="kPenawaran">Penawaran</button>
+    <button data-b="kCalon">Calon klien</button>
+    <button data-b="kKatalog">Katalog layanan</button>
+  </div>
+
+  <div class="bag on" id="kLembaga">
+    <button class="btn dua" id="kTarik" style="margin-top:6px">Tarik isian formulir web sekarang</button>
+    <div class="msg" id="kTarikMsg"></div>
+    <div id="kDaftar"></div>
+    <div id="kHasilKirim"></div>
+    <h2 style="margin-top:22px" id="kFormJudul">Catat percakapan</h2>
+    <label for="iKlien">Lembaga</label><select id="iKlien"></select>
+    <div class="dua-kol">
+      <div><label for="iSaluran">Saluran</label><select id="iSaluran"></select></div>
+      <div><label for="iArah">Arah</label><select id="iArah"><option value="Keluar">Kita menghubungi</option><option value="Masuk">Mereka menghubungi</option><option value="Catatan">Catatan</option></select></div>
+    </div>
+    <label for="iKontak">Kontak</label><select id="iKontak"></select>
+    <label for="iRingkas">Ringkasan</label><div class="help">Urusan kantor saja, tanpa data peserta.</div><textarea id="iRingkas" rows="3"></textarea>
+    <div class="dua-kol">
+      <div><label for="iTl">Tindak lanjut</label><input type="text" id="iTl" placeholder="Kosongkan apabila tidak ada"></div>
+      <div><label for="iTglTl">Tanggal</label><input type="date" id="iTglTl"></div>
+    </div>
+    <button class="btn" id="iKirim">Simpan percakapan</button>
+    <div class="msg" id="iMsg"></div>
+
+    <h2 style="margin-top:22px">Ubah status atau buat peluang</h2>
+    <label for="sKlien2">Lembaga</label><select id="sKlien2"></select>
+    <div class="dua-kol">
+      <div><label for="sStatus2">Status</label><select id="sStatus2"></select></div>
+      <div><label for="sTarif2">Tarif</label><select id="sTarif2"><option>Korporasi</option><option>Instansi dan kampus</option></select></div>
+    </div>
+    <input type="text" id="sAlasan2" placeholder="Alasan, wajib untuk Tidak lanjut">
+    <button class="btn dua" id="sKirim2">Simpan status</button>
+    <label for="sLayanan2">Layanan untuk peluang baru</label><input type="text" id="sLayanan2" placeholder="Contoh: asesmen supervisor, 20 peserta">
+    <button class="btn dua" id="sPeluang2">Buat peluang</button>
+    <div class="msg" id="sMsg2"></div>
+
+    <h2 style="margin-top:22px">Tambah kontak</h2>
+    <label for="tKlien">Lembaga</label><select id="tKlien"></select>
+    <div class="dua-kol">
+      <div><label for="tNama">Nama</label><input type="text" id="tNama"></div>
+      <div><label for="tJabatan">Jabatan</label><input type="text" id="tJabatan"></div>
+    </div>
+    <div class="dua-kol">
+      <div><label for="tWa">WhatsApp kantor</label><input type="tel" id="tWa"></div>
+      <div><label for="tEmail">Email</label><input type="email" id="tEmail"></div>
+    </div>
+    <label for="tPeran">Peran</label><select id="tPeran"></select>
+    <button class="btn dua" id="ktKirim">Simpan kontak</button>
+    <div class="msg" id="ktMsg"></div>
+
+    <h2 style="margin-top:22px">Tambah lembaga</h2>
+    <label for="lbNama">Nama lembaga</label><input type="text" id="lbNama">
+    <div class="dua-kol">
+      <div><label for="lbTarif">Tarif</label><select id="lbTarif"><option>Korporasi</option><option>Instansi dan kampus</option></select></div>
+      <div><label for="lbSumber">Sumber</label><input type="text" id="lbSumber" placeholder="Contoh: rekomendasi"></div>
+    </div>
+    <div class="dua-kol">
+      <div><label for="lbKontak">Nama kontak</label><input type="text" id="lbKontak"></div>
+      <div><label for="lbJabatan">Jabatan</label><input type="text" id="lbJabatan"></div>
+    </div>
+    <div class="dua-kol">
+      <div><label for="lbWa">WhatsApp kantor</label><input type="tel" id="lbWa"></div>
+      <div><label for="lbEmail">Email</label><input type="email" id="lbEmail"></div>
+    </div>
+    <button class="btn dua" id="lbKirim">Simpan lembaga</button>
+    <div class="msg" id="lbMsg"></div>
+  </div>
+
+  <div class="bag" id="kPenawaran">
+    <div id="pwDaftar"></div>
+    <div id="pwHasilKirim"></div>
+    <div class="msg" id="pwMsgDaftar"></div>
+    <h2 style="margin-top:22px" id="pwJudul">Buat penawaran</h2>
+    <input type="hidden" id="pwNomor">
+    <label for="pwOrder">Order peluang</label><select id="pwOrder"></select>
+    <label for="pwKontak">Ditujukan kepada</label><select id="pwKontak"></select>
+    <label for="pwPerihal">Perihal</label><input type="text" id="pwPerihal" placeholder="Contoh: Asesmen calon supervisor produksi">
+    <label for="pwTujuan">Tujuan</label><input type="text" id="pwTujuan">
+    <div class="dua-kol">
+      <div><label for="pwPosisi">Posisi atau peserta</label><input type="text" id="pwPosisi"></div>
+      <div><label for="pwPeserta">Jumlah peserta</label><input type="number" inputmode="numeric" id="pwPeserta" min="0" step="1"></div>
+    </div>
+    <label for="pwWaktu">Waktu dan tempat</label><input type="text" id="pwWaktu">
+    <label for="pwTarif">Tarif</label><select id="pwTarif"><option>Korporasi</option><option>Instansi dan kampus</option></select>
+    <label>Rincian</label>
+    <div id="pwItem"></div>
+    <button class="btn dua" id="pwTambahBaris" style="margin-top:8px">Tambah baris</button>
+    <div class="dua-kol">
+      <div><label for="pwPotongan">Potongan (Rp)</label><input type="number" inputmode="numeric" id="pwPotongan" min="0" step="1"></div>
+      <div><label for="pwAlasan">Alasan potongan</label><input type="text" id="pwAlasan" placeholder="Contoh: perkenalan 15%"></div>
+    </div>
+    <div id="pwTotal"></div>
+    <button class="btn" id="pwSimpan">Simpan draf</button>
+    <div class="msg" id="pwMsg"></div>
+  </div>
+
+  <div class="bag" id="kCalon">
+    <p class="lead">Prospek hasil riset, urut skor prioritas. Jadikan klien setelah mereka membalas.</p>
+    <div id="cDaftarCalon"></div>
+    <div class="msg" id="cMsgCalon"></div>
+  </div>
+
+  <div class="bag" id="kKatalog">
+    <div class="note">Harga internal dari Dasar Penetapan Harga. Tidak tampil di web.</div>
+    <div id="lyDaftar"></div>
+    <div id="lyForm" hidden>
+      <h2 style="margin-top:22px">Ubah atau tambah paket</h2>
+      <label for="lyPilih">Paket</label><select id="lyPilih"></select>
+      <label for="lyNama">Nama paket</label><input type="text" id="lyNama">
+      <div class="dua-kol">
+        <div><label for="lyKategori">Kategori</label><select id="lyKategori"><option>Asesmen</option><option>Pelatihan</option><option>Pendampingan</option><option>Lainnya</option></select></div>
+        <div><label for="lySatuan">Satuan</label><input type="text" id="lySatuan" placeholder="Per peserta"></div>
+      </div>
+      <div class="dua-kol">
+        <div><label for="lyHk">Harga korporasi (Rp)</label><input type="number" inputmode="numeric" id="lyHk" min="0" step="1"></div>
+        <div><label for="lyHi">Harga instansi dan kampus (Rp)</label><input type="number" inputmode="numeric" id="lyHi" min="0" step="1"></div>
+      </div>
+      <div class="dua-kol">
+        <div><label for="lyMin">Minimum per baris (Rp)</label><input type="number" inputmode="numeric" id="lyMin" min="0" step="1"></div>
+        <div><label for="lyStatus">Status</label><select id="lyStatus"><option>Aktif</option><option>Tidak dipakai</option></select></div>
+      </div>
+      <label class="agree" style="margin-top:10px"><input type="checkbox" id="lyDiperiksa" style="width:auto"> Harga sudah diperiksa pendiri</label>
+      <button class="btn dua" id="lyKirim">Simpan paket</button>
+      <div class="msg" id="lyMsg"></div>
+    </div>
+  </div>
+</section>
+
 <section id="laporan">
   <h2>Laporan bulanan</h2>
   <p class="lead">Ringkasan dari Buku Kas dan daftar tagihan.</p>
@@ -446,6 +585,7 @@ document.querySelectorAll('nav.tab button').forEach(b => b.onclick = () => {
   b.classList.add('on'); $('#' + b.dataset.t).classList.add('on'); window.scrollTo(0, 0);
   if (b.dataset.t === 'tim') muatTim().catch(e => pesan('#gMsg', e.message, false));
   if (b.dataset.t === 'asesmen') muatAsesmen().catch(e => pesan('#rMsg', e.message, false));
+  if (b.dataset.t === 'klienTab') muatKlien().catch(e => pesan('#kTarikMsg', e.message, false));
 });
 
 function pesan(id, teks, ok) { const m = $(id); m.textContent = teks; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
@@ -573,7 +713,7 @@ async function muatTim() {
   $('#gPeran').innerHTML = TIM.peranOrder.map(p => `<option>${esc(p)}</option>`).join('');
   $('#fPeran').innerHTML = TIM.peranTarif.map(p => `<option>${esc(p)}</option>`).join('');
   $('#fSatuan').innerHTML = TIM.satuan.map(p => `<option>${esc(p)}</option>`).join('');
-  $('#oPeran').innerHTML = ['Pendiri', 'Psikolog', 'Asesor', 'Observer', 'Admin tes'].map(p => `<label><input type="checkbox" value="${p}">${p}</label>`).join('');
+  $('#oPeran').innerHTML = ['Pendiri', 'Psikolog', 'Asesor', 'Observer', 'Admin tes', 'Pengembangan bisnis'].map(p => `<label><input type="checkbox" value="${p}">${p}</label>`).join('');
   const pr = TIM.tim.filter(o => o.sipp);
   $('#timPeringatan').innerHTML = pr.length ? `<div class="warn">${pr.map(o => `<div><b>${esc(o.nama)}:</b> ${esc(o.sipp)}</div>`).join('')}</div>` : '';
   infoTarif(); isiDaftarTugas(); isiHonor(); isiOrang();
@@ -733,6 +873,8 @@ function isiFormRencana() {
   $('#rMetode').value = r ? r.metode : ''; $('#rJumlah').value = r ? r.jumlah : ''; $('#rUmpan').value = r ? (r.umpan || 'Tidak') : 'Tidak';
   $('#rMulai').value = r ? r.iso.mulai : ''; $('#rSelesai').value = r ? r.iso.selesai : ''; $('#rBatas').value = r ? r.iso.batas : '';
   $('#rBentuk').value = r ? r.bentuk : ''; $('#rRekap').value = r && r.rekap === 'Tidak diminta' ? 'Tidak diminta' : 'Belum';
+  const dp = !r && AS.dariPenawaran ? AS.dariPenawaran[$('#rOrder').value] : null;
+  if (dp) { $('#rTujuan').value = dp.tujuan || ''; $('#rPosisi').value = dp.posisi || ''; $('#rJumlah').value = dp.jumlah || ''; }
   const dipilih = r ? r.alat.split(',').map(s => s.trim()) : [];
   document.querySelectorAll('#rAlat input').forEach(i => i.checked = dipilih.includes(i.value));
   $('#rKirim').textContent = r ? 'Simpan perubahan rencana' : 'Simpan rencana';
@@ -811,7 +953,179 @@ $('#lBuka').onclick = () => jalankanAs('asAkses', {aksi: 'buka', order: $('#lOrd
 $('#lCabut').onclick = () => jalankanAs('asAkses', {aksi: 'cabut', order: $('#lOrder2').value, tim: $('#lOrang').value}, $('#lCabut'), '#lMsg');
 $('#mnKirim').onclick = () => jalankanAs('asMusnah', {order: $('#mOrder2').value, konfirmasi: $('#mKonfirmasi').value.trim()}, $('#mnKirim'), '#mMsg2', () => { $('#mKonfirmasi').value = ''; });
 
-async function muat() { DATA = await api('data'); isiPilihan(); }
+/* ---------- Klien dan penawaran ---------- */
+let KL = null;
+const tglHariIni = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+async function muatKlien() {
+  KL = await api('klien');
+  $('#kRingkas').innerHTML = `<div class="box"><div class="r"><span>Nilai penawaran yang masih terbuka</span><b>${rp(KL.ringkas.nilaiTerbuka)}</b></div>
+    <div class="r"><span>Penawaran disetujui dari yang terkirim</span><b>${KL.ringkas.disetujui} dari ${KL.ringkas.terkirim}</b></div></div>`;
+  $('#kPengingat').innerHTML = KL.pengingat.length ? `<div class="warn">${KL.pengingat.map(p => `<div>${esc(p.teks)}</div>`).join('')}</div>` : '';
+  const opsiKlien = KL.klien.map(k => `<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join('') || '<option value="">Belum ada lembaga</option>';
+  ['#iKlien', '#sKlien2', '#tKlien'].forEach(s => { const lama = $(s).value; $(s).innerHTML = opsiKlien; if (lama) $(s).value = lama; });
+  $('#iSaluran').innerHTML = opsi(KL.opsi.saluran.filter(x => x !== 'Formulir web'));
+  $('#sStatus2').innerHTML = opsi(KL.opsi.status); $('#tPeran').innerHTML = opsi(KL.opsi.peran);
+  const lamaOrder = $('#pwOrder').value;
+  $('#pwOrder').innerHTML = KL.peluang.map(o => `<option value="${esc(o.id)}">${esc(o.id)} · ${esc(o.namaKlien)} · ${esc(o.layanan)}</option>`).join('') || '<option value="">Belum ada order peluang</option>';
+  if (lamaOrder) $('#pwOrder').value = lamaOrder;
+  isiDaftarKlien(); isiKontakInteraksi(); isiStatusKlien(); isiDaftarPenawaran(); isiKontakPenawaran(); isiCalon(); isiKatalogLayanan();
+  if (!$('#pwItem').children.length) tambahBarisPw();
+  hitungPwLokal();
+}
+async function jalankanKl(fn, arg, tombol, idMsg, setelah) {
+  tombol.disabled = true; pesan(idMsg, 'Memproses...', true);
+  try { const r = await api(fn, arg); pesan(idMsg, typeof r === 'string' ? r : r.pesan, true); setelah && setelah(r); await muatKlien(); }
+  catch (e) { pesan(idMsg, e.message, false); }
+  finally { tombol.disabled = false; }
+}
+function tombolKirim(r) {
+  return `<div class="note"><div>${esc(r.pesan)}</div>
+    <div class="dua-kol" style="margin-top:8px">${r.wa ? `<a class="btn" style="text-align:center;text-decoration:none;margin-top:0" href="${esc(r.wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+    ${r.email ? `<a class="btn dua" style="text-align:center;text-decoration:none;margin-top:0" href="${esc(r.email)}">Email</a>` : ''}</div>
+    ${r.pdf ? `<div style="margin-top:8px"><a href="${esc(r.pdf)}" target="_blank" rel="noopener">Buka PDF penawaran</a> untuk dilampirkan.</div>` : ''}
+    <textarea rows="4" readonly style="margin-top:8px">${esc(r.teks)}</textarea></div>`;
+}
+function isiDaftarKlien() {
+  $('#kDaftar').innerHTML = KL.klien.length ? KL.klien.map(k => `<div class="pst">
+    <div class="atas"><span>${esc(k.id)} · ${esc(k.tarif || '')}${k.masuk ? ' · masuk ' + esc(k.masuk) : ''}</span><span class="lencana ${k.belumDibalas ? 'oranye' : ''}">${k.belumDibalas ? 'Belum dibalas' : esc(k.status || '-')}</span></div>
+    <b class="yang">${esc(k.nama)}</b>
+    ${k.kontak.map(c => `<div class="help">${esc(c.nama)}${c.jabatan ? ', ' + esc(c.jabatan) : ''} · ${esc(c.peran)}${c.wa ? ' · ' + esc(c.wa) : ''}${c.email ? ' · ' + esc(c.email) : ''}</div>`).join('')}
+    ${k.orders.map(o => `<div class="help" style="display:flex;justify-content:space-between;gap:6px;align-items:center;margin-top:6px"><span>${esc(o.id)} · ${esc(o.layanan)} · <b>${esc(o.status)}</b></span>
+      ${o.status === 'Peluang' ? `<span style="display:flex;gap:4px"><button class="kecil" data-tautan="${esc(o.id)}">Kirim tautan</button><button class="kecil" data-tl-order="${esc(o.id)}">Tidak lanjut</button></span>` : ''}</div>`).join('')}
+    ${k.tindakLanjut.map(t => `<div class="help" style="display:flex;justify-content:space-between;gap:6px;align-items:center;margin-top:6px"><span>${t.lewat ? '<b>Lewat:</b> ' : ''}${esc(t.teks)} · ${esc(t.tanggal)}</span><button class="kecil" data-selesai-tl="${esc(t.id)}">Selesai</button></div>`).join('')}
+    ${k.interaksi.length ? `<details style="margin-top:6px"><summary class="help">Percakapan terakhir</summary>${k.interaksi.map(x => `<div class="help">${esc(x.tanggal)} · ${esc(x.saluran)} · ${esc(x.arah)}: ${esc(x.ringkas)}</div>`).join('')}</details>` : ''}
+    <div class="aksi"><button data-catat="${esc(k.id)}">Catat percakapan</button></div></div>`).join('') : '<div class="kosong">Belum ada lembaga.</div>';
+  document.querySelectorAll('[data-catat]').forEach(t => t.onclick = () => { $('#iKlien').value = t.dataset.catat; isiKontakInteraksi(); $('#kFormJudul').scrollIntoView({behavior: 'smooth'}); });
+  document.querySelectorAll('[data-selesai-tl]').forEach(t => t.onclick = () => jalankanKl('klTindakSelesai', {id: t.dataset.selesaiTl}, t, '#kTarikMsg'));
+  document.querySelectorAll('[data-tautan]').forEach(t => t.onclick = () => jalankanKl('klTautan', {order: t.dataset.tautan}, t, '#kTarikMsg', r => { $('#kHasilKirim').innerHTML = tombolKirim(r); }));
+  document.querySelectorAll('[data-tl-order]').forEach(t => t.onclick = () => {
+    const alasan = prompt('Alasan order ini tidak lanjut?'); if (!alasan) return;
+    jalankanKl('klTidakLanjut', {order: t.dataset.tlOrder, alasan}, t, '#kTarikMsg');
+  });
+}
+function isiKontakInteraksi() {
+  const k = KL.klien.find(x => x.id === $('#iKlien').value);
+  $('#iKontak').innerHTML = '<option value="">Tanpa kontak tertentu</option>' + (k ? k.kontak.map(c => `<option value="${esc(c.id)}">${esc(c.nama)}</option>`).join('') : '');
+}
+function isiStatusKlien() {
+  const k = KL.klien.find(x => x.id === $('#sKlien2').value); if (!k) return;
+  if (k.status) $('#sStatus2').value = k.status; if (k.tarif) $('#sTarif2').value = k.tarif;
+}
+$('#iKlien').onchange = isiKontakInteraksi; $('#sKlien2').onchange = isiStatusKlien;
+$('#kTarik').onclick = () => jalankanKl('klTarik', {}, $('#kTarik'), '#kTarikMsg');
+$('#iKirim').onclick = () => jalankanKl('klInteraksi', {klien: $('#iKlien').value, kontak: $('#iKontak').value, saluran: $('#iSaluran').value, arah: $('#iArah').value,
+  ringkas: $('#iRingkas').value.trim(), tindakLanjut: $('#iTl').value.trim(), tglTindakLanjut: $('#iTglTl').value}, $('#iKirim'), '#iMsg', () => { $('#iRingkas').value = ''; $('#iTl').value = ''; $('#iTglTl').value = ''; });
+$('#sKirim2').onclick = () => jalankanKl('klSimpan', {id: $('#sKlien2').value, status: $('#sStatus2').value, tarif: $('#sTarif2').value, alasan: $('#sAlasan2').value.trim()}, $('#sKirim2'), '#sMsg2', () => { $('#sAlasan2').value = ''; });
+$('#sPeluang2').onclick = () => jalankanKl('klPeluang', {klien: $('#sKlien2').value, layanan: $('#sLayanan2').value.trim()}, $('#sPeluang2'), '#sMsg2', () => { $('#sLayanan2').value = ''; });
+$('#ktKirim').onclick = () => jalankanKl('klKontak', {klien: $('#tKlien').value, nama: $('#tNama').value.trim(), jabatan: $('#tJabatan').value.trim(), wa: $('#tWa').value.trim(),
+  email: $('#tEmail').value.trim(), peran: $('#tPeran').value, sumber: 'Dicatat di Kantor'}, $('#ktKirim'), '#ktMsg', () => { ['#tNama', '#tJabatan', '#tWa', '#tEmail'].forEach(s => $(s).value = ''); });
+$('#lbKirim').onclick = () => jalankanKl('klSimpan', {nama: $('#lbNama').value.trim(), tarif: $('#lbTarif').value, sumber: $('#lbSumber').value.trim(), kontak: $('#lbKontak').value.trim(),
+  jabatan: $('#lbJabatan').value.trim(), wa: $('#lbWa').value.trim(), email: $('#lbEmail').value.trim()}, $('#lbKirim'), '#lbMsg', () => { ['#lbNama', '#lbSumber', '#lbKontak', '#lbJabatan', '#lbWa', '#lbEmail'].forEach(s => $(s).value = ''); });
+
+function isiDaftarPenawaran() {
+  $('#pwDaftar').innerHTML = KL.penawaran.length ? KL.penawaran.map(w => `<div class="pst">
+    <div class="atas"><span>${esc(w.nomor)}${w.versi > 1 ? ' revisi ' + (w.versi - 1) : ''} · ${esc(w.order)}</span><span class="lencana ${['Draf', 'Revisi diminta'].includes(w.status) ? 'oranye' : ''}">${esc(w.status)}</span></div>
+    <b class="yang">${esc(w.perihal)}</b><div class="tunggu">${esc(w.namaKlien)} · ${rp(w.akhir)}${w.berlaku ? ' · berlaku sampai ' + esc(w.berlaku) : ''}</div>
+    ${w.tambahan ? `<div class="help">Perlu persetujuan pendiri lain: ${esc(w.tambahan)}</div>` : ''}
+    ${w.catatan ? `<div class="help">${esc(w.catatan)}</div>` : ''}
+    <div class="aksi">${w.status === 'Draf' ? `<button data-ubah-pw="${esc(w.nomor)}">Ubah</button><button class="ya" data-ajukan-pw="${esc(w.nomor)}">Ajukan</button>` : ''}
+      ${w.siapKirim || w.status === 'Terkirim' ? `<button class="ya" data-kirim-pw="${esc(w.nomor)}">${w.status === 'Terkirim' ? 'Buka pesan lagi' : 'Kirim'}</button>` : ''}
+      ${['Revisi diminta', 'Kedaluwarsa', 'Ditolak'].includes(w.status) ? `<button data-revisi-pw="${esc(w.nomor)}">Buat revisi</button>` : ''}
+      ${w.pdf ? `<a class="kecil" style="display:inline-block;text-decoration:none;padding:10px" href="${esc(w.pdf)}" target="_blank" rel="noopener">PDF</a>` : ''}</div></div>`).join('') : '<div class="kosong">Belum ada penawaran.</div>';
+  document.querySelectorAll('[data-ajukan-pw]').forEach(t => t.onclick = () => jalankanKl('pwAjukan', {nomor: t.dataset.ajukanPw}, t, '#pwMsgDaftar'));
+  document.querySelectorAll('[data-kirim-pw]').forEach(t => t.onclick = () => jalankanKl('pwKirim', {nomor: t.dataset.kirimPw}, t, '#pwMsgDaftar', r => { $('#pwHasilKirim').innerHTML = tombolKirim(r); }));
+  document.querySelectorAll('[data-revisi-pw]').forEach(t => t.onclick = () => jalankanKl('pwRevisi', {nomor: t.dataset.revisiPw}, t, '#pwMsgDaftar'));
+  document.querySelectorAll('[data-ubah-pw]').forEach(t => t.onclick = () => muatDrafPw(t.dataset.ubahPw));
+}
+function isiKontakPenawaran() {
+  const o = KL.peluang.find(x => x.id === $('#pwOrder').value), k = o ? KL.klien.find(x => x.id === o.klien) : null, lama = $('#pwKontak').value;
+  $('#pwKontak').innerHTML = (k && k.kontak.length ? k.kontak.map(c => `<option value="${esc(c.id)}">${esc(c.nama)}${c.jabatan ? ', ' + esc(c.jabatan) : ''}</option>`).join('') : '<option value="">Belum ada kontak</option>');
+  if (lama) $('#pwKontak').value = lama;
+  if (k && k.tarif && !$('#pwNomor').value) $('#pwTarif').value = k.tarif;
+}
+$('#pwOrder').onchange = isiKontakPenawaran;
+function tambahBarisPw(x) {
+  const d = document.createElement('div'); d.className = 'box pwBaris';
+  d.innerHTML = `<select class="pwKode"><option value="">Uraian lain</option>${KL ? KL.katalog.filter(l => l.status === 'Aktif').map(l => `<option value="${esc(l.kode)}">${esc(l.nama)}</option>`).join('') : ''}</select>
+    <input type="text" class="pwUraian" placeholder="Uraian (untuk baris di luar katalog)">
+    <div class="dua-kol"><div><input type="number" inputmode="numeric" class="pwJumlah" min="1" step="1" placeholder="Jumlah"></div><div><input type="number" inputmode="numeric" class="pwHarga" min="0" step="1" placeholder="Harga katalog"></div></div>
+    <div class="help pwInfo"></div><button class="kecil pwHapus" style="margin-top:6px">Hapus baris</button>`;
+  $('#pwItem').appendChild(d);
+  if (x) { d.querySelector('.pwKode').value = x.kode || ''; d.querySelector('.pwUraian').value = x.kode ? '' : (x.uraian || ''); d.querySelector('.pwJumlah').value = x.jumlah || '';
+    const l = KL.katalog.find(k => k.kode === x.kode), kat = l ? ($('#pwTarif').value === 'Korporasi' ? l.hargaK : l.hargaI) : null;
+    d.querySelector('.pwHarga').value = kat === x.harga ? '' : x.harga; }
+  d.querySelectorAll('select,input').forEach(i => i.oninput = hitungPwLokal);
+  d.querySelector('.pwHapus').onclick = () => { d.remove(); hitungPwLokal(); };
+}
+$('#pwTambahBaris').onclick = () => tambahBarisPw();
+['#pwPotongan', '#pwTarif'].forEach(s => $(s).oninput = hitungPwLokal);
+function bacaItemPw() {
+  return [...document.querySelectorAll('.pwBaris')].map(d => ({kode: d.querySelector('.pwKode').value, uraian: d.querySelector('.pwUraian').value.trim(),
+    jumlah: d.querySelector('.pwJumlah').value, harga: d.querySelector('.pwHarga').value}));
+}
+function hitungPwLokal() {
+  if (!KL) return;
+  let total = 0;
+  document.querySelectorAll('.pwBaris').forEach(d => {
+    const l = KL.katalog.find(k => k.kode === d.querySelector('.pwKode').value), kat = l ? ($('#pwTarif').value === 'Korporasi' ? l.hargaK : l.hargaI) : 0;
+    d.querySelector('.pwHarga').placeholder = l ? 'Katalog ' + rp(kat) : 'Harga satuan';
+    d.querySelector('.pwUraian').hidden = !!l;
+    const harga = d.querySelector('.pwHarga').value !== '' ? Number(d.querySelector('.pwHarga').value) : kat, jumlah = Number(d.querySelector('.pwJumlah').value || 0), sub = harga * jumlah;
+    total += sub;
+    d.querySelector('.pwInfo').textContent = (l ? l.satuan + (l.diperiksa ? '' : ' · harga belum diperiksa pendiri') : '') + (jumlah ? ' · subtotal ' + rp(sub) : '') + (l && harga < kat ? ' · di bawah katalog' : '');
+  });
+  const pot = Number($('#pwPotongan').value || 0);
+  $('#pwTotal').innerHTML = `<div class="box"><div class="r"><span>Nilai normal</span><b>${rp(total)}</b></div>${pot ? `<div class="r"><span>Potongan</span><b>-${rp(pot)}</b></div>` : ''}
+    <div class="r tot"><span>Total</span><b>${rp(total - pot)}</b></div></div>${total - pot > 0 && total - pot <= KL.pengaturan.batasRingkas ? `<div class="help">Sampai ${rp(KL.pengaturan.batasRingkas)}: persetujuan klien di halaman progres menjadi kesepakatan jalur ringkas (batas ini belum diperiksa Legal).</div>` : ''}`;
+}
+function muatDrafPw(nomor) {
+  const w = KL.penawaran.find(x => x.nomor === nomor && x.status === 'Draf'); if (!w) return;
+  $('#pwNomor').value = w.nomor; $('#pwJudul').textContent = 'Ubah draf ' + w.nomor;
+  if (![...$('#pwOrder').options].some(o => o.value === w.order)) $('#pwOrder').insertAdjacentHTML('beforeend', `<option value="${esc(w.order)}">${esc(w.order)}</option>`);
+  $('#pwOrder').value = w.order; isiKontakPenawaran(); $('#pwKontak').value = w.kontak;
+  $('#pwPerihal').value = w.perihal; $('#pwTujuan').value = w.tujuan || ''; $('#pwPosisi').value = w.posisi || ''; $('#pwPeserta').value = w.peserta || ''; $('#pwWaktu').value = w.waktu || '';
+  $('#pwTarif').value = w.tarif; $('#pwPotongan').value = w.potongan || ''; $('#pwAlasan').value = w.alasanPotongan || '';
+  $('#pwItem').innerHTML = ''; w.rincian.forEach(x => tambahBarisPw(x)); hitungPwLokal();
+  $('#pwJudul').scrollIntoView({behavior: 'smooth'});
+}
+function kosongkanPw() {
+  ['#pwNomor', '#pwPerihal', '#pwTujuan', '#pwPosisi', '#pwPeserta', '#pwWaktu', '#pwPotongan', '#pwAlasan'].forEach(s => $(s).value = '');
+  $('#pwJudul').textContent = 'Buat penawaran'; $('#pwItem').innerHTML = ''; tambahBarisPw();
+}
+$('#pwSimpan').onclick = () => jalankanKl('pwSimpan', {nomor: $('#pwNomor').value, order: $('#pwOrder').value, kontak: $('#pwKontak').value, perihal: $('#pwPerihal').value.trim(),
+  tujuan: $('#pwTujuan').value.trim(), posisi: $('#pwPosisi').value.trim(), peserta: $('#pwPeserta').value, waktu: $('#pwWaktu').value.trim(), tarif: $('#pwTarif').value,
+  item: bacaItemPw(), potongan: $('#pwPotongan').value, alasanPotongan: $('#pwAlasan').value.trim()}, $('#pwSimpan'), '#pwMsg', kosongkanPw);
+
+function isiCalon() {
+  $('#cDaftarCalon').innerHTML = KL.calon.length ? KL.calon.map(c => `<div class="pst"><div class="atas"><span>${esc(c.id)} · ${esc(c.kota || '')}</span><span class="lencana">Skor ${c.skor}</span></div>
+    <b class="yang">${esc(c.nama)}</b><div class="help">${esc(c.jenis || '')}${c.layanan ? ' · ' + esc(c.layanan) : ''} · ${esc(c.status || '')}</div>
+    <div class="aksi"><button data-jadikan="${esc(c.id)}">Jadikan klien</button></div></div>`).join('') : '<div class="kosong">Tidak ada calon klien terbuka.</div>';
+  document.querySelectorAll('[data-jadikan]').forEach(t => t.onclick = () => jalankanKl('klJadikan', {id: t.dataset.jadikan}, t, '#cMsgCalon'));
+}
+function isiKatalogLayanan() {
+  $('#lyDaftar').innerHTML = `<div class="box">${KL.katalog.map(l => `<div class="r"><span>${esc(l.kode)} ${esc(l.nama)}${l.diperiksa ? '' : ' (belum diperiksa)'}${l.status !== 'Aktif' ? ' (tidak dipakai)' : ''}</span><b>${rp(l.hargaK)} / ${rp(l.hargaI)}</b></div>`).join('')}</div>
+    <div class="help">Harga korporasi / instansi dan kampus, ${esc(KL.katalog[0] ? KL.katalog[0].satuan.toLowerCase() : '')} dan seterusnya sesuai satuan paket.</div>`;
+  $('#lyForm').hidden = !['dhia', 'annita'].includes(KL.siapa);
+  $('#lyPilih').innerHTML = '<option value="">Paket baru</option>' + KL.katalog.map(l => `<option value="${esc(l.kode)}">${esc(l.kode)} · ${esc(l.nama)}</option>`).join('');
+}
+$('#lyPilih').onchange = () => {
+  const l = KL.katalog.find(x => x.kode === $('#lyPilih').value) || {};
+  $('#lyNama').value = l.nama || ''; $('#lyKategori').value = l.kategori || 'Asesmen'; $('#lySatuan').value = l.satuan || ''; $('#lyHk').value = l.hargaK || '';
+  $('#lyHi').value = l.hargaI || ''; $('#lyMin').value = l.min || ''; $('#lyStatus').value = l.status || 'Aktif'; $('#lyDiperiksa').checked = !!l.diperiksa;
+};
+$('#lyKirim').onclick = () => jalankanKl('klLayanan', {kode: $('#lyPilih').value, nama: $('#lyNama').value.trim(), kategori: $('#lyKategori').value, satuan: $('#lySatuan').value.trim(),
+  hargaK: $('#lyHk').value, hargaI: $('#lyHi').value, min: $('#lyMin').value, status: $('#lyStatus').value, diperiksa: $('#lyDiperiksa').checked}, $('#lyKirim'), '#lyMsg');
+
+async function muat() {
+  DATA = await api('data');
+  if (DATA.bd) {
+    document.querySelectorAll('nav.tab button').forEach(b => { b.hidden = b.dataset.t !== 'klienTab'; });
+    document.querySelectorAll('nav.tab button, section').forEach(x => x.classList.remove('on'));
+    document.querySelector('[data-t="klienTab"]').classList.add('on'); $('#klienTab').classList.add('on');
+    return muatKlien();
+  }
+  isiPilihan();
+}
 const hari = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString();
 $('#mTgl').value = hari.slice(0, 10); $('#kTgl').value = hari.slice(0, 10); $('#gTgl').value = hari.slice(0, 10); $('#sTgl').value = hari.slice(0, 10); $('#lBulan').value = hari.slice(0, 7);
 

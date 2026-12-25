@@ -103,7 +103,9 @@ const CONTOH = {ok:true,
     .map((t,i)=>({no:i+1,nama:t[0],status:t[1],tanggal:t[2],kalimat:['Kami memahami kebutuhan Bapak/Ibu.','Penawaran kami siapkan sesuai kebutuhan tersebut.','Kesepakatan kerja sama dituangkan dalam perjanjian.','Uang muka diterima, persiapan dapat dimulai.','Materi dan alat kami sesuaikan dengan hasil analisis kebutuhan.','Kegiatan berlangsung bersama peserta.','Pelaksanaan dicatat dalam berita acara.','Laporan disusun dan diperiksa psikolog penanggung jawab.','Pelunasan diterima.','Seluruh dokumen diarsipkan. Terima kasih atas kepercayaan Bapak/Ibu.'][i]})),
   invoice:[{no:'001/INV/TC/I/2027',jenis:'Uang muka',jumlah:9000000,jatuhTempo:'22/01/2027',status:'Lunas',lunas:'11/01/2027'}],
   persetujuan:[{id:'PST-contoh',yang:'Perjanjian kerja sama',status:'Disetujui',giliranKlien:false},{id:'PST-contoh2',yang:'Jadwal dan susunan tes',status:'Menunggu Bapak/Ibu',giliranKlien:true}],
-  asesmen:{peserta:24,dites:0,laporanDiserahkan:0,batasLaporan:'05/02/2027'}};
+  asesmen:{peserta:24,dites:0,laporanDiserahkan:0,batasLaporan:'05/02/2027'},
+  penawaran:{nomor:'001/PNW/TC/I/2027',revisi:0,perihal:'Asesmen potensi calon supervisor',status:'Disetujui klien',berlaku:'05/02/2027',normal:20400000,potongan:2400000,alasanPotongan:'Potongan perkenalan',akhir:18000000,idPersetujuan:'PST-contoh0',
+    rincian:[{uraian:'Paket asesmen supervisor',jumlah:24,satuan:'Per peserta',harga:850000,total:20400000}]}};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -130,7 +132,24 @@ function tampil(d){
 
   let h = '';
   if (o.ditunggu) h += `<div class="card wait"><h2>Yang kami tunggu dari Bapak/Ibu</h2><p>${esc(o.ditunggu)}</p></div>`;
-  const giliran = d.persetujuan.filter(p => p.giliranKlien);
+  const w = d.penawaran, idPw = w && w.status === 'Terkirim' ? w.idPersetujuan : '';
+  const giliran = d.persetujuan.filter(p => p.giliranKlien && p.id !== idPw);
+  if (w) {
+    const giliranPw = idPw && d.persetujuan.some(p => p.id === idPw && p.giliranKlien);
+    const ket = {'Terkirim': 'Menunggu keputusan Bapak/Ibu', 'Disetujui klien': 'Disetujui', 'Revisi diminta': 'Sedang kami perbaiki', 'Ditolak': 'Tidak dilanjutkan', 'Kedaluwarsa': 'Masa berlaku sudah lewat'}[w.status] || w.status;
+    h += `<div class="card ${giliranPw ? 'wait' : ''}"><h2>Penawaran</h2>
+      <div class="row"><div><div class="m">${esc(w.perihal)}</div><div class="s">${esc(w.nomor)}${w.revisi ? ' revisi ' + w.revisi : ''}${w.berlaku && w.status === 'Terkirim' ? ' · berlaku sampai ' + esc(w.berlaku) : ''}</div></div>
+      <span class="pill ${w.status === 'Disetujui klien' ? 'lunas' : 'tunggu'}">${esc(ket)}</span></div>
+      ${w.rincian.map(x => `<div class="row"><div><div class="m">${esc(x.uraian)}</div><div class="s">${esc(x.jumlah)} × ${rp(x.harga)}${x.satuan ? ' ' + esc(String(x.satuan).toLowerCase()) : ''}</div></div><div class="amt">${rp(x.total)}</div></div>`).join('')}
+      ${w.potongan ? `<div class="row"><div><div class="m">Potongan</div>${w.alasanPotongan ? `<div class="s">${esc(w.alasanPotongan)}</div>` : ''}</div><div class="amt">-${rp(w.potongan)}</div></div>` : ''}
+      <div class="row"><div class="m"><b>Total biaya</b></div><div class="amt">${rp(w.akhir)}</div></div>
+      <p class="note">Harga belum termasuk pajak. Surat penawaran lengkap dikirim terpisah oleh tim Terang.</p>
+      ${giliranPw ? `<div class="form" id="f-${esc(idPw)}" style="display:block"><label for="n-${esc(idPw)}">Nama Bapak/Ibu</label><input id="n-${esc(idPw)}" maxlength="80" autocomplete="name">
+        <label for="c-${esc(idPw)}">Catatan (wajib apabila meminta perubahan atau tidak melanjutkan)</label><textarea id="c-${esc(idPw)}" rows="2" maxlength="500"></textarea>
+        <div class="acts"><button class="btn" data-kirim="${esc(idPw)}" data-k="Setuju">Setujui penawaran</button><button class="btn alt" data-kirim="${esc(idPw)}" data-k="Minta perbaikan">Minta perubahan</button></div>
+        <div class="acts"><button class="btn alt" data-kirim="${esc(idPw)}" data-k="Tolak">Tidak melanjutkan</button></div>
+        <p class="note" id="m-${esc(idPw)}"></p></div>` : ''}</div>`;
+  }
   if (giliran.length) h += `<div class="card wait"><h2>Menunggu persetujuan Bapak/Ibu</h2>${giliran.map(p => `
     <div class="row"><div><div class="m">${esc(p.yang)}</div><div class="s">Dokumen dikirim terpisah oleh tim Terang</div></div>
     <button class="btn" data-buka="${esc(p.id)}">Tinjau</button></div>
@@ -161,6 +180,7 @@ function tampil(d){
   document.querySelectorAll('[data-kirim]').forEach(b => b.onclick = async () => {
     const id = b.dataset.kirim, nama = $('#n-' + id).value.trim(), m = $('#m-' + id);
     if (!nama) { m.textContent = 'Mohon isi nama Bapak/Ibu terlebih dahulu.'; return; }
+    if (b.dataset.k !== 'Setuju' && !$('#c-' + id).value.trim()) { m.textContent = 'Mohon tulis catatan agar kami tahu apa yang perlu diubah.'; return; }
     b.disabled = true; m.textContent = 'Mengirim...';
     if (demo) { m.textContent = 'Ini contoh tampilan. Pada halaman sebenarnya keputusan Bapak/Ibu tercatat di sistem Terang.'; b.disabled = false; return; }
     try {
