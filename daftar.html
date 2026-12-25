@@ -56,6 +56,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 .done{display:none;text-align:center;padding:12px 0}
 .done img{width:132px;height:132px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px var(--sky);margin-bottom:18px}
 .done h2{font-size:1.6rem;font-weight:800;line-height:1.2}
+.done .tautan{margin:14px 0 6px;word-break:break-all;font-weight:700}.done .tautan a{color:var(--navy)}
+.done .kecilkan{font-size:.88rem;opacity:.8;margin-top:10px}
 .done p{color:var(--muted);margin:10px auto 22px;max-width:40ch}
 .ghost{display:inline-flex;min-height:48px;align-items:center;padding:0 24px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink);font-weight:700;text-decoration:none}
 footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 0 40px}
@@ -144,7 +146,8 @@ footer a{color:var(--muted)}
             <label class="chip"><input type="radio" name="komunitas" value="Ya"><span>Ya</span></label>
             <label class="chip"><input type="radio" name="komunitas" value="Tidak"><span>Tidak</span></label>
           </div></div>
-        <label class="agree"><input type="checkbox" name="setuju" value="ya" required><span>Saya menyetujui Terang Consulting menyimpan dan menggunakan data di form ini untuk menghubungi saya lewat WhatsApp dan mengatur sesi, sesuai <a href="/privasi" target="_blank">Kebijakan Privasi</a>. <span class="req">*</span></span></label>
+        <label class="agree"><input type="checkbox" name="setuju" value="ya" required><span>Saya menyetujui Terang Consulting menyimpan dan menggunakan data di form ini untuk menghubungi saya lewat WhatsApp dan mengatur sesi, sesuai <a href="/privasi" target="_blank">Kebijakan Privasi</a>. Tugas refleksi dan CV yang saya isi di halaman perjalanan konsultasi hanya dibaca psikolog yang menangani, dihapus 6 bulan setelah konsultasi selesai, dan dapat saya hapus kapan saja. <span class="req">*</span></span></label>
+        <label class="agree"><input type="checkbox" name="setuju_wa" value="ya"><span>Saya bersedia menerima pengingat persiapan dan konfirmasi jadwal sesi secara otomatis lewat WhatsApp dari nomor Terang.</span></label>
       </fieldset>
 
       <input type="hidden" name="jenis_form" value="karir">
@@ -157,6 +160,10 @@ footer a{color:var(--muted)}
       <img src="maskot-4.jpg" alt="" width="132" height="132">
       <h2>Terima kasih, pendaftaranmu sudah kami terima.</h2>
       <p>Kami akan menghubungimu lewat WhatsApp untuk mengatur jadwal sesi. Sampai bertemu!</p>
+      <div id="blokKarir"><p>Sambil menunggu, kamu dapat mulai menyiapkan diri di halaman perjalanan konsultasimu:</p>
+      <p class="tautan"><a id="tautanKarir" href="#" rel="noopener"></a></p>
+      <p><button type="button" class="ghost" id="salinKarir">Salin tautan</button></p>
+      <p class="kecilkan">Simpan tautan ini. Halaman itu khusus untukmu, jadi jangan dibagikan.</p></div>
       <a class="ghost" href="/">Kembali ke web Terang</a>
     </div>
   </div>
@@ -166,6 +173,8 @@ footer a{color:var(--muted)}
 
 <script>
 // Ganti dengan alamat web app Apps Script setelah diterbitkan (diakhiri /exec).
+// Web app Sistem Kantor Terang, untuk halaman perjalanan konsultasi karir.
+const ALAMAT_KANTOR = 'https://script.google.com/macros/s/AKfycbwzf9vQHV1TeO6wQh08FXN0Ivr8mgKsRuvN9wwxu5gMQRbukcv5-GfjfSlgDpsZES8Adg/exec';
 const ALAMAT_PENERIMA = 'https://script.google.com/macros/s/AKfycbwju9gIehTGsoZ7HNNtXmu6ajaRT5z-PmlJzkauRrUP834dOC7RXZlQ3oKBai2zfjNe/exec';
 
 const form = document.getElementById('form');
@@ -197,8 +206,19 @@ form.addEventListener('submit', async (e) => {
   if (!d.get('setuju')) return salah('Centang persetujuan penggunaan data terlebih dahulu.', form.setuju);
 
   tombol.disabled = true; tombol.textContent = 'Mengirim...';
+  const acak = crypto.getRandomValues(new Uint8Array(18));
+  const kode = 'KK-' + btoa(String.fromCharCode(...acak)).replace(/\+/g, '-').replace(/\//g, '_');
+  d.set('kode', kode);
   try {
     await fetch(ALAMAT_PENERIMA, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) });
+    try {
+      await fetch(ALAMAT_KANTOR, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
+        aksi: 'karirDaftar', kode, nama: d.get('nama'), wa: d.get('wa'), status: d.get('status'), bantuan: d.getAll('bantuan').join(', '),
+        setuju: d.get('setuju') || '', setuju_wa: d.get('setuju_wa') || '', website: d.get('website') || '' }) });
+      const url = 'https://terang.consulting/karir?k=' + kode;
+      const a = document.getElementById('tautanKarir'); a.href = url; a.textContent = url;
+      document.getElementById('salinKarir').onclick = () => navigator.clipboard.writeText(url).then(() => { document.getElementById('salinKarir').textContent = 'Tersalin'; });
+    } catch (y) { document.getElementById('blokKarir').remove(); }
     form.style.display = 'none';
     document.getElementById('pindah').style.display = 'none';
     document.getElementById('done').style.display = 'block';

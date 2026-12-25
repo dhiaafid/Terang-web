@@ -69,7 +69,7 @@ ul{padding-left:18px;margin:4px 0}
 .chips input{width:auto}
 .lencana{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--sky);color:var(--navy)}
 .lencana.oranye{background:var(--soft);color:#9a4310}
-button.kecil{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+button.kecil,a.kecil{text-decoration:none;display:inline-block;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -89,6 +89,7 @@ button.kecil{border:1.5px solid var(--navy);background:#fff;color:var(--navy);bo
 <nav class="tab">
   <button data-t="tugas" class="on">Tugas<span class="jml" id="jmlTugas" hidden></span></button>
   <button data-t="laporan" id="tabLaporan" hidden>Laporan</button>
+  <button data-t="karirTab" id="tabKarir" hidden>Konsultasi karir</button>
   <button data-t="honor">Honor</button>
 </nav>
 <div class="wrap">
@@ -103,6 +104,12 @@ button.kecil{border:1.5px solid var(--navy);background:#fff;color:var(--navy);bo
   <p class="lead">Hanya kode peserta dan tahapnya. Nama, data, dan isi laporan ada di folder lemari yang dibukakan untukmu.</p>
   <div id="daftarLaporan"></div>
   <div class="msg" id="lMsg"></div>
+</section>
+<section id="karirTab">
+  <h2>Konsultasi karir</h2>
+  <p class="lead">Pendaftar yang ditugaskan kepadamu. Catatan sesimu tidak disimpan di sini.</p>
+  <div id="daftarKarir"></div>
+  <div class="msg" id="kMsg"></div>
 </section>
 <section id="honor">
   <h2>Honormu</h2>
@@ -179,8 +186,46 @@ async function muatLaporan() {
   });
 }
 
+let KR = null;
+const waktuKr = iso => iso ? new Date(iso).toLocaleString('id-ID', {timeZone: 'Asia/Jakarta', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}) : '';
+async function muatKarir() {
+  KR = await api('karir');
+  $('#tabKarir').hidden = !KR.daftar.length;
+  $('#daftarKarir').innerHTML = KR.daftar.map((x, i) => {
+    const wa = String(x.wa || '').replace(/\D/g, '');
+    let aksi = '';
+    if (x.keadaan === 'Aktif' && x.tahap === 'Pilih jadwal') aksi = `<div class="help">${x.mintaUlang ? 'Minta jadwal ulang. ' : ''}${x.usulan.length ? 'Usulan: ' + x.usulan.map(u => esc(waktuKr(u.mulai))).join(', ') : 'Usulkan dua atau tiga waktu.'}</div>
+      ${[0, 1, 2].map(() => `<input type="datetime-local" data-w="${i}" style="margin-top:6px">`).join('')}<input type="text" data-tempat="${i}" style="margin-top:6px" placeholder="Tempat, atau tautan Google Meet" maxlength="200">
+      <button class="btn" data-usul="${i}">Kirim usulan waktu</button>`;
+    if (x.keadaan === 'Aktif' && x.tahap === 'Sesi terjadwal') aksi = `<div class="help">Sesi <b>${esc(waktuKr(x.jadwal))}</b>, ${esc(x.tempat)}. ${x.konfirmasi ? 'Sudah dikonfirmasi.' : 'Belum dikonfirmasi.'}</div>
+      ${[0, 1, 2].map(k => `<input type="text" data-l="${i}" style="margin-top:6px" maxlength="200" placeholder="Langkah kecil ${k + 1}${k ? ' (boleh kosong)' : ''}">`).join('')}
+      <button class="btn" data-sesi="${i}">Sesi selesai</button>`;
+    if (x.tahap === 'Langkah kecil') aksi = `<div class="help">Langkah sesi ${x.sesiKe}: ${x.langkah.map(l => (l.selesai ? '&#10003; ' : '&#9675; ') + esc(l.teks)).join('; ')}</div>`;
+    return `<div class="pst"><div class="atas"><span>${esc(x.nama)}</span><span class="lencana">${esc(x.keadaan === 'Aktif' ? x.tahap : x.keadaan)}</span></div>
+      <div class="help">${esc(x.status)}${x.bantuan ? ' · ' + esc(x.bantuan) : ''} · refleksi ${x.refleksi ? '&#10003;' : 'belum'} · CV ${x.cv ? '&#10003;' : 'belum'}</div>${aksi}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="kecil" data-pembuka="${i}">Salin pesan pembuka</button>
+      ${wa ? `<a class="kecil" href="https://wa.me/${wa}" target="_blank" rel="noopener">Buka WhatsApp</a>` : ''}
+      ${x.refleksi ? `<button class="kecil" data-ref="${i}">Baca refleksi</button>` : ''}${x.cv ? `<button class="kecil" data-cv="${i}">Unduh CV</button>` : ''}
+      ${x.keadaan === 'Aktif' ? `<button class="kecil" data-tutup="${i}">Tutup konsultasi</button>` : ''}</div><div id="krIsi${i}"></div></div>`;
+  }).join('');
+  const aksiKr = async (i, arg, b) => { b.disabled = true; try { await api('karirAksi', Object.assign({kode: KR.daftar[i].kode}, arg)); pesan('#kMsg', 'Tersimpan.', true); await muatKarir(); } catch (e) { pesan('#kMsg', e.message, false); b.disabled = false; } };
+  document.querySelectorAll('[data-usul]').forEach(b => b.onclick = () => { const i = Number(b.dataset.usul);
+    aksiKr(i, {aksi: 'usul', waktu: [...document.querySelectorAll(`[data-w="${i}"]`)].map(x => x.value).filter(Boolean).map(v => v + ':00+07:00'), tempat: document.querySelector(`[data-tempat="${i}"]`).value}, b); });
+  document.querySelectorAll('[data-sesi]').forEach(b => b.onclick = () => { const i = Number(b.dataset.sesi); aksiKr(i, {aksi: 'sesiSelesai', langkah: [...document.querySelectorAll(`[data-l="${i}"]`)].map(x => x.value)}, b); });
+  document.querySelectorAll('[data-tutup]').forEach(b => b.onclick = () => { if (b.dataset.yakin) return aksiKr(Number(b.dataset.tutup), {aksi: 'tutup'}, b); b.dataset.yakin = 1; b.textContent = 'Tekan lagi untuk menutup'; });
+  document.querySelectorAll('[data-pembuka]').forEach(b => b.onclick = () => navigator.clipboard.writeText(KR.daftar[Number(b.dataset.pembuka)].pesanPembuka).then(() => { b.textContent = 'Tersalin'; }));
+  document.querySelectorAll('[data-ref]').forEach(b => b.onclick = async () => { const i = Number(b.dataset.ref);
+    try { const r = await api('karirAksi', {kode: KR.daftar[i].kode, aksi: 'refleksi'});
+      $('#krIsi' + i).innerHTML = r.isian.map(z => `<div class="help" style="margin-top:8px"><b>${esc(z.jenis)}</b> · ${esc(z.waktu)}</div>` + (z.jenis === 'Refleksi' ? r.pertanyaan.map((q, k) => `<div class="help"><i>${esc(q)}</i><br>${esc((z.isi.jawaban || [])[k])}</div>`).join('') : `<div class="help">${esc(z.isi.alasan || z.isi.catatan || '')}</div>`)).join('');
+    } catch (e) { pesan('#kMsg', e.message, false); } });
+  document.querySelectorAll('[data-cv]').forEach(b => b.onclick = async () => { const i = Number(b.dataset.cv);
+    try { const r = await api('karirAksi', {kode: KR.daftar[i].kode, aksi: 'cv'}); const bin = atob(r.isi), u8 = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([u8], {type: r.mime})); a.download = r.nama; a.click(); } catch (e) { pesan('#kMsg', e.message, false); } });
+}
+
 async function muat() {
   muatLaporan().catch(e => pesan('#lMsg', e.message, false));
+  muatKarir().catch(e => pesan('#kMsg', e.message, false));
   const d = await api('data');
   $('#sipp').textContent = d.sipp || ('Peranmu: ' + d.peran);
   const tunggu = d.tugas.filter(t => t.status === 'Diusulkan').length;
