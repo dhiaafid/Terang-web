@@ -538,8 +538,9 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
 
 <section id="karir">
   <h2>Konsultasi karir</h2>
-  <p class="lead">Pendaftar konsultasi karir gratis. Tahap bergerak sendiri dari tindakan pendaftar di halaman perjalanannya. Di sini cukup menetapkan penanggung jawab, mengusulkan waktu, dan menandai sesi selesai.</p>
+  <p class="lead">Pendaftar konsultasi karir gratis. Tahap bergerak sendiri dari tindakan pendaftar di halaman perjalanannya. Pendaftar memilih sendiri Sabtu dan jamnya. Di sini cukup mengisi tautan Zoom setiap Sabtu, menetapkan penanggung jawab, dan menandai sesi selesai.</p>
   <div class="msg" id="krMsg"></div>
+  <div id="krSabtu"></div>
   <div id="krDaftar"></div>
 </section>
 
@@ -1699,16 +1700,31 @@ async function muatBulanMutasi() {
 let KR = null;
 async function muatKarir() { KR = await api('krDaftar'); gambarKarir(); }
 function waktuKr(iso) { return iso ? new Date(iso).toLocaleString('id-ID', {timeZone: 'Asia/Jakarta', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}) : ''; }
+function tglKr(iso) { return new Date(iso).toLocaleDateString('id-ID', {timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long'}); }
+function jamKr(iso) { return new Date(iso).toLocaleTimeString('id-ID', {timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).replace(':', '.'); }
+function pilihanKr(i) { return `<select data-slot="${i}" style="margin-top:6px"><option value="">Pilih Sabtu dan jam</option>${KR.pilihan.map(z => `<option value="${esc(z.mulai)}">${esc(tglKr(z.mulai))}, ${esc(jamKr(z.mulai))} (sisa ${z.sisa})</option>`).join('')}</select>`; }
+function gambarSabtu() {
+  const per = {}; (KR.sabtu || []).forEach(z => { (per[z.tanggal] = per[z.tanggal] || {mulai: z.mulai, zoom: z.zoom, jam: []}).jam.push(z); });
+  const hari = Object.keys(per);
+  if (!hari.length) { $('#krSabtu').innerHTML = ''; return; }
+  $('#krSabtu').innerHTML = `<h3 style="margin:6px 0 8px">Sabtu yang akan datang</h3>` + hari.map(t => {
+    const h = per[t];
+    return `<div class="box" style="margin-bottom:10px"><div class="r"><b>${esc(tglKr(h.mulai))}</b><span class="help">${h.zoom ? 'Tautan Zoom terisi' : 'Tautan Zoom belum diisi'}</span></div>
+      ${h.jam.map(z => `<div class="help" style="margin-top:4px"><b>${esc(jamKr(z.mulai))}</b>: ${z.kursi.map(k => esc(k.pj) + ' ' + (k.terisi ? (k.nama ? 'bersama ' + esc(k.nama) : 'terisi') + (k.konfirmasi ? ' &#10003;' : '') : 'kosong')).join(' · ')}</div>`).join('')}
+      ${KR.pendiri ? `<label style="margin-top:8px">Tautan Zoom untuk Sabtu ini (pendaftar masuk ke breakout room psikolognya)</label><input type="url" data-zoom="${esc(t)}" value="${esc(h.zoom)}" placeholder="https://zoom.us/j/..." maxlength="300"><button class="btn" data-zoomsimpan="${esc(t)}">Simpan tautan</button><div class="msg" id="krz${esc(t)}"></div>` : ''}</div>`;
+  }).join('');
+}
 function gambarKarir() {
+  gambarSabtu();
   if (!KR.daftar.length) { $('#krDaftar').innerHTML = '<div class="box"><div class="help">Belum ada pendaftar lewat formulir baru.</div></div>'; return; }
   $('#krDaftar').innerHTML = KR.daftar.map((x, i) => {
     const wa = String(x.wa || '').replace(/\D/g, '');
     let aksi = '';
     if (KR.pendiri && x.keadaan === 'Aktif') aksi += `<label>Penanggung jawab</label><select data-pj="${i}"><option value="">Pilih</option>${KR.tim.map(t => `<option value="${esc(t.id)}" ${t.id === x.pj ? 'selected' : ''}>${esc(t.nama)}</option>`).join('')}</select>`;
-    if (x.keadaan === 'Aktif' && x.tahap === 'Pilih jadwal') aksi += `<div class="help" style="margin-top:8px">${x.mintaUlang ? 'Pendaftar minta jadwal ulang. ' : ''}${x.usulan.length ? 'Usulan terkirim: ' + x.usulan.map(u => esc(waktuKr(u.mulai))).join(', ') + '. Kirim lagi untuk mengganti.' : 'Usulkan dua atau tiga waktu.'}</div>
-      ${[0, 1, 2].map(k => `<input type="datetime-local" data-w="${i}" style="margin-top:6px">`).join('')}<input type="text" data-tempat="${i}" style="margin-top:6px" placeholder="Tempat, atau tautan Google Meet" maxlength="200">
-      <button class="btn" data-usul="${i}">Kirim usulan waktu</button>`;
-    if (x.keadaan === 'Aktif' && x.tahap === 'Sesi terjadwal') aksi += `<div class="help" style="margin-top:8px">Sesi: <b>${esc(waktuKr(x.jadwal))}</b>, ${esc(x.tempat)}. ${x.konfirmasi ? 'Sudah dikonfirmasi pendaftar.' : 'Belum dikonfirmasi.'}</div>
+    if (x.keadaan === 'Aktif' && x.tahap === 'Pilih jadwal') aksi += `<div class="help" style="margin-top:8px">${x.mintaUlang ? 'Pendaftar minta waktu lain atau jadwal ulang. Alasannya ada di Baca refleksi. ' : 'Menunggu pendaftar memilih Sabtu di halamannya. '}Apabila ia memilih lewat WhatsApp, tetapkan di sini.</div>
+      ${pilihanKr(i)}<button class="btn" data-tetapkan="${i}">Tetapkan jadwal</button>`;
+    if (x.keadaan === 'Aktif' && x.tahap === 'Sesi terjadwal') aksi += `<div class="help" style="margin-top:8px">Sesi: <b>${esc(waktuKr(x.jadwal))}</b>, ${esc(x.tempat)}, breakout room ${esc(x.pjNama)}. ${x.konfirmasi ? 'Sudah dikonfirmasi pendaftar.' : 'Belum dikonfirmasi.'}</div>
+      <details style="margin-top:6px"><summary class="help">Pindahkan jadwal</summary>${pilihanKr(i)}<button class="btn" data-tetapkan="${i}">Pindahkan</button></details>
       <label>Langkah kecil untuk pendaftar (ditulis untuknya, tampil di halamannya)</label>${[0, 1, 2].map(k => `<input type="text" data-l="${i}" style="margin-top:6px" maxlength="200" placeholder="Langkah ${k + 1}${k ? ' (boleh dikosongkan)' : ''}">`).join('')}
       <button class="btn" data-sesi="${i}">Sesi selesai</button>`;
     if (x.tahap === 'Langkah kecil') aksi += `<div class="help" style="margin-top:8px">Langkah dari sesi ${x.sesiKe}: ${x.langkah.map(l => (l.selesai ? '&#10003; ' : '&#9675; ') + esc(l.teks)).join('; ')}</div>`;
@@ -1731,9 +1747,15 @@ function gambarKarir() {
     catch (e) { pesan('#krm' + i, e.message, false); tombol && (tombol.disabled = false); }
   };
   document.querySelectorAll('[data-pj]').forEach(el => el.onchange = () => el.value && aksiKr(Number(el.dataset.pj), {aksi: 'pj', tim: el.value}, el));
-  document.querySelectorAll('[data-usul]').forEach(b => b.onclick = () => {
-    const i = Number(b.dataset.usul), waktu = [...document.querySelectorAll(`[data-w="${i}"]`)].map(x => x.value).filter(Boolean).map(v => v + ':00+07:00');
-    aksiKr(i, {aksi: 'usul', waktu, tempat: document.querySelector(`[data-tempat="${i}"]`).value}, b);
+  document.querySelectorAll('[data-tetapkan]').forEach(b => b.onclick = () => {
+    const i = Number(b.dataset.tetapkan), v = document.querySelector(`[data-slot="${i}"]`).value;
+    if (!v) return pesan('#krm' + i, 'Pilih Sabtu dan jamnya dulu.', false);
+    aksiKr(i, {aksi: 'tetapkan', mulai: v}, b);
+  });
+  document.querySelectorAll('[data-zoomsimpan]').forEach(b => b.onclick = async () => {
+    const t = b.dataset.zoomsimpan;
+    try { b.disabled = true; KR = await api('krAksi', {aksi: 'zoom', tanggal: t, tautan: document.querySelector(`[data-zoom="${t}"]`).value.trim()}); gambarKarir(); pesan('#krMsg', 'Tautan Zoom tersimpan.', true); }
+    catch (e) { pesan('#krz' + t, e.message, false); b.disabled = false; }
   });
   document.querySelectorAll('[data-sesi]').forEach(b => b.onclick = () => {
     const i = Number(b.dataset.sesi);

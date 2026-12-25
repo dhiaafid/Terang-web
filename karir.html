@@ -115,17 +115,19 @@ const waktu = iso => {
     .formatToParts(new Date(iso)).forEach(x => { p[x.type] = x.value; });
   return `${p.weekday} ${p.day} ${p.month}, pukul ${p.hour}.${p.minute}`;
 };
+const tanggal = iso => new Intl.DateTimeFormat('id-ID', {timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long'}).format(new Date(iso));
+const jam = iso => { const p = {}; new Intl.DateTimeFormat('id-ID', {timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date(iso)).forEach(x => { p[x.type] = x.value; }); return p.hour + '.' + p.minute; };
 const TAHAP = ['Pendaftaran diterima', 'Persiapan', 'Pilih jadwal', 'Sesi terjadwal', 'Langkah kecil', 'Selesai'];
 const LABEL = {'Pendaftaran diterima': 'Pendaftaran diterima', 'Persiapan': 'Persiapan', 'Pilih jadwal': 'Pilih jadwal', 'Sesi terjadwal': 'Sesi', 'Langkah kecil': 'Langkah kecil', 'Selesai': 'Selesai'};
 let D = null;
 
 const CONTOH_DASAR = {namaDepan: 'Rina', tahap: 'Pilih jadwal', keadaan: 'Aktif', sesiKe: 0, masuk: '20/12/2026', pj: 'Annita', refleksi: true, cv: true,
   pertanyaan: ['Bagaimana keadaanmu sekarang soal karir? Ceritakan apa yang sedang kamu jalani.', 'Pilihan apa saja yang sedang kamu timbang?', 'Apa yang sudah kamu coba sejauh ini?', 'Apa yang ingin kamu bawa pulang dari sesi nanti?'],
-  usulan: [{mulai: '2027-01-04T03:00:00.000Z', tempat: 'Daring lewat Google Meet'}, {mulai: '2027-01-05T06:00:00.000Z', tempat: 'Daring lewat Google Meet'}],
-  jadwal: '', tempat: '', konfirmasi: false, bisaKonfirmasi: false, mintaUlang: false, langkah: [], dihapus: '', bulanHapus: 6};
+  usulan: [], slot: [{mulai: '2027-01-02T03:00:00.000Z', sisa: 2}, {mulai: '2027-01-02T06:00:00.000Z', sisa: 1}, {mulai: '2027-01-09T03:00:00.000Z', sisa: 2}, {mulai: '2027-01-09T06:00:00.000Z', sisa: 2}],
+  jadwal: '', tempat: '', zoom: '', konfirmasi: false, bisaKonfirmasi: false, mintaUlang: false, langkah: [], dihapus: '', bulanHapus: 6};
 const CONTOH_TAHAP = {
   persiapan: {tahap: 'Persiapan', refleksi: false, cv: false, usulan: []},
-  sesi: {tahap: 'Sesi terjadwal', usulan: [], jadwal: '2027-01-04T03:00:00.000Z', tempat: 'https://meet.google.com/contoh', bisaKonfirmasi: true},
+  sesi: {tahap: 'Sesi terjadwal', usulan: [], slot: [], jadwal: '2027-01-02T03:00:00.000Z', tempat: 'Zoom', zoom: '', bisaKonfirmasi: true},
   langkah: {tahap: 'Langkah kecil', sesiKe: 1, usulan: [], langkah: [{teks: 'Perbarui CV dengan dua pengalaman organisasi', selesai: true}, {teks: 'Lamar tiga posisi HR minggu ini', selesai: false}]},
   jeda: {tahap: 'Persiapan', keadaan: 'Dijeda', refleksi: false, cv: false},
   selesai: {tahap: 'Selesai', keadaan: 'Selesai', sesiKe: 2, usulan: []}
@@ -176,15 +178,19 @@ function langkahSekarang(d) {
     return h;
   }
   if (d.tahap === 'Pilih jadwal') {
-    if (!d.usulan.length) return `<div class="card kabar"><h2>${d.mintaUlang ? 'Permintaan jadwal ulangmu sudah kami terima' : (d.sesiKe ? 'Siap untuk sesi berikutnya' : 'Persiapanmu sudah lengkap, terima kasih')}</h2><p>${esc(d.pj || 'Psikolog')} sedang menyiapkan pilihan waktu. Kamu akan melihatnya di halaman ini.</p></div>`;
-    return `<div class="card wait"><h2>Pilih satu waktu yang paling pas</h2>${d.usulan.map(u => `<button class="slot" data-mulai="${esc(u.mulai)}"><span><b>${esc(waktu(u.mulai))} WIB</b><br><span class="kecil">${esc(u.tempat || '')}</span></span><span class="pill">Pilih</span></button>`).join('')}
-      <div class="msg"></div><button class="btn alt" id="bUlangBuka">Tidak ada yang pas</button><div class="form" id="fUlang"><label for="alasan">Sesi kita hanya hari Sabtu. Sabtu mana yang kamu bisa, dan lebih pas jam 10.00 atau 13.00?</label><textarea id="alasan" maxlength="300"></textarea><div class="acts"><button class="btn" id="bUlang">Minta waktu lain</button></div></div></div>`;
+    const slot = d.slot || [], per = {};
+    slot.forEach(z => { const t = tanggal(z.mulai); (per[t] = per[t] || []).push(z); });
+    const minta = `<div class="msg"></div><button class="btn alt" id="bUlangBuka">${slot.length ? 'Tidak ada yang pas' : 'Tulis Sabtu yang kamu bisa'}</button><div class="form" id="fUlang"><label for="alasan">Sesi kita hanya hari Sabtu. Sabtu mana yang kamu bisa, dan lebih pas jam 10.00 atau 13.00?</label><textarea id="alasan" maxlength="300"></textarea><div class="acts"><button class="btn" id="bUlang">Kirim ke psikolog</button></div></div>`;
+    if (!slot.length) return `<div class="card kabar"><h2>${d.mintaUlang ? 'Pesanmu sudah kami terima' : 'Semua Sabtu terdekat sudah penuh'}</h2><p>${d.mintaUlang ? esc(d.pj || 'Psikolog') + ' akan mengabarimu lewat WhatsApp.' : 'Sabtu berikutnya akan muncul di halaman ini. Kamu juga dapat menulis Sabtu yang kamu bisa.'}</p>${d.mintaUlang ? '' : minta}</div>`;
+    return `<div class="card wait"><h2>Pilih Sabtu dan jam sesimu</h2><p class="kecil">Sesi berjalan lewat Zoom. Pilih satu yang paling pas.</p>${Object.keys(per).map(t => `<div class="kecil" style="margin:12px 0 4px"><b>${esc(t)}</b></div>` + per[t].map(z => `<button class="slot" data-mulai="${esc(z.mulai)}"><span><b>Pukul ${esc(jam(z.mulai))} WIB</b><br><span class="kecil">${z.sisa > 1 ? 'Masih ada tempat' : 'Tinggal satu tempat'}</span></span><span class="pill">Pilih</span></button>`).join('')).join('')}
+      ${minta}</div>`;
   }
   if (d.tahap === 'Sesi terjadwal') {
-    const tempat = /^https:\/\//.test(d.tempat) ? `<a class="link" href="${esc(d.tempat)}" target="_blank" rel="noopener">Buka tautan sesi</a>` : esc(d.tempat);
+    const tempat = /^https:\/\//.test(d.zoom || '') ? `<a class="link" href="${esc(d.zoom)}" target="_blank" rel="noopener">Masuk Zoom</a><br><span class="kecil">Setelah masuk, kamu akan diarahkan ke ruang ${esc(d.pj)}.</span>`
+      : d.tempat === 'Zoom' ? `Lewat Zoom. Tautannya akan muncul di halaman ini sebelum sesi. Di Zoom, kamu akan diarahkan ke ruang ${esc(d.pj)}.` : esc(d.tempat);
     return `<div class="card wait"><h2>Sesimu sudah terjadwal</h2><p>${esc(waktu(d.jadwal))} WIB bersama ${esc(d.pj)}.</p><p style="margin-top:6px">${tempat}</p>
       ${d.konfirmasi ? '<p class="ok" style="margin-top:10px">&#10003; Kehadiranmu sudah terkonfirmasi. Sampai jumpa!</p>' : d.bisaKonfirmasi ? '<p style="margin-top:12px"><button class="btn" id="bKonfirmasi">Aku akan hadir</button></p>' : '<p class="kecil" style="margin-top:10px">Tombol konfirmasi muncul sehari sebelum sesi.</p>'}
-      <div class="msg"></div><p style="margin-top:12px"><button class="btn alt" id="bUlangBuka">Minta jadwal ulang</button></p><div class="form" id="fUlang"><label for="alasan">Alasan singkat (boleh dikosongkan)</label><textarea id="alasan" maxlength="300"></textarea><div class="acts"><button class="btn" id="bUlang">Kirim permintaan</button></div></div></div>`;
+      <div class="msg"></div><p style="margin-top:12px"><button class="btn alt" id="bUlangBuka">Minta jadwal ulang</button></p><div class="form" id="fUlang"><label for="alasan">Jadwalmu akan dilepas, lalu kamu dapat memilih Sabtu atau jam lain. Alasan singkat (boleh dikosongkan)</label><textarea id="alasan" maxlength="300"></textarea><div class="acts"><button class="btn" id="bUlang">Lepas dan pilih ulang</button></div></div></div>`;
   }
   if (d.tahap === 'Langkah kecil') {
     const semua = d.langkah.every(l => l.selesai);

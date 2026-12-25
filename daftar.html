@@ -87,7 +87,7 @@ footer a{color:var(--muted)}
       <img class="face" src="wajah-2.png" alt="" width="88" height="88">
     </div>
     <h1>Bingung arah karir?<br><span>Mari temukan bersama.</span></h1>
-    <p>Konsultasi karir gratis bersama psikolog Terang, untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja. Isi form ini, lalu kami hubungi lewat WhatsApp untuk mengatur jadwal.</p>
+    <p>Konsultasi karir gratis bersama psikolog Terang, untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja. Setelah mengisi form, kamu mendapat halaman pribadi untuk mengirim CV dan memilih jadwal Sabtu.</p>
   </div>
 </header>
 
@@ -159,8 +159,8 @@ footer a{color:var(--muted)}
     <div class="done" id="done" role="status">
       <img src="maskot-4.jpg" alt="" width="132" height="132">
       <h2>Terima kasih, pendaftaranmu sudah kami terima.</h2>
-      <p>Kami akan menghubungimu lewat WhatsApp untuk mengatur jadwal sesi. Sampai bertemu!</p>
-      <div id="blokKarir"><p>Sambil menunggu, kamu dapat mulai menyiapkan diri di halaman perjalanan konsultasimu:</p>
+      <p id="kabarDone">Kamu mendapat halaman pribadi untuk mengirim CV dan memilih jadwal Sabtu.</p>
+      <div id="blokKarir"><p>Ini halaman pribadimu:</p>
       <p class="tautan"><a id="tautanKarir" href="#" rel="noopener"></a></p>
       <p><button type="button" class="ghost" id="salinKarir">Salin tautan</button></p>
       <p class="kecilkan">Simpan tautan ini. Halaman itu khusus untukmu, jadi jangan dibagikan.</p></div>
@@ -218,7 +218,7 @@ form.addEventListener('submit', async (e) => {
       const url = 'https://terang.consulting/karir?k=' + kode;
       const a = document.getElementById('tautanKarir'); a.href = url; a.textContent = url;
       document.getElementById('salinKarir').onclick = () => navigator.clipboard.writeText(url).then(() => { document.getElementById('salinKarir').textContent = 'Tersalin'; });
-    } catch (y) { document.getElementById('blokKarir').remove(); }
+    } catch (y) { document.getElementById('blokKarir').remove(); document.getElementById('kabarDone').textContent = 'Kami akan menghubungimu lewat WhatsApp untuk mengatur jadwal sesi. Sampai bertemu!'; }
     form.style.display = 'none';
     document.getElementById('pindah').style.display = 'none';
     document.getElementById('done').style.display = 'block';

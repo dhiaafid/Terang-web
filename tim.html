@@ -194,10 +194,10 @@ async function muatKarir() {
   $('#daftarKarir').innerHTML = KR.daftar.map((x, i) => {
     const wa = String(x.wa || '').replace(/\D/g, '');
     let aksi = '';
-    if (x.keadaan === 'Aktif' && x.tahap === 'Pilih jadwal') aksi = `<div class="help">${x.mintaUlang ? 'Minta jadwal ulang. ' : ''}${x.usulan.length ? 'Usulan: ' + x.usulan.map(u => esc(waktuKr(u.mulai))).join(', ') : 'Usulkan dua atau tiga waktu.'}</div>
-      ${[0, 1, 2].map(() => `<input type="datetime-local" data-w="${i}" style="margin-top:6px">`).join('')}<input type="text" data-tempat="${i}" style="margin-top:6px" placeholder="Tempat, atau tautan Google Meet" maxlength="200">
-      <button class="btn" data-usul="${i}">Kirim usulan waktu</button>`;
-    if (x.keadaan === 'Aktif' && x.tahap === 'Sesi terjadwal') aksi = `<div class="help">Sesi <b>${esc(waktuKr(x.jadwal))}</b>, ${esc(x.tempat)}. ${x.konfirmasi ? 'Sudah dikonfirmasi.' : 'Belum dikonfirmasi.'}</div>
+    const pilihan = `<select data-slot="${i}" style="margin-top:6px"><option value="">Pilih Sabtu dan jam</option>${(KR.pilihan || []).map(z => `<option value="${esc(z.mulai)}">${esc(waktuKr(z.mulai))} (sisa ${z.sisa})</option>`).join('')}</select>`;
+    if (x.keadaan === 'Aktif' && x.tahap === 'Pilih jadwal') aksi = `<div class="help">${x.mintaUlang ? 'Minta waktu lain atau jadwal ulang. Alasannya ada di Baca refleksi. ' : 'Menunggu pendaftar memilih Sabtu di halamannya. '}Apabila ia memilih lewat WhatsApp, tetapkan di sini.</div>
+      ${pilihan}<button class="btn" data-tetapkan="${i}">Tetapkan jadwal</button>`;
+    if (x.keadaan === 'Aktif' && x.tahap === 'Sesi terjadwal') aksi = `<div class="help">Sesi <b>${esc(waktuKr(x.jadwal))}</b>, ${esc(x.tempat)}, breakout room ${esc(x.pjNama)}. ${x.konfirmasi ? 'Sudah dikonfirmasi.' : 'Belum dikonfirmasi.'}</div>
       ${[0, 1, 2].map(k => `<input type="text" data-l="${i}" style="margin-top:6px" maxlength="200" placeholder="Langkah kecil ${k + 1}${k ? ' (boleh kosong)' : ''}">`).join('')}
       <button class="btn" data-sesi="${i}">Sesi selesai</button>`;
     if (x.tahap === 'Langkah kecil') aksi = `<div class="help">Langkah sesi ${x.sesiKe}: ${x.langkah.map(l => (l.selesai ? '&#10003; ' : '&#9675; ') + esc(l.teks)).join('; ')}</div>`;
@@ -209,8 +209,8 @@ async function muatKarir() {
       ${x.keadaan === 'Aktif' ? `<button class="kecil" data-tutup="${i}">Tutup konsultasi</button>` : ''}</div><div id="krIsi${i}"></div></div>`;
   }).join('');
   const aksiKr = async (i, arg, b) => { b.disabled = true; try { await api('karirAksi', Object.assign({kode: KR.daftar[i].kode}, arg)); pesan('#kMsg', 'Tersimpan.', true); await muatKarir(); } catch (e) { pesan('#kMsg', e.message, false); b.disabled = false; } };
-  document.querySelectorAll('[data-usul]').forEach(b => b.onclick = () => { const i = Number(b.dataset.usul);
-    aksiKr(i, {aksi: 'usul', waktu: [...document.querySelectorAll(`[data-w="${i}"]`)].map(x => x.value).filter(Boolean).map(v => v + ':00+07:00'), tempat: document.querySelector(`[data-tempat="${i}"]`).value}, b); });
+  document.querySelectorAll('[data-tetapkan]').forEach(b => b.onclick = () => { const i = Number(b.dataset.tetapkan), v = document.querySelector(`[data-slot="${i}"]`).value;
+    if (!v) return pesan('#kMsg', 'Pilih Sabtu dan jamnya dulu.', false); aksiKr(i, {aksi: 'tetapkan', mulai: v}, b); });
   document.querySelectorAll('[data-sesi]').forEach(b => b.onclick = () => { const i = Number(b.dataset.sesi); aksiKr(i, {aksi: 'sesiSelesai', langkah: [...document.querySelectorAll(`[data-l="${i}"]`)].map(x => x.value)}, b); });
   document.querySelectorAll('[data-tutup]').forEach(b => b.onclick = () => { if (b.dataset.yakin) return aksiKr(Number(b.dataset.tutup), {aksi: 'tutup'}, b); b.dataset.yakin = 1; b.textContent = 'Tekan lagi untuk menutup'; });
   document.querySelectorAll('[data-pembuka]').forEach(b => b.onclick = () => navigator.clipboard.writeText(KR.daftar[Number(b.dataset.pembuka)].pesanPembuka).then(() => { b.textContent = 'Tersalin'; }));
