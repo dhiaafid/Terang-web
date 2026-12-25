@@ -178,7 +178,7 @@ function langkahSekarang(d) {
   if (d.tahap === 'Pilih jadwal') {
     if (!d.usulan.length) return `<div class="card kabar"><h2>${d.mintaUlang ? 'Permintaan jadwal ulangmu sudah kami terima' : (d.sesiKe ? 'Siap untuk sesi berikutnya' : 'Persiapanmu sudah lengkap, terima kasih')}</h2><p>${esc(d.pj || 'Psikolog')} sedang menyiapkan pilihan waktu. Kamu akan melihatnya di halaman ini.</p></div>`;
     return `<div class="card wait"><h2>Pilih satu waktu yang paling pas</h2>${d.usulan.map(u => `<button class="slot" data-mulai="${esc(u.mulai)}"><span><b>${esc(waktu(u.mulai))} WIB</b><br><span class="kecil">${esc(u.tempat || '')}</span></span><span class="pill">Pilih</span></button>`).join('')}
-      <div class="msg"></div><button class="btn alt" id="bUlangBuka">Tidak ada yang pas</button><div class="form" id="fUlang"><label for="alasan">Kapan kamu biasanya bisa? (boleh dikosongkan)</label><textarea id="alasan" maxlength="300"></textarea><div class="acts"><button class="btn" id="bUlang">Minta waktu lain</button></div></div></div>`;
+      <div class="msg"></div><button class="btn alt" id="bUlangBuka">Tidak ada yang pas</button><div class="form" id="fUlang"><label for="alasan">Sesi kita hanya hari Sabtu. Sabtu mana yang kamu bisa, dan lebih pas jam 10.00 atau 13.00?</label><textarea id="alasan" maxlength="300"></textarea><div class="acts"><button class="btn" id="bUlang">Minta waktu lain</button></div></div></div>`;
   }
   if (d.tahap === 'Sesi terjadwal') {
     const tempat = /^https:\/\//.test(d.tempat) ? `<a class="link" href="${esc(d.tempat)}" target="_blank" rel="noopener">Buka tautan sesi</a>` : esc(d.tempat);
