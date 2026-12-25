@@ -102,7 +102,8 @@ const CONTOH = {ok:true,
   tahap:[['Kebutuhan','selesai','04/01/2027'],['Penawaran','selesai','06/01/2027'],['Perjanjian','selesai','08/01/2027'],['Uang muka','selesai','11/01/2027'],['Persiapan','berjalan',''],['Pelaksanaan','belum',''],['Berita Acara','belum',''],['Laporan','belum',''],['Pelunasan','belum',''],['Arsip','belum','']]
     .map((t,i)=>({no:i+1,nama:t[0],status:t[1],tanggal:t[2],kalimat:['Kami memahami kebutuhan Bapak/Ibu.','Penawaran kami siapkan sesuai kebutuhan tersebut.','Kesepakatan kerja sama dituangkan dalam perjanjian.','Uang muka diterima, persiapan dapat dimulai.','Materi dan alat kami sesuaikan dengan hasil analisis kebutuhan.','Kegiatan berlangsung bersama peserta.','Pelaksanaan dicatat dalam berita acara.','Laporan disusun dan diperiksa psikolog penanggung jawab.','Pelunasan diterima.','Seluruh dokumen diarsipkan. Terima kasih atas kepercayaan Bapak/Ibu.'][i]})),
   invoice:[{no:'001/INV/TC/I/2027',jenis:'Uang muka',jumlah:9000000,jatuhTempo:'22/01/2027',status:'Lunas',lunas:'11/01/2027'}],
-  persetujuan:[{id:'PST-contoh',yang:'Perjanjian kerja sama',status:'Disetujui',giliranKlien:false},{id:'PST-contoh2',yang:'Jadwal dan susunan tes',status:'Menunggu Bapak/Ibu',giliranKlien:true}],
+  perjanjian:{nomor:'001/PKS/TC/I/2027',jenis:'Asesmen',status:'Berlaku',kalimat:'Perjanjian sudah berlaku.',cara:'Elektronik',perluIsian:false,field:[],isian:{},idPersetujuan:'',bolehUnggah:false,berlaku:'08/01/2027',adendum:[]},
+  persetujuan:[{id:'PST-contoh2',yang:'Jadwal dan susunan tes',status:'Menunggu Bapak/Ibu',giliranKlien:true}],
   asesmen:{peserta:24,dites:0,laporanDiserahkan:0,batasLaporan:'05/02/2027'},
   penawaran:{nomor:'001/PNW/TC/I/2027',revisi:0,perihal:'Asesmen potensi calon supervisor',status:'Disetujui klien',berlaku:'05/02/2027',normal:20400000,potongan:2400000,alasanPotongan:'Potongan perkenalan',akhir:18000000,idPersetujuan:'PST-contoh0',
     rincian:[{uraian:'Paket asesmen supervisor',jumlah:24,satuan:'Per peserta',harga:850000,total:20400000}]}};
@@ -150,6 +151,27 @@ function tampil(d){
         <div class="acts"><button class="btn alt" data-kirim="${esc(idPw)}" data-k="Tolak">Tidak melanjutkan</button></div>
         <p class="note" id="m-${esc(idPw)}"></p></div>` : ''}</div>`;
   }
+  const pk = d.perjanjian;
+  if (pk) {
+    const LBL = {nama: 'Nama penanda tangan', jabatan: 'Jabatan penanda tangan', alamat: 'Alamat instansi', penerima: 'Nama penerima laporan hasil asesmen', jabatanPenerima: 'Jabatan penerima laporan', tempat: 'Tempat pelaksanaan (tidak wajib)'};
+    const giliranPk = !!pk.idPersetujuan;
+    const perlu = pk.perluIsian || giliranPk || pk.bolehUnggah;
+    h += `<div class="card ${perlu ? 'wait' : ''}"><h2>Perjanjian kerja sama</h2>
+      <div class="row"><div><div class="m">${esc(pk.nomor)}</div><div class="s">${esc(pk.kalimat)}</div></div><span class="pill ${pk.status === 'Berlaku' ? 'lunas' : 'tunggu'}">${esc(pk.status === 'Berlaku' ? 'Berlaku ' + pk.berlaku : pk.status)}</span></div>
+      ${pk.perluIsian ? `<div class="form" style="display:block" id="pkf">${pk.field.filter(f => f !== 'izinNama').map(f => `<label for="pk-${f}">${LBL[f]}</label><input id="pk-${f}" data-pk="${f}" maxlength="200" value="${esc(pk.isian[f] || '')}">`).join('')}
+        ${pk.field.includes('izinNama') ? `<label for="pk-izinNama">Nama instansi boleh kami sebut sebagai klien</label><select id="pk-izinNama" data-pk="izinNama"><option value="">Pilih</option>${['Diizinkan', 'Tidak diizinkan'].map(x => `<option ${pk.isian.izinNama === x ? 'selected' : ''}>${x}</option>`).join('')}</select>` : ''}
+        <div class="acts"><button class="btn" id="pkSimpan">Simpan data perjanjian</button></div><p class="note" id="pkm"></p></div>` : ''}
+      ${giliranPk ? `<p class="note">Draf perjanjian kami kirimkan dalam bentuk PDF. Setelah Bapak/Ibu tinjau, pilih salah satu di bawah ini.</p>
+        <div class="form" id="f-${esc(pk.idPersetujuan)}" style="display:block"><label for="n-${esc(pk.idPersetujuan)}">Nama Bapak/Ibu</label><input id="n-${esc(pk.idPersetujuan)}" maxlength="80" autocomplete="name">
+        <label for="c-${esc(pk.idPersetujuan)}">Catatan (wajib apabila meminta perbaikan)</label><textarea id="c-${esc(pk.idPersetujuan)}" rows="2" maxlength="500"></textarea>
+        <div class="acts"><button class="btn" data-kirim="${esc(pk.idPersetujuan)}" data-k="Setuju">Setuju untuk ditandatangani</button><button class="btn alt" data-kirim="${esc(pk.idPersetujuan)}" data-k="Minta perbaikan">Minta perbaikan</button></div>
+        <p class="note" id="m-${esc(pk.idPersetujuan)}"></p></div>` : ''}
+      ${pk.bolehUnggah ? `<p class="note">${pk.cara === 'Elektronik' ? 'Undangan tanda tangan elektronik Bapak/Ibu terima dari layanan tanda tangan elektronik yang kami gunakan, dengan meterai elektronik dibubuhkan bersamaan.' : 'Mohon perjanjian dicetak dua rangkap dan ditandatangani di atas meterai Rp10.000.'} Setelah ditandatangani, Bapak/Ibu dapat mengunggah salinan PDF-nya di sini.</p>
+        <div class="form" style="display:block"><label for="pku-n">Nama Bapak/Ibu</label><input id="pku-n" maxlength="80" autocomplete="name">
+        <label for="pku-f">PDF bertanda tangan (paling besar 8 MB)</label><input id="pku-f" type="file" accept="application/pdf">
+        <div class="acts"><button class="btn" id="pkUnggah">Unggah dokumen</button></div><p class="note" id="pkum"></p></div>` : ''}
+      ${(pk.adendum || []).map(a => `<div class="row"><div><div class="m">Adendum ${esc(a.nomor)}</div><div class="s">${esc(a.kalimat)}</div></div></div>`).join('')}</div>`;
+  }
   if (giliran.length) h += `<div class="card wait"><h2>Menunggu persetujuan Bapak/Ibu</h2>${giliran.map(p => `
     <div class="row"><div><div class="m">${esc(p.yang)}</div><div class="s">Dokumen dikirim terpisah oleh tim Terang</div></div>
     <button class="btn" data-buka="${esc(p.id)}">Tinjau</button></div>
@@ -176,6 +198,28 @@ function tampil(d){
     <div class="row"><div class="m">${esc(p.yang)}</div><span class="pill ${p.status === 'Disetujui' ? 'lunas' : ''}">${esc(p.status)}</span></div>`).join('')}</div>`;
   $('#isi').innerHTML = h;
 
+  const pkBtn = $('#pkSimpan');
+  if (pkBtn) pkBtn.onclick = async () => {
+    const m = $('#pkm'), isian = {}; document.querySelectorAll('[data-pk]').forEach(x => isian[x.dataset.pk] = x.value.trim());
+    if (demo) { m.textContent = 'Ini contoh tampilan.'; return; }
+    pkBtn.disabled = true; m.textContent = 'Menyimpan...';
+    try { const r = await fetch(ALAMAT_DATA, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({aksi:'pksIsian', k:kode, nomor:d.perjanjian.nomor, isian})});
+      const j = await r.json(); m.textContent = j.pesan; if (j.ok) setTimeout(muat, 1500); else pkBtn.disabled = false; }
+    catch(e) { m.textContent = 'Koneksi terputus. Silakan coba lagi.'; pkBtn.disabled = false; }
+  };
+  const pkU = $('#pkUnggah');
+  if (pkU) pkU.onclick = async () => {
+    const m = $('#pkum'), nama = $('#pku-n').value.trim(), f = $('#pku-f').files[0];
+    if (!nama) { m.textContent = 'Mohon isi nama Bapak/Ibu.'; return; }
+    if (!f || !/pdf$/i.test(f.type || f.name)) { m.textContent = 'Pilih berkas PDF yang sudah ditandatangani.'; return; }
+    if (f.size > 8 * 1024 * 1024) { m.textContent = 'Berkas lebih dari 8 MB. Silakan kirim lewat surel kepada tim Terang.'; return; }
+    if (demo) { m.textContent = 'Ini contoh tampilan.'; return; }
+    pkU.disabled = true; m.textContent = 'Mengunggah...';
+    const data = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.readAsDataURL(f); });
+    try { const r = await fetch(ALAMAT_DATA, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({aksi:'pksUnggah', k:kode, nomor:d.perjanjian.nomor, nama, berkas:{nama:f.name, tipe:'application/pdf', data}})});
+      const j = await r.json(); m.textContent = j.pesan; if (j.ok) setTimeout(muat, 1500); else pkU.disabled = false; }
+    catch(e) { m.textContent = 'Koneksi terputus. Silakan coba lagi.'; pkU.disabled = false; }
+  };
   document.querySelectorAll('[data-buka]').forEach(b => b.onclick = () => { const f = $('#f-' + b.dataset.buka); f.style.display = f.style.display === 'block' ? 'none' : 'block'; });
   document.querySelectorAll('[data-kirim]').forEach(b => b.onclick = async () => {
     const id = b.dataset.kirim, nama = $('#n-' + id).value.trim(), m = $('#m-' + id);

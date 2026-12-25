@@ -397,6 +397,7 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
   <div class="sub">
     <button data-b="kLembaga" class="on">Lembaga</button>
     <button data-b="kPenawaran">Penawaran</button>
+    <button data-b="kPerjanjian">Perjanjian</button>
     <button data-b="kCalon">Calon klien</button>
     <button data-b="kKatalog">Katalog layanan</button>
   </div>
@@ -491,6 +492,15 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
     <div id="pwTotal"></div>
     <button class="btn" id="pwSimpan">Simpan draf</button>
     <div class="msg" id="pwMsg"></div>
+  </div>
+
+  <div class="bag" id="kPerjanjian">
+    <p class="lead">Perjanjian dibuat otomatis saat klien menyetujui penawaran jalur lengkap. Sistem menyiapkan dokumen dan mencatat status. Tanda tangan dilakukan kalian dan klien sendiri.</p>
+    <div id="pkHukum"></div>
+    <div id="pkTanpa"></div>
+    <div id="pkDaftar"></div>
+    <div id="pkHasil"></div>
+    <div class="msg" id="pkMsg"></div>
   </div>
 
   <div class="bag" id="kCalon">
@@ -756,6 +766,7 @@ document.querySelectorAll('.sub button').forEach(b => b.onclick = () => {
   bagian.querySelectorAll('.sub button, .bag').forEach(x => x.classList.remove('on'));
   b.classList.add('on'); $('#' + b.dataset.b).classList.add('on');
   if (b.dataset.b === 'aPeserta') muatPeserta();
+  if (b.dataset.b === 'kPerjanjian') muatPks().catch(e => pesan('#pkMsg', e.message, false));
 });
 let TIM = null;
 async function muatTim() {
@@ -1075,6 +1086,90 @@ $('#ktKirim').onclick = () => jalankanKl('klKontak', {klien: $('#tKlien').value,
   email: $('#tEmail').value.trim(), peran: $('#tPeran').value, sumber: 'Dicatat di Kantor'}, $('#ktKirim'), '#ktMsg', () => { ['#tNama', '#tJabatan', '#tWa', '#tEmail'].forEach(s => $(s).value = ''); });
 $('#lbKirim').onclick = () => jalankanKl('klSimpan', {nama: $('#lbNama').value.trim(), tarif: $('#lbTarif').value, sumber: $('#lbSumber').value.trim(), kontak: $('#lbKontak').value.trim(),
   jabatan: $('#lbJabatan').value.trim(), wa: $('#lbWa').value.trim(), email: $('#lbEmail').value.trim()}, $('#lbKirim'), '#lbMsg', () => { ['#lbNama', '#lbSumber', '#lbKontak', '#lbJabatan', '#lbWa', '#lbEmail'].forEach(s => $(s).value = ''); });
+
+/* ---------- Perjanjian kerja sama ---------- */
+let PK = null;
+const LABEL_PK = {nama: 'Nama penanda tangan', jabatan: 'Jabatan penanda tangan', alamat: 'Alamat instansi', penerima: 'Nama penerima laporan', jabatanPenerima: 'Jabatan penerima laporan', tempat: 'Tempat pelaksanaan'};
+async function muatPks() {
+  PK = await api('pksData');
+  $('#pkHukum').innerHTML = PK.diperiksa ? `<div class="note">Templat diperiksa ahli hukum: ${esc(PK.diperiksa)}.</div>` :
+    `<div class="warn"><b>Templat belum diperiksa ahli hukum.</b> Draf diberi tanda dan tidak dapat dikirim ke klien sampai pemeriksaannya dicatat di sini.
+      <div class="dua-kol" style="margin-top:8px"><div><label for="pkHkNama">Nama ahli hukum</label><input type="text" id="pkHkNama"></div><div><label for="pkHkTgl">Tanggal</label><input type="date" id="pkHkTgl"></div></div>
+      <label style="font-weight:400"><input type="checkbox" id="pkHkCek"> Kedua templat sudah dibaca ahli hukum dan perubahannya sudah dimasukkan ke templat master</label>
+      <button class="btn dua" data-pk="hukum">Catat pemeriksaan</button></div>`;
+  $('#pkTanpa').innerHTML = PK.tanpaPerjanjian.length ? `<h2 style="margin-top:18px">Order jalur lengkap tanpa perjanjian</h2>` + PK.tanpaPerjanjian.map(o => `<div class="pst">
+    <div class="atas"><span>${esc(o.id)}</span></div><b class="yang">${esc(o.klien)}</b><div class="tunggu">${esc(o.layanan || '')}</div>
+    <div class="aksi"><button class="ya" data-pk="baru" data-order="${esc(o.id)}">Buat perjanjian</button><button data-buka-pk="kontrak-${esc(o.id)}">Kontrak klien</button><button data-buka-pk="lewati-${esc(o.id)}">Lewati</button></div>
+    <div id="kontrak-${esc(o.id)}" hidden><label>Tautan Google Drive kontrak dari klien</label><input type="url" data-f="tautan"><button class="btn dua" data-pk="kontrak" data-order="${esc(o.id)}">Catat kontrak klien</button></div>
+    <div id="lewati-${esc(o.id)}" hidden><label>Alasan lanjut tanpa perjanjian</label><input type="text" data-f="alasan" placeholder="Contoh: SPK pemerintah terbit setelah kegiatan"><button class="btn dua" data-pk="lewati" data-order="${esc(o.id)}">Lewati dengan alasan ini</button></div></div>`).join('') : '';
+  $('#pkDaftar').innerHTML = PK.daftar.length ? PK.daftar.map(kartuPks).join('') : '<div class="kosong">Belum ada perjanjian.</div>';
+}
+function kartuPks(k) {
+  const id = 'pk' + k.nomor.replace(/\W/g, ''), st = k.status, isi = k.isian || {};
+  const bolehIsi = ['Menunggu isian klien', 'Draf', 'Perlu perbaikan'].includes(st) && !['Adendum', 'Kontrak klien'].includes(k.jenis);
+  const tautan = (k.dok ? `<a class="kecil" href="${esc(k.dok)}" target="_blank" rel="noopener">Draf</a> ` : '') + (k.pdf ? `<a class="kecil" href="${esc(k.pdf)}" target="_blank" rel="noopener">PDF</a> ` : '') + (k.ttd ? `<a class="kecil" href="${esc(k.ttd)}" target="_blank" rel="noopener">Bertanda tangan</a>` : '');
+  let h = `<div class="pst" id="${id}"><div class="atas"><span>${esc(k.nomor)}${k.versi > 1 ? ' revisi ' + (k.versi - 1) : ''} · ${esc(k.order)} · ${esc(k.jenis)}${k.induk ? ' untuk ' + esc(k.induk) : ''}</span>
+    <span class="lencana ${['Menunggu isian klien', 'Perlu perbaikan', 'Ditandatangani', 'Menunggu pemeriksaan hukum', 'Perlu templat'].includes(st) ? 'oranye' : ''}">${esc(st)}</span></div>
+    <b class="yang">${esc(k.klien)}</b><div class="tunggu">${rp(k.nilai)} · tanda tangan ${esc(String(k.cara || '').toLowerCase())}${k.berlaku ? ' · berlaku ' + esc(k.berlaku) : ''}</div>
+    ${k.catatan ? `<div class="help">${esc(k.catatan)}</div>` : ''}${k.perubahan ? `<div class="help">Perubahan: ${esc(k.perubahan)}</div>` : ''}
+    ${tautan ? `<div style="margin-top:6px">${tautan}</div>` : ''}<div class="aksi">`;
+  if (bolehIsi) h += `<button data-buka-pk="isi-${id}">Isi data</button>`;
+  if (['Draf', 'Perlu perbaikan'].includes(st)) h += `<button data-pk="susun" data-nomor="${esc(k.nomor)}">Susun draf</button>`;
+  if (st === 'Draf' && k.dok) h += `<button class="ya" data-pk="ajukan" data-nomor="${esc(k.nomor)}">Ajukan</button>`;
+  if (['Menunggu persetujuan', 'Dikirim', 'Siap ditandatangani'].includes(st)) h += `<button class="ya" data-pk="kirim" data-nomor="${esc(k.nomor)}" ${PK.diperiksa ? '' : 'disabled title="Templat belum diperiksa ahli hukum"'}>${st === 'Siap ditandatangani' ? 'Kirim untuk tanda tangan' : st === 'Dikirim' ? 'Buka pesan lagi' : 'Kirim untuk ditinjau'}</button>`;
+  if (['Siap ditandatangani', 'Ditandatangani'].includes(st)) h += `<button data-buka-pk="ttd-${id}">Unggah bertanda tangan</button>`;
+  if (st === 'Ditandatangani') h += `<button class="ya" data-buka-pk="berlaku-${id}">Berlaku</button>`;
+  if (st === 'Berlaku' && k.jenis !== 'Adendum') h += `<button data-buka-pk="add-${id}">Adendum</button>`;
+  if (st === 'Menunggu pemeriksaan hukum') h += `<button class="ya" data-buka-pk="periksa-${id}">Lembar periksa</button>`;
+  if (!['Batal', 'Selesai', 'Dilewati'].includes(st)) h += `<button data-buka-pk="batal-${id}">Batalkan</button>`;
+  h += `</div>`;
+  if (['Menunggu persetujuan', 'Dikirim'].includes(st) && !PK.diperiksa) h += `<div class="help">Kirim terkunci sampai pemeriksaan ahli hukum dicatat di atas.</div>`;
+  if (bolehIsi) h += `<div id="isi-${id}" hidden>${k.field.concat(['tempat']).filter(f => f !== 'izinNama').map(f => `<label>${LABEL_PK[f]}</label><input type="text" data-f="${f}" value="${esc(isi[f] || '')}">`).join('')}
+    ${k.field.includes('izinNama') ? `<label>Nama instansi boleh disebut sebagai klien</label><select data-f="izinNama"><option value="">Pilih</option>${['Diizinkan', 'Tidak diizinkan'].map(x => `<option ${isi.izinNama === x ? 'selected' : ''}>${x}</option>`).join('')}</select>` : ''}
+    ${k.jenis === 'Asesmen' ? `<label>Batas penyerahan laporan</label><input type="text" data-f="batasLaporan" value="${esc(k.batasLaporan)}" placeholder="Contoh: 10 hari kerja">` : ''}
+    <label>Cara tanda tangan</label><select data-f="cara">${['Elektronik', 'Basah'].map(x => `<option ${k.cara === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
+    <button class="btn dua" data-pk="isi" data-nomor="${esc(k.nomor)}">Simpan data</button></div>`;
+  if (['Siap ditandatangani', 'Ditandatangani'].includes(st)) h += `<div id="ttd-${id}" hidden><label>PDF bertanda tangan</label><input type="file" accept="application/pdf" data-f="berkas">
+    <label>atau tautan Google Drive</label><input type="url" data-f="tautan"><button class="btn dua" data-pk="unggah" data-nomor="${esc(k.nomor)}">Simpan dokumen bertanda tangan</button></div>`;
+  if (st === 'Ditandatangani') h += `<div id="berlaku-${id}" hidden><label style="font-weight:400"><input type="checkbox" data-f="lengkap"> Tanda tangan kedua pihak dan meterai sudah ada di dokumen</label>
+    <button class="btn" data-pk="berlaku" data-nomor="${esc(k.nomor)}">Tandai berlaku</button></div>`;
+  if (st === 'Berlaku' && k.jenis !== 'Adendum') h += `<div id="add-${id}" hidden><label>Perubahan yang disepakati</label><textarea rows="3" data-f="perubahan"></textarea>
+    <label>Nilai baru (Rp), kosongkan apabila tetap</label><input type="number" inputmode="numeric" data-f="nilaiBaru"><button class="btn dua" data-pk="adendum" data-nomor="${esc(k.nomor)}">Buat adendum</button></div>`;
+  if (st === 'Menunggu pemeriksaan hukum') h += `<div id="periksa-${id}" hidden>${k.periksa.map((x, i) => `<label>${i + 1}. ${esc(x.butir)}</label>
+    <div class="dua-kol"><select data-periksa="${i}">${['', 'Aman', 'Perlu diubah', 'Tidak ada'].map(v => `<option value="${v}" ${x.hasil === v ? 'selected' : ''}>${v || 'Belum diperiksa'}</option>`).join('')}</select><input type="text" data-catatan="${i}" value="${esc(x.catatan || '')}" placeholder="Catatan"></div>`).join('')}
+    <label>Ahli hukum yang membaca, wajib apabila ada pasal yang perlu diubah</label><input type="text" data-f="ahliHukum">
+    <div class="dua-kol"><button class="btn dua" data-pk="periksa" data-nomor="${esc(k.nomor)}">Simpan</button><button class="btn" data-pk="periksaSelesai" data-nomor="${esc(k.nomor)}">Selesai diperiksa</button></div></div>`;
+  if (!['Batal', 'Selesai', 'Dilewati'].includes(st)) h += `<div id="batal-${id}" hidden><label>Alasan</label><input type="text" data-f="alasan">
+    ${st === 'Berlaku' ? `<label>Dibatalkan oleh</label><select data-f="oleh"><option>Klien</option><option>Terang</option></select>
+    <div class="dua-kol"><div><label>Tanggal pemberitahuan</label><input type="date" data-f="tglPemberitahuan"></div><div><label>Tanggal pelaksanaan</label><input type="date" data-f="tglPelaksanaan"></div></div>` : ''}
+    <button class="btn dua" data-pk="batal" data-nomor="${esc(k.nomor)}">Batalkan</button></div>`;
+  return h + '</div>';
+}
+function nilaiPk(wadah) { const a = {}; wadah.querySelectorAll('[data-f]').forEach(x => { if (x.type === 'file') return; a[x.dataset.f] = x.type === 'checkbox' ? x.checked : x.value.trim(); }); return a; }
+let PK_KONFIRMASI = '';
+$('#kPerjanjian').addEventListener('click', async ev => {
+  const buka = ev.target.closest('[data-buka-pk]');
+  if (buka) { const w = document.getElementById(buka.dataset.bukaPk); if (w) w.hidden = !w.hidden; return; }
+  const t = ev.target.closest('[data-pk]'); if (!t) return;
+  const aksi = t.dataset.pk, wadah = t.parentElement.closest('[id]') || t.parentElement, a = nilaiPk(t.closest('div[id]') || wadah);
+  a.nomor = t.dataset.nomor; a.order = t.dataset.order;
+  const fn = {hukum: 'pksHukum', baru: 'pksBaru', kontrak: 'pksKontrak', lewati: 'pksLewati', isi: 'pksIsi', susun: 'pksSusun', ajukan: 'pksAjukan', kirim: 'pksKirim',
+    unggah: 'pksUnggah', berlaku: 'pksBerlaku', adendum: 'pksAdendum', periksa: 'pksPeriksa', periksaSelesai: 'pksPeriksa', batal: 'pksBatal'}[aksi];
+  if (aksi === 'hukum') { a.nama = $('#pkHkNama').value.trim(); a.tanggal = $('#pkHkTgl').value; a.konfirmasi = $('#pkHkCek').checked; }
+  if (aksi === 'periksa' || aksi === 'periksaSelesai') { const w = t.closest('div[id]'); a.hasil = [...w.querySelectorAll('[data-periksa]')].map(x => ({hasil: x.value, catatan: w.querySelector(`[data-catatan="${x.dataset.periksa}"]`).value})); a.selesai = aksi === 'periksaSelesai'; }
+  if (aksi === 'unggah') { try { a.berkas = await bacaBerkas(t.closest('div[id]').querySelector('[data-f="berkas"]')); } catch (e) { return pesan('#pkMsg', e.message, false); } }
+  if (aksi === 'batal') { a.konfirmasi = PK_KONFIRMASI === a.nomor; }
+  t.disabled = true; pesan('#pkMsg', 'Memproses...', true);
+  try {
+    const r = await api(fn, a);
+    if (aksi === 'batal' && r.hitung && !a.konfirmasi) { PK_KONFIRMASI = a.nomor; pesan('#pkMsg', r.pesan, true); t.disabled = false; return; }
+    PK_KONFIRMASI = '';
+    pesan('#pkMsg', typeof r === 'string' ? r : r.pesan, true);
+    $('#pkHasil').innerHTML = aksi === 'kirim' ? tombolKirim(r).replace('Buka PDF penawaran', 'Buka PDF perjanjian') : (aksi === 'susun' && r.pdf ? `<div class="note"><a href="${esc(r.dok)}" target="_blank" rel="noopener">Buka draf</a> · <a href="${esc(r.pdf)}" target="_blank" rel="noopener">PDF</a></div>` : '');
+    await muatPks();
+  } catch (e) { pesan('#pkMsg', e.message, false); }
+  finally { t.disabled = false; }
+});
 
 function isiDaftarPenawaran() {
   $('#pwDaftar').innerHTML = KL.penawaran.length ? KL.penawaran.map(w => `<div class="pst">
