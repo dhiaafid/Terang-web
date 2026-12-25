@@ -98,6 +98,10 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
   <button data-t="klienTab">Klien</button>
   <button data-t="laporan">Laporan</button>
   <button data-t="karir">Konsultasi karir</button>
+  <button data-t="sesudah">Sesudah order</button>
+  <button data-t="pelatihan">Pelatihan</button>
+  <button data-t="pribadi" id="tabPribadi" hidden>Klien pribadi</button>
+  <button data-t="kepatuhan">Kepatuhan</button>
   <button data-t="pemilik" id="tabPemilik" hidden>Pemilik</button>
   <button data-t="mutasi" id="tabMutasi" hidden>Mutasi bank</button>
 </nav>
@@ -579,6 +583,53 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
   </div>
 </section>
 
+<section id="sesudah">
+  <h2>Sesudah order</h2>
+  <p class="lead">Menutup order yang laporannya sudah diserahkan, lalu menjaga hubungan dengan klien lama.</p>
+  <div class="sub"><button data-b="soBagTutup" class="on">Tutup order</button><button data-b="soBagTl">Tindak lanjut</button><button data-b="soBagNilai">Penilaian</button><button data-b="soBagKeluhan">Keluhan</button><button data-b="soBagSkp">Kegiatan SKP</button></div>
+  <div class="msg" id="soMsg"></div>
+  <div class="bag on" id="soBagTutup"><div id="soSiap"></div><div id="soBaru"></div></div>
+  <div class="bag" id="soBagTl"><p class="help">Draf disiapkan sistem saat order ditutup. Kirim sendiri lewat WhatsApp atau email, lalu tandai selesai di menu Klien.</p><div id="soTl"></div></div>
+  <div class="bag" id="soBagNilai"><div id="soNilai"></div><h3 style="margin:16px 0 4px">Testimoni</h3><p class="help">Hanya yang ditandai Boleh dipakai yang dapat diambil Pemasaran.</p><div id="soTesti"></div></div>
+  <div class="bag" id="soBagKeluhan">
+    <div class="box"><b>Catat keluhan yang masuk lewat WhatsApp atau email</b>
+      <label for="soKOrder">Order (boleh kosong)</label><input id="soKOrder" placeholder="ORD-2027-001" maxlength="30">
+      <label for="soKJenis">Jenis</label><select id="soKJenis"></select>
+      <label for="soKIsi">Ringkasan, tanpa data peserta</label><textarea id="soKIsi" rows="3" maxlength="800"></textarea>
+      <button class="btn" id="soKSimpan">Catat keluhan</button><div class="msg" id="soKMsg"></div></div>
+    <div id="soKeluhan"></div></div>
+  <div class="bag" id="soBagSkp"><div id="soRekap"></div><button class="btn dua" id="soSalin">Salin kegiatan yang belum disalin</button><div class="msg" id="soSalinMsg"></div><textarea id="soSalinTeks" rows="5" hidden readonly></textarea><div id="soSkp"></div></div>
+</section>
+
+<section id="pelatihan">
+  <h2>Pelatihan</h2>
+  <p class="lead">Rencana, daftar peserta, kehadiran, tes awal dan akhir, sertifikat bernomor, dan rekap untuk laporan. Nama peserta disimpan terpisah dari Buku Order.</p>
+  <div class="msg" id="plMsg"></div>
+  <div id="plIsi"></div>
+</section>
+
+<section id="pribadi">
+  <h2>Klien pribadi</h2>
+  <p class="lead">Konseling dan psikotes yang dibayar sendiri oleh perorangan dewasa. Nama dan nomor hanya tampil untuk pendiri dan psikolog yang menangani. Isi sesi ditulis di rekam konseling, bukan di sini.</p>
+  <div class="msg" id="kpMsg"></div>
+  <div id="kpKeadaan"></div>
+  <div id="kpDaftar"></div>
+</section>
+
+<section id="kepatuhan">
+  <h2>Kalender kepatuhan</h2>
+  <p class="lead">Tenggat izin praktik, pajak, domain, dan langganan. Ringkasan pagi mengingatkan 30 hari sebelumnya, atau 7 hari untuk yang bulanan.</p>
+  <div class="msg" id="kptMsg"></div>
+  <div id="kptDaftar"></div>
+  <details class="box"><summary><b>Tambah tenggat</b></summary>
+    <label for="kptHal">Hal</label><input id="kptHal" maxlength="150">
+    <div class="dua-kol"><div><label for="kptMilik">Milik</label><input id="kptMilik" maxlength="60" placeholder="Terang, Dhia, atau Annita"></div><div><label for="kptTgl">Tenggat</label><input type="date" id="kptTgl"></div></div>
+    <div class="dua-kol"><div><label for="kptUlang">Ulang</label><select id="kptUlang"></select></div><div><label for="kptIngat">Ingatkan (hari sebelum)</label><input type="number" id="kptIngat" min="1" max="365" placeholder="otomatis"></div></div>
+    <label for="kptDasar">Dasar atau catatan</label><input id="kptDasar" maxlength="300">
+    <button class="btn" id="kptSimpan">Simpan</button><div class="msg" id="kptSMsg"></div>
+  </details>
+</section>
+
 <section id="laporan">
   <h2>Laporan bulanan</h2>
   <p class="lead">Ringkasan dari Buku Kas dan daftar tagihan.</p>
@@ -624,7 +675,7 @@ async function api(fn, arg) {
   } catch (e) { throw new Error('Tidak tersambung. Periksa internet lalu coba lagi.'); }
   if (!r.ok) { if (r.keluar) tampilMasuk(r.pesan); throw new Error(r.pesan || 'Gagal.'); }
   if (r.email) $('#email').textContent = r.email;
-  if (r.nama) { NAMA = r.nama; $('#tabPemilik').hidden = $('#tabMutasi').hidden = !['dhia', 'annita'].includes(NAMA); }
+  if (r.nama) { NAMA = r.nama; $('#tabPemilik').hidden = $('#tabMutasi').hidden = $('#tabPribadi').hidden = !['dhia', 'annita'].includes(NAMA); }
   return r.hasil;
 }
 
@@ -1903,5 +1954,194 @@ else tampilMasuk();
 siapkanGoogle();
 </script>
 <script src="bahan-cv.js?v=1"></script>
+<script>
+/* ---------- Versi 17: sesudah order, pelatihan, klien pribadi, kepatuhan ---------- */
+async function jalankanV(fn, arg, tombol, idMsg, muatUlang) {
+  tombol.disabled = true; pesan(idMsg, 'Memproses...', true);
+  try { const r = await api(fn, arg); pesan(idMsg, typeof r === 'string' ? r : (r.pesan || 'Tersimpan.'), true); if (muatUlang) await muatUlang(); return r; }
+  catch (e) { pesan(idMsg, e.message, false); }
+  finally { tombol.disabled = false; }
+}
+const lencanaV = (t, oranye) => `<span class="lencana${oranye ? ' oranye' : ''}">${esc(t)}</span>`;
+function waktuV(iso) { return iso ? new Date(iso).toLocaleString('id-ID', {timeZone: 'Asia/Jakarta', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}) : ''; }
+
+/* Sesudah order */
+let SO = null;
+async function muatSesudah() { SO = await api('soData'); gambarSesudah(); }
+function gambarSesudah() {
+  $('#soKJenis').innerHTML = SO.jenisKeluhan.map(j => `<option>${esc(j)}</option>`).join('');
+  $('#soSiap').innerHTML = SO.siap.length ? SO.siap.map((o, i) => `<div class="box"><div class="r"><b>${esc(o.id)}</b>${o.status ? lencanaV(o.status, o.status !== 'Ditutup') : ''}</div>
+    <div class="help">${esc(o.klien)} · ${esc(o.layanan)}${o.laporan ? ' · laporan ' + esc(o.laporan) : ''}</div>
+    <button class="kecil" data-soperiksa="${i}">Periksa kelengkapan</button><div id="soCek${i}"></div><div class="msg" id="soM${i}"></div></div>`).join('')
+    : '<div class="kosong">Belum ada order yang siap ditutup.</div>';
+  $('#soBaru').innerHTML = SO.baruDitutup.length ? '<h3 style="margin:16px 0 4px">Baru ditutup</h3>' + SO.baruDitutup.map(o => `<div class="help">${esc(o.id)} · ${esc(o.klien)} · ditutup ${esc(o.ditutup)}</div>`).join('') : '';
+  $('#soTl').innerHTML = SO.tindakLanjut.length ? SO.tindakLanjut.map(t => `<div class="box"><div class="r"><b>${esc(t.tindak)}</b>${t.jatuh ? lencanaV('Jatuh tempo', true) : lencanaV(t.tgl)}</div>
+    <div class="help">${esc(t.klien)}</div><textarea rows="3" readonly>${esc(t.draf)}</textarea></div>`).join('') : '<div class="kosong">Tidak ada tindak lanjut terbuka.</div>';
+  $('#soNilai').innerHTML = SO.nilai.length ? SO.nilai.map(n => `<div class="box"><div class="r"><b>${esc(n.order)} · ${esc(n.sumber)}</b><span class="help">${esc(n.tgl)}</span></div>
+    <div class="help">${n.label.map((l, k) => l ? esc(l) + ' ' + esc(n.n[k]) : '').filter(Boolean).join(' · ')}${n.rekom !== '' ? ' · rekomendasi ' + esc(n.rekom) + '/10' : ''}${n.damping ? ' · minat pendampingan: ' + esc(n.damping) : ''}</div>
+    ${n.saran ? `<div class="help">Saran: ${esc(n.saran)}</div>` : ''}</div>`).join('') : '<div class="kosong">Belum ada penilaian.</div>';
+  $('#soTesti').innerHTML = SO.testimoni.length ? SO.testimoni.map(t => `<div class="box" data-testi="${esc(t.id)}"><div class="r"><b>${esc(t.order)} · ${esc(t.sumber)}</b>${lencanaV(t.status, t.status === 'Belum diperiksa')}</div>
+    <div>"${esc(t.teks)}"</div><div class="help">Izin: ${t.izin.length ? esc(t.izin.join(', ')) : 'tanpa nama'}</div>
+    ${t.status === 'Belum diperiksa' ? `<div class="pst"><div class="aksi"><button class="ya" data-ts="Boleh dipakai">Boleh dipakai</button><button data-ts="Tidak dipakai">Tidak dipakai</button></div></div>` : ''}<div class="msg"></div></div>`).join('') : '<div class="kosong">Belum ada testimoni.</div>';
+  $('#soKeluhan').innerHTML = SO.keluhan.length ? SO.keluhan.map(k => `<div class="box" data-klh="${esc(k.id)}"><div class="r"><b>${esc(k.id)} · ${esc(k.jenis)}</b>${lencanaV(k.status, k.status === 'Terbuka')}</div>
+    <div class="help">${esc(k.tgl)} · ${esc(k.saluran)}${k.order ? ' · ' + esc(k.order) : ''} · tenggat ${esc(k.tenggat)} · ${esc(k.pj)}</div><div>${esc(k.ringkas)}</div>
+    ${k.status !== 'Selesai' ? `<textarea rows="2" placeholder="Jawaban atau tindakan yang diambil">${esc(k.jawaban)}</textarea><label class="chips"><label><input type="checkbox"> Selesai</label></label><button class="kecil">Simpan jawaban</button>` : `<div class="help">Jawaban: ${esc(k.jawaban)}</div>`}<div class="msg"></div></div>`).join('') : '<div class="kosong">Tidak ada keluhan.</div>';
+  const rk = SO.rekapSkp;
+  $('#soRekap').innerHTML = `<div class="box"><b>Kegiatan SKP tahun ${esc(rk.tahun)} dari order Terang</b>${rk.orang.length ? rk.orang.map(r => `<div class="r"><span>${esc(r.nama)}</span><span>Ranah 1: ${r.r1} · Ranah 2: ${r.r2} · Ranah 3: ${r.r3}</span></div>`).join('') : '<div class="help">Belum ada.</div>'}
+    <div class="help">Salin ke Pencatat Kegiatan SKP, lalu periksa ranah, indikator, dan peran sebelum diajukan di SIAP.</div></div>`;
+  $('#soSkp').innerHTML = SO.skp.map(s => `<div class="box"><div class="r"><b>${esc(s.nama)} · ${esc(s.order)}</b>${lencanaV(s.disalin ? 'Disalin ' + s.disalin : 'Belum disalin', !s.disalin)}</div>
+    <div class="help">${esc(s.mulai)} · ${esc(s.kegiatan)} · Ranah ${esc(s.ranah)} · ${esc(s.peran)} · bukti ${esc(s.bukti)} · ${esc(s.pakai)}</div></div>`).join('');
+  document.querySelectorAll('[data-soperiksa]').forEach(b => b.onclick = async () => {
+    const i = Number(b.dataset.soperiksa), o = SO.siap[i];
+    try {
+      const c = await api('soPeriksa', {order: o.id});
+      $('#soCek' + i).innerHTML = `<div style="margin-top:8px">${c.baris.map(x => `<div class="r"><span>${x.ada ? '&#10003;' : '&#9675;'} ${esc(x.tahap)}</span><span class="help">${esc(x.ket)}${x.siapa ? ' · ' + esc(x.siapa) : ''}</span></div>`).join('')}</div>
+        ${c.folder ? `<a class="kecil" href="${esc(c.folder)}" target="_blank" rel="noopener">Buka folder order</a>` : ''}
+        ${c.kurang ? `<label>Alasan menutup walaupun belum lengkap (diputuskan pendiri lain)</label><textarea rows="2" id="soAlasan${i}" maxlength="500"></textarea>` : ''}
+        <button class="btn" data-sotutup="${i}">${c.kurang ? 'Ajukan tutup order' : 'Tutup order'}</button>`;
+      $('#soCek' + i).querySelector('[data-sotutup]').onclick = e => jalankanV('soTutup', {order: o.id, alasan: ($('#soAlasan' + i) || {}).value || ''}, e.target, '#soM' + i, muatSesudah);
+    } catch (e) { pesan('#soM' + i, e.message, false); }
+  });
+  document.querySelectorAll('[data-testi] [data-ts]').forEach(b => b.onclick = () => {
+    const kartu = b.closest('[data-testi]'); kartu.querySelector('.msg').id = 'tsm' + kartu.dataset.testi.replace(/\W/g, '');
+    jalankanV('soTesti', {id: kartu.dataset.testi, status: b.dataset.ts}, b, '#' + kartu.querySelector('.msg').id, muatSesudah);
+  });
+  document.querySelectorAll('[data-klh] button.kecil').forEach(b => b.onclick = () => {
+    const kartu = b.closest('[data-klh]'), m = kartu.querySelector('.msg'); m.id = 'klm' + kartu.dataset.klh.replace(/\W/g, '');
+    jalankanV('soKeluhanJawab', {id: kartu.dataset.klh, jawaban: kartu.querySelector('textarea').value, selesai: kartu.querySelector('input[type=checkbox]').checked}, b, '#' + m.id, muatSesudah);
+  });
+}
+$('#soKSimpan').onclick = e => jalankanV('soKeluhan', {order: $('#soKOrder').value.trim(), jenis: $('#soKJenis').value, ringkas: $('#soKIsi').value, saluran: 'WhatsApp atau email'}, e.target, '#soKMsg', muatSesudah);
+$('#soSalin').onclick = async e => {
+  const r = await jalankanV('soSkpSalin', {}, e.target, '#soSalinMsg');
+  if (r && r.jumlah) { $('#soSalinTeks').hidden = false; $('#soSalinTeks').value = r.teks; $('#soSalinTeks').select(); try { await navigator.clipboard.writeText(r.teks); } catch (x) {}
+    pesan('#soSalinMsg', r.jumlah + ' kegiatan disalin. Tempel di baris kosong pertama lembar Catatan Kegiatan.', true); muatSesudah(); }
+  else if (r) pesan('#soSalinMsg', 'Semua kegiatan sudah pernah disalin.', true);
+};
+
+/* Pelatihan */
+let PL = null;
+async function muatPelatihan() { PL = await api('plData'); gambarPelatihan(); }
+function gambarPelatihan() {
+  if (!PL.daftar.length) { $('#plIsi').innerHTML = '<div class="kosong">Belum ada order pelatihan. Order muncul di sini apabila penawarannya berkategori Pelatihan.</div>'; return; }
+  $('#plIsi').innerHTML = PL.daftar.map((o, i) => {
+    const r = o.rencana || {}, k = o.rekap;
+    return `<details class="box" ${i === 0 ? 'open' : ''}><summary><b>${esc(o.id)}</b> · ${esc(o.klien)} · ${esc(r.judul || o.layanan)} ${r.status ? lencanaV(r.status) : lencanaV('Belum ada rencana', true)}</summary>
+      <div class="help" style="margin-top:6px">Trainer: ${o.trainer.length ? esc(o.trainer.join(', ')) : 'belum ditugaskan di menu Tim'}</div>
+      ${PL.pendiri ? `<div class="dua-kol"><div><label>Judul</label><input data-plf="judul" value="${esc(r.judul || o.layanan)}"></div><div><label>Mulai</label><input type="date" data-plf="mulai" value="${esc(r.mulai || '')}"></div></div>
+      <div class="dua-kol"><div><label>Jumlah hari</label><input type="number" min="1" max="30" data-plf="hari" value="${esc(r.hari || 1)}"></div><div><label>Jumlah peserta</label><input type="number" data-plf="jumlah" value="${esc(r.jumlah || '')}"></div></div>
+      <div class="dua-kol"><div><label>Tempat</label><input data-plf="tempat" value="${esc(r.tempat || '')}"></div><div><label>Status</label><select data-plf="status">${PL.status.map(s => `<option ${s === r.status ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div></div>
+      <label>Syarat hadir untuk sertifikat (%)</label><input type="number" min="1" max="100" data-plf="syarat" value="${esc(r.syarat || 100)}">
+      <button class="btn dua" data-plrencana="${i}">Simpan rencana</button>` : ''}
+      ${r.tautanNilai ? `<div class="note">Tautan penilaian untuk peserta, tanpa nama, dibuka sejak hari pertama sampai 30 hari setelah selesai:<br><b>${esc(r.tautanNilai)}</b></div>` : ''}
+      ${o.rencana ? `<label>Tambah peserta: satu orang satu baris, Nama; Jabatan; Unit</label><textarea rows="3" data-pldaftar="${i}" placeholder="Rina Pratiwi; Staf Kepegawaian; Biro Umum"></textarea><button class="btn dua" data-plpeserta="${i}">Tambah peserta</button>
+      ${o.peserta.length ? `<div style="overflow-x:auto;margin-top:10px"><table style="width:100%;font-size:13px;border-collapse:collapse"><tr><th align="left">Peserta</th><th>Hadir (hari)</th><th>Tes awal</th><th>Tes akhir</th><th>Sertifikat</th></tr>
+        ${o.peserta.map(p => `<tr data-plkode="${esc(p.kode)}"><td>${esc(p.nama || p.kode)}<div class="help">${esc(p.kode)}</div></td><td><input type="number" min="0" max="${r.hari}" value="${esc(p.hadir)}" data-k="hadir" style="padding:6px"></td>
+          <td><input type="number" min="0" max="100" value="${esc(p.pre)}" data-k="pre" style="padding:6px"></td><td><input type="number" min="0" max="100" value="${esc(p.post)}" data-k="post" style="padding:6px"></td><td class="help">${esc(p.sertifikat || (p.lulus ? 'Memenuhi syarat' : ''))}</td></tr>`).join('')}</table></div>
+        <button class="btn dua" data-plisi="${i}">Simpan kehadiran dan nilai</button>` : ''}
+      <div class="box"><b>Rekap</b><div class="help">Hadir ${k.hadir} dari ${k.peserta} · memenuhi syarat sertifikat ${k.lulus}${k.pre !== '' ? ` · tes awal ${k.pre}, tes akhir ${k.post}` : ''}${k.tidakNaik.length ? ` · tidak naik: ${esc(k.tidakNaik.join(', '))}` : ''}</div>
+        <div class="help">Penilaian ${k.penilaian} orang${k.penilaian ? ` · berguna ${k.berguna} · yakin mencoba ${k.yakin} · trainer jelas ${k.trainer} · minat pendampingan ${k.minat}` : ''} · sertifikat dibuat ${k.sertifikat}</div>
+        <button class="kecil" data-plrekap="${i}">Salin rekap untuk laporan</button></div>
+      ${PL.pendiri ? `<button class="btn" data-plsert="${i}">Buat sertifikat untuk yang memenuhi syarat</button><div class="help">Penanda tangan: ${esc(PL.ttd)}. PDF tersimpan di folder Sertifikat order ini di Lemari.</div>
+        ${r.laporan ? `<div class="help">Laporan diserahkan ${esc(r.laporan)}.</div>` : `<button class="btn dua" data-pllap="${i}">Tandai laporan pelatihan diserahkan</button>`}` : ''}` : ''}
+      <div class="msg" id="plm${i}"></div></details>`;
+  }).join('');
+  const kartu = i => document.querySelectorAll('#plIsi details')[i];
+  document.querySelectorAll('[data-plrencana]').forEach(b => b.onclick = () => {
+    const i = Number(b.dataset.plrencana), a = {order: PL.daftar[i].id};
+    kartu(i).querySelectorAll('[data-plf]').forEach(x => a[x.dataset.plf] = x.value);
+    jalankanV('plRencana', a, b, '#plm' + i, muatPelatihan);
+  });
+  document.querySelectorAll('[data-plpeserta]').forEach(b => b.onclick = () => { const i = Number(b.dataset.plpeserta); jalankanV('plPeserta', {order: PL.daftar[i].id, daftar: kartu(i).querySelector('[data-pldaftar]').value}, b, '#plm' + i, muatPelatihan); });
+  document.querySelectorAll('[data-plisi]').forEach(b => b.onclick = () => {
+    const i = Number(b.dataset.plisi), baris = [...kartu(i).querySelectorAll('[data-plkode]')].map(tr => ({kode: tr.dataset.plkode, hadir: tr.querySelector('[data-k=hadir]').value, pre: tr.querySelector('[data-k=pre]').value, post: tr.querySelector('[data-k=post]').value}));
+    jalankanV('plIsi', {order: PL.daftar[i].id, baris}, b, '#plm' + i, muatPelatihan);
+  });
+  document.querySelectorAll('[data-plsert]').forEach(b => b.onclick = () => { const i = Number(b.dataset.plsert); jalankanV('plSertifikat', {order: PL.daftar[i].id}, b, '#plm' + i, muatPelatihan); });
+  document.querySelectorAll('[data-pllap]').forEach(b => b.onclick = () => { const i = Number(b.dataset.pllap); jalankanV('plLaporan', {order: PL.daftar[i].id}, b, '#plm' + i, muatPelatihan); });
+  document.querySelectorAll('[data-plrekap]').forEach(b => b.onclick = async () => {
+    const i = Number(b.dataset.plrekap);
+    try { const t = await api('plRekap', {order: PL.daftar[i].id}); try { await navigator.clipboard.writeText(t); pesan('#plm' + i, 'Rekap disalin. Tidak ada nama peserta di dalamnya.', true); } catch (x) { pesan('#plm' + i, t, true); } }
+    catch (e) { pesan('#plm' + i, e.message, false); }
+  });
+}
+
+/* Klien pribadi */
+let KP = null;
+async function muatPribadi() { KP = await api('kpData'); gambarPribadi(); }
+function gambarPribadi() {
+  const isian = [];
+  if (!KP.tarif.some(t => t.harga > 0)) isian.push('tarif di lembar Tarif Klien Pribadi');
+  if (!KP.jamPraktik) isian.push('jam praktik psikolog di lembar Jam Praktik');
+  if (!KP.rujukan.length) isian.push('Daftar Rujukan (psikolog klinis, psikiater, layanan darurat)');
+  $('#kpKeadaan').innerHTML = `<div class="${KP.terbuka ? 'note' : 'warn'}">Halaman daftar ${KP.terbuka ? 'terbuka' : 'masih tertutup'}. Pesan WhatsApp otomatis ${KP.waAktif ? 'aktif' : 'belum aktif'}.${isian.length ? ' Yang belum diisi: ' + esc(isian.join('; ')) + '.' : ''}</div>`;
+  if (!KP.daftar.length) { $('#kpDaftar').innerHTML = '<div class="kosong">Belum ada pendaftar klien pribadi.</div>'; return; }
+  const opsiTim = KP.tim.map(t => `<option value="${esc(t.id)}" ${t.sipp ? '' : 'disabled'}>${esc(t.nama)}${t.sipp ? '' : ' (SIPP belum berlaku)'}</option>`).join('');
+  $('#kpDaftar').innerHTML = KP.daftar.map((x, i) => {
+    const wa = String(x.wa || '').replace(/\D/g, ''), baru = ['Baru', 'Perlu dihubungi segera'].includes(x.status), aktif = ['Diterima', 'Aktif'].includes(x.status);
+    return `<div class="box" data-kp="${i}"><div class="r"><b>${esc(x.kode)}${x.nama ? ' · ' + esc(x.nama) : ''}</b>${lencanaV(x.status, x.bahaya || baru)}</div>
+      ${x.bahaya ? '<div class="warn">Pendaftar menyatakan sedang dalam bahaya. Hubungi segera. Pendaftar sudah melihat nomor 112 dan Healing119.</div>' : ''}
+      <div class="help">${esc(x.layanan)} · masuk ${esc(x.masuk)}${x.usia ? ' · ' + esc(x.usia) + ' tahun' : ''}${x.pj ? ' · ' + esc(x.pj) : ''}${x.setuju ? ' · setuju layanan ' + esc(x.setuju) : ''}${x.sisa ? ' · sisa paket ' + x.sisa + ' sampai ' + esc(x.sampai) : ''}</div>
+      ${x.catatan ? `<div class="help">${esc(x.catatan)}</div>` : ''}
+      <div class="chips">${wa ? `<a class="kecil" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${x.tautan ? `<button class="kecil" data-kpsalin="${i}">Salin tautan halaman</button>` : ''}${x.rekam ? `<a class="kecil" href="${esc(x.rekam)}" target="_blank" rel="noopener">Rekam konseling</a>` : ''}</div>
+      ${baru && KP.pendiri ? `<label>Psikolog yang menangani</label><select data-kppj>${opsiTim}</select>
+        <div class="chips"><label><input type="checkbox" data-kphub> Psikolog tidak punya hubungan lain dengan pendaftar (kerja, keluarga, pertemanan)</label></div>
+        <button class="btn" data-kpterima="${i}">Terima</button>
+        <details><summary class="help">Tolak atau rujuk</summary><input data-kpalasan placeholder="Alasan umum, tanpa isi masalah" maxlength="200"><div class="chips"><label><input type="checkbox" data-kprujuk> Rujuk ke layanan lain</label></div><button class="btn dua" data-kptolak="${i}">Simpan</button></details>` : ''}
+      ${x.sesi.length ? x.sesi.map(s => `<div class="pst"><div class="atas"><span>Sesi ${esc(s.ke)} · ${esc(s.mulai)} · ${esc(s.tempat)}</span><span>${esc(s.status)}${s.invoice ? ' · ' + esc(s.invoice) + (s.lunas ? ' lunas' : '') : ''}</span></div>
+        ${s.status === 'Terjadwal' ? `${s.tempat !== 'Luring' ? `<input type="url" data-kpzoom="${esc(s.id)}" value="${esc(s.zoom)}" placeholder="Tautan Zoom sesi ini" style="margin-top:6px"><button class="kecil" data-kpzoomsimpan="${esc(s.id)}">Simpan tautan</button>` : ''}
+          <div class="dua-kol"><select data-kphadir="${esc(s.id)}"><option value="">Kehadiran</option><option>Hadir</option><option>Tidak hadir</option></select><select data-kplanjut="${esc(s.id)}"><option value="">Langkah berikutnya</option><option>Sesi lanjutan</option><option>Selesai</option><option>Rujuk</option></select></div>
+          <div class="chips"><label><input type="checkbox" data-kprekam="${esc(s.id)}"> Rekam konseling sudah ditulis</label></div><button class="kecil" data-kptandai="${esc(s.id)}">Tandai sesi</button>` : ''}</div>`).join('') : ''}
+      ${aktif ? `<div class="chips" style="margin-top:8px"><button class="kecil" data-kppaket="${i}">Buat tagihan paket</button><button class="kecil" data-kprujukdraf="${i}">Draf pesan rujukan</button>${KP.pendiri ? `<button class="kecil" data-kpuk="${i}">Ajukan uang kembali</button>` : ''}</div>` : ''}
+      <textarea rows="4" data-kpdraf readonly hidden></textarea><div class="msg" id="kpm${i}"></div></div>`;
+  }).join('');
+  const kotak = i => document.querySelector(`[data-kp="${i}"]`);
+  document.querySelectorAll('[data-kpsalin]').forEach(b => b.onclick = async () => { const i = Number(b.dataset.kpsalin); try { await navigator.clipboard.writeText(KP.daftar[i].tautan); pesan('#kpm' + i, 'Tautan disalin. Kirim lewat WhatsApp.', true); } catch (e) { pesan('#kpm' + i, KP.daftar[i].tautan, true); } });
+  document.querySelectorAll('[data-kpterima]').forEach(b => b.onclick = () => { const i = Number(b.dataset.kpterima), k = kotak(i);
+    jalankanV('kpTerima', {kode: KP.daftar[i].kode, pj: k.querySelector('[data-kppj]').value, hubungan: k.querySelector('[data-kphub]').checked ? 'Tidak ada' : ''}, b, '#kpm' + i, muatPribadi); });
+  document.querySelectorAll('[data-kptolak]').forEach(b => b.onclick = async () => { const i = Number(b.dataset.kptolak), k = kotak(i);
+    const r = await jalankanV('kpTolak', {kode: KP.daftar[i].kode, alasan: k.querySelector('[data-kpalasan]').value, rujuk: k.querySelector('[data-kprujuk]').checked}, b, '#kpm' + i);
+    if (r && r.draf) { const t = k.querySelector('[data-kpdraf]'); t.hidden = false; t.value = r.draf; } });
+  document.querySelectorAll('[data-kpzoomsimpan]').forEach(b => b.onclick = () => { const k = b.closest('[data-kp]'), i = k.dataset.kp; jalankanV('kpZoom', {id: b.dataset.kpzoomsimpan, tautan: k.querySelector(`[data-kpzoom="${b.dataset.kpzoomsimpan}"]`).value}, b, '#kpm' + i); });
+  document.querySelectorAll('[data-kptandai]').forEach(b => b.onclick = async () => { const id = b.dataset.kptandai, k = b.closest('[data-kp]'), i = k.dataset.kp;
+    const r = await jalankanV('kpTandai', {id, hadir: k.querySelector(`[data-kphadir="${id}"]`).value, lanjut: k.querySelector(`[data-kplanjut="${id}"]`).value, rekam: k.querySelector(`[data-kprekam="${id}"]`).checked}, b, '#kpm' + i);
+    if (r && r.draf) { const t = k.querySelector('[data-kpdraf]'); t.hidden = false; t.value = r.draf; } else if (r) muatPribadi(); });
+  document.querySelectorAll('[data-kppaket]').forEach(b => b.onclick = () => { const i = Number(b.dataset.kppaket); jalankanV('kpPaket', {kode: KP.daftar[i].kode}, b, '#kpm' + i, muatPribadi); });
+  document.querySelectorAll('[data-kprujukdraf]').forEach(b => b.onclick = async () => { const i = Number(b.dataset.kprujukdraf); try { const t = await api('kpRujukDraf', {kode: KP.daftar[i].kode}); const x = kotak(i).querySelector('[data-kpdraf]'); x.hidden = false; x.value = t; } catch (e) { pesan('#kpm' + i, e.message, false); } });
+  document.querySelectorAll('[data-kpuk]').forEach(b => b.onclick = () => { const i = Number(b.dataset.kpuk), j = prompt('Jumlah uang kembali (angka saja)'); if (!j) return; const al = prompt('Alasan umum, tanpa isi masalah klien'); if (!al) return;
+    jalankanV('kpUangKembali', {kode: KP.daftar[i].kode, jumlah: Number(j.replace(/\D/g, '')), alasan: al}, b, '#kpm' + i, muatPribadi); });
+}
+
+/* Kepatuhan */
+let KPT = null;
+async function muatKepatuhan() { KPT = await api('kptData'); gambarKepatuhan(); }
+function gambarKepatuhan() {
+  $('#kptUlang').innerHTML = KPT.ulang.map(u => `<option>${esc(u)}</option>`).join('');
+  $('#kptDaftar').innerHTML = KPT.baris.map(x => {
+    const dekat = x.sisa !== '' && x.sisa <= x.ingat, lewat = x.sisa !== '' && x.sisa < 0;
+    return `<div class="box" data-kpt="${x.r}"><div class="r"><b>${esc(x.hal)}</b>${lencanaV(lewat ? 'Lewat ' + (-x.sisa) + ' hari' : x.sisa === '' ? (x.status || 'Tanggal belum diisi') : x.sisa + ' hari lagi', dekat || lewat || x.sisa === '')}</div>
+      <div class="help">${esc(x.milik)} · tenggat ${esc(x.tenggatTeks || 'belum diisi')} · ${esc(x.status)} · ulang ${esc(x.ulang)}${x.selesai ? ' · terakhir selesai ' + esc(x.selesai) : ''}</div>
+      ${x.dasar ? `<div class="help">${esc(x.dasar)}</div>` : ''}
+      <details><summary class="help">Ubah atau tandai selesai</summary>
+        <div class="dua-kol"><div><label>Tenggat</label><input type="date" data-k="tenggat" value="${esc(x.tenggat)}"></div><div><label>Status</label><input data-k="status" value="${esc(x.status)}" maxlength="60"></div></div>
+        <button class="kecil" data-kptubah>Simpan perubahan</button>
+        <label>Tanggal selesai</label><input type="date" data-k="selesai"><button class="kecil" data-kptselesai>Tandai selesai</button></details>
+      <div class="msg" id="kptm${x.r}"></div></div>`;
+  }).join('');
+  document.querySelectorAll('[data-kptubah]').forEach(b => b.onclick = () => { const k = b.closest('[data-kpt]'), x = KPT.baris.find(y => String(y.r) === k.dataset.kpt);
+    jalankanV('kptSimpan', {r: x.r, hal: x.hal, milik: x.milik, tenggat: k.querySelector('[data-k=tenggat]').value, status: k.querySelector('[data-k=status]').value, dasar: x.dasar, ulang: x.ulang, ingat: ''}, b, '#kptm' + x.r, muatKepatuhan); });
+  document.querySelectorAll('[data-kptselesai]').forEach(b => b.onclick = () => { const k = b.closest('[data-kpt]');
+    jalankanV('kptSelesai', {r: Number(k.dataset.kpt), tanggal: k.querySelector('[data-k=selesai]').value}, b, '#kptm' + k.dataset.kpt, muatKepatuhan); });
+}
+$('#kptSimpan').onclick = e => jalankanV('kptSimpan', {hal: $('#kptHal').value, milik: $('#kptMilik').value, tenggat: $('#kptTgl').value, ulang: $('#kptUlang').value, ingat: $('#kptIngat').value, dasar: $('#kptDasar').value}, e.target, '#kptSMsg', muatKepatuhan);
+
+document.querySelectorAll('nav.tab button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.t === 'sesudah') muatSesudah().catch(e => pesan('#soMsg', e.message, false));
+  if (b.dataset.t === 'pelatihan') muatPelatihan().catch(e => pesan('#plMsg', e.message, false));
+  if (b.dataset.t === 'pribadi') muatPribadi().catch(e => pesan('#kpMsg', e.message, false));
+  if (b.dataset.t === 'kepatuhan') muatKepatuhan().catch(e => pesan('#kptMsg', e.message, false));
+}));
+</script>
+
 </body>
 </html>

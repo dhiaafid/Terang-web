@@ -193,6 +193,19 @@ function tampil(d){
     <div class="row"><div><div class="m">${esc(v.jenis)} · ${esc(v.no)}</div><div class="s">${v.status === 'Lunas' ? 'Dibayar ' + esc(v.lunas) : 'Jatuh tempo ' + esc(v.jatuhTempo)}</div></div>
     <div style="text-align:right"><div class="amt">${rp(v.jumlah)}</div><span class="pill ${v.status === 'Lunas' ? 'lunas' : 'tunggu'}">${v.status === 'Lunas' ? 'Lunas' : 'Belum dibayar'}</span></div></div>`).join('')
     : '<p class="empty">Belum ada tagihan untuk kerja sama ini.</p>'}</div>`;
+  const nl = d.penilaian;
+  if (nl && nl.boleh && !nl.sudah) h += `<div class="card"><h2>Bagaimana kerja sama kita?</h2><p class="note" style="margin-top:0">Penilaian ini membantu kami memperbaiki layanan. Hanya tim Terang yang membacanya.</p>
+    <div class="form" style="display:block">${nl.pertanyaan.map((q, i) => q ? `<label for="nl${i}">${esc(q)}</label><select id="nl${i}" data-nl="${i + 1}" style="width:100%;font:inherit;border:1.5px solid var(--hair);border-radius:12px;padding:10px;margin-bottom:12px"><option value="">Pilih 1 sampai 5</option>${[5,4,3,2,1].map(n => `<option value="${n}">${n}${n === 5 ? ' (sangat baik)' : n === 1 ? ' (kurang)' : ''}</option>`).join('')}</select>` : '').join('')}
+    <label for="nlRek">Seberapa mungkin Bapak/Ibu merekomendasikan Terang kepada rekan? (0 sampai 10)</label><select id="nlRek" style="width:100%;font:inherit;border:1.5px solid var(--hair);border-radius:12px;padding:10px;margin-bottom:12px"><option value="">Pilih</option>${[10,9,8,7,6,5,4,3,2,1,0].map(n => `<option>${n}</option>`).join('')}</select>
+    <label for="nlSaran">Saran untuk kami (tidak wajib)</label><textarea id="nlSaran" rows="2" maxlength="800"></textarea>
+    <label for="nlTesti">Testimoni satu sampai dua kalimat (tidak wajib)</label><textarea id="nlTesti" rows="2" maxlength="600"></textarea>
+    <div class="note" style="margin:-4px 0 10px">Testimoni hanya kami pakai sesuai izin di bawah ini, dan izinnya dapat ditarik kapan saja dari halaman ini.</div>
+    <label style="font-weight:600"><input type="checkbox" id="nlIzinL" style="width:auto;margin:0 6px 0 0"> Nama lembaga boleh dicantumkan</label>
+    <label style="font-weight:600"><input type="checkbox" id="nlIzinG" style="width:auto;margin:0 6px 0 0"> Logo lembaga boleh dicantumkan</label>
+    <label style="font-weight:600"><input type="checkbox" id="nlIzinN" style="width:auto;margin:0 6px 0 0"> Nama dan jabatan saya boleh dicantumkan</label>
+    <input id="nlNama" maxlength="100" placeholder="Nama dan jabatan yang ditampilkan" hidden>
+    <div class="acts"><button class="btn" id="nlKirim">Kirim penilaian</button></div><p class="note" id="nlm"></p></div></div>`;
+  else if (nl && nl.sudah) h += `<div class="card"><h2>Terima kasih atas penilaian Bapak/Ibu</h2>${nl.testimoni && nl.testimoni.status !== 'Ditarik' ? `<p class="note" style="margin-top:0">Testimoni Bapak/Ibu: "${esc(nl.testimoni.teks)}"</p><div class="acts" style="margin-top:10px"><button class="btn alt" id="nlTarik">Tarik izin testimoni</button></div><p class="note" id="nltm"></p>` : nl.testimoni ? '<p class="note">Izin testimoni sudah ditarik.</p>' : ''}</div>`;
   const lain = d.persetujuan.filter(p => !p.giliranKlien);
   if (lain.length) h += `<div class="card"><h2>Persetujuan dokumen</h2>${lain.map(p => `
     <div class="row"><div class="m">${esc(p.yang)}</div><span class="pill ${p.status === 'Disetujui' ? 'lunas' : ''}">${esc(p.status)}</span></div>`).join('')}</div>`;
@@ -219,6 +232,29 @@ function tampil(d){
     try { const r = await fetch(ALAMAT_DATA, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({aksi:'pksUnggah', k:kode, nomor:d.perjanjian.nomor, nama, berkas:{nama:f.name, tipe:'application/pdf', data}})});
       const j = await r.json(); m.textContent = j.pesan; if (j.ok) setTimeout(muat, 1500); else pkU.disabled = false; }
     catch(e) { m.textContent = 'Koneksi terputus. Silakan coba lagi.'; pkU.disabled = false; }
+  };
+  const izinN = $('#nlIzinN'); if (izinN) izinN.onchange = () => { $('#nlNama').hidden = !izinN.checked; };
+  const nlK = $('#nlKirim');
+  if (nlK) nlK.onclick = async () => {
+    const m = $('#nlm'), arg = {aksi: 'nilai', k: kode, rekomendasi: $('#nlRek').value, saran: $('#nlSaran').value.trim(), testimoni: $('#nlTesti').value.trim(),
+      izinLembaga: $('#nlIzinL').checked, izinLogo: $('#nlIzinG').checked, izinNama: izinN.checked, namaTampil: $('#nlNama').value.trim()};
+    document.querySelectorAll('[data-nl]').forEach(x => arg['n' + x.dataset.nl] = x.value);
+    if ([...document.querySelectorAll('[data-nl]')].some(x => !x.value) || arg.rekomendasi === '') { m.textContent = 'Mohon isi semua nilai.'; return; }
+    if (arg.izinNama && !arg.namaTampil) { m.textContent = 'Mohon tulis nama dan jabatan yang boleh ditampilkan.'; return; }
+    if (demo) { m.textContent = 'Ini contoh tampilan.'; return; }
+    nlK.disabled = true; m.textContent = 'Mengirim...';
+    try { const r = await fetch(ALAMAT_DATA, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(arg)});
+      const j = await r.json(); m.textContent = j.pesan; if (j.ok) setTimeout(muat, 1500); else nlK.disabled = false; }
+    catch(e) { m.textContent = 'Koneksi terputus. Silakan coba lagi.'; nlK.disabled = false; }
+  };
+  const nlT = $('#nlTarik');
+  if (nlT) nlT.onclick = async () => {
+    if (!confirm('Tarik izin testimoni? Testimoni tidak akan kami pakai lagi.')) return;
+    if (demo) { $('#nltm').textContent = 'Ini contoh tampilan.'; return; }
+    nlT.disabled = true;
+    try { const r = await fetch(ALAMAT_DATA, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({aksi: 'tarikIzin', k: kode})});
+      const j = await r.json(); $('#nltm').textContent = j.pesan; if (j.ok) setTimeout(muat, 1500); else nlT.disabled = false; }
+    catch(e) { $('#nltm').textContent = 'Koneksi terputus. Silakan coba lagi.'; nlT.disabled = false; }
   };
   document.querySelectorAll('[data-buka]').forEach(b => b.onclick = () => { const f = $('#f-' + b.dataset.buka); f.style.display = f.style.display === 'block' ? 'none' : 'block'; });
   document.querySelectorAll('[data-kirim]').forEach(b => b.onclick = async () => {

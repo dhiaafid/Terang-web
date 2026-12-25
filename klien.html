@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Halaman Pribadi | Terang Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8F2;--surface:#FFFFFF;--ink:#141A2B;--muted:#525A6E;--hair:#E3DCCD;--navy:#142B5C;--deep:#0E1A35;--orange:#E06A1B;--sun:#F5B82E;--sky:#DCE6F7;--soft:#FCEBDD}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+nav{background:var(--deep)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;max-width:1100px}
+.logo{display:inline-flex;background:#FBF8F2;border-radius:12px;padding:5px 12px}
+.logo img{height:38px;width:auto;display:block}
+.tag{color:rgba(251,248,242,.85);font-weight:600;font-size:.9rem}
+.hero{background:var(--deep);color:#FBF8F2;padding:34px 0 110px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-120px;top:-60px;width:460px;height:460px;background:radial-gradient(circle,rgba(245,184,46,.30),rgba(245,184,46,0) 65%);pointer-events:none}
+.eyebrow{position:relative;color:var(--sun);font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
+h1{position:relative;font-size:clamp(1.7rem,5.5vw,2.5rem);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+h1 .klien{color:var(--orange);display:block}
+.hero p{position:relative;color:rgba(251,248,242,.8);margin-top:10px;max-width:52ch}
+.bar{position:relative;margin-top:22px;height:10px;border-radius:999px;background:rgba(251,248,242,.15);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sun),var(--orange));width:0;transition:width .8s ease}
+.barlbl{position:relative;margin-top:8px;font-size:.9rem;color:rgba(251,248,242,.85)}
+main{margin-top:-78px;position:relative}
+.card{background:var(--surface);border-radius:24px;padding:24px;margin-bottom:18px;box-shadow:0 20px 50px -30px rgba(20,26,43,.45)}
+@media(min-width:640px){.card{padding:30px 32px}}
+.card h2{font-size:1.1rem;font-weight:800;margin-bottom:12px}
+.wait{background:var(--soft);border:1.5px solid var(--orange)}
+.wait h2{color:var(--orange)}
+.wait p{font-weight:600}
+.kabar p{color:var(--ink)}
+.kabar small{display:block;color:var(--muted);margin-top:8px}
+ol.tl{list-style:none;padding:0;position:relative}
+ol.tl li{position:relative;padding:0 0 18px 44px}
+ol.tl li:before{content:"";position:absolute;left:15px;top:30px;bottom:0;width:2px;background:var(--hair)}
+ol.tl li:last-child:before{display:none}
+.dot{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;background:var(--bg);color:var(--muted);box-shadow:inset 0 0 0 2px var(--hair)}
+.selesai .dot{background:var(--navy);color:#FBF8F2;box-shadow:none}
+.selesai:before{background:var(--navy)!important}
+.dilewati .dot{background:var(--sky);color:var(--navy);box-shadow:none}
+.berjalan .dot{background:var(--orange);color:#fff;box-shadow:0 0 0 5px rgba(224,106,27,.2)}
+.tl b{display:block;font-weight:700}
+.tl .k{color:var(--muted);font-size:.93rem}
+.tl .tg{font-size:.82rem;color:var(--muted);font-weight:600}
+.berjalan b{color:var(--orange)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--hair)}
+.row:first-of-type{border-top:0}
+.row .m{font-weight:700}
+.row .s{color:var(--muted);font-size:.88rem}
+.pill{flex:none;font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--sky);color:var(--navy)}
+.pill.lunas{background:var(--navy);color:#FBF8F2}
+.pill.tunggu{background:var(--orange);color:#fff}
+.amt{font-weight:800;white-space:nowrap}
+.empty{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--orange);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.form{display:none;margin-top:12px;background:var(--bg);border-radius:16px;padding:16px}
+.form label{display:block;font-weight:700;margin:0 0 6px}
+.form input,.form textarea{width:100%;font:inherit;border:1.5px solid var(--hair);border-radius:12px;padding:10px 12px;background:#fff;margin-bottom:12px}
+.form .acts{display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:.85rem;color:var(--muted);margin-top:8px}
+.state{text-align:center;padding:40px 10px}
+.state img{width:110px;height:110px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px var(--sky);margin-bottom:16px}
+.demo{background:var(--sun);color:var(--ink);text-align:center;font-weight:700;font-size:.88rem;padding:6px}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:10px 0 40px}
+footer a{color:var(--navy);font-weight:700}
+.sk{background:linear-gradient(90deg,#eee8dc,#f7f3ea,#eee8dc);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:12px;height:18px;margin:10px 0}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}.sk{animation:none}}
+
+.form select{width:100%;font:inherit;border:1.5px solid var(--hair);border-radius:12px;padding:10px 12px;background:#fff;margin-bottom:12px}
+.form .cek{display:flex;gap:8px;align-items:flex-start;font-weight:600;margin-bottom:10px}.form .cek input{width:auto;margin:4px 0 0}
+.slot{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.slot button{border:1.5px solid var(--hair);background:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer}
+.slot button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.darurat{background:var(--soft);border:1.5px solid var(--orange);border-radius:16px;padding:14px;font-weight:600;margin-top:12px}
+ul.syarat{padding-left:18px;margin:8px 0}ul.syarat li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="Terang Consulting"></a><span class="tag">Halaman pribadi</span></div></nav>
+<section class="hero"><div class="wrap"><div class="eyebrow" id="kode">Memuat</div><h1>Konseling bersama Terang<span class="klien" id="layanan">&nbsp;</span></h1><p id="ket"></p></div></section>
+<main class="wrap" id="isi"><div class="card"><div class="sk"></div><div class="sk"></div></div></main>
+<footer>Halaman ini khusus untukmu. Mohon tidak membagikan tautannya.<br>Terang bukan layanan darurat. Dalam bahaya, hubungi 112 atau Healing119 di 119 ekstensi 8.</footer>
+<script>
+const ALAMAT_DATA = 'https://script.google.com/macros/s/AKfycbwzf9vQHV1TeO6wQh08FXN0Ivr8mgKsRuvN9wwxu5gMQRbukcv5-GfjfSlgDpsZES8Adg/exec';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+async function kirim(arg) { const r = await fetch(ALAMAT_DATA, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(arg)}); return r.json(); }
+const k = new URLSearchParams(location.search).get('k') || '';
+const waktu = iso => new Date(iso).toLocaleString('id-ID', {timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).replace(':', '.');
+const hariKey = iso => new Date(iso).toLocaleDateString('id-ID', {timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long'});
+const jam = iso => new Date(iso).toLocaleTimeString('id-ID', {timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).replace(':', '.');
+function gagal(teks) { $('#kode').textContent = 'Terang Consulting'; $('#isi').innerHTML = `<div class="card state"><img src="maskot-halo.jpg" alt=""><h2>${esc(teks)}</h2></div>`; }
+let D = null;
+function pilihSlot(op, idSesi) {
+  const per = {}; D.slot.forEach(s => (per[hariKey(s.mulai)] = per[hariKey(s.mulai)] || []).push(s));
+  return Object.keys(per).length ? Object.keys(per).map(h => `<div style="margin-top:10px"><b>${esc(h)}</b><div class="slot">${per[h].map(s => `<button data-op="${op}" data-id="${esc(idSesi || '')}" data-mulai="${esc(s.mulai)}">${esc(jam(s.mulai))} · ${esc(s.tempat)}</button>`).join('')}</div></div>`).join('')
+    : '<p class="note">Belum ada jadwal kosong dalam tiga minggu ke depan. Psikolog kami akan menghubungimu.</p>';
+}
+function tampil(d) {
+  if (!d.ok) return gagal(d.pesan);
+  D = d.data;
+  $('#kode').textContent = D.kode; $('#layanan').textContent = D.layanan; $('#ket').textContent = D.psikolog ? 'Psikolog: ' + D.psikolog + '.' : 'Psikolog sedang kami siapkan.';
+  let h = D.pesanBahaya ? `<div class="card"><div class="darurat">${esc(D.pesanBahaya)}</div></div>` : '';
+  if (['Baru', 'Perlu dihubungi segera'].includes(D.status)) h += `<div class="card"><h2>Pendaftaranmu sedang kami pelajari</h2><p>Psikolog kami akan menghubungimu lewat WhatsApp. Setelah itu kamu dapat membaca ketentuan layanan dan memilih jadwal di halaman ini.</p></div>`;
+  if (['Diterima', 'Aktif'].includes(D.status) && !D.setuju) h += `<div class="card wait"><h2>Ketentuan layanan</h2><ul class="syarat">${D.persetujuan.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="form" style="display:block"><label for="nmSetuju">Tulis namamu sebagai tanda setuju</label><input id="nmSetuju" maxlength="80" autocomplete="name"><div class="acts"><button class="btn" data-op="setuju">Saya setuju</button></div></div></div>`;
+  if (D.setuju) h += `<div class="card"><h2>Ketentuan layanan</h2><p class="note" style="margin-top:0">Kamu menyetujuinya pada ${esc(D.setuju)}.</p><details><summary class="note">Baca lagi</summary><ul class="syarat">${D.persetujuan.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details></div>`;
+  const aktif = D.sesi.filter(s => ['Menunggu bayar', 'Terjadwal'].includes(s.status));
+  if (aktif.length) h += `<div class="card"><h2>Sesi yang akan datang</h2>${aktif.map(s => `<div class="row"><div><div class="m">${esc(waktu(s.mulai))}</div><div class="s">${esc(s.tempat)} · ${esc(s.status)}${s.zoom ? ` · <a href="${esc(s.zoom)}" target="_blank" rel="noopener">Masuk Zoom</a>` : ''}</div>
+      ${s.tagihan ? `<div class="s">Tagihan ${esc(s.tagihan.no)}: <b>${rp(s.tagihan.jumlah)}</b>, dibayar sebelum ${esc(waktu(s.tagihan.batas))}. Cara bayar dikirim lewat WhatsApp.</div>` : ''}</div>
+      <div>${s.bolehBatal ? `<button class="btn alt" data-op="batal" data-id="${esc(s.id)}">Batalkan</button>` : ''}${s.bolehUlang ? `<button class="btn alt" data-ulang="${esc(s.id)}">Pindah jadwal</button>` : ''}</div></div><div id="u-${esc(s.id)}"></div>`).join('')}</div>`;
+  if (D.bolehPilih) h += `<div class="card"><h2>Pilih jadwal sesi</h2>${D.sisaPaket ? `<p class="note" style="margin-top:0">Sisa sesi paketmu: ${D.sisaPaket}, berlaku sampai ${esc(D.paketSampai)}.</p>` : ''}${pilihSlot('pilih')}</div>`;
+  const lalu = D.sesi.filter(s => !['Menunggu bayar', 'Terjadwal'].includes(s.status));
+  if (lalu.length) h += `<div class="card"><h2>Riwayat sesi</h2>${lalu.map(s => `<div class="row"><div class="m">${esc(waktu(s.mulai))}</div><span class="pill">${esc(s.status)}</span></div>`).join('')}</div>`;
+  if (D.nilai) h += `<div class="card"><h2>Bagaimana layanan kami?</h2><p class="note" style="margin-top:0">Tanpa nama. Hanya dibaca tim Terang.</p><div class="form" style="display:block">
+    ${D.nilai.map((q, i) => q ? `<label for="n${i}">${esc(q)}</label><select id="n${i}" data-n="${i + 1}"><option value="">Pilih 1 sampai 5</option>${[5,4,3,2,1].map(n => `<option>${n}</option>`).join('')}</select>` : '').join('')}
+    <label for="rek">Seberapa mungkin kamu merekomendasikan Terang kepada teman? (0 sampai 10)</label><select id="rek"><option value="">Pilih</option>${[10,9,8,7,6,5,4,3,2,1,0].map(n => `<option>${n}</option>`).join('')}</select>
+    <label for="saran">Saran (tidak wajib)</label><textarea id="saran" rows="2" maxlength="800"></textarea><div class="acts"><button class="btn" data-op="nilai">Kirim</button></div></div></div>`;
+  if (['Diterima', 'Aktif'].includes(D.status)) h += `<div class="card"><details><summary class="note">Ingin berhenti dari layanan ini?</summary><p class="note">Kamu boleh berhenti kapan saja.</p><div class="acts" style="margin-top:8px"><button class="btn alt" data-op="berhenti">Saya ingin berhenti</button></div></details></div>`;
+  if (['Selesai', 'Dirujuk', 'Berhenti', 'Ditolak'].includes(D.status) && !D.nilai) h += `<div class="card"><h2>Terima kasih</h2><p>Layanan ini sudah ditutup. Apabila kamu ingin konseling lagi, hubungi Terang lewat WhatsApp.</p></div>`;
+  h += '<p class="note" id="m" style="text-align:center"></p>';
+  $('#isi').innerHTML = h;
+  document.querySelectorAll('[data-ulang]').forEach(b => b.onclick = () => { $('#u-' + b.dataset.ulang).innerHTML = '<p class="note">Pilih jadwal pengganti:</p>' + pilihSlot('ulang', b.dataset.ulang); pasang(); });
+  pasang();
+}
+function pasang() {
+  document.querySelectorAll('[data-op]').forEach(b => b.onclick = async () => {
+    const op = b.dataset.op, arg = {aksi: 'kp', k, op, id: b.dataset.id || '', mulai: b.dataset.mulai || ''};
+    if (op === 'setuju') { arg.nama = $('#nmSetuju').value.trim(); if (!arg.nama) { $('#m').textContent = 'Tulis namamu dulu.'; return; } }
+    if (op === 'pilih' && !confirm('Pesan sesi ' + waktu(arg.mulai) + '?')) return;
+    if (op === 'ulang' && !confirm('Pindahkan sesi ke ' + waktu(arg.mulai) + '?')) return;
+    if (op === 'batal' && !confirm('Batalkan sesi ini?')) return;
+    if (op === 'berhenti' && !confirm('Yakin ingin berhenti dari layanan ini?')) return;
+    if (op === 'nilai') { document.querySelectorAll('[data-n]').forEach(x => arg['n' + x.dataset.n] = x.value); arg.rekomendasi = $('#rek').value; arg.saran = $('#saran').value.trim();
+      if ([...document.querySelectorAll('[data-n]')].some(x => !x.value) || arg.rekomendasi === '') { $('#m').textContent = 'Mohon isi semua nilai.'; return; } }
+    b.disabled = true; $('#m').textContent = 'Memproses...';
+    try { const j = await kirim(arg); $('#m').textContent = j.pesan || ''; if (j.ok) setTimeout(muat, 1500); else b.disabled = false; }
+    catch (e) { $('#m').textContent = 'Koneksi terputus. Silakan coba lagi.'; b.disabled = false; }
+  });
+}
+async function muat() {
+  if (!/^[a-f0-9]{32}$/.test(k)) return gagal('Tautan ini tidak lengkap.');
+  try { tampil(await (await fetch(ALAMAT_DATA + '?kp=' + k)).json()); } catch (e) { gagal('Halaman belum dapat dimuat. Coba lagi sebentar lagi.'); }
+}
+muat();
+</script>
+</body>
+</html>
