@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0E1A35">
+<title>Tim Terang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{--bg:#FBF8F2;--ink:#141A2B;--muted:#525A6E;--hair:#E3DCCD;--navy:#142B5C;--deep:#0E1A35;--orange:#E06A1B;--sun:#F5B82E;--sky:#DCE6F7;--soft:#FCEBDD}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+header{background:var(--deep);color:#FBF8F2;padding:14px 0 calc(14px + env(safe-area-inset-top,0))}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:inline-flex;background:#FBF8F2;border-radius:10px;padding:4px 10px}
+.logo img{height:30px;display:block}
+.akun{font-size:12.5px;text-align:right;opacity:.9}
+.akun button{background:none;border:1px solid rgba(251,248,242,.4);color:#FBF8F2;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;margin-top:4px;cursor:pointer}
+#masuk{min-height:calc(100vh - 70px);display:flex;align-items:center}
+#masuk .kartu{background:#fff;border-radius:24px;padding:28px 22px;box-shadow:0 20px 50px -30px rgba(20,26,43,.45);text-align:center;width:100%}
+#masuk h1{font-size:1.5rem;margin:0 0 6px}
+#masuk p{color:var(--muted);margin:0 0 18px}
+#tombolGoogle{display:flex;justify-content:center;min-height:44px}
+nav.tab{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--hair);scrollbar-width:none}
+nav.tab button{flex:0 0 auto;border:1.5px solid var(--hair);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;position:relative}
+nav.tab button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+nav.tab .jml{display:inline-block;background:var(--orange);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;margin-left:4px}
+section{display:none;padding:16px 0 40px}
+section.on{display:block}
+h2{font-size:1.1rem;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 12px}
+label{display:block;font-weight:700;margin-top:14px}
+.help{color:var(--muted);font-size:13px;margin:2px 0 6px}
+select,input,textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--hair);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+input[type=file]{padding:8px;font-size:14px}
+.box{background:#fff;border-radius:16px;padding:14px;margin-top:12px;border:1px solid var(--hair)}
+.box .r{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.box .r b{white-space:nowrap}
+.box .tot{border-top:1px solid var(--hair);margin-top:6px;padding-top:6px;color:var(--orange)}
+.note{background:var(--sky);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13.5px}
+.warn{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13.5px}
+.btn{display:block;width:100%;margin-top:16px;border:0;border-radius:999px;background:var(--orange);color:#fff;font:inherit;font-weight:800;padding:13px;cursor:pointer}
+.btn.dua{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.msg{margin-top:10px;font-weight:600}
+.msg.ok{color:#14653a}.msg.err{color:#B42318}
+ul{padding-left:18px;margin:4px 0}
+.pst{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:14px;margin-top:12px}
+.pst .atas{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
+.pst b.yang{display:block;margin:4px 0;font-size:15px}
+.pst .tunggu{font-size:13px;color:var(--navy);font-weight:700}
+.pst .aksi{display:flex;gap:8px;margin-top:10px}
+.pst .aksi button{flex:1;border-radius:999px;padding:10px 6px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;border:1.5px solid var(--hair);background:#fff}
+.pst .aksi .ya{background:var(--navy);border-color:var(--navy);color:#fff}
+.kosong{color:var(--muted);text-align:center;padding:24px 0}
+[hidden]{display:none!important}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+.sub button{border:1.5px solid var(--hair);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sub button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.bag{display:none}.bag.on{display:block}
+.dua-kol{display:flex;gap:8px}.dua-kol>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips label{display:flex;align-items:center;gap:6px;margin:0;font-weight:600;border:1.5px solid var(--hair);border-radius:999px;padding:6px 10px;background:#fff}
+.chips input{width:auto}
+.lencana{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--sky);color:var(--navy)}
+.lencana.oranye{background:var(--soft);color:#9a4310}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="logo"><img src="logo.png" alt="Terang Consulting"></span>
+  <div class="akun" id="akun" hidden><span id="email"></span><br><button id="keluar">Keluar</button></div>
+</div></header>
+
+<div id="masuk"><div class="wrap"><div class="kartu">
+  <h1>Tim Terang</h1>
+  <p>Masuk dengan Gmail yang kamu daftarkan ke Terang untuk melihat tugas dan honormu.</p>
+  <div id="tombolGoogle"></div>
+  <div class="msg err" id="masukMsg"></div>
+</div></div></div>
+
+<div id="kantor" hidden>
+<nav class="tab">
+  <button data-t="tugas" class="on">Tugas<span class="jml" id="jmlTugas" hidden></span></button>
+  <button data-t="honor">Honor</button>
+</nav>
+<div class="wrap">
+<section id="tugas" class="on">
+  <h2 id="sapa">Tugasmu</h2>
+  <p class="lead" id="sipp"></p>
+  <div id="daftarTugas"></div>
+  <div class="msg" id="tMsg"></div>
+</section>
+<section id="honor">
+  <h2>Honormu</h2>
+  <p class="lead">Status honor dari diajukan sampai ditransfer.</p>
+  <div id="daftarHonor"></div>
+</section>
+</div>
+</div>
+
+<script>
+const ID_KLIEN_GOOGLE = '47933127051-6no39e79gjfq3pedkqejptjp0ia9t5kk.apps.googleusercontent.com';
+const ALAMAT = 'https://script.google.com/macros/s/AKfycbwzf9vQHV1TeO6wQh08FXN0Ivr8mgKsRuvN9wwxu5gMQRbukcv5-GfjfSlgDpsZES8Adg/exec';
+const $ = s => document.querySelector(s);
+const rp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let TOKEN = sessionStorage.getItem('timToken') || '';
+
+function tokenMasihBerlaku(t) {
+  try { const p = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); return p.exp * 1000 > Date.now() + 120000; }
+  catch (e) { return false; }
+}
+function tampilMasuk(pesan) {
+  TOKEN = ''; sessionStorage.removeItem('timToken');
+  $('#kantor').hidden = true; $('#akun').hidden = true; $('#masuk').hidden = false;
+  $('#masukMsg').textContent = pesan || '';
+}
+function tampilKantor() { $('#masuk').hidden = true; $('#kantor').hidden = false; $('#akun').hidden = false; }
+
+async function api(fn, arg) {
+  if (!TOKEN || !tokenMasihBerlaku(TOKEN)) { tampilMasuk('Sesi berakhir. Silakan masuk lagi.'); throw new Error('Sesi berakhir.'); }
+  let r;
+  try {
+    const res = await fetch(ALAMAT, {method: 'POST', body: JSON.stringify({aksi: 'tim', token: TOKEN, fn, arg: arg || {}})});
+    r = await res.json();
+  } catch (e) { throw new Error('Tidak tersambung. Periksa internet lalu coba lagi.'); }
+  if (!r.ok) { if (r.keluar) tampilMasuk(r.pesan); throw new Error(r.pesan || 'Gagal.'); }
+  if (r.email) $('#email').textContent = r.email;
+  if (r.nama) $('#sapa').textContent = 'Tugas ' + r.nama;
+  return r.hasil;
+}
+function saatMasuk(resp) {
+  TOKEN = resp.credential; sessionStorage.setItem('timToken', TOKEN);
+  $('#masukMsg').textContent = 'Memeriksa akun...';
+  muat().then(tampilKantor).catch(e => { if (!$('#masuk').hidden) $('#masukMsg').textContent = e.message; });
+}
+function siapkanGoogle() {
+  if (!window.google || !google.accounts) return setTimeout(siapkanGoogle, 200);
+  google.accounts.id.initialize({client_id: ID_KLIEN_GOOGLE, callback: saatMasuk, auto_select: true, ux_mode: 'popup'});
+  google.accounts.id.renderButton($('#tombolGoogle'), {theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', locale: 'id'});
+  if (!TOKEN) google.accounts.id.prompt();
+}
+$('#keluar').onclick = () => { if (window.google) google.accounts.id.disableAutoSelect(); tampilMasuk('Kamu sudah keluar.'); };
+document.querySelectorAll('nav.tab button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav.tab button, section').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); $('#' + b.dataset.t).classList.add('on'); window.scrollTo(0, 0);
+});
+function pesan(id, teks, ok) { const m = $(id); m.textContent = teks; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
+
+async function muat() {
+  const d = await api('data');
+  $('#sipp').textContent = d.sipp || ('Peranmu: ' + d.peran);
+  const tunggu = d.tugas.filter(t => t.status === 'Diusulkan').length;
+  $('#jmlTugas').hidden = !tunggu; $('#jmlTugas').textContent = tunggu;
+  $('#daftarTugas').innerHTML = d.tugas.length ? d.tugas.map(t => `<div class="pst" data-id="${esc(t.id)}">
+    <div class="atas"><span>${esc(t.mulai)} sampai ${esc(t.selesai)}</span><span class="lencana ${t.status === 'Diusulkan' ? 'oranye' : ''}">${t.status === 'Diusulkan' ? 'Menunggu jawabanmu' : esc(t.status)}</span></div>
+    <b class="yang">${esc(t.peran)}${t.layanan ? ': ' + esc(t.layanan) : ''}</b>
+    <div class="tunggu">${esc(t.klien || t.order)}${t.lokasi ? ' · ' + esc(t.lokasi) : ''}</div>
+    ${t.tarif ? `<div class="help">${t.jumlah} ${esc(String(t.satuan).toLowerCase().replace('per ', ''))} × ${rp(t.tarif)}${t.honor ? ' = ' + rp(t.honor) : ''}</div>` : ''}
+    ${t.status === 'Diusulkan' ? `<textarea rows="2" placeholder="Alasan, apabila tidak bisa"></textarea>
+    <div class="aksi"><button class="ya" data-k="Bersedia">Bersedia</button><button data-k="Tidak bisa">Tidak bisa</button></div>` : ''}
+  </div>`).join('') : '<div class="kosong">Belum ada tugas untukmu.</div>';
+  document.querySelectorAll('#daftarTugas .aksi button').forEach(b => b.onclick = async () => {
+    const kartu = b.closest('.pst'); b.disabled = true; pesan('#tMsg', 'Memproses...', true);
+    try { pesan('#tMsg', await api('jawab', {id: kartu.dataset.id, jawab: b.dataset.k, alasan: kartu.querySelector('textarea').value}), true); await muat(); }
+    catch (e) { pesan('#tMsg', e.message, false); b.disabled = false; }
+  });
+  $('#daftarHonor').innerHTML = d.honor.length ? d.honor.map(h => `<div class="pst">
+    <div class="atas"><span>${esc(h.id)}</span><span class="lencana">${esc(h.status)}</span></div>
+    <b class="yang">${rp(h.bersih)}</b><div class="tunggu">${esc(h.proyek)}${h.tanggal ? ' · ditransfer ' + esc(h.tanggal) : ''}</div>
+  </div>`).join('') : '<div class="kosong">Belum ada honor.</div>';
+}
+
+if (TOKEN && tokenMasihBerlaku(TOKEN)) { tampilKantor(); muat().catch(e => pesan('#tMsg', e.message, false)); }
+else tampilMasuk();
+siapkanGoogle();
+</script>
+</body>
+</html>

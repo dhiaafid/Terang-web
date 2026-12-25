@@ -59,6 +59,16 @@ ul{padding-left:18px;margin:4px 0}
 .pst .aksi .ya{background:var(--navy);border-color:var(--navy);color:#fff}
 .kosong{color:var(--muted);text-align:center;padding:24px 0}
 [hidden]{display:none!important}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+.sub button{border:1.5px solid var(--hair);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sub button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.bag{display:none}.bag.on{display:block}
+.dua-kol{display:flex;gap:8px}.dua-kol>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips label{display:flex;align-items:center;gap:6px;margin:0;font-weight:600;border:1.5px solid var(--hair);border-radius:999px;padding:6px 10px;background:#fff}
+.chips input{width:auto}
+.lencana{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--sky);color:var(--navy)}
+.lencana.oranye{background:var(--soft);color:#9a4310}
 </style>
 </head>
 <body>
@@ -80,6 +90,7 @@ ul{padding-left:18px;margin:4px 0}
   <button data-t="tagihan">Buat tagihan</button>
   <button data-t="masukUang">Uang masuk</button>
   <button data-t="keluarUang">Pengeluaran</button>
+  <button data-t="tim">Tim</button>
   <button data-t="laporan">Laporan</button>
 </nav>
 <div class="wrap">
@@ -151,6 +162,94 @@ ul{padding-left:18px;margin:4px 0}
   <div class="msg" id="kMsg"></div>
 </section>
 
+<section id="tim">
+  <h2>Tim, jadwal, dan honor</h2>
+  <p class="lead">Tugaskan orang ke order, cek jadwal, lalu bayar honornya setelah disetujui.</p>
+  <div id="timPeringatan"></div>
+  <div class="sub">
+    <button data-b="bTugas" class="on">Tugaskan</button>
+    <button data-b="bDaftar">Penugasan</button>
+    <button data-b="bHonor">Honor</button>
+    <button data-b="bOrang">Anggota</button>
+  </div>
+
+  <div class="bag on" id="bTugas">
+    <label for="gOrder">Order</label>
+    <select id="gOrder"></select>
+    <label for="gOrang">Siapa</label>
+    <select id="gOrang"></select>
+    <label for="gPeran">Peran di order</label>
+    <div class="help">Peran psikolog hanya dapat diisi orang dengan SIPP yang masih berlaku.</div>
+    <select id="gPeran"></select>
+    <label for="gTgl">Tanggal</label>
+    <input type="date" id="gTgl">
+    <div class="dua-kol">
+      <div><label for="gMulai">Jam mulai</label><input type="time" id="gMulai" value="08:00"></div>
+      <div><label for="gSelesai">Jam selesai</label><input type="time" id="gSelesai" value="16:00"></div>
+    </div>
+    <label for="gLokasi">Lokasi</label>
+    <input type="text" id="gLokasi" placeholder="Contoh: kantor klien, atau daring">
+    <div class="dua-kol">
+      <div><label for="gJumlah">Jumlah satuan</label><input type="number" inputmode="numeric" id="gJumlah" min="1" step="1" value="1"></div>
+      <div><label for="gTarif">Tarif khusus (Rp)</label><input type="number" inputmode="numeric" id="gTarif" min="0" step="1" placeholder="Kosongkan"></div>
+    </div>
+    <div class="help" id="gInfoTarif"></div>
+    <label for="gCatatan">Catatan</label>
+    <input type="text" id="gCatatan">
+    <button class="btn" id="gKirim">Simpan penugasan</button>
+    <div class="msg" id="gMsg"></div>
+  </div>
+
+  <div class="bag" id="bDaftar">
+    <div id="daftarTugas"></div>
+    <div class="msg" id="dMsg"></div>
+  </div>
+
+  <div class="bag" id="bHonor">
+    <h2 style="margin-top:8px">Ajukan honor</h2>
+    <p class="lead">Dari penugasan yang sudah selesai dan belum direkap.</p>
+    <label for="hOrang">Anggota</label>
+    <select id="hOrang"></select>
+    <label for="hOrder">Untuk order</label>
+    <select id="hOrder"></select>
+    <div id="hRingkas"></div>
+    <button class="btn" id="hKirim">Ajukan honor untuk disetujui</button>
+    <div class="msg" id="hMsg"></div>
+    <h2 style="margin-top:22px">Honor yang berjalan</h2>
+    <div id="daftarHonor"></div>
+    <div class="msg" id="bMsg"></div>
+  </div>
+
+  <div class="bag" id="bOrang">
+    <div id="daftarOrang"></div>
+    <h2 style="margin-top:22px">Tambah anggota</h2>
+    <label for="oNama">Nama</label><input type="text" id="oNama">
+    <label>Peran</label>
+    <div class="chips" id="oPeran"></div>
+    <label for="oGmail">Gmail</label>
+    <div class="help">Dipakai untuk masuk ke halaman tim dan menerima undangan kalender.</div>
+    <input type="email" id="oGmail">
+    <label for="oWa">WhatsApp</label><input type="tel" id="oWa">
+    <div class="dua-kol">
+      <div><label for="oSipp">Nomor SIPP</label><input type="text" id="oSipp"></div>
+      <div><label for="oSampai">Berlaku sampai</label><input type="date" id="oSampai"></div>
+    </div>
+    <label for="oKeahlian">Keahlian</label><input type="text" id="oKeahlian" placeholder="Contoh: asesmen, wawancara">
+    <button class="btn" id="oKirim">Simpan anggota</button>
+    <div class="msg" id="oMsg"></div>
+    <h2 style="margin-top:22px">Tarif</h2>
+    <p class="lead">Satu tarif untuk satu orang di satu peran. Pendiri tidak perlu tarif.</p>
+    <label for="fOrang">Anggota</label><select id="fOrang"></select>
+    <div class="dua-kol">
+      <div><label for="fPeran">Peran</label><select id="fPeran"></select></div>
+      <div><label for="fSatuan">Satuan</label><select id="fSatuan"></select></div>
+    </div>
+    <label for="fTarif">Tarif (Rp)</label><input type="number" inputmode="numeric" id="fTarif" min="0" step="1">
+    <button class="btn dua" id="fKirim">Simpan tarif</button>
+    <div class="msg" id="fMsg"></div>
+  </div>
+</section>
+
 <section id="laporan">
   <h2>Laporan bulanan</h2>
   <p class="lead">Ringkasan dari Buku Kas dan daftar tagihan.</p>
@@ -158,6 +257,8 @@ ul{padding-left:18px;margin:4px 0}
   <input type="month" id="lBulan">
   <button class="btn" id="lKirim">Tampilkan laporan</button>
   <div id="lHasil"></div>
+  <button class="btn dua" id="labaKirim">Lihat laba per proyek</button>
+  <div id="labaHasil"></div>
   <div class="note">Rekap untuk SPT ada di lembar Rekap Pajak. Mengisi dan mengirim SPT di Coretax tetap dilakukan sendiri.</div>
 </section>
 
@@ -212,6 +313,7 @@ $('#keluar').onclick = () => { if (window.google) google.accounts.id.disableAuto
 document.querySelectorAll('nav.tab button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav.tab button, section').forEach(x => x.classList.remove('on'));
   b.classList.add('on'); $('#' + b.dataset.t).classList.add('on'); window.scrollTo(0, 0);
+  if (b.dataset.t === 'tim') muatTim().catch(e => pesan('#gMsg', e.message, false));
 });
 
 function pesan(id, teks, ok) { const m = $(id); m.textContent = teks; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
@@ -322,9 +424,138 @@ $('#lKirim').onclick = async () => {
   } catch (e) { $('#lHasil').innerHTML = `<div class="warn">${esc(e.message)}</div>`; }
 };
 
+
+document.querySelectorAll('.sub button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.sub button, .bag').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); $('#' + b.dataset.b).classList.add('on');
+});
+let TIM = null;
+async function muatTim() {
+  TIM = await api('tim');
+  const aktif = TIM.tim.filter(o => o.status === 'Aktif');
+  const opsiOrang = aktif.map(o => `<option value="${esc(o.id)}">${esc(o.nama)} · ${esc(o.peran)}</option>`).join('');
+  $('#gOrder').innerHTML = TIM.orders.length ? TIM.orders.map(o => `<option value="${esc(o.id)}">${esc(o.id)} · ${esc(o.layanan)}</option>`).join('') : '<option value="">Belum ada order</option>';
+  $('#gOrang').innerHTML = opsiOrang; $('#hOrang').innerHTML = opsiOrang; $('#fOrang').innerHTML = opsiOrang;
+  $('#gPeran').innerHTML = TIM.peranOrder.map(p => `<option>${esc(p)}</option>`).join('');
+  $('#fPeran').innerHTML = TIM.peranTarif.map(p => `<option>${esc(p)}</option>`).join('');
+  $('#fSatuan').innerHTML = TIM.satuan.map(p => `<option>${esc(p)}</option>`).join('');
+  $('#oPeran').innerHTML = ['Pendiri', 'Psikolog', 'Asesor', 'Observer', 'Admin tes'].map(p => `<label><input type="checkbox" value="${p}">${p}</label>`).join('');
+  const pr = TIM.tim.filter(o => o.sipp);
+  $('#timPeringatan').innerHTML = pr.length ? `<div class="warn">${pr.map(o => `<div><b>${esc(o.nama)}:</b> ${esc(o.sipp)}</div>`).join('')}</div>` : '';
+  infoTarif(); isiDaftarTugas(); isiHonor(); isiOrang();
+}
+function namaPeranTarif(p) { return p.startsWith('Psikolog') ? 'Psikolog' : p; }
+function infoTarif() {
+  if (!TIM) return;
+  const o = TIM.tim.find(x => x.id === $('#gOrang').value); if (!o) return;
+  if (o.peran.includes('Pendiri')) { $('#gInfoTarif').textContent = 'Pendiri tidak dibayar honor. Tugasnya tetap tercatat di jadwal.'; return; }
+  const t = TIM.tarif.find(x => x.id === o.id && x.peran === namaPeranTarif($('#gPeran').value));
+  $('#gInfoTarif').textContent = t ? `Tarif tercatat ${rp(t.tarif)} ${t.satuan.toLowerCase()}.` : 'Tarif untuk peran ini belum ada. Isi tarif khusus, atau simpan tarifnya di bagian Anggota.';
+}
+$('#gOrang').onchange = infoTarif; $('#gPeran').onchange = infoTarif;
+$('#gKirim').onclick = () => jalankanTim('timTugaskan', {order: $('#gOrder').value, tim: $('#gOrang').value, peran: $('#gPeran').value,
+  tanggal: $('#gTgl').value, jamMulai: $('#gMulai').value, jamSelesai: $('#gSelesai').value, lokasi: $('#gLokasi').value.trim(),
+  jumlah: $('#gJumlah').value, tarif: $('#gTarif').value, catatan: $('#gCatatan').value.trim()}, $('#gKirim'), '#gMsg', () => { $('#gTarif').value = ''; $('#gCatatan').value = ''; });
+
+async function jalankanTim(fn, arg, tombol, idMsg, setelah) {
+  tombol.disabled = true; pesan(idMsg, 'Memproses...', true);
+  try { const r = await api(fn, arg); pesan(idMsg, r, true); setelah && setelah(); await muatTim(); muat().catch(() => {}); }
+  catch (e) { pesan(idMsg, e.message, false); }
+  finally { tombol.disabled = false; }
+}
+
+function isiDaftarTugas() {
+  const d = TIM.penugasan;
+  $('#daftarTugas').innerHTML = d.length ? d.map(p => `<div class="pst" data-id="${esc(p.id)}">
+    <div class="atas"><span>${esc(p.id)} · ${esc(p.order)}</span><span class="lencana ${p.status === 'Diusulkan' ? 'oranye' : ''}">${esc(p.status)}</span></div>
+    <b class="yang">${esc(p.nama)}, ${esc(p.peran.toLowerCase())}</b>
+    <div class="tunggu">${esc(p.mulai)} sampai ${esc(p.selesai)}${p.lokasi ? ' · ' + esc(p.lokasi) : ''}</div>
+    <div class="help">${p.jumlah} ${esc(String(p.satuan).toLowerCase().replace('per ', ''))} × ${rp(p.tarif)}${p.honor ? ' = ' + rp(p.honor) : ''}${p.rekap ? ' · direkap ' + esc(p.rekap) : ''}${p.diundang ? ' · undangan terkirim' : ''}</div>
+    <div class="aksi">${aksiTugas(p)}</div>
+  </div>`).join('') : '<div class="kosong">Belum ada penugasan.</div>';
+  document.querySelectorAll('#daftarTugas .aksi button').forEach(b => b.onclick = () => {
+    const id = b.closest('.pst').dataset.id, k = b.dataset.k;
+    if (k === 'undang') return jalankanTim('timUndang', {id}, b, '#dMsg');
+    if (k === 'Selesai') {
+      const n = prompt('Berapa jumlah satuan yang benar-benar dikerjakan?', b.dataset.n);
+      if (n === null) return;
+      return jalankanTim('timStatus', {id, status: 'Selesai', jumlah: n}, b, '#dMsg');
+    }
+    if (k === 'Batal' && !confirm('Batalkan penugasan ini? Acara kalendernya ikut dihapus.')) return;
+    jalankanTim('timStatus', {id, status: k}, b, '#dMsg');
+  });
+}
+function aksiTugas(p) {
+  const t = [];
+  if (['Diusulkan', 'Dikonfirmasi'].includes(p.status) && !p.diundang) t.push('<button data-k="undang">Kirim undangan</button>');
+  if (p.status === 'Diusulkan') t.push('<button data-k="Dikonfirmasi">Sudah konfirmasi</button>');
+  if (p.status === 'Dikonfirmasi') t.push(`<button class="ya" data-k="Selesai" data-n="${p.jumlah}">Tandai selesai</button>`);
+  if (p.status === 'Selesai' && !p.rekap) t.push('<button data-k="Dikonfirmasi">Belum selesai</button>');
+  if (['Diusulkan', 'Dikonfirmasi'].includes(p.status)) t.push('<button data-k="Batal">Batalkan</button>');
+  return t.join('');
+}
+
+function isiHonor() {
+  const siap = TIM.penugasan.filter(p => p.status === 'Selesai' && !p.rekap && p.honor > 0 && p.tim === $('#hOrang').value);
+  const orders = [...new Set(siap.map(p => p.order))];
+  $('#hOrder').innerHTML = '<option value="">Semua order</option>' + orders.map(o => `<option>${esc(o)}</option>`).join('');
+  hitungRingkas();
+  $('#daftarHonor').innerHTML = TIM.honor.length ? TIM.honor.map(h => `<div class="pst" data-id="${esc(h.id)}">
+    <div class="atas"><span>${esc(h.id)} · ${esc(h.proyek)}</span><span class="lencana ${h.status === 'Siap dibayar' ? 'oranye' : ''}">${esc(h.status)}</span></div>
+    <b class="yang">${esc(h.nama)}: ${rp(h.bersih)}</b>
+    <div class="help">Bruto ${rp(h.total)}, perkiraan PPh 21 ${rp(h.pph)}</div>
+    ${h.status === 'Siap dibayar' ? `<label>Tanggal transfer</label><input type="date" class="tglBayar">
+      <label>Bukti transfer</label><input type="file" class="buktiBayar" accept="image/*,application/pdf">
+      <div class="aksi"><button class="ya" data-k="bayar">Catat sudah dibayar</button></div>` : ''}
+  </div>`).join('') : '<div class="kosong">Tidak ada honor yang sedang berjalan.</div>';
+  document.querySelectorAll('#daftarHonor .tglBayar').forEach(i => i.value = hari.slice(0, 10));
+  document.querySelectorAll('#daftarHonor .aksi button').forEach(b => b.onclick = async () => {
+    const kartu = b.closest('.pst');
+    try {
+      const bukti = await bacaBerkas(kartu.querySelector('.buktiBayar'));
+      if (!bukti) return pesan('#bMsg', 'Unggah bukti transfer dulu.', false);
+      jalankanTim('timBayar', {honor: kartu.dataset.id, tanggal: kartu.querySelector('.tglBayar').value, buktiTransfer: bukti}, b, '#bMsg');
+    } catch (e) { pesan('#bMsg', e.message, false); }
+  });
+}
+function hitungRingkas() {
+  const siap = TIM.penugasan.filter(p => p.status === 'Selesai' && !p.rekap && p.honor > 0 && p.tim === $('#hOrang').value && (!$('#hOrder').value || p.order === $('#hOrder').value));
+  const total = siap.reduce((a, p) => a + p.honor, 0);
+  $('#hRingkas').innerHTML = siap.length ? `<div class="box"><div class="r"><span>${siap.length} penugasan selesai</span><b>${rp(total)}</b></div></div>` : '<div class="note">Belum ada penugasan selesai yang perlu direkap untuk orang ini.</div>';
+  $('#hKirim').disabled = !siap.length;
+}
+$('#hOrang').onchange = isiHonor; $('#hOrder').onchange = hitungRingkas;
+$('#hKirim').onclick = () => jalankanTim('timRekap', {tim: $('#hOrang').value, order: $('#hOrder').value}, $('#hKirim'), '#hMsg');
+
+function isiOrang() {
+  $('#daftarOrang').innerHTML = TIM.tim.map(o => {
+    const tarif = TIM.tarif.filter(t => t.id === o.id).map(t => `${esc(t.peran)} ${rp(t.tarif)} ${esc(t.satuan.toLowerCase())}`).join(', ');
+    return `<div class="pst"><div class="atas"><span>${esc(o.id)}</span><span class="lencana">${esc(o.status)}</span></div>
+      <b class="yang">${esc(o.nama)}</b><div class="tunggu">${esc(o.peran)}</div>
+      <div class="help">${esc(o.gmail || 'Gmail belum diisi')}${tarif ? ' · ' + tarif : ''}${o.sipp ? ' · ' + esc(o.sipp) : ''}</div></div>`;
+  }).join('');
+}
+$('#oKirim').onclick = () => jalankanTim('timOrang', {nama: $('#oNama').value.trim(), peran: [...document.querySelectorAll('#oPeran input:checked')].map(i => i.value),
+  gmail: $('#oGmail').value.trim(), wa: $('#oWa').value.trim(), sipp: $('#oSipp').value.trim(), sippSampai: $('#oSampai').value, keahlian: $('#oKeahlian').value.trim()},
+  $('#oKirim'), '#oMsg', () => { ['#oNama', '#oGmail', '#oWa', '#oSipp', '#oSampai', '#oKeahlian'].forEach(s => $(s).value = ''); });
+$('#fKirim').onclick = () => jalankanTim('timTarif', {tim: $('#fOrang').value, peran: $('#fPeran').value, satuan: $('#fSatuan').value, tarif: $('#fTarif').value},
+  $('#fKirim'), '#fMsg', () => { $('#fTarif').value = ''; });
+
+$('#labaKirim').onclick = async () => {
+  $('#labaHasil').innerHTML = '<div class="note">Memuat...</div>';
+  try {
+    const d = await api('laba');
+    $('#labaHasil').innerHTML = d.length ? d.map(x => `<div class="box"><div class="r"><span><b>${esc(x.id)}</b> ${esc(x.layanan)}</span></div>
+      <div class="r"><span>Nilai order</span><b>${rp(x.nilai)}</b></div>
+      <div class="r"><span>Honor tim</span><b>${rp(x.honor)}</b></div>
+      <div class="r"><span>Pengeluaran order</span><b>${rp(x.pengeluaran)}</b></div>
+      <div class="r tot"><span>Laba (${x.persen}%)</span><b>${rp(x.laba)}</b></div></div>`).join('') : '<div class="note">Belum ada order dengan nilai.</div>';
+  } catch (e) { $('#labaHasil').innerHTML = `<div class="warn">${esc(e.message)}</div>`; }
+};
+
 async function muat() { DATA = await api('data'); isiPilihan(); }
 const hari = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString();
-$('#mTgl').value = hari.slice(0, 10); $('#kTgl').value = hari.slice(0, 10); $('#lBulan').value = hari.slice(0, 7);
+$('#mTgl').value = hari.slice(0, 10); $('#kTgl').value = hari.slice(0, 10); $('#gTgl').value = hari.slice(0, 10); $('#lBulan').value = hari.slice(0, 7);
 
 if (TOKEN && tokenMasihBerlaku(TOKEN)) { tampilKantor(); muat().catch(e => pesan('#sMsg', e.message, false)); }
 else tampilMasuk();
