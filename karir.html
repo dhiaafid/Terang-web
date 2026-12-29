@@ -118,7 +118,7 @@ footer a{color:var(--navy);font-weight:700}
 <main class="wrap" id="isi">
   <div class="card"><div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:40%"></div></div>
 </main>
-<footer>Ada kendala? Kabari kami lewat WhatsApp Terang.<br>Halaman ini khusus untukmu. Mohon tidak membagikan tautannya.</footer>
+<footer>Ada kendala? Kabari kami lewat <a href="https://wa.me/6285157781125" target="_blank" rel="noopener">WhatsApp Terang</a>.<br>Halaman ini khusus untukmu. Mohon tidak membagikan tautannya.</footer>
 
 <script>
 const ALAMAT_DATA = 'https://script.google.com/macros/s/AKfycbwzf9vQHV1TeO6wQh08FXN0Ivr8mgKsRuvN9wwxu5gMQRbukcv5-GfjfSlgDpsZES8Adg/exec';
@@ -150,7 +150,7 @@ const CONTOH_TAHAP = {
   selesai: {tahap: 'Selesai', keadaan: 'Selesai', sesiKe: 2, usulan: []}
 };
 const CONTOH = Object.assign({}, CONTOH_DASAR, CONTOH_TAHAP[new URLSearchParams(location.search).get('t')] || {});
-CONTOH.cvLatihan = CONTOH.cv ? {ada: true, dibuka: false, selesai: 0, total: 3, kiriman: CONTOH.tahap === 'Langkah kecil' ? {waktu: '2027-01-02T05:00:00.000Z', kuat: ['Pengalaman magang HR sudah relevan dengan tujuanmu'], kalimat: [{asli: 'Saya bertanggung jawab atas acara seminar di himpunan mahasiswa.', baru: 'Memimpin 12 panitia seminar karier himpunan mahasiswa, dihadiri 150 mahasiswa tingkat akhir.'}], perbaikan: [{teks: 'Urutkan pengalaman dari yang terbaru di atas.', selesai: false}]} : null} : null;
+CONTOH.cvLatihan = CONTOH.cv ? {ada: true, dibuka: false, selesai: 0, total: 3, kiriman: CONTOH.tahap === 'Langkah kecil' ? {waktu: '2027-01-02T05:00:00.000Z', kuat: ['Pengalaman magang HR sudah relevan dengan tujuanmu'], kalimat: [{asli: 'Saya bertanggung jawab atas acara seminar di himpunan mahasiswa.', baru: 'Memimpin 12 panitia seminar karir himpunan mahasiswa, dihadiri 150 mahasiswa tingkat akhir.'}], perbaikan: [{teks: 'Urutkan pengalaman dari yang terbaru di atas.', selesai: false}]} : null} : null;
 const CONTOH_LATIHAN = {ada: true, terbaca: true, kiriman: CONTOH.cvLatihan && CONTOH.cvLatihan.kiriman,
   temuan: [
     {id: 't1', jenis: 'lemah', kriteria: 'Isi poin', asli: 'Saya bertanggung jawab atas acara seminar di himpunan mahasiswa.', alasan: 'Poin ini dibuka dengan "bertanggung jawab atas", sehingga yang kamu kerjakan belum terlihat.', pilihan: ['Memimpin', 'Mengelola', 'Mengoordinasikan'],

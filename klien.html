@@ -127,7 +127,7 @@ function tampil(d) {
     <label for="rek">Seberapa mungkin kamu merekomendasikan Terang kepada teman? (0 sampai 10)</label><select id="rek"><option value="">Pilih</option>${[10,9,8,7,6,5,4,3,2,1,0].map(n => `<option>${n}</option>`).join('')}</select>
     <label for="saran">Saran (tidak wajib)</label><textarea id="saran" rows="2" maxlength="800"></textarea><div class="acts"><button class="btn" data-op="nilai">Kirim</button></div></div></div>`;
   if (['Diterima', 'Aktif'].includes(D.status)) h += `<div class="card"><details><summary class="note">Ingin berhenti dari layanan ini?</summary><p class="note">Kamu boleh berhenti kapan saja.</p><div class="acts" style="margin-top:8px"><button class="btn alt" data-op="berhenti">Saya ingin berhenti</button></div></details></div>`;
-  if (['Selesai', 'Dirujuk', 'Berhenti', 'Ditolak'].includes(D.status) && !D.nilai) h += `<div class="card"><h2>Terima kasih</h2><p>Layanan ini sudah ditutup. Apabila kamu ingin konseling lagi, hubungi Terang lewat WhatsApp.</p></div>`;
+  if (['Selesai', 'Dirujuk', 'Berhenti', 'Ditolak'].includes(D.status) && !D.nilai) h += `<div class="card"><h2>Terima kasih</h2><p>Layanan ini sudah ditutup. Apabila kamu ingin konseling lagi, hubungi Terang lewat <a href="https://wa.me/6285157781125" target="_blank" rel="noopener">WhatsApp</a>.</p></div>`;
   h += '<p class="note" id="m" style="text-align:center"></p>';
   $('#isi').innerHTML = h;
   document.querySelectorAll('[data-ulang]').forEach(b => b.onclick = () => { $('#u-' + b.dataset.ulang).innerHTML = '<p class="note">Pilih jadwal pengganti:</p>' + pilihSlot('ulang', b.dataset.ulang); pasang(); });
