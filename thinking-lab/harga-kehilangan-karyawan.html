@@ -229,6 +229,7 @@ footer p{margin:0 0 6px}
     <p class="small muted">Pesan ini baru terkirim setelah Bapak/⁠Ibu menekan kirim di WhatsApp.</p>
     <p class="wa" id="pesan"></p>
     <a class="btn" id="wa" target="_blank" rel="noopener">Buka WhatsApp</a>
+    <a class="btn line" href="/thinking-lab/#usaha">Kembali ke Jalan Usaha</a>
     <button class="btn line" type="button" id="ulang">Coba lagi dengan angka lain</button>
   </section>
 </main>
@@ -382,10 +383,19 @@ function lukis() {
   $('wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(ps)}`;
 }
 
+// Menyalakan lampu warung di halaman Thinking Lab. Hanya disimpan di perangkat ini.
+function nyalakan() {
+  try {
+    const v = JSON.parse(localStorage.getItem('thinking-lab')), s = Array.isArray(v) ? v : [];
+    if (!s.includes('harga-kehilangan-karyawan')) localStorage.setItem('thinking-lab', JSON.stringify([...s, 'harga-kehilangan-karyawan']));
+  } catch { /* permainan tetap berjalan */ }
+}
+
 function ke(n) {
   if (n === 2 && !S.disentuh) return void ($('geserDulu').textContent = 'Silakan geser angkanya dulu. Tidak harus tepat.');
   if (n === 3 && !S.gaji) { $('isiDulu').hidden = false; $('isiDulu').textContent = 'Silakan isi gajinya dulu.'; return void $('gaji').focus(); }
   if (n === 5 && !S.pilih) return void ($('pilihDulu').textContent = 'Silakan pilih satu cara dulu.');
+  if (n === 5) nyalakan();
   S.langkah = n; lukis(); window.scrollTo(0, 0);
   $('l' + n).querySelector('h1,h2').focus({ preventScroll: true });
 }
