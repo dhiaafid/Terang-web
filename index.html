@@ -149,7 +149,17 @@ img{max-width:100%;display:block}
 .btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .navlink{text-decoration:none;color:rgba(251,248,242,.88);font-weight:600;font-size:.95rem}
 .navlink:hover{color:#FFFFFF}
-@media (max-width:860px){.hide-sm{display:none}}
+.menu{display:flex;align-items:center;gap:28px}
+.menu a{white-space:nowrap}
+.menu-batas{width:1px;height:30px;background:rgba(251,248,242,.38)}
+.tab-lab{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(245,184,46,.7);color:#FBF8F2;font-weight:700;font-size:.95rem;text-decoration:none;transition:background-color .18s}
+.tab-lab:hover{background:rgba(245,184,46,.16)}
+.strip-lab{display:none}
+@media (max-width:1000px){.menu{gap:18px}}
+@media (max-width:860px){.hide-sm{display:none}
+  .strip-lab{display:block;border-top:1px solid rgba(251,248,242,.28);background:#10204A;color:#FBF8F2;text-decoration:none}
+  .strip-lab .wrap{display:flex;align-items:center;gap:9px;min-height:48px;font-weight:700}
+  .strip-lab span{margin-left:auto;font-weight:600;font-size:.92rem;color:#F5B82E;white-space:nowrap}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes breathe{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:.95;transform:scale(1.04)}}
 @keyframes waverun{to{transform:translateX(-50%)}}
@@ -163,13 +173,16 @@ img{max-width:100%;display:block}
       <a href="#" style="display:inline-flex;align-items:center;background:#FBF8F2;border-radius:12px;padding:5px 12px;text-decoration:none">
         <img src="logo.png" alt="Terang Consulting" width="88" height="40" style="height:40px;width:auto">
       </a>
-      <div style="display:flex;align-items:center;gap:28px">
+      <div class="menu">
         <a class="navlink hide-sm" href="#untuk">Untuk siapa</a>
         <a class="navlink hide-sm" href="#layanan">Layanan</a>
         <a class="navlink hide-sm" href="#karir">Konsultasi karir</a>
+        <span class="menu-batas hide-sm" aria-hidden="true"></span>
+        <a class="tab-lab hide-sm" href="/thinking-lab/"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 1v3" stroke="#F5B82E" stroke-width="2" stroke-linecap="round"/><path d="M3 12a7 7 0 0 1 14 0z" fill="#F5B82E"/><path d="M10 14.500v3.500M5 14.500l-1.500 2.500M15 14.500l1.500 2.500" stroke="#F5B82E" stroke-width="2" stroke-linecap="round"/></svg>Thinking Lab</a>
         <a class="btn btn-sun" href="/kerjasama" style="min-height:42px;padding:8px 20px;font-size:.92rem">Hubungi kami</a>
       </div>
     </div>
+    <a class="strip-lab" href="/thinking-lab/"><div class="wrap"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 1v3" stroke="#F5B82E" stroke-width="2" stroke-linecap="round"/><path d="M3 12a7 7 0 0 1 14 0z" fill="#F5B82E"/><path d="M10 14.500v3.500M5 14.500l-1.500 2.500M15 14.500l1.500 2.500" stroke="#F5B82E" stroke-width="2" stroke-linecap="round"/></svg>Thinking Lab<span>Coba permainannya &#8594;</span></div></a>
   </nav>
 
   <div style="position:relative;overflow:hidden;background:#2A2118">
@@ -294,6 +307,60 @@ img{max-width:100%;display:block}
       </a>
     </div>
     <p class="karir-note center">Mahasiswa semester akhir, baru lulus, atau sedang mencari kerja? <a href="#karir">Ada konsultasi karir gratis untukmu &#8594;</a></p>
+  </div>
+</section>
+
+<style>
+.lab-sec{padding:0 0 96px}
+.lab{position:relative;overflow:hidden;border-radius:36px;color:#FBF8F2;
+  background:radial-gradient(circle at 6% 12%,#fff 1.3px,transparent 2px),radial-gradient(circle at 24% 7%,#fff 1px,transparent 1.7px),radial-gradient(circle at 39% 22%,#fff 1.2px,transparent 1.900px),radial-gradient(circle at 58% 6%,#fff 1px,transparent 1.7px),radial-gradient(circle at 74% 10%,#fff 1.4px,transparent 2.1px),radial-gradient(circle at 95% 18%,#fff 1.1px,transparent 1.8px),linear-gradient(#0A1430,#1C3873 82%,#10204A)}
+.lab h2{font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.05;font-weight:800}
+.lab-kata p{margin:14px 0 0;font-size:1.12rem;max-width:30ch;color:rgba(251,248,242,.88)}
+.lab-kata p.lab-pilih{font-weight:700;color:#F5B82E}
+.lab-isi{display:flex;gap:44px;padding:52px 52px 0}
+.lab-kata{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.lab-surya{margin:auto 0 -4px 24px;width:230px;height:auto}
+.lab-dua{flex:1.35 1 0;min-width:0;display:flex;gap:28px}
+.pintu{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none}
+.pintu:focus-visible{border-radius:16px}
+.papan{display:block;width:100%;background:#FBF8F2;color:#142B5C;border-radius:12px;padding:12px 6px;font-weight:800;font-size:1.3rem;line-height:1.1;letter-spacing:-.02em;white-space:nowrap;box-shadow:inset 0 0 0 3px #FBF8F2,inset 0 0 0 5px #142B5C}
+.pintu .untuk{display:block;width:100%;flex:1 0 auto;padding:12px 0 16px;line-height:1.4;color:#C6D1EA}
+.pintu .masuk{margin-bottom:22px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 34px;border-radius:999px;background:#F5B82E;color:#141A2B;font-weight:700;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.pintu:hover .masuk{transform:translateY(-2px)}
+.bangun{display:block;position:relative;width:100%;max-width:190px;aspect-ratio:240/262}
+.bangun img{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.bangun .terang{opacity:0;transition:opacity .35s}
+.pintu:hover .terang,.pintu:focus-visible .terang{opacity:1}
+.lab-jalan{position:relative;height:46px;background:linear-gradient(90deg,#8FA0D2 50%,transparent 0) 0 50%/36px 3px repeat-x,#2B3F7C}
+@media (max-width:860px){
+  .lab-sec{padding-bottom:72px}
+  .lab{border-radius:28px}
+  .lab-isi{flex-direction:column;gap:24px;padding:30px 16px 0}
+  .lab-kata{flex:none;position:relative;padding-right:118px}
+  .lab-surya{position:absolute;right:0;bottom:4px;width:112px;margin:0}
+  .lab-dua{flex:none}
+  .lab-dua{gap:14px}
+  .papan{font-size:1.14rem}
+  .pintu .untuk{font-size:.95rem}
+}
+</style>
+<section class="lab-sec" aria-labelledby="lab-judul">
+  <div class="wrap">
+    <div class="lab"><div class="lab-isi">
+      <div class="lab-kata">
+        <h2 id="lab-judul">Thinking Lab</h2>
+        <p>Permainan singkat untuk mencoba sebelum memutuskan.</p>
+        <p class="lab-pilih">Pilih jalan yang sesuai.</p>
+        <img class="lab-surya" src="/thinking-lab/maskot.png" alt="" width="411" height="268" loading="lazy">
+      </div>
+      <div class="lab-dua">
+        <a class="pintu" href="/thinking-lab/#usaha"><span class="papan">Jalan Usaha</span><span class="untuk">Untuk pemilik usaha, HR, dan pimpinan</span><span class="masuk">Masuk</span>
+          <span class="bangun"><img src="/thinking-lab/warung-gelap.png" alt="" width="556" height="440" loading="lazy"><img class="terang" src="/thinking-lab/warung.png" alt="" width="556" height="440" loading="lazy"></span></a>
+        <a class="pintu" href="/thinking-lab/#karir"><span class="papan">Jalan Karir</span><span class="untuk">Untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja</span><span class="masuk">Masuk</span>
+          <span class="bangun"><img src="/thinking-lab/gedung-gelap.svg" alt="" width="240" height="262" loading="lazy"><img class="terang" src="/thinking-lab/gedung.svg" alt="" width="240" height="262" loading="lazy"></span></a>
+      </div>
+      </div><div class="lab-jalan" aria-hidden="true"></div>
+    </div>
   </div>
 </section>
 
