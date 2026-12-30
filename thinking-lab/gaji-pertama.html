@@ -48,6 +48,7 @@
 #papan{left:0;top:0;width:100%;height:100%}
 #hud,#dadu,#lihat{z-index:2}
 #dadu{left:12px;bottom:12px;width:clamp(58px,17cqw,92px);height:auto;filter:drop-shadow(0 4px 0 #0A143066)}
+#dadu.naik{left:auto;right:12px;bottom:auto;top:104px}
 #lihat{right:12px;bottom:12px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#0A1430;color:#FBF8F2;font-weight:700;font-size:.9rem}
 #papan text{font-family:inherit}
 .peta .bawah{max-height:58%}
@@ -379,7 +380,9 @@ function kamera(p, semua = penuh) {
   return [geser(p[0], 8, W - 8, 360), semua ? atas + (t - 350 * z) / 2 : geser(p[1], atas + 6, H - 14, 350), z];
 }
 const tulis = ([x, y, z], px) => px ? `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${z.toFixed(3)})` : `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${z.toFixed(3)})`;
-function pasangKamera() { const [W, H] = ukur(); $('papan').setAttribute('viewBox', `0 0 ${W} ${H}`); $('kamera')?.setAttribute('transform', tulis(kamera(pusat))); }
+function pasangKamera() { const [W, H] = ukur(); $('papan').setAttribute('viewBox', `0 0 ${W} ${H}`); $('kamera')?.setAttribute('transform', tulis(kamera(pusat)));
+  // Dadunya pindah ke kanan atas kalau tokohnya sedang berada di pojok kiri bawah
+  const [x, y, z] = kamera(pusat), t = TITIK2(S.tgl); $('dadu').classList.toggle('naik', x + t[0] * z < 150 && y + t[1] * z > H - 135); }
 const pohon = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"><path d="M0 14V2" stroke="#7A4A22" stroke-width="5" stroke-linecap="round"/><circle cy="-7" r="12" fill="#5FA777"/></g>`;
 function lukisPapan(A, diam) {
   const jauh = `<path d="${JALUR}"/><path d="${TERUS}"/><path d="M24 130Q24 150 54 150H300"/><path d="M24 136V180Q24 208 54 208H300Q337 208 337 180"/>`;
