@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/thinking-lab/panggung.css?v=4">
+<link rel="stylesheet" href="/thinking-lab/panggung.css?v=5">
 <style>
 /* Lima lampu di ruang wawancara */
 #lampu{left:50%;top:46px;width:min(100%,560px);transform:translateX(-50%);display:flex;justify-content:space-around;padding:0 6px;pointer-events:none}
@@ -49,13 +49,13 @@
   <div id="besar" class="maskot"><img src="/thinking-lab/maskot.png" alt="" class="m1" width="411" height="268"><img src="/thinking-lab/maskot-senang.png" alt="" class="m2" width="560" height="333"></div>
   <div class="meja"></div>
   <svg id="mejaLampu" viewBox="0 0 70 104" aria-hidden="true"><defs><radialGradient id="cahaya"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".8"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs><circle class="sinar" cx="35" cy="42" r="74" fill="url(#cahaya)"/><g stroke="#142B5C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M35 44v48"/><circle class="bohlam" cx="35" cy="44" r="11"/><path d="M20 10h30l13 32H7z" fill="#F5B82E"/><rect x="16" y="91" width="38" height="11" rx="4" fill="#FBF8F2"/></g></svg>
-  <div class="atas"><button type="button" id="kembali" aria-label="Kembali satu layar" hidden><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#141A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="keBeranda" href="/" aria-label="Terang Consulting, ke halaman utama"><img src="/logo.png" alt="" class="utuh" width="265" height="120"><img src="/logo-mark.png" alt="" class="lambang" width="123" height="160"></a><div class="papanBabak"><span id="babak"></span><div id="titik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" id="lewati" hidden>Lewati</button><button type="button" id="suara"></button></div>
+  <div class="atas"><button type="button" id="kembali" aria-label="Kembali satu layar" hidden><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#141A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="keBeranda" href="/" aria-label="Terang Consulting, ke halaman utama"><img src="/logo.png" alt="" class="utuh" width="265" height="120"><img src="/logo-mark.png" alt="" class="lambang" width="123" height="160"></a><a class="keLab" href="/thinking-lab/#usaha" aria-label="Thinking Lab, ke pilihan permainan"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 10L11 2l9 8v12H2z" fill="#142B5C" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 11h4v4H6zM12 11h4v4h-4z" fill="#F5B82E"/><path d="M9 17.5h4V22H9z" fill="#E06A1B"/></svg><span>Thinking Lab</span></a><div class="papanBabak"><span id="babak"></span><div id="titik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" id="lewati" hidden>Lewati</button><button type="button" id="suara"></button></div>
 </div>
 <main class="bawah"><div id="panel"></div></main>
 <p class="sr" id="lampuKet" role="status"></p>
 <script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
-<script src="/thinking-lab/suara.js?v=4"></script>
-<script src="/thinking-lab/panggung.js?v=4"></script>
+<script src="/thinking-lab/suara.js?v=5"></script>
+<script src="/thinking-lab/panggung.js?v=5"></script>
 <script>
 // Isi permainan: posisi, sifat yang dicari, pertanyaan, dan jawaban rekaan
 const POSISI = {
@@ -122,7 +122,7 @@ const SIFAT = {
 const KURANG = 'Damar lebih banyak bercerita tentang timnya, jadi kita belum tahu apa yang ia lakukan sendiri', GALI = 'Bagian mana yang Anda kerjakan sendiri?';
 const KELUARGA = ['Sudah berkeluarga? Nanti bagaimana kalau anaknya sakit?', 'Sudah. Maaf, apakah itu memengaruhi lamaran saya?'];
 </script>
-<script src="/thinking-lab/orang.js?v=4"></script>
+<script src="/thinking-lab/orang.js?v=5"></script>
 <script>
 {
 const JUDUL = 'Lima Pertanyaan yang Tepat';
