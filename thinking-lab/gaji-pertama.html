@@ -391,7 +391,7 @@ function lukisPapan(A, diam) {
 <g transform="translate(150 322)" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"><path d="M-23 19V-8L0-26 23-8V19z" fill="#F5B82E"/><path d="M-8 19V4H8v15" fill="#E06A1B"/><text y="-2" text-anchor="middle" font-size="11" font-weight="800" fill="#142B5C" stroke="none">30</text></g>
 <text x="182" y="327" font-size="13" font-weight="800" fill="#FBF8F2">Gajian</text>
 <g id="pion" transform="translate(${x} ${y + 8})"><g class="loncat" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round">${pion()}</g></g></g>`;
-  $('mata').innerHTML = mata(S.dadu || 5); $('dadu').toggleAttribute('hidden', !S.dadu);
+  $('mata').innerHTML = mata(S.dadu || 5);
   const jalan = S.gerak && !diam && !matchMedia('(prefers-reduced-motion:reduce)').matches && /jeda/.test(A.kelas || '') && !!$('pion').animate, L = []; for (let t = S.dari; t <= S.tgl; t++) L.push(TITIK2(t));
   const langkah = L.length - 1, LEMPAR = 1250, SATU = 270, jeda = jalan ? LEMPAR + langkah * SATU : 0, hadiah = S.di === 'kejadian' && !E().pilih ? E().uang : 0;
   document.body.style.setProperty('--jeda', jeda + 'ms'); clearTimeout(waktu); clearInterval(putar); bergerak = jalan ? performance.now() + jeda : 0;
@@ -411,7 +411,7 @@ function lukisPapan(A, diam) {
   }
   if (jalan) waktu = setTimeout(() => hud([Math.max(0, S.uang), S.rasa]), jeda);
 }
-const tombolLihat = () => { const b = $('lihat'); b.textContent = penuh ? 'Perbesar jalannya' : 'Lihat semua jalan'; b.hidden = S.di === 'aturan'; };
+const tombolLihat = () => { const b = $('lihat'); b.textContent = penuh ? 'Perbesar jalannya' : 'Lihat semua jalan'; b.hidden = S.di === 'aturan'; $('dadu').toggleAttribute('hidden', !S.dadu || penuh); };
 addEventListener('resize', () => { if ($('kamera') && performance.now() > bergerak) pasangKamera(); });
 
 /* Kamar: isinya mengikuti pilihan pemain */
