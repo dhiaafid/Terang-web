@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script>(function(){var p=location.pathname,q=location.search,c=p.replace(/\/index\.html$/,"/").replace(/\.html$/,""),s=q.replace(/([?&])v=[^&]*&?/,"$1").replace(/[?&]$/,"");if(c!==p||s!==q)history.replaceState(null,"",c+s+location.hash);})();</script>
+<title>Gaji Pertama | Terang Consulting</title>
+<meta name="description" content="Permainan papan untuk pencari kerja. Pilih tawaran kerja dan gaya hidupmu, lempar dadunya, lalu lihat berapa gaji yang tersisa di akhir bulan.">
+<link rel="canonical" href="https://terang.consulting/thinking-lab/gaji-pertama">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/favicon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Terang Consulting">
+<meta property="og:title" content="Gaji Pertama">
+<meta property="og:description" content="Cukupkah gajimu sampai gajian lagi?">
+<meta property="og:url" content="https://terang.consulting/thinking-lab/gaji-pertama">
+<meta property="og:image" content="https://terang.consulting/hero.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/thinking-lab/panggung.css?v=5">
+<style>
+/* Kamar pemain */
+.jendela{top:16%;height:36%}
+#pandang{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto}
+.b2 .fajar,.b1 .fajar{opacity:0}
+#perabot,#lukisan{filter:brightness(calc(.62 + var(--n)*.09))}
+#perabot{right:max(-30px,calc(50% - 350px));bottom:30px;width:clamp(150px,46cqw,290px);height:auto}
+#lukisan{right:max(12px,calc(50% - 330px));top:64px;width:clamp(58px,17cqw,96px);height:auto}
+#saji{left:max(8px,calc(50% - 300px));bottom:24px;width:clamp(64px,19cqw,104px);height:auto}
+#suka{right:max(8px,calc(50% - 300px));bottom:24px;width:clamp(64px,19cqw,104px);height:auto}
+.orang>g:first-child>rect:first-child{display:none}
+@container (max-height:235px){#lukisan{display:none}}
+@container (max-height:170px){#saji,#suka{width:52px}}
+/* Lima tokoh */
+#baris{left:0;right:0;bottom:0;top:58px;display:none;justify-content:center;align-items:flex-end;padding:0 4px}
+.jajar #baris{display:flex}.jajar #besar{display:none!important}
+.pel{position:relative;flex:none;width:min(19.6%,140px);height:100%;max-height:216px;padding:0 0 26px;border:0;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer}
+.pel .orang{flex:0 1 auto;min-height:0;width:128%;height:auto;max-height:calc(100% - 26px);margin:0 -14% -3px;transition:transform .2s;animation-delay:calc(var(--u)*.07s)}
+.pel:hover .orang,.pel:focus-visible .orang{transform:translateY(-6px)}
+.diam .pel .orang{animation:none}
+/* Papan jalan */
+#papan,#hud,#dadu,#lihat{display:none}
+.peta .ruang{background:#24508A}
+.peta .ruang>*{display:none}.peta .ruang>.atas,.peta #hud{display:flex}.peta #papan,.peta #dadu,.peta #lihat{display:block}
+#kamera,#pion,.loncat{transform-origin:0 0}
+#papan{left:0;top:0;width:100%;height:100%}
+#hud,#dadu,#lihat{z-index:2}
+#dadu{left:12px;bottom:12px;width:clamp(58px,17cqw,92px);height:auto;filter:drop-shadow(0 4px 0 #0A143066)}
+#lihat{right:12px;bottom:12px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#0A1430;color:#FBF8F2;font-weight:700;font-size:.9rem}
+#papan text{font-family:inherit}
+.peta .bawah{max-height:58%}
+#hud{left:12px;right:12px;top:58px;height:36px;gap:8px;justify-content:center}
+#hud span{display:flex;align-items:center;gap:8px;padding:0 14px 1px 10px;border-radius:999px;background:#0A1430;color:#FBF8F2;font-weight:800;font-size:.98rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hud small{font-size:.86rem;font-weight:700}
+#hud .tipis{color:#FFB08F}
+#hud em{display:block;width:clamp(54px,18vw,110px);height:12px;border-radius:9px;background:#3F5C9A;overflow:hidden}
+#hud em i{display:block;height:100%;border-radius:9px;background:#8EDB9F;transition:width .5s}
+#hud em i.tipis{background:#FF9A78}
+.jeda .soal,.jeda .ucap{animation:kata .3s var(--jeda) both}
+.jeda .isi{animation:tampil .35s calc(var(--jeda) + .5s) both}
+@keyframes tampil{from{opacity:0;visibility:hidden}}
+.diam.jeda .soal,.diam.jeda .ucap{animation:none}
+.tanda{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tanda span{padding:6px 13px 7px;border-radius:999px;font-weight:800;font-size:.92rem;line-height:1.2}
+.tanda .ya{background:#8EDB9F;color:#12331C}.tanda .bukan{background:#FFB08F;color:#4A1605}
+/* Bon gajian dan perbandingan */
+.bon{list-style:none;margin:0 0 14px;padding:6px 16px;border-radius:14px;background:#FFFDF8;color:#141A2B;font-variant-numeric:tabular-nums}
+.bon li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-weight:600;line-height:1.35}
+.bon li+li{border-top:1px dashed #C9C2B0}.bon b{white-space:nowrap;font-weight:800}
+.bon .keluar b{color:#B23A12}.bon .keluar b::before{content:"- "}.bon .total{font-weight:800}
+.bon.terang{padding:0;background:none}
+.adu{width:100%;border-collapse:collapse;margin:0 0 10px;font-variant-numeric:tabular-nums;table-layout:fixed}
+.adu th,.adu td{padding:7px 4px;text-align:right;font-weight:600;font-size:.95rem;line-height:1.3}
+.adu th:first-child{text-align:left}.adu thead th{font-weight:800;color:var(--mark);font-size:.9rem}
+.adu tbody tr{border-top:1px solid var(--hair)}.adu .sisa th,.adu .sisa td{font-weight:800;font-size:1.02rem}.adu .sisa td{color:var(--mark)}
+/* Hitungan sendiri */
+.form{display:grid;gap:12px;margin:0 0 14px}
+.form label span:first-child{display:block;font-weight:700;margin-bottom:5px;line-height:1.35}
+.rp{display:flex;align-items:center;gap:8px;padding:0 15px;border-radius:14px;background:var(--field);box-shadow:inset 0 0 0 1.5px #A79F8C;font-weight:700}
+.rp:focus-within{box-shadow:inset 0 0 0 3px var(--sun)}
+.rp input{flex:1;width:100%;border:0;outline:0;background:none;color:var(--ink);font:700 1.05rem/1.2 inherit;font-family:inherit;padding:14px 0}
+.rp input::placeholder{color:#77705F;font-weight:500}
+.hasilKu{padding:13px 16px;border-radius:14px;background:#142B5C;color:#FBF8F2;font-weight:600}.hasilKu b{display:block;font-size:1.35rem;font-weight:800;color:#F5B82E}
+.isi p{line-height:1.5}.isi details+.btn{margin-top:10px}.isi>.pilih:disabled{opacity:1}
+@media(max-width:899px){.kecilkan .ruang{min-height:150px}.kecilkan .bawah{max-height:80%}}
+@media(min-width:900px){.peta .bawah{max-height:none}#hud{justify-content:flex-start}}
+@media(max-height:680px) and (max-width:899px){#hud{top:54px;height:30px}}
+@media(max-width:380px){#hud span{padding:0 11px 1px 8px;font-size:.9rem}}
+</style>
+</head>
+<body class="b0">
+<div class="ruang">
+  <div class="lantai"></div>
+  <div class="jendela" aria-hidden="true"><i class="malam"></i><i class="fajar"></i><svg id="pandang" viewBox="0 0 120 100"></svg><b></b></div>
+  <div class="gelap"></div>
+  <svg id="lukisan" viewBox="0 0 78 66" aria-hidden="true"></svg>
+  <svg id="perabot" viewBox="0 0 240 166" aria-hidden="true"></svg>
+  <div id="tamu"></div>
+  <div id="besar" class="maskot"><img src="/thinking-lab/maskot.png" alt="" class="m1" width="411" height="268"><img src="/thinking-lab/maskot-senang.png" alt="" class="m2" width="560" height="333"></div>
+  <div class="meja"></div>
+  <svg id="saji" viewBox="0 0 92 80" aria-hidden="true"></svg>
+  <svg id="suka" viewBox="0 0 92 80" aria-hidden="true"></svg>
+  <div id="baris" role="group" aria-label="Pilihan tokoh"></div>
+  <svg id="papan" viewBox="0 0 390 470" aria-hidden="true"></svg>
+  <svg id="dadu" viewBox="-22 -22 44 44" aria-hidden="true"><rect x="-20" y="-20" width="40" height="40" rx="10" fill="#FBF8F2" stroke="#142B5C" stroke-width="3"/><g id="mata" fill="#142B5C"></g></svg>
+  <button type="button" id="lihat"></button>
+  <div id="hud" role="img"><span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="#F5B82E" stroke="#FBF8F2" stroke-width="2"/><path d="M11 6.500v9M7.500 11h7" stroke="#142B5C" stroke-width="2.200" stroke-linecap="round"/></svg><b id="hudUang"></b></span><span><small>Semangat</small><em><i id="hudRasa"></i></em></span></div>
+  <div class="atas"><button type="button" id="kembali" aria-label="Kembali satu layar" hidden><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#141A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="keBeranda" href="/" aria-label="Terang Consulting, ke halaman utama"><img src="/logo.png" alt="" class="utuh" width="265" height="120"><img src="/logo-mark.png" alt="" class="lambang" width="123" height="160"></a><a class="keLab" href="/thinking-lab/#karir" aria-label="Thinking Lab, ke pilihan permainan"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 10L11 2l9 8v12H2z" fill="#142B5C" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 11h4v4H6zM12 11h4v4h-4z" fill="#F5B82E"/><path d="M9 17.5h4V22H9z" fill="#E06A1B"/></svg><span>Thinking Lab</span></a><div class="papanBabak"><span id="babak"></span><div id="titik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" id="lewati" hidden>Lewati</button><button type="button" id="suara"></button></div>
+</div>
+<main class="bawah"><div id="panel"></div></main>
+<script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
+<script src="/thinking-lab/suara.js?v=5"></script>
+<script src="/thinking-lab/panggung.js?v=5"></script>
+<script>
+/* Isi permainan Gaji Pertama. Semua angka, tempat, dan kejadiannya rekaan.
+   Harga dalam ribuan rupiah. rasa = semangat, dari 0 sampai 10. laju = perubahan semangat setiap hari.
+   Penjelasan mulai dari yang tadi dipilih pemain: "Tadi kamu memilih ..., jadi ...". */
+const KOTA = {
+  besar: { nama: 'Kota besar', gaji: 6500, tombol: 'Kerja di kota besar', ket: 'Gajinya Rp6.500.000. Jauh dari rumah, jadi kamu perlu tempat tinggal.', tanya: 'Kamu akan bekerja di kota besar, jadi perlu tempat tinggal. Mau tinggal di mana?' },
+  sendiri: { nama: 'Kotamu sendiri', gaji: 3500, tombol: 'Kerja di kotamu sendiri', ket: 'Gajinya Rp3.500.000. Dekat dengan rumah dan keluarga.', tanya: 'Kamu akan bekerja di kotamu sendiri. Mau tinggal di mana?' }
+};
+// jarak menentukan ongkos: 0 dekat, 1 sedang, 2 jauh
+const TEMPAT = {
+  dekat: { kota: 'besar', nama: 'Kos dekat kantor', harga: 2500, jarak: 0, laju: 0, ket: 'Bisa jalan kaki ke kantor' },
+  teman: { kota: 'besar', nama: 'Kontrakan berdua teman', harga: 1700, jarak: 1, laju: .05, ket: 'Ada teman di rumah, tetapi agak jauh' },
+  jauh: { kota: 'besar', nama: 'Kos murah yang jauh', harga: 1300, jarak: 2, laju: -.08, ket: 'Murah, tetapi perjalanannya melelahkan' },
+  ortu: { kota: 'sendiri', nama: 'Rumah orang tua', harga: 500, jarak: 1, laju: 0, ket: 'Uangnya untuk membantu belanja di rumah' },
+  kos: { kota: 'sendiri', nama: 'Kos sendiri', harga: 800, jarak: 0, laju: .03, ket: 'Lebih bebas, dan dekat dari kantor' }
+};
+// hari: biaya setiap hari di [kota besar, kota sendiri]
+const MAKAN = {
+  masak: { nama: 'Masak sendiri', hari: [35, 22], laju: -.05, ket: 'Paling hemat, tetapi perlu tenaga' },
+  warung: { nama: 'Beli di warung', hari: [55, 35], laju: 0, ket: 'Tinggal pilih lauknya' },
+  pesan: { nama: 'Pesan lewat aplikasi', hari: [95, 60], laju: .05, ket: 'Paling praktis, dan paling mahal' }
+};
+// bulan: ongkos sebulan menurut jarak. tetap: cicilan yang dibayar waktu gajian
+const KENDARAAN = {
+  jalan: { nama: 'Jalan kaki', bulan: [0, null, null], tetap: 0, laju: 0, ket: 'Karena tempat tinggalmu dekat' },
+  bus: { nama: 'Bus umum', bulan: [150, 300, 450], tetap: 0, laju: -.03, ket: 'Murah, tetapi kadang harus menunggu lama' },
+  ojek: { nama: 'Ojek online', bulan: [500, 1000, 1500], tetap: 0, laju: .03, ket: 'Dijemput di depan pintu' },
+  motor: { nama: 'Motor, masih dicicil', bulan: [150, 250, 350], tetap: 850, laju: .02, ket: 'Bebas ke mana saja' }
+};
+// bulan: biaya sebulan di [kota besar, kota sendiri]
+const HOBI = {
+  rumah: { nama: 'Nonton film di kamar', bulan: [70, 60], laju: 0, ket: 'Cukup bayar langganannya' },
+  olahraga: { nama: 'Olahraga bareng teman', bulan: [350, 200], laju: .06, ket: 'Badan segar, dan banyak teman' },
+  kafe: { nama: 'Nongkrong di kafe', bulan: [750, 400], laju: .07, ket: 'Tempat mengobrol setelah kerja' },
+  konser: { nama: 'Nonton konser dan jalan-jalan', bulan: [1200, 700], laju: .1, ket: 'Mahal, tetapi paling kamu suka' }
+};
+
+/* Kejadian di jalan. jenis = warna kotaknya, bila = hanya muncul untuk pilihan hidup tertentu.
+   pilih: [tulisan tombol, uang, semangat, akibatnya, tanda yang disimpan]. Tanpa pilih berarti langsung terjadi: uang dan rasa. */
+const KEJADIAN = {
+  hujanDekat: { jenis: 'rumah', bila: s => s.tempat === 'dekat', kata: 'Tadi kamu memilih kos dekat kantor. Hari ini hujan deras, tetapi kamu tetap sampai kantor tanpa terlambat.', uang: 0, rasa: 1 },
+  temanMasak: { jenis: 'rumah', bila: s => s.tempat === 'teman', kata: 'Tadi kamu memilih tinggal berdua teman. Malam ini temanmu masak banyak, jadi kamu ikut makan gratis.', uang: 0, rasa: 1 },
+  macet: { jenis: 'rumah', bila: s => s.tempat === 'jauh', kata: 'Tadi kamu memilih kos yang jauh. Hari ini jalannya macet, jadi kamu baru sampai kos jam sembilan malam.', pilih: [['Beli makanan enak dulu', -50, 1, 'Perutmu kenyang, dan capeknya sedikit hilang.'], ['Langsung tidur', 0, -1, 'Kamu tertidur sebelum sempat makan malam.']] },
+  gas: { jenis: 'rumah', bila: s => s.tempat === 'ortu', kata: 'Tadi kamu memilih tinggal di rumah orang tua. Hari ini listrik di rumah harus dibayar, dan Ibu bertanya apakah kamu bisa membantu.', pilih: [['Bantu bayar listriknya', -200, 1, 'Ibu tersenyum, dan kamu ikut senang.'], ['Bilang belum bisa', 0, -1, 'Ibu mengerti, tetapi kamu jadi kepikiran.']] },
+  kasur: { jenis: 'rumah', bila: s => s.tempat === 'kos', kata: 'Tadi kamu memilih kos sendiri. Ternyata kasurnya tipis, jadi punggungmu pegal setiap pagi.', pilih: [['Beli kasur tambahan', -250, 1, 'Malam ini kamu tidur nyenyak.'], ['Tahan dulu', 0, -1, 'Besok paginya, punggungmu masih pegal.']] },
+  token: { jenis: 'rumah', bila: s => s.tempat !== 'ortu', kata: 'Listrik di tempat tinggalmu hampir habis.', pilih: [['Isi Rp100.000', -100, 0, 'Listriknya cukup sampai akhir bulan.'], ['Isi Rp50.000 dulu', -50, -1, 'Supaya cukup, kipas anginnya hanya kamu nyalakan sebentar.']] },
+  bersih: { jenis: 'rumah', kata: 'Hari ini kamu membereskan kamar, dan menemukan uang di saku celana lama.', uang: 50, rasa: 1 },
+
+  ban: { jenis: 'jalan', bila: s => s.kendaraan === 'motor', kata: 'Tadi kamu memilih naik motor. Hari ini bannya bocor, dan ternyata sudah tipis.', pilih: [['Ganti ban baru', -200, 0, 'Bannya sudah baru, jadi kamu tenang di jalan.'], ['Tambal dulu', -20, 0, 'Motornya bisa jalan lagi. Semoga tahan sampai gajian.', 'tambal']] },
+  banLagi: { jenis: 'jalan', bila: s => s.kendaraan === 'motor' && s.tanda.includes('tambal'), kata: 'Tadi bannya hanya kamu tambal. Hari ini bocor lagi di jalan, jadi sekarang harus diganti.', uang: -200, rasa: -1 },
+  busPenuh: { jenis: 'jalan', bila: s => s.kendaraan === 'bus', kata: 'Tadi kamu memilih naik bus. Hari ini busnya penuh, padahal kamu harus sampai kantor jam delapan.', pilih: [['Pesan ojek saja', -40, 0, 'Kamu sampai kantor tepat waktu.'], ['Tunggu bus berikutnya', 0, -1, 'Kamu terlambat sepuluh menit, dan harus minta maaf ke atasan.']] },
+  ojekNaik: { jenis: 'jalan', bila: s => s.kendaraan === 'ojek', kata: 'Tadi kamu memilih naik ojek online. Hari ini hujan, dan harganya naik dua kali lipat.', pilih: [['Tetap pesan', -60, 0, 'Kamu sampai rumah sebelum malam.'], ['Tunggu hujannya reda', 0, -1, 'Kamu baru pulang dua jam kemudian.']] },
+  sepatu: { jenis: 'jalan', bila: s => s.kendaraan === 'jalan', kata: 'Tadi kamu memilih jalan kaki setiap hari. Sekarang sepatumu jebol.', pilih: [['Beli sepatu baru', -250, 1, 'Sepatunya nyaman dipakai jalan.'], ['Lem dulu', -15, -1, 'Sepatunya bisa dipakai lagi, asal tidak hujan.']] },
+  senja: { jenis: 'jalan', kata: 'Di perjalanan pulang, kamu melihat matahari terbenam yang bagus sekali. Kamu berhenti sebentar dan memotretnya.', uang: 0, rasa: 1 },
+
+  capekMasak: { jenis: 'makan', bila: s => s.makan === 'masak', kata: 'Tadi kamu memilih masak sendiri. Hari ini kamu pulang capek, dan belum ada makanan.', pilih: [['Beli makan di luar', -35, 1, 'Kamu makan enak, lalu langsung istirahat.'], ['Tetap masak', 0, -1, 'Makanannya baru jadi jam sembilan malam.']] },
+  langganan: { jenis: 'makan', bila: s => s.makan === 'warung', kata: 'Tadi kamu memilih makan di warung. Pemilik warungnya sudah hafal kamu, jadi hari ini lauknya ditambah.', uang: 0, rasa: 1 },
+  promo: { jenis: 'makan', bila: s => s.makan === 'pesan', kata: 'Tadi kamu memilih pesan lewat aplikasi. Hari ini ada promo gratis ongkir, asal belanjanya Rp150.000.', pilih: [['Ambil promonya', -150, 1, 'Makanannya banyak sekali. Ongkirnya gratis, tetapi kamu belanja lebih banyak dari biasanya.'], ['Pesan seperti biasa', 0, 0, 'Makanannya cukup, dan uangmu tidak keluar lebih banyak.']] },
+  tempatBaru: { jenis: 'makan', kata: 'Ada tempat makan baru di dekat kantor. Teman-temanmu mengajak mencobanya siang ini.', pilih: [['Ikut makan di sana', -80, 1, 'Makanannya enak, dan obrolannya seru.'], ['Makan seperti biasa', 0, 0, 'Kamu makan seperti biasa. Teman-temanmu bilang, lain kali ikut, ya.']] },
+  stok: { jenis: 'makan', kata: 'Ibumu mengirim rendang dan sambal. Selama tiga hari, kamu hanya perlu menanak nasi.', uang: 0, rasa: 2 },
+
+  tamat: { jenis: 'hobi', bila: s => s.hobi === 'rumah', kata: 'Tadi kamu memilih nonton film di kamar. Malam ini, film yang kamu tunggu akhirnya tayang.', uang: 0, rasa: 2 },
+  kostum: { jenis: 'hobi', bila: s => s.hobi === 'olahraga', kata: 'Tadi kamu memilih olahraga bareng teman. Sekarang timmu mau membuat kaus yang sama.', pilih: [['Ikut membuat kaus', -120, 2, 'Kausnya bagus, dan kamu makin akrab dengan mereka.'], ['Pakai kaus lama', 0, -1, 'Kamu tetap ikut bermain, tetapi kausmu beda sendiri.']] },
+  traktir: { jenis: 'hobi', bila: s => s.hobi === 'kafe', kata: 'Tadi kamu memilih nongkrong di kafe. Teman-temanmu tahu ini gaji pertamamu, jadi mereka minta ditraktir.', pilih: [['Traktir semuanya', -300, 2, 'Semua senang, termasuk kamu.'], ['Traktir minumnya saja', -100, 1, 'Mereka tetap senang, dan uangmu tidak keluar terlalu banyak.'], ['Bilang bulan depan, ya', 0, -1, 'Mereka mengerti, tetapi kamu jadi tidak enak.']] },
+  tiket: { jenis: 'hobi', bila: s => s.hobi === 'konser', kata: 'Tadi kamu memilih nonton konser. Penyanyi kesukaanmu akan datang, dan tiketnya tinggal sedikit.', pilih: [['Beli tiketnya', -600, 3, 'Kamu bernyanyi sampai suaramu habis.'], ['Lewatkan dulu', 0, -1, 'Kamu menonton cuplikannya dari HP.']] },
+  diskon: { jenis: 'hobi', kata: 'Sepatu yang kamu incar sedang diskon setengah harga. Hanya hari ini.', pilih: [['Beli sekarang', -300, 2, 'Sepatunya pas, dan kamu suka sekali.'], ['Lewatkan', 0, 0, 'Besoknya, kamu sudah tidak terlalu memikirkannya.']] },
+
+  nikah: { jenis: 'teman', kata: 'Teman kuliahmu menikah hari ini, dan kamu diundang.', pilih: [['Datang dan bawa amplop', -150, 1, 'Kamu bertemu banyak teman lama di sana.'], ['Kirim ucapan saja', 0, 0, 'Temanmu membalas, terima kasih doanya, ya.']] },
+  pinjam: { jenis: 'teman', kata: 'Temanmu sedang butuh uang, dan ingin meminjam Rp200.000 darimu.', pilih: [['Pinjamkan', -200, 0, 'Temanmu lega, dan berjanji segera mengembalikannya.', 'pinjami'], ['Bilang belum bisa', 0, 0, 'Temanmu mengerti, lalu mencari bantuan lain.']] },
+  kembali: { jenis: 'rezeki', bila: s => s.tanda.includes('pinjami'), kata: 'Tadi kamu meminjamkan Rp200.000 ke temanmu. Hari ini ia mengembalikannya.', uang: 200, rasa: 1 },
+  pulang: { jenis: 'teman', bila: s => s.kota === 'besar', kata: 'Tadi kamu memilih bekerja jauh dari rumah. Akhir pekan ini kakakmu menikah, dan semua keluarga berkumpul.', pilih: [['Pulang ke rumah', -400, 3, 'Kamu makan masakan Ibu, dan bertemu semua orang.'], ['Ikut lewat panggilan video', 0, -2, 'Kamu bisa melihat mereka tertawa, tetapi hanya dari layar.']] },
+  kado: { jenis: 'teman', kata: 'Teman kantormu ulang tahun, dan yang lain patungan membeli kado.', pilih: [['Ikut patungan', -50, 1, 'Ia senang sekali, dan kamu mulai akrab dengan teman kantor.'], ['Tidak ikut dulu', 0, -1, 'Kamu ikut bernyanyi, tetapi rasanya kurang enak.']] },
+
+  lembur: { jenis: 'kantor', kata: 'Atasanmu menawarkan lembur hari Sabtu.', pilih: [['Ambil lemburnya', 200, -2, 'Uangmu bertambah, tetapi akhir pekanmu habis untuk bekerja.'], ['Istirahat saja', 0, 1, 'Kamu bangun siang, dan badanmu segar lagi.']] },
+  kemeja: { jenis: 'kantor', kata: 'Kemeja kerjamu hanya dua, jadi hampir setiap malam harus dicuci.', pilih: [['Beli satu lagi', -150, 1, 'Sekarang kamu tidak perlu mencuci setiap malam.'], ['Pakai yang ada', 0, -1, 'Malam ini kamu mencuci lagi sebelum tidur.']] },
+  dipuji: { jenis: 'kantor', kata: 'Atasanmu memuji pekerjaanmu di depan teman-teman kantor.', uang: 0, rasa: 2 },
+
+  demam: { jenis: 'kejutan', kata: 'Kamu demam, dan harus istirahat.', pilih: [['Periksa ke klinik terdekat', -200, 1, 'Kamu cepat ditangani, dan besoknya sudah membaik.'], ['Ke puskesmas dengan BPJS', 0, 0, 'Antreannya agak lama, tetapi kamu diperiksa dan dapat obat tanpa membayar.']] },
+  layar: { jenis: 'kejutan', kata: 'HP-mu jatuh, dan layarnya retak.', pilih: [['Perbaiki sekarang', -450, 0, 'HP-mu seperti baru lagi.'], ['Pakai dulu', 0, -1, 'HP-mu masih bisa dipakai, tetapi tulisannya sulit dibaca.']] },
+  kuota: { jenis: 'kejutan', kata: 'Kuota internetmu habis lebih cepat dari biasanya.', pilih: [['Beli paket besar', -100, 0, 'Internetmu lancar sampai gajian.'], ['Beli paket kecil', -30, -1, 'Kamu hanya bisa memakainya untuk hal yang penting.']] },
+  adik: { jenis: 'kejutan', kata: 'Adikmu menelepon. Ia perlu uang untuk membeli buku sekolah.', pilih: [['Belikan bukunya', -150, 1, 'Adikmu mengirim foto bukunya, lengkap dengan ucapan terima kasih.'], ['Minta menunggu bulan depan', 0, -1, 'Adikmu bilang tidak apa-apa, tetapi kamu jadi kepikiran.']] },
+
+  lomba: { jenis: 'rezeki', kata: 'Kamu menang lomba kecil di kantor, dan mendapat Rp150.000.', uang: 150, rasa: 1 },
+  makanGratis: { jenis: 'rezeki', kata: 'Kantormu membagikan makan siang gratis hari ini.', uang: 0, rasa: 1 },
+  libur: { jenis: 'rezeki', kata: 'Hari ini libur, dan cuacanya bagus.', pilih: [['Jalan-jalan di taman', 0, 1, 'Kamu duduk di bawah pohon sampai sore.'], ['Nonton film di bioskop', -60, 2, 'Filmnya lucu, dan kamu tertawa terus.']] },
+
+  bazar: { jenis: 'ramai', kata: 'Tadi kamu memilih jalan yang ramai. Di sini ada bazar makanan, dan semuanya terlihat enak.', pilih: [['Coba tiga makanan', -90, 2, 'Kamu pulang dengan perut kenyang.'], ['Coba satu saja', -30, 1, 'Satu porsi ternyata sudah cukup.'], ['Lihat-lihat saja', 0, 0, 'Kamu hanya lewat sambil menikmati wanginya.']] },
+  baju: { jenis: 'ramai', kata: 'Ada toko baju yang sedang diskon. Temanmu sudah masuk lebih dulu.', pilih: [['Beli satu baju', -175, 1, 'Bajunya cocok untuk ke kantor.'], ['Temani saja', 0, 0, 'Kamu membantu temanmu memilih warna.']] },
+  karaoke: { jenis: 'ramai', kata: 'Teman-temanmu mengajak karaoke malam ini.', pilih: [['Ikut', -100, 2, 'Suaramu serak, tetapi hatimu senang.'], ['Pulang duluan', 0, -1, 'Kamu pulang, lalu melihat foto-foto mereka di grup.']] },
+  taman: { jenis: 'tenang', kata: 'Tadi kamu memilih jalan yang tenang. Di sini ada taman, jadi kamu duduk dan membaca sebentar.', uang: 0, rasa: 1 },
+  tetangga: { jenis: 'tenang', kata: 'Tetanggamu membagikan pisang dari kebunnya. Kamu mendapat satu sisir.', uang: 0, rasa: 1 },
+  tidur: { jenis: 'tenang', kata: 'Tidak ada acara apa pun hari ini. Kamu tidur siang, dan bangun dengan badan segar.', uang: 0, rasa: 1 }
+};
+const BIASA = { jenis: 'biasa', kata: 'Hari ini berjalan seperti biasa. Kamu bekerja, pulang, lalu istirahat.', uang: 0, rasa: 0 };
+// Kotak setiap tanggal. Tanggal 15 sampai 19 punya dua jalan.
+const KOTAK = ['', 'mulai', 'rumah', 'jalan', 'makan', 'kejutan', 'hobi', 'teman', 'kantor', 'jalan', 'rezeki', 'rumah', 'makan', 'kejutan', 'simpang', 'ramai', 'teman', 'ramai', 'hobi', 'ramai', 'kantor', 'kejutan', 'jalan', 'teman', 'hobi', 'makan', 'kejutan', 'rezeki', 'kantor', 'rumah', 'akhir'];
+const TENANG = { 15: 'tenang', 16: 'rezeki', 17: 'tenang', 18: 'rumah', 19: 'tenang' };
+const TANYA_HR = ['Berapa gaji bersih yang saya terima setiap bulan, setelah semua potongan?', 'Apakah ada uang makan, uang transportasi, atau uang lembur?', 'Tanggal berapa gaji pertama saya dibayar?'];
+</script>
+<script src="/thinking-lab/orang.js?v=5"></script>
+<script>
+{
+const JUDUL = 'Gaji Pertama', DAFTAR = '/daftar', HARI_KERJA = 22;
+ORANG.rana = { kulit: '#E2AB80', baju: '#8EDB9F', rambut: '#5F78B4', depan: 'M100 17C62 17 48 48 49 90c0 30-8 48-14 74 34 26 96 26 130 0-6-26-14-44-14-74 1-42-13-73-51-73zM100 41c26 0 39 17 39 40 0 28-17 48-39 48s-39-20-39-48c0-23 13-40 39-40z' };
+ORANG.bima = { kulit: '#B9774A', baju: '#8FD3F5', rambut: '#22181A', depan: 'M56 78c-9-20-6-34 2-41-2-12 10-19 18-16 6-10 22-11 28-4 9-6 24-2 27 9 12 2 18 16 13 26 4 8 2 18 0 26-5-6-8-14-10-22-22 6-46 5-66-2-5 6-9 14-12 24z' };
+const TOKOH = ['pelamar', 'laras', 'bima', 'rana', 'damar'], SEBUT = ['berambut pendek', 'berambut panjang', 'berambut ikal', 'berkerudung', 'berambut tebal'];
+const baru = () => ({ di: 'sampul', benih: Math.floor(Math.random() * 1e9), n: 0, tokoh: '', kota: '', tempat: '', makan: '', kendaraan: '', hobi: '', tebak: '',
+  tgl: 1, dari: 1, dadu: 0, gerak: false, jalur: '', uang: 0, rasa: 7, utang: 0, habis: 0, hemat: false, buat: { rumah: 0, makan: 0, ongkos: 0, hobi: 0, lain: 0 },
+  kini: '', pilih: -1, lewat: [], tanda: [], nanti: '', bantu: '', hitung: {}, salin: '' });
+let S, P, waktu, putar;
+const $ = id => document.getElementById(id);
+const rb = n => 'Rp' + String(Math.abs(Math.round(n * 1000))).replace(/\B(?=(\d{3})+$)/g, '.');
+const kata = n => ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh'][n];
+const jepit = n => Math.max(0, Math.min(10, n));
+// Angka acak dari benih, jadi tombol kembali tidak mengubah nasib yang sudah keluar
+const acak = (n, k) => { let a = (S.benih + n * 2654435761) >>> 0; a = Math.imul(a ^ a >>> 15, a | 1); a ^= a + Math.imul(a ^ a >>> 7, a | 61); return ((a ^ a >>> 14) >>> 0) % k; };
+
+/* Hitungan */
+const ke1 = k => k === 'besar' ? 0 : 1;
+const rincian = (kota, tempat, makan, kendaraan, hobi) => {
+  const ong = KENDARAAN[kendaraan].bulan[TEMPAT[tempat].jarak];
+  return { gaji: KOTA[kota].gaji, rumah: TEMPAT[tempat].harga, tetap: KENDARAAN[kendaraan].tetap, makan: MAKAN[makan].hari[ke1(kota)], ongkos: Math.round(ong / 30), hobi: Math.round(HOBI[hobi].bulan[ke1(kota)] / 30) };
+};
+const punyaku = () => rincian(S.kota, S.tempat, S.makan, S.kendaraan, S.hobi);
+const harian = (s = S) => { const r = punyaku(); return s.hemat ? { makan: Math.min(r.makan, 20), ongkos: r.ongkos, hobi: 0 } : { makan: r.makan, ongkos: r.ongkos, hobi: r.hobi }; };
+const jumlah = h => h.makan + h.ongkos + h.hobi;
+const laju = () => -.14 + TEMPAT[S.tempat].laju + MAKAN[S.makan].laju + KENDARAAN[S.kendaraan].laju + HOBI[S.hobi].laju - (S.hemat ? .1 : 0);
+const sebulan = r => { const o = { gaji: r.gaji, rumah: r.rumah, makan: r.makan * 30, ongkos: r.ongkos * 30 + r.tetap, hobi: r.hobi * 30 }; o.sisa = o.gaji - o.rumah - o.makan - o.ongkos - o.hobi; return o; };
+function duaTawaran() {
+  const lain = S.kota === 'besar' ? 'sendiri' : 'besar', t = lain === 'besar' ? 'teman' : 'ortu', bus = KENDARAAN[S.kendaraan].bulan[TEMPAT[t].jarak] === null;
+  return { [S.kota]: sebulan(punyaku()), [lain]: sebulan(rincian(lain, t, S.makan, bus ? 'bus' : S.kendaraan, S.hobi)), lain, tempat: t, bus };
+}
+const jenisKotak = t => S.jalur === 'tenang' && TENANG[t] || KOTAK[t];
+
+function lempar(ke) {
+  const n = 1 + acak(S.n + 1, 6), h = jumlah(harian()), H = harian();
+  let tuju = Math.min(30, S.tgl + n); if (S.tgl < 14 && tuju > 14) tuju = 14;
+  const d = tuju - S.tgl + (tuju === 30 ? 1 : 0), uang = S.uang - d * h, rasa = jepit(S.rasa + d * laju());
+  const u = { n: S.n + 1, dadu: n, dari: S.tgl, tgl: tuju, hari: d, biaya: d * h, uang, rasa, gerak: true, pilih: -1, hemat: S.hemat,
+    buat: { ...S.buat, makan: S.buat.makan + d * H.makan, ongkos: S.buat.ongkos + d * H.ongkos, hobi: S.buat.hobi + d * H.hobi } };
+  if (uang < 0 && !S.habis) u.habis = tuju;
+  if (tuju === 30) return ke('tiba', uang < 0 ? { ...u, uang: 0, utang: S.utang - uang } : u);
+  const nanti = tuju === 14 ? 'simpang' : 'kejadian';
+  if (uang < 0) return ke('habis', { ...u, nanti });
+  if (rasa <= 0) return ke('capek', { ...u, nanti });
+  return nanti === 'simpang' ? ke('simpang', u) : keKejadian(ke, u);
+}
+// Memilih kejadian sesuai warna kotak. Yang berkaitan dengan pilihan pemain didahulukan.
+function keKejadian(ke, u) {
+  const tgl = u.tgl || S.tgl, j = jenisKotak(tgl), boleh = Object.keys(KEJADIAN).filter(k => !S.lewat.includes(k) && (!KEJADIAN[k].bila || KEJADIAN[k].bila(S)));
+  const sama = boleh.filter(k => KEJADIAN[k].jenis === j), khusus = sama.filter(k => KEJADIAN[k].bila), umum = boleh.filter(k => !KEJADIAN[k].bila && !['ramai', 'tenang'].includes(KEJADIAN[k].jenis));
+  const L = khusus.length ? khusus : sama.length ? sama : umum, k = L.length ? L[acak((u.n || S.n) + 77, L.length)] : 'biasa', E = k === 'biasa' ? BIASA : KEJADIAN[k];
+  const v = { ...u, kini: k, lewat: k === 'biasa' ? S.lewat : [...S.lewat, k] };
+  if (!E.pilih) Object.assign(v, terapkan(E.uang, E.rasa, { ...S, ...u }));
+  ke('kejadian', v);
+}
+const terapkan = (uang, rasa, s = S) => { const u = { uang: s.uang + uang, rasa: jepit(s.rasa + rasa), buat: { ...s.buat, lain: s.buat.lain - uang } }; if (u.uang < 0 && !s.habis) u.habis = s.tgl; return u; };
+const E = () => S.kini === 'biasa' ? BIASA : KEJADIAN[S.kini];
+// Pinjaman secukupnya sampai gajian berikutnya
+const perlu = h => Math.max(300, Math.ceil((-S.uang + (30 - S.tgl + 1) * h) / 100) * 100);
+const hHemat = () => jumlah(harian({ ...S, hemat: true }));
+
+/* Potongan layar */
+const pilihan = (atr, daftar) => daftar.map(([k, b, k2]) => `<button type="button" class="pilih" data-${atr}="${k}"><b>${b}</b><small>${k2}</small></button>`).join('');
+const uangTeks = n => n > 0 ? `Dapat ${rb(n)}` : n < 0 ? `Keluar ${rb(n)}` : 'Tidak keluar uang';
+const tanda = (uang, rasa) => { const a = []; if (uang) a.push([uang > 0, `Uang ${uang > 0 ? 'bertambah' : 'berkurang'} ${rb(uang)}`]); if (rasa) a.push([rasa > 0, `Semangat ${rasa > 0 ? 'naik' : 'turun'}`]);
+  return a.length ? `<p class="tanda">${a.map(([y, t]) => `<span class="${y ? 'ya' : 'bukan'}">${t}</span>`).join('')}</p>` : ''; };
+const tDadu = (t = 'Lempar dadu') => `<button type="button" class="btn" id="lempar">${t}</button>`;
+const laporan = () => ({ oleh: `Tanggal ${S.tgl}`, soal: S.gerak ? `Kamu melempar ${S.dadu}${S.hari !== S.dadu ? `, dan berhenti setelah ${kata(S.hari)} hari` : ''}. ${S.hari === 1 ? 'Hari ini' : `Selama ${kata(S.hari)} hari ini`}, kamu keluar ${rb(S.biaya)} untuk ${S.hemat ? 'makan dan ongkos' : 'makan, ongkos, dan hiburan'}.` : 'Kamu masih di kotak yang sama.' });
+const jalanan = () => ({ bab: 3, tamu: S.tokoh, kelas: 'peta' + (S.gerak ? ' jeda' : '') });
+const diKamar = () => ({ bab: 1, tamu: S.tokoh });
+const ongkosNya = v => { const b = KENDARAAN[v].bulan[TEMPAT[S.tempat].jarak], t = KENDARAAN[v].tetap; return b === null ? null : b + t; };
+
+const ADEGAN = {
+  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Dua tawaran kerja datang di hari yang sama. Pilih satu, jalani satu bulan, lalu lihat berapa uang yang tersisa.', isi: tombol('Mulai bermain', 'halo') }),
+  halo: () => ({ bab: 1, bunyi: 'bel', kelas: 'jajar', kata: 'Selamat, kamu diterima kerja! Sebelum mulai, pilih dulu tokoh yang akan berjalan untukmu.', isi: '<p class="muted">Ketuk salah satu tokohnya.</p>' }),
+  tawaran: () => ({ ...diKamar(), mimik: 'senang', bunyi: 'lampu', kata: 'Ada dua tempat yang menerimamu. Kamu mau bekerja di mana?', isi: pilihan('kota', Object.entries(KOTA).map(([k, v]) => [k, v.tombol, v.ket])) }),
+  tempat: () => ({ ...diKamar(), kata: KOTA[S.kota].tanya, isi: pilihan('tempat', Object.entries(TEMPAT).filter(([, v]) => v.kota === S.kota).map(([k, v]) => [k, v.nama, `${rb(v.harga)} sebulan. ${v.ket}`])) }),
+  makan: () => ({ ...diKamar(), bunyi: 'kertas', kata: 'Setiap hari kamu perlu makan. Biasanya, kamu makan dari mana?', isi: pilihan('makan', Object.entries(MAKAN).map(([k, v]) => [k, v.nama, `${rb(v.hari[ke1(S.kota)])} sehari. ${v.ket}`])) }),
+  kendaraan: () => ({ ...diKamar(), bunyi: 'kertas', kata: 'Kalau berangkat kerja, kamu naik apa?', isi: pilihan('kendaraan', Object.entries(KENDARAAN).filter(([k]) => ongkosNya(k) !== null).map(([k, v]) => [k, v.nama, ongkosNya(k) ? `${rb(ongkosNya(k))} sebulan. ${v.ket}` : `Tanpa biaya. ${v.ket}`])) }),
+  hobi: () => ({ ...diKamar(), bunyi: 'kertas', kata: 'Bekerja terus juga bikin jenuh. Di waktu luang, kamu paling suka apa?', isi: pilihan('hobi', Object.entries(HOBI).map(([k, v]) => [k, v.nama, `${rb(v.bulan[ke1(S.kota)])} sebulan. ${v.ket}`])) }),
+
+  gajian: () => { const r = punyaku();
+    return { bab: 2, tamu: S.tokoh, mimik: 'senang', bunyi: 'koin', kata: `Hari ini kamu gajian! Uang ${rb(r.gaji)} masuk ke rekeningmu. Sebelum dipakai, ada yang harus dibayar dulu.`,
+      isi: `<ul class="bon"><li><span>Gaji pertama</span><b>${rb(r.gaji)}</b></li><li class="keluar"><span>${S.tempat === 'ortu' ? 'Bantu belanja di rumah' : TEMPAT[S.tempat].nama}</span><b>${rb(r.rumah)}</b></li>${r.tetap ? `<li class="keluar"><span>Cicilan motor</span><b>${rb(r.tetap)}</b></li>` : ''}<li class="total"><span>Uang yang kamu pegang</span><b>${rb(r.gaji - r.rumah - r.tetap)}</b></li></ul>` + '<button type="button" class="btn" id="bayar">Bayar sekarang</button>' }; },
+  tebak: () => ({ bab: 2, tamu: S.tokoh, bunyi: 'kertas', kata: `Sekarang kamu pegang ${rb(S.uang)}. Setiap hari, kamu perlu ${rb(jumlah(harian()))} untuk makan, ongkos, dan hiburan. Menurutmu, uangnya cukup sampai kapan?`,
+    isi: Object.entries(TEBAK).map(([k, v]) => `<button type="button" class="pilih" data-tebak="${k}"><b>${v}</b></button>`).join('') }),
+  aturan: () => ({ bab: 3, tamu: S.tokoh, kelas: 'peta', bunyi: 'bel', kata: 'Ini jalanmu sampai gajian berikutnya. Satu kotak sama dengan satu hari. Lempar dadunya, lalu jaga dua hal ini.',
+    isi: '<ol class="ukuran"><li>Uang, supaya cukup sampai tanggal 30.</li><li>Semangat, supaya kamu tidak kelelahan.</li></ol>' + tDadu() }),
+
+  kejadian: () => { const e = E(); return { ...jalanan(), ...laporan(), bunyi: e.pilih ? 'bel' : e.rasa < 0 ? 'redup' : e.uang > 0 ? 'koin' : 'lampu', kata: e.kata,
+    isi: e.pilih ? e.pilih.map((p, i) => `<button type="button" class="pilih" data-pilih="${i}"><b>${p[0]}</b><small>${uangTeks(p[1])}</small></button>`).join('') : tanda(e.uang, e.rasa) + tDadu() }; },
+  hasil: () => { const p = E().pilih[S.pilih]; return { ...jalanan(), oleh: `Tanggal ${S.tgl}`, soal: `Pilihanmu: ${kecil(p[0])}.`, bunyi: p[2] < 0 ? 'redup' : p[1] > 0 ? 'koin' : 'lampu', kata: p[3], isi: tanda(p[1], p[2]) + tDadu() }; },
+  simpang: () => ({ ...jalanan(), ...laporan(), bunyi: 'bel', kata: 'Kamu sampai di persimpangan. Lima hari ke depan, kamu mau lewat jalan yang mana?', isi: pilihan('jalur', [['ramai', 'Jalan yang ramai', 'Banyak teman dan hiburan, tetapi banyak godaan belanja'], ['tenang', 'Jalan yang tenang', 'Tidak banyak acara, jadi uangmu lebih aman']]) }),
+  kejalur: () => ({ ...jalanan(), bunyi: 'lampu', kata: S.jalur === 'ramai' ? 'Kamu memilih jalan yang ramai. Dari sini sudah terdengar suara musik.' : 'Kamu memilih jalan yang tenang. Udaranya sejuk, dan jalannya sepi.', isi: tDadu() }),
+  habis: () => { const a = perlu(jumlah(harian())), b = perlu(hHemat());
+    return { ...jalanan(), ...(S.gerak ? laporan() : { oleh: `Tanggal ${S.tgl}` }), bunyi: 'redup', kata: `Uangmu habis di tanggal ${S.tgl}, padahal gajian masih ${30 - S.tgl + 1} hari lagi. Kamu mau bagaimana?`,
+      isi: pilihan('bantu', [['pinjam', `Pinjam ${rb(a)} ke teman`, 'Hidupmu tetap seperti biasa, dan utangnya dibayar waktu gajian'], ...(S.hemat ? [] : [['hemat', `Pinjam ${rb(b)}, lalu berhemat`, 'Utangnya lebih kecil, tetapi makanmu seadanya dan tanpa hiburan']])]) }; },
+  capek: () => ({ ...jalanan(), ...(S.gerak ? laporan() : { oleh: `Tanggal ${S.tgl}` }), bunyi: 'redup', kata: 'Semangatmu habis. Kamu terus bekerja dan jarang beristirahat, jadi hari ini badanmu lemas sekali. Kamu mau bagaimana?',
+    isi: pilihan('bantu', [['liburan', S.kota === 'besar' ? 'Pulang menengok keluarga' : 'Jalan-jalan seharian', `${uangTeks(-300)}, dan semangatmu naik banyak`], ['cuti', 'Ambil cuti sehari dan tidur', 'Tidak keluar uang, dan semangatmu naik sedikit']]) }),
+  lega: () => ({ ...jalanan(), oleh: `Tanggal ${S.tgl}`, soal: '', bunyi: 'lampu', isi: tanda(S.dapat[0], S.dapat[1]) + (S.nanti === 'siap' ? tDadu() : '<button type="button" class="btn" id="terus">Lanjut</button>'),
+    kata: { pinjam: `Temanmu meminjamkan ${rb(S.dapat[0])}. Uang ini harus kamu bayar waktu gajian nanti.`, hemat: `Temanmu meminjamkan ${rb(S.dapat[0])}. Mulai hari ini kamu makan seadanya, dan tidak keluar uang untuk hiburan.`,
+      liburan: S.kota === 'besar' ? 'Kamu makan masakan Ibu dan tidur di kamar lamamu. Rasanya seperti baru lagi.' : 'Kamu pergi ke tempat yang sudah lama ingin kamu datangi. Rasanya seperti baru lagi.', cuti: 'Kamu tidur sampai siang. Badanmu belum segar benar, tetapi sudah lebih baik.' }[S.bantu] }),
+  tiba: () => ({ ...jalanan(), oleh: 'Tanggal 30', soal: `Kamu melempar ${S.dadu} dan sampai di ujung jalan. ${S.hari === 1 ? 'Di hari terakhir' : `Selama ${kata(S.hari)} hari terakhir`}, kamu keluar ${rb(S.biaya)}.`, senang: true, bunyi: 'hore', kata: 'Kamu sampai di tanggal 30, dan besok gajian lagi! Sekarang, ayo kita lihat hasilnya.', isi: tombol('Lihat hasilnya', 'akhir') }),
+
+  akhir: () => { const n = S.uang - S.utang, r = Math.round(S.rasa), betul = S.tebak === (S.habis ? S.habis < 20 ? 'awal' : 'tengah' : 'cukup');
+    const G = punyaku(), D = [['Tempat tinggal', G.rumah, '#5F78B4'], ['Makan', S.buat.makan, '#E06A1B'], ['Ongkos dan cicilan', S.buat.ongkos + G.tetap, '#F5B82E'], ['Hiburan', S.buat.hobi, '#C9A7F5'], ['Kejadian di jalan', S.buat.lain, '#FF9A78']], maks = Math.max(...D.map(d => d[1]), n, 1);
+    return { bab: 4, tamu: S.tokoh, mimik: n >= 0 && r >= 4 ? 'senang' : 'cemas', bunyi: n >= 0 ? 'koin' : 'redup', kelas: 'kecilkan',
+      kata: (n > 0 ? `Dari gaji ${rb(G.gaji)}, uangmu tersisa ${rb(n)}` : n === 0 ? `Gajimu ${rb(G.gaji)}, dan uangnya habis tepat di akhir bulan` : `Gajimu ${rb(G.gaji)}, tetapi di akhir bulan kamu punya utang ${rb(n)}`) + (r >= 7 ? ', dan semangatmu masih penuh.' : r >= 4 ? ', dan semangatmu masih cukup.' : n > 0 ? ', tetapi semangatmu tinggal sedikit.' : ', dan semangatmu tinggal sedikit.'),
+      isi: `<p>Tadi kamu menebak uangnya ${{ cukup: 'cukup sampai gajian', tengah: 'habis di tanggal 20-an', awal: 'habis sebelum tanggal 20' }[S.tebak]}. ${betul ? 'Tebakanmu tepat!' : S.habis ? `Ternyata, uangnya habis di tanggal ${S.habis}.` : 'Ternyata, uangnya cukup.'}</p><div class="bars">${D.filter(d => d[1] > 0).map(([t, v, w], i) => `<div><span>${t}<b>${rb(v)}</b></span><div class="track"><i style="--bar:${w};--i:${i * 4};width:${Math.max(2, v / maks * 100).toFixed(1)}%"></i></div></div>`).join('')}${S.buat.lain < 0 ? `<div><span>Tambahan dari kejadian di jalan<b>${rb(S.buat.lain)}</b></span></div>` : ''}</div>` + tombol('Bagaimana dengan tawaran satunya?', 'banding') }; },
+  banding: () => { const T = duaTawaran(), b = T.besar, k = T.sendiri, beda = b.sisa - k.sisa, L = [['Gaji', 'gaji'], ['Tempat tinggal', 'rumah'], ['Makan', 'makan'], [S.kendaraan === 'motor' ? 'Ongkos dan cicilan' : 'Ongkos', 'ongkos'], ['Hiburan', 'hobi'], ['Sisanya', 'sisa']], a = v => v < 0 ? `kurang ${rb(v)}` : rb(v);
+    return { bab: 4, tamu: S.tokoh, kelas: 'kecilkan', bunyi: 'kertas', kata: `Gaji di kota besar lebih banyak ${rb(b.gaji - k.gaji)}. ${beda > 50 ? `Tetapi kalau gaya hidupmu sama, sisanya hanya lebih banyak ${rb(beda)}.` : beda < -50 ? 'Tetapi kalau gaya hidupmu sama, sisanya justru lebih sedikit.' : 'Tetapi kalau gaya hidupmu sama, sisanya hampir sama.'}`,
+      isi: `<table class="adu"><thead><tr><th><span class="sr">Biaya sebulan</span></th><th scope="col">Kota besar</th><th scope="col">Kotamu sendiri</th></tr></thead><tbody>${L.map(([t, f]) => `<tr${f === 'sisa' ? ' class="sisa"' : ''}><th scope="row">${t}</th><td>${a(b[f])}</td><td>${a(k[f])}</td></tr>`).join('')}</tbody></table><p class="small muted">Untuk ${T.lain === 'besar' ? 'kota besar, kita pakai kontrakan berdua teman' : 'kotamu sendiri, kita pakai rumah orang tua'}${T.bus ? ' dan naik bus' : ''}. Kejadian di jalan belum dihitung.</p>` + tombol('Lanjut', 'pagi') + '<button type="button" class="linkbtn tengah" id="ulangHidup">Coba hidup yang lain</button>' }; },
+
+  pagi: () => { const n = S.uang - S.utang, g = punyaku().gaji;
+    return { bab: 5, senang: true, bunyi: 'pagi', kata: 'Gaji yang lebih besar belum tentu sisanya lebih banyak. Jadi, hitung dulu sebelum menerima tawaran kerja.',
+      isi: `<p>${S.habis ? `Tadi gajimu ${rb(g)}, tetapi uangnya habis di tanggal ${S.habis}. Kalau dihitung sejak awal, kamu bisa memilih tempat tinggal, kendaraan, atau tawaran yang lain.` : `Tadi dari gaji ${rb(g)}, yang tersisa ${rb(n)}. Angka itulah yang bisa kamu tabung, atau kamu kirim ke rumah.`}</p><details><summary>Apakah biaya hidup setiap kota memang berbeda?</summary><p class="small">Ya. Menurut survei BPS tahun 2022, satu keluarga di Jakarta rata-rata mengeluarkan Rp14,88 juta sebulan. Di Cilacap, rata-ratanya Rp5,37 juta (<a href="https://indonesiabaik.id/infografis/berapa-biaya-hidup-di-kota-sohib-ya" target="_blank" rel="noopener">Indonesia Baik</a>).</p><p class="small">Itu biaya satu keluarga, bukan satu orang. Semua harga di permainan ini hanya contoh, jadi pakai harga di kotamu sendiri, ya.</p></details>` + tombol('Hitung tawaranku sendiri', 'milik') }; },
+  milik: () => ({ bab: 5, gulir: true, kata: 'Sekarang, isi dengan tawaran kerjamu. Kalau belum ada, pakai gaji yang kamu harapkan.', isi: `<div class="form">${Object.entries(ISIAN).map(([k, [t, c]]) => `<label for="i-${k}"><span>${t}</span><span class="rp">Rp<input id="i-${k}" data-isi="${k}" inputmode="numeric" autocomplete="off" placeholder="${c}" value="${titik(S.hitung[k])}"></span></label>`).join('')}</div><p class="hasilKu" id="hasilKu" role="status">${teksSisa()}</p><button type="button" class="btn" id="simpan">Simpan hitungannya</button><p class="warn" id="kurang" role="status"></p><p class="small muted" style="margin-top:10px">Ongkos dihitung untuk ${HARI_KERJA} hari kerja. Angkanya tidak dikirim ke Terang.</p>` }),
+  lembar: () => ({ bab: 5, gulir: true, senang: true, bunyi: 'kertas', kata: 'Ini hitunganmu. Sebelum menerima tawarannya, tanyakan juga tiga hal ini ke HR.', isi: isiLembar() })
+};
+const TEBAK = { cukup: 'Cukup sampai gajian lagi', tengah: 'Habis di tanggal 20-an', awal: 'Habis sebelum tanggal 20' };
+const ISIAN = { gaji: ['Gaji bersih sebulan', '4.000.000'], tempat: ['Kos atau bantu belanja di rumah, sebulan', '800.000'], makan: ['Makan, sehari', '40.000'], ongkos: ['Ongkos berangkat dan pulang, sehari', '15.000'], lain: ['Cicilan, kiriman ke rumah, dan hiburan, sebulan', '700.000'] };
+const titik = n => n ? String(n).replace(/\B(?=(\d{3})+$)/g, '.') : '';
+const uang = n => (n < 0 ? 'kurang ' : '') + 'Rp' + (titik(Math.abs(n)) || '0');
+const sisaKu = () => { const h = S.hitung, a = k => h[k] || 0; return a('gaji') - a('tempat') - a('makan') * 30 - a('ongkos') * HARI_KERJA - a('lain'); };
+const teksSisa = () => { if (!S.hitung.gaji) return 'Sisanya akan muncul di sini.'; const n = sisaKu(); return n < 0 ? `Setiap bulan, uangnya masih kurang <b>${uang(-n)}</b>` : `Setiap bulan, uangnya tersisa <b>${uang(n)}</b>`; };
+const barisKu = () => { const h = S.hitung, a = k => h[k] || 0; return [['Gaji bersih', a('gaji')], ['Tempat tinggal', a('tempat')], ['Makan 30 hari', a('makan') * 30], [`Ongkos ${HARI_KERJA} hari kerja`, a('ongkos') * HARI_KERJA], ['Cicilan, kiriman, dan hiburan', a('lain')]]; };
+const teksLembar = () => 'Hitungan tawaran kerjaku\n\n' + barisKu().map(([t, v]) => `${t}: ${uang(v)}`).join('\n') + `\n${sisaKu() < 0 ? 'Masih kurang' : 'Sisanya'}: ${uang(Math.abs(sisaKu()))}\n\nYang perlu kutanyakan ke HR:\n` + TANYA_HR.map((t, i) => `${i + 1}. ${t}`).join('\n');
+function isiLembar() {
+  return `<div class="lembar"><h2>Hitungan tawaranku</h2><ul class="bon terang">${barisKu().map(([t, v], i) => `<li class="${i ? 'keluar' : ''}"><span>${t}</span><b>${uang(v)}</b></li>`).join('')}<li class="total"><span>${sisaKu() < 0 ? 'Masih kurang' : 'Sisanya'}</span><b>${uang(Math.abs(sisaKu()))}</b></li></ul><h2>Tanyakan ke HR</h2><ol>${TANYA_HR.map(t => `<li><p>${t}</p></li>`).join('')}</ol></div>
+  <button class="btn" type="button" id="salin">${S.salin === 'ya' ? 'Sudah disalin' : 'Salin hitungan dan pertanyaannya'}</button>
+  <p class="baik small" role="status">${S.salin === 'ya' ? 'Silakan tempel di catatan HP-mu.' : S.salin === 'gagal' ? 'Belum bisa disalin otomatis. Kamu bisa menyalinnya dari kotak ini.' : ''}</p>
+  ${S.salin === 'gagal' ? `<textarea id="salinTeks" readonly aria-label="Hitungan dan pertanyaan">${teksLembar()}</textarea>` : ''}
+  <h2>Mau tahu tawaran mana yang lebih cocok untukmu?</h2>
+  <p>Kita timbang bersama gajinya, pekerjaannya, dan rencanamu ke depan. Gratis untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja.</p>
+  <a class="btn" href="${DAFTAR}" target="_blank" rel="noopener">Daftar konsultasi karir</a>
+  <p class="small muted" style="margin-top:8px">Di formulirnya, pilih "Konsultasi arah karir".</p>
+  <a class="btn line" href="${HUB}#karir"${LUAR}>Kembali ke Jalan Karir</a>
+  <button class="btn line" type="button" id="ulang">Main lagi</button>
+  <p class="small muted kaki">Tokoh, harga, dan kejadian di permainan ini tidak nyata, dan jawabanmu tidak dikirim ke Terang. Permainan ini untuk belajar, bukan nasihat keuangan.</p>`;
+}
+
+/* Papan jalan */
+const TITIK = (() => { const T = [null], x = i => 42 + i * 50;
+  for (let i = 0; i < 6; i++) T.push([x(i), 34, 0]); T.push([337, 64, 90]); for (let i = 5; i >= 0; i--) T.push([x(i), 94, 0]);
+  T.push([24, 137, 90]); for (let i = 0; i < 5; i++) T.push([84 + i * 50, 150, 0]); T.push([337, 180, 90], [337, 229, 90]);
+  for (let i = 5; i >= 0; i--) T.push([x(i), 274, 0]); T.push([x(0), 322, 0], [x(1), 322, 0], [150, 322, 0]); return T; })();
+const TITIK2 = t => S.jalur === 'tenang' && t > 14 && t < 20 ? [84 + (t - 15) * 50, 208, 0] : TITIK[t];
+const WARNA = { mulai: '#FBF8F2', rumah: '#8FD3F5', jalan: '#F5B82E', makan: '#FF9A52', hobi: '#C9A7F5', teman: '#FFC2CF', kantor: '#B7C6EA', kejutan: '#FBF8F2', rezeki: '#8EDB9F', simpang: '#FBF8F2', ramai: '#FF8FA6', tenang: '#A9E3C1', akhir: '#F5B82E' };
+const IKON = {
+  rumah: '<path d="M-8 1L0-7l8 8M-5-1v8H5v-8"/>', jalan: '<circle r="7"/><circle r="1.5"/>', makan: '<path d="M-8 0H8q-1 7-8 7T-8 0zM-3-4q2-2 0-4M3-4q2-2 0-4"/>', hobi: '<path d="M0-8l2.4 5 5.6.8-4 3.8 1 5.4-5-2.6-5 2.6 1-5.4-4-3.8 5.6-.8z"/>',
+  teman: '<circle cx="-4" cy="-3" r="3"/><circle cx="5" cy="-3" r="3"/><path d="M-9 7q0-6 5-6t5 6M1 7q0-6 4-6t5 6"/>', kantor: '<path d="M-8-3H8V7H-8zM-3-3v-4h6v4"/>', kejutan: '<path d="M0-8v9M0 6v.5"/>', rezeki: '<circle r="7.5"/><path d="M0-4v8M-3 0h6"/>', ramai: '<path d="M-3 6V-6l9-2v11"/><circle cx="-5" cy="6" r="2.4"/><circle cx="4" cy="3.500" r="2.4"/>', tenang: '<path d="M0 8V1M0 1q-9 0-7-6 1-4 7-4t7 4q2 6-7 6z"/>',
+  mulai: '<path d="M-5 8V-8l11 4-11 4"/>', simpang: '<path d="M-1 8V0l-6-6M-1 0l7-6M-7-6v4M-7-6h4M6-6v4M6-6H2"/>', akhir: '' };
+const kotak = (t, [x, y, r], j, redup) => { const w = r ? 38 : 45, h = r ? 45 : 38; return `<g transform="translate(${x} ${y})"${redup ? ' opacity=".34"' : ''}><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="8" fill="${WARNA[j]}" stroke="#142B5C" stroke-width="2.5"/><text x="${-w / 2 + 5}" y="${-h / 2 + 13}" font-size="11" font-weight="800" fill="#142B5C">${t}</text><g transform="translate(${r ? 4 : 6} 5)" fill="none" stroke="#142B5C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${IKON[j]}</g></g>`; };
+const JALUR = 'M42 34H300Q337 34 337 64T300 94H48Q24 94 24 120V136', TERUS = 'M300 150Q337 150 337 180V236Q337 274 300 274H42V322H150';
+const mata = n => [[], [[0, 0]], [[-8, -8], [8, 8]], [[-8, -8], [0, 0], [8, 8]], [[-8, -8], [8, -8], [-8, 8], [8, 8]], [[-8, -8], [8, -8], [0, 0], [-8, 8], [8, 8]], [[-8, -9], [8, -9], [-8, 0], [8, 0], [-8, 9], [8, 9]]][n].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6"/>`).join('');
+const pion = () => { const o = ORANG[S.tokoh]; return `<ellipse cx="0" cy="3" rx="12" ry="4" fill="#0A1430" opacity=".4" stroke="none"/><path d="M-12 2q0-20 12-20t12 20z" fill="${o.baju}"/><circle cy="-22" r="9.5" fill="${o.kulit}"/><path d="M-10-22q-1-12 10-12t10 12q-4-6-10-6t-10 6z" fill="${o.rambut}"/>`; };
+let penuh = false, bergerak = 0, pusat = [180, 174]; // penuh: seluruh jalan terlihat. Biasanya papan didekatkan dan mengikuti tokohnya
+const ukur = () => { const r = $('papan').parentElement; return [r.clientWidth || 390, r.clientHeight || 470, $('hud').offsetTop + $('hud').offsetHeight + 6 || 100]; };
+// Letak papan supaya titik p ada di tengah layar, tanpa melewati tepi jalannya
+function kamera(p, semua = penuh) {
+  const [W, H, atas] = ukur(), t = H - atas, muat = Math.min((W - 12) / 360, (t - 10) / 350), z = semua ? muat : Math.max(muat, Math.min(W / 215, t / 150, 2.7));
+  const geser = (c, a, b, pjg) => pjg * z <= b - a ? (a + b - pjg * z) / 2 : Math.max(b - pjg * z, Math.min(a, (a + b) / 2 - c * z));
+  return [geser(p[0], 8, W - 8, 360), semua ? atas + (t - 350 * z) / 2 : geser(p[1], atas + 6, H - 14, 350), z];
+}
+const tulis = ([x, y, z], px) => px ? `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${z.toFixed(3)})` : `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${z.toFixed(3)})`;
+function pasangKamera() { const [W, H] = ukur(); $('papan').setAttribute('viewBox', `0 0 ${W} ${H}`); $('kamera')?.setAttribute('transform', tulis(kamera(pusat))); }
+const pohon = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"><path d="M0 14V2" stroke="#7A4A22" stroke-width="5" stroke-linecap="round"/><circle cy="-7" r="12" fill="#5FA777"/></g>`;
+function lukisPapan(A, diam) {
+  const jauh = `<path d="${JALUR}"/><path d="${TERUS}"/><path d="M24 130Q24 150 54 150H300"/><path d="M24 136V180Q24 208 54 208H300Q337 208 337 180"/>`;
+  let k = ''; for (let t = 1; t <= 29; t++) k += kotak(t, TITIK[t], KOTAK[t], S.jalur === 'tenang' && t > 14 && t < 20);
+  for (let t = 15; t < 20; t++) k += kotak(t, [84 + (t - 15) * 50, 208, 0], TENANG[t], S.jalur === 'ramai');
+  const [x, y] = TITIK2(S.tgl);
+  penuh = S.di === 'aturan'; pusat = S.di === 'simpang' ? [122, 172] : [x, y - 6];
+  $('papan').innerHTML = `<g id="kamera"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#0E1F47" stroke-width="54">${jauh}</g><g stroke="#4E68A6" stroke-width="47">${jauh}</g></g>${k}${pohon(252, 330)}${pohon(282, 322, 1.2)}${pohon(314, 332, .9)}
+<g transform="translate(150 322)" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"><path d="M-23 19V-8L0-26 23-8V19z" fill="#F5B82E"/><path d="M-8 19V4H8v15" fill="#E06A1B"/><text y="-2" text-anchor="middle" font-size="11" font-weight="800" fill="#142B5C" stroke="none">30</text></g>
+<text x="182" y="327" font-size="13" font-weight="800" fill="#FBF8F2">Gajian</text>
+<g id="pion" transform="translate(${x} ${y + 8})"><g class="loncat" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round">${pion()}</g></g></g>`;
+  $('mata').innerHTML = mata(S.dadu || 5); $('dadu').toggleAttribute('hidden', !S.dadu);
+  const jalan = S.gerak && !diam && !matchMedia('(prefers-reduced-motion:reduce)').matches && /jeda/.test(A.kelas || '') && !!$('pion').animate, L = []; for (let t = S.dari; t <= S.tgl; t++) L.push(TITIK2(t));
+  const langkah = L.length - 1, LEMPAR = 1250, SATU = 270, jeda = jalan ? LEMPAR + langkah * SATU : 0, hadiah = S.di === 'kejadian' && !E().pilih ? E().uang : 0;
+  document.body.style.setProperty('--jeda', jeda + 'ms'); clearTimeout(waktu); clearInterval(putar); bergerak = jalan ? performance.now() + jeda : 0;
+  const hud = v => { $('hudUang').textContent = rb(v[0]); $('hudUang').className = v[0] < 300 ? 'tipis' : ''; const r = Math.round(v[1]); $('hudRasa').style.width = r * 10 + '%'; $('hudRasa').className = r < 4 ? 'tipis' : ''; $('hud').setAttribute('aria-label', `Uangmu ${rb(v[0])}. Semangatmu ${r} dari 10.`); };
+  hud([Math.max(0, jalan ? S.uang + S.biaya - hadiah : S.uang), S.rasa]);
+  tombolLihat();
+  pasangKamera(); queueMicrotask(() => { if ($('kamera')) { pasangKamera(); if (jalan) gerakkan(); } }); // tinggi panel baru diketahui setelah isinya digambar
+  function gerakkan() {
+    let i = 0; putar = setInterval(() => { if (++i > 9) { clearInterval(putar); $('mata').innerHTML = mata(S.dadu); } else $('mata').innerHTML = mata(1 + (S.dadu + i) % 6); }, 70);
+    // Dadu dilempar besar di tengah papan, berhenti sebentar, lalu kembali ke pojok
+    const [W, H, atas] = ukur(), D = $('dadu'), c = D.offsetWidth || 64, bs = Math.min(3, Math.min(W * .42, (H - atas) * .62) / c), dx = W / 2 - D.offsetLeft - c / 2, dy = (atas + H) / 2 - D.offsetTop - c / 2, di = r => `translate(${dx}px,${dy}px) rotate(${r}deg) scale(${bs.toFixed(2)})`;
+    D.animate([{ transform: `translate(${dx - W * .3}px,${dy - 60}px) rotate(-300deg) scale(${(bs * .5).toFixed(2)})`, opacity: 0 }, { transform: di(20), opacity: 1, offset: .42 }, { transform: di(0), offset: .54 }, { transform: di(0), offset: .82 }, { transform: 'none' }], { duration: LEMPAR, easing: 'ease-out' });
+    const lama = { duration: Math.max(1, langkah * SATU), delay: LEMPAR, fill: 'backwards' };
+    $('pion').animate(L.map(([a, b]) => ({ transform: `translate(${a}px,${b + 8}px)`, easing: 'ease-in-out' })), lama);
+    $('pion').firstElementChild.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-12px)' }, { transform: 'translateY(0)' }], { duration: SATU, delay: LEMPAR, iterations: langkah });
+    $('kamera').animate(L.map((p, n) => ({ transform: tulis(kamera(n === langkah ? pusat : [p[0], p[1] - 6]), true), easing: 'ease-in-out' })), lama);
+  }
+  if (jalan) waktu = setTimeout(() => hud([Math.max(0, S.uang), S.rasa]), jeda);
+}
+const tombolLihat = () => { const b = $('lihat'); b.textContent = penuh ? 'Perbesar jalannya' : 'Lihat semua jalan'; b.hidden = S.di === 'aturan'; };
+addEventListener('resize', () => { if ($('kamera') && performance.now() > bergerak) pasangKamera(); });
+
+/* Kamar: isinya mengikuti pilihan pemain */
+const garis = 'stroke="#142B5C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const ranjang = (w, y = 118) => `<path d="M8 ${y - 40}v84M232 ${y - 8}v52" fill="none"/><rect x="8" y="${y}" width="224" height="26" rx="5" fill="#FBF8F2"/><path d="M70 ${y - 4}h162v30H70z" fill="${w}"/><rect x="16" y="${y - 16}" width="48" height="20" rx="8" fill="#DCE6F7"/><path d="M8 ${y + 26}h224v10H8z" fill="#B9793F"/>`;
+const PERABOT = {
+  dekat: ranjang('#E06A1B'),
+  teman: ranjang('#8EDB9F', 124) + `<rect x="8" y="52" width="224" height="18" rx="5" fill="#FBF8F2"/><path d="M70 48h162v22H70z" fill="#8FD3F5"/><rect x="16" y="38" width="48" height="18" rx="8" fill="#DCE6F7"/><path d="M8 70h224v9H8zM8 30v60M232 44v80" fill="#B9793F"/>`,
+  jauh: `<rect x="40" y="140" width="192" height="24" rx="8" fill="#FBF8F2"/><path d="M96 137h136v24H96z" fill="#8FA3CF"/><rect x="46" y="126" width="46" height="18" rx="8" fill="#DCE6F7"/><path d="M18 164V96" fill="none"/><circle cx="18" cy="84" r="20" fill="#DCE6F7"/><path d="M18 84l10-10M18 84l-13-5M18 84l3 14" fill="none"/><path d="M4 164h28" fill="none"/>`,
+  ortu: ranjang('#F5B82E') + `<rect x="24" y="18" width="70" height="50" rx="4" fill="#FBF8F2"/><circle cx="45" cy="38" r="7" fill="#C98556"/><circle cx="73" cy="38" r="7" fill="#E2AB80"/><circle cx="59" cy="46" r="6" fill="#D89B6E"/><path d="M34 62q11-16 22-4 11-12 24 4z" fill="#E06A1B"/>`,
+  kos: ranjang('#C9A7F5') + `<path d="M196 82h26l-4 26h-18z" fill="#E06A1B"/><path d="M209 82q-18-8-14-30 14 6 14 30 0-26 16-32 2 24-16 32z" fill="#8EDB9F"/>` };
+const PANDANG = {
+  dekat: '<path d="M0 60h22V22h26v38h12V8h30v52h10V34h20v66H0z" fill="#5F78B4"/><path d="M28 32h6M38 32h4M66 20h6M78 20h6M66 34h6M78 34h6M106 46h6" stroke="#F5B82E" stroke-width="5"/>', teman: '<path d="M0 74l26-20 26 20 24-20 24 20 20-14v40H0z" fill="#B9531A"/><path d="M14 80h10M66 80h10" stroke="#F5B82E" stroke-width="8"/>',
+  jauh: '<path d="M0 78q30-18 60-6t60-8v36H0z" fill="#3F7A5A"/><path d="M84 66V50h8v16M96 64V44h10v18" fill="#5F78B4"/>', ortu: '<path d="M0 84h120v16H0z" fill="#3F7A5A"/><path d="M52 84V56l22-18 22 18v28z" fill="#E06A1B"/><path d="M22 84V62" stroke="#7A4A22" stroke-width="7"/><circle cx="22" cy="48" r="20" fill="#5FA777"/>', kos: '<path d="M0 82l20-16 20 16v18H0z" fill="#E06A1B"/><path d="M44 76l24-20 24 20v24H44z" fill="#B9531A"/><path d="M92 86h28v14H92z" fill="#3F7A5A"/>' };
+const LUKISAN = {
+  jalan: '<path d="M14 46V26l12 6 14 8 22 4v10H14z" fill="#FBF8F2"/><path d="M14 50h48M28 32l-5 6M35 36l-5 6" fill="none"/>', bus: '<rect x="8" y="18" width="62" height="30" rx="6" fill="#8FD3F5"/><path d="M8 34h62M28 18v16M48 18v16" fill="none"/><circle cx="22" cy="50" r="6" fill="#FBF8F2"/><circle cx="56" cy="50" r="6" fill="#FBF8F2"/>',
+  ojek: '<rect x="22" y="8" width="34" height="50" rx="6" fill="#FBF8F2"/><path d="M39 44q-11-12-11-18a11 11 0 1 1 22 0q0 6-11 18z" fill="#3FA36B"/>', motor: '<circle cx="18" cy="48" r="9" fill="#FBF8F2"/><circle cx="60" cy="48" r="9" fill="#FBF8F2"/><path d="M18 48h20l8-14h10l4 14M50 34l-4-14h-8M14 34h22v8H20z" fill="#E06A1B"/>' };
+const SAJI = {
+  masak: '<path d="M14 34h60v28q0 12-12 12H26q-12 0-12-12z" fill="#8FA3CF"/><path d="M10 34h68M4 44h10M74 44h10M34 34v-6h20v6" fill="none"/><path d="M32 20q5-5 0-10M54 20q5-5 0-10" fill="none" stroke="#FBF8F2"/>', warung: '<path d="M6 74l10-30q18-14 36 0l10 30z" fill="#B9793F"/><path d="M22 48l12 8 12-8" fill="none"/><path d="M66 38h20l-3 36H69z" fill="#FFC98A"/><path d="M67 48h18" fill="none"/>', pesan: '<path d="M12 28h44v46H12z" fill="#D9A066"/><path d="M24 28v-8q10-10 20 0v8" fill="none"/><path d="M26 50q8 8 16 0" fill="none"/><path d="M64 40h22l-3 34H67z" fill="#FBF8F2"/><path d="M62 40h26M76 40l4-18" fill="none"/>' };
+const SUKA = {
+  rumah: '<rect x="12" y="24" width="66" height="42" rx="5" fill="#FBF8F2"/><path d="M4 74h82" fill="none"/><path d="M38 34l18 11-18 11z" fill="#E06A1B"/>', olahraga: '<circle cx="46" cy="46" r="28" fill="#FBF8F2"/><path d="M46 34l12 9-5 14H39l-5-14z" fill="#142B5C"/><path d="M46 34V18M58 43l15-5M53 57l9 13M39 57l-9 13M34 43l-15-5" fill="none"/>',
+  kafe: '<path d="M14 32h50v24q0 18-18 18H32q-18 0-18-18z" fill="#FBF8F2"/><path d="M64 38q20-2 16 12t-18 10" fill="none"/><path d="M30 22q5-5 0-12M46 22q5-5 0-12" fill="none" stroke="#FBF8F2"/>', konser: '<path d="M8 40l54-18 8 22-54 18z" fill="#F5B82E"/><path d="M48 27l8 22" fill="none" stroke-dasharray="3 7"/><path d="M58 74l14-24" fill="none" stroke-width="9"/><circle cx="76" cy="42" r="11" fill="#8FA3CF"/>' };
+
+function gambar(A) {
+  const diam = document.body.classList.contains('diam');
+  document.body.style.setProperty('--n', A.bab === 5 ? 5 : Math.min(4, A.bab));
+  const peta = /peta/.test(A.kelas || ''), T = $('tamu'), kamar = A.tamu && !peta, isi = (id, v) => { const e = $(id); if (e.dataset.v !== v) { e.dataset.v = v; e.innerHTML = v ? `<g ${garis}>${v}</g>` : ''; } };
+  T.dataset.siapa !== (kamar ? S.tokoh : '') && (T.innerHTML = kamar ? orang(S.tokoh) : ''); T.dataset.siapa = kamar ? S.tokoh : ''; T.className = 'm-' + (A.mimik || 'biasa');
+  $('baris').innerHTML = S.di !== 'halo' ? '' : TOKOH.map((o, i) => `<button type="button" class="pel m-senang" style="--u:${i}" data-tokoh="${o}" aria-label="Tokoh ${SEBUT[i]}">${orang(o)}</button>`).join('');
+  isi('perabot', kamar && S.tempat ? PERABOT[S.tempat] : ''); $('pandang').innerHTML = kamar && S.tempat ? PANDANG[S.tempat] : '';
+  isi('lukisan', kamar && S.kendaraan ? `<rect x="2" y="2" width="74" height="62" rx="5" fill="#2C4A8C"/>${LUKISAN[S.kendaraan]}` : ''); isi('saji', kamar && S.makan ? SAJI[S.makan] : ''); isi('suka', kamar && S.hobi ? SUKA[S.hobi] : '');
+  if (peta) lukisPapan(A, diam); else { clearTimeout(waktu); clearInterval(putar); $('papan').innerHTML = ''; $('lihat').hidden = true; }
+}
+
+const setelahBantu = (kunci, dapat, ubah) => P.ke('lega', { bantu: kunci, dapat, gerak: false, nanti: S.nanti || 'siap', ...ubah });
+P = Panggung({
+  kunci: 'gaji-pertama', babak: ['Memilih', 'Gajian', 'Berjalan', 'Hasil', 'Terang'], baru, gambar,
+  adegan: (di, s) => { S = s; return ADEGAN[di](); },
+  masuk: (di, s, api) => { S = s; P = api; if (di === 'pagi') api.nyalakan(); },
+  masukan: e => {
+    const k = e.dataset.isi; if (!k) return;
+    const n = +e.value.replace(/\D/g, '').slice(0, 10) || 0; S.hitung = { ...S.hitung, [k]: n }; e.value = titik(n); $('hasilKu').innerHTML = teksSisa(); $('kurang').textContent = '';
+  },
+  klik: async (b, t, { ke, tetap, ulang }) => {
+    if (t.tokoh) return ke('tawaran', { tokoh: t.tokoh });
+    if (t.kota) return ke('tempat', { kota: t.kota, tempat: '', makan: '', kendaraan: '', hobi: '' });
+    if (t.tempat) return ke('makan', { tempat: t.tempat, makan: '', kendaraan: '', hobi: '' });
+    if (t.makan) return ke('kendaraan', { makan: t.makan, kendaraan: '', hobi: '' });
+    if (t.kendaraan) return ke('hobi', { kendaraan: t.kendaraan, hobi: '' });
+    if (t.hobi) return ke('gajian', { hobi: t.hobi });
+    if (t.tebak) return ke('aturan', { tebak: t.tebak });
+    if (t.jalur) return ke('kejalur', { jalur: t.jalur, gerak: false });
+    if (t.pilih) { const [, u, r, , tanda] = E().pilih[+t.pilih]; return ke('hasil', { pilih: +t.pilih, gerak: false, tanda: tanda ? [...S.tanda, tanda] : S.tanda, ...terapkan(u, r) }); }
+    if (t.bantu === 'pinjam' || t.bantu === 'hemat') { const hm = t.bantu === 'hemat', n = perlu(hm ? hHemat() : jumlah(harian())); return setelahBantu(t.bantu, [n, hm ? -1 : 0], { uang: S.uang + n, utang: S.utang + n, hemat: S.hemat || hm, rasa: jepit(S.rasa - (hm ? 1 : 0)) }); }
+    if (t.bantu) { const [u, r] = t.bantu === 'liburan' ? [-300, 4] : [0, 2]; return setelahBantu(t.bantu, [u, r], terapkan(u, r)); }
+    switch (b.id) {
+      case 'lihat': { const lama = tulis(kamera(pusat), true); penuh = !penuh; tombolLihat(); pasangKamera(); $('kamera').animate?.([{ transform: lama }, { transform: tulis(kamera(pusat), true) }], { duration: 350, easing: 'ease-in-out' }); return; }
+      case 'bayar': { const r = punyaku(); return ke('tebak', { uang: r.gaji - r.rumah - r.tetap, buat: { ...S.buat, rumah: r.rumah } }); }
+      case 'lempar':
+        if (S.uang < 0) return ke('habis', { gerak: false, nanti: 'siap' });
+        if (S.rasa <= 0) return ke('capek', { gerak: false, nanti: 'siap' });
+        S.nanti = ''; return lempar(ke);
+      case 'terus':
+        if (S.uang < 0) return ke('habis', { gerak: false });
+        if (S.rasa <= 0) return ke('capek', { gerak: false });
+        return S.nanti === 'simpang' ? ke('simpang', { gerak: false, nanti: '' }) : keKejadian(ke, { gerak: false, nanti: '' });
+      case 'ulangHidup': return ulang({ di: 'tawaran', tokoh: S.tokoh });
+      case 'ulang': return ulang({ di: 'halo' });
+      case 'simpan': if (!S.hitung.gaji) { $('kurang').textContent = 'Isi gaji bersihnya dulu, ya.'; return $('i-gaji').focus(); } return ke('lembar', { salin: '' });
+      case 'salin': S.salin = await salinTeks(teksLembar()); tetap('salin'); if (S.salin === 'gagal') { const k = $('salinTeks'); k.focus(); k.select(); }
+    }
+  }
+});
+}
+</script>
+</body>
+</html>
