@@ -414,7 +414,7 @@ function lukisPapan(A, diam) {
   }
   if (jalan) waktu = setTimeout(() => hud([Math.max(0, S.uang), S.rasa]), jeda);
 }
-const tombolLihat = () => { const b = $('lihat'); b.textContent = penuh ? 'Perbesar jalannya' : 'Lihat semua jalan'; b.hidden = S.di === 'aturan'; $('dadu').toggleAttribute('hidden', !S.dadu || penuh); };
+const tombolLihat = () => { const b = $('lihat'); b.textContent = penuh ? 'Perbesar jalannya' : 'Lihat semua jalan'; b.hidden = S.di === 'aturan' || S.tgl > 29; $('dadu').toggleAttribute('hidden', !S.dadu || penuh); };
 addEventListener('resize', () => { if ($('kamera') && performance.now() > bergerak) pasangKamera(); });
 
 /* Kamar: isinya mengikuti pilihan pemain */
