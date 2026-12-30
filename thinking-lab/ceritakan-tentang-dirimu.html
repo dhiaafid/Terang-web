@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script>(function(){var p=location.pathname,q=location.search,c=p.replace(/\/index\.html$/,"/").replace(/\.html$/,""),s=q.replace(/([?&])v=[^&]*&?/,"$1").replace(/[?&]$/,"");if(c!==p||s!==q)history.replaceState(null,"",c+s+location.hash);})();</script>
+<title>Ceritakan Tentang Dirimu | Terang Consulting</title>
+<meta name="description" content="Permainan lari untuk pencari kerja. Tangkap cerita yang cocok dengan pekerjaan yang dilamar, lihat reaksi pewawancaranya, lalu susun perkenalanmu sendiri.">
+<link rel="canonical" href="https://terang.consulting/thinking-lab/ceritakan-tentang-dirimu">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/favicon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Terang Consulting">
+<meta property="og:title" content="Ceritakan Tentang Dirimu">
+<meta property="og:description" content="Cerita mana yang akan kamu bawa ke wawancara?">
+<meta property="og:url" content="https://terang.consulting/thinking-lab/ceritakan-tentang-dirimu">
+<meta property="og:image" content="https://terang.consulting/hero.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/thinking-lab/panggung.css?v=5">
+<style>
+/* Siang hari: ruangannya terang */
+.gelap{display:none}.malam{background:linear-gradient(#8EC5F5,#DDF0FF)}
+.jendela{left:max(12px,calc(50% - 330px));top:64px;height:34%}
+#latar{right:max(10px,calc(50% - 330px));top:64px;width:clamp(120px,40cqw,230px);height:auto}
+.sisi{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.berdua{gap:0}.berdua .sisi{width:50%;max-width:260px}.berdua .orang{width:112%;max-width:none;height:auto;max-height:100%;margin-left:-6%;margin-right:-6%}
+.orang>g:first-child>rect:first-child{display:none}
+.m-melongo .melongo{opacity:1}
+.berdua .sisi:first-child .orang{animation:none}
+/* Isi tas di meja */
+#isiMeja{left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:1;pointer-events:none}
+#isiMeja i{width:40px;height:40px;padding:5px;border-radius:12px;background:#FBF8F2;border:2.5px solid #142B5C;opacity:.45;transition:transform .25s,opacity .25s}
+#isiMeja svg{display:block;width:100%;height:100%}
+#isiMeja .sudah{opacity:1}#isiMeja .kini{opacity:1;transform:translateY(-8px) scale(1.25);background:#F5B82E}
+/* Balon Rani di kiri, balon pewawancara di kanan */
+.kantor .balon::before{left:26%}.lawan .balon::before{left:74%}
+.batin #panel .ucap .maskot{display:none}
+.batin .kata{position:relative;min-height:0;margin:16px 0 0 20px;padding:11px 16px 12px;border-radius:20px;background:var(--field);border:2px dashed #8FA3CF;font-size:1.04rem}
+.batin .kata::before{content:"Dalam hati " attr(data-oleh);display:block;font-size:.82rem;font-weight:800;color:var(--mark)}
+.batin .ucap{position:relative;display:block}
+.batin .ucap::before,.batin .ucap::after{content:"";position:absolute;border-radius:50%;background:var(--field);border:2px solid #8FA3CF}
+.batin .ucap::before{width:14px;height:14px;right:22%;top:-15px}.batin .ucap::after{width:9px;height:9px;right:19%;top:-26px}
+.batin .balon{margin-bottom:12px}
+/* Jalan */
+#jalan,#hud{display:none}
+.lari .ruang>*{display:none}.lari .ruang>.atas,.lari #hud{display:flex}.lari #jalan{display:block}
+.lari .ruang{background:#A9D69A}
+#jalan{inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+#jalan text{font-family:inherit}
+#hud{left:12px;right:12px;top:58px;height:38px;justify-content:center;pointer-events:none;z-index:2}
+#hud span{display:flex;align-items:center;gap:9px;padding:0 15px 1px 11px;border-radius:999px;background:#0A1430;color:#FBF8F2;font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hud em,.tasKu em{display:block;height:14px;border-radius:9px;overflow:hidden;background:#3F5C9A}
+#hud em{width:clamp(80px,26vw,150px)}
+#hud em i,.tasKu em i{display:block;height:100%;border-radius:9px;background:#F5B82E;transition:width .4s}
+.lari #panel{padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.lari .kata{text-align:center;font-size:1rem}.lari .isi{padding-top:10px;animation:none}
+.setir{display:grid;grid-template-columns:1fr auto 1fr;gap:10px}.setir .btn{margin:0;min-height:54px;touch-action:manipulation;user-select:none;-webkit-user-select:none}.setir .line{padding:0 16px;font-size:.92rem;min-width:132px}
+.tiga{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tiga .pilih{padding:10px 8px;text-align:center;font-size:.98rem}.tiga small{color:var(--ink);font-size:.86rem;line-height:1.3}
+/* Yang ingin diketahui pewawancara */
+.ingin{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:9px}
+.ingin li{position:relative;padding:10px 14px 11px 50px;border-radius:14px;background:var(--field);line-height:1.35}
+.ingin li::before{content:"?";position:absolute;left:12px;top:11px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#FFB08F;color:#4A1605}
+.ingin .ya::before{content:"\2713";background:#8EDB9F;color:#12331C}
+.ingin b{display:block;font-weight:700}.ingin span{display:block;font-size:.93rem;color:var(--muted);margin-top:2px}
+.duaTas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.duaTas>div{padding:11px 12px;border-radius:16px;background:var(--cream);color:#141A2B}
+.duaTas h2{margin:0 0 8px;font-size:1rem;color:#B94E0B}.duaTas ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.duaTas li{display:flex;gap:8px;align-items:center;font-size:.92rem;font-weight:600;line-height:1.25}.duaTas svg{flex:none;width:28px;height:27px}.duaTas p{margin:0;font-weight:600}
+/* Tas pemain */
+.form{display:grid;gap:14px;margin:0 0 16px}.form label{display:block;font-weight:700;margin-bottom:5px;line-height:1.35}
+.kolom{padding:12px 15px;border-radius:14px;background:var(--field);box-shadow:inset 0 0 0 1.5px #A79F8C}
+.kolom:focus-within{box-shadow:inset 0 0 0 3px var(--sun)}
+.kolom span{display:block;font-weight:800;color:var(--mark);line-height:1.3;margin-bottom:2px}
+.kolom textarea{display:block;width:100%;border:0;outline:0;padding:0;background:none;resize:none;overflow:hidden;color:var(--ink);font:600 1rem/1.45 "Plus Jakarta Sans",system-ui,sans-serif;field-sizing:content;min-height:1.45em}
+.kolom span+textarea{min-height:2.9em}
+.kolom textarea::placeholder{color:#77705F;font-weight:500}
+.form small{display:block;margin-top:5px;font-size:.9rem;color:var(--muted);line-height:1.4}
+.tasKu{margin:0 0 14px;padding:13px 16px 15px;border-radius:16px;background:#142B5C;color:#FBF8F2}
+.tasKu span{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;line-height:1.35}.tasKu span i{font-style:normal;font-weight:600;font-size:.93rem;text-align:right;font-variant-numeric:tabular-nums}
+.lembar .ucapan{font-weight:600;font-size:1.06rem;line-height:1.6;overflow-wrap:anywhere;margin:6px 0 4px}
+#latih+p{margin:10px 0 0}
+.isi p{line-height:1.5}.isi details+.btn{margin-top:10px}
+@media(max-width:899px){.kecilkan .ruang{min-height:150px}.kecilkan .bawah{max-height:80%}.batin .bawah{max-height:72%}}
+@media(min-width:900px){.kantor .balon::before{left:26%;top:-10px;margin-left:-11px;border:11px solid transparent;border-top:0;border-bottom-color:var(--cream)}.lawan .balon::before{left:74%}.lari .kata{text-align:left;font-size:1.26rem}#hud{justify-content:flex-start}.batin .kata{font-size:1.16rem}}
+@media(max-height:680px) and (max-width:899px){#hud{top:54px;height:32px}.setir .btn{min-height:48px}}
+@container (max-height:200px){#latar,.jendela{display:none}}
+</style>
+</head>
+<body class="b0">
+<div class="ruang">
+  <div class="lantai"></div>
+  <div class="jendela" aria-hidden="true"><i class="malam"></i><i class="fajar"></i><b></b></div>
+  <div class="gelap"></div>
+  <svg id="latar" viewBox="0 0 190 114" aria-hidden="true"></svg>
+  <div id="tamu"></div>
+  <div id="besar" class="maskot"><img src="/thinking-lab/maskot.png" alt="" class="m1" width="411" height="268"><img src="/thinking-lab/maskot-senang.png" alt="" class="m2" width="560" height="333"></div>
+  <div class="meja"></div>
+  <div id="isiMeja" aria-hidden="true"></div>
+  <svg id="jalan" viewBox="0 0 390 560" aria-hidden="true"></svg>
+  <div id="hud" role="img"><span><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M7 5V4q0-3 4-3t4 3v1" fill="none" stroke="#FBF8F2" stroke-width="2.400"/><rect x="2" y="5" width="18" height="17" rx="5" fill="#E06A1B" stroke="#FBF8F2" stroke-width="2"/><path d="M6 14h10v4H6z" fill="#F5B82E"/></svg><em><i id="hudIsi"></i></em><b id="hudTeks"></b></span></div>
+  <div class="atas"><button type="button" id="kembali" aria-label="Kembali satu layar" hidden><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#141A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="keBeranda" href="/" aria-label="Terang Consulting, ke halaman utama"><img src="/logo.png" alt="" class="utuh" width="265" height="120"><img src="/logo-mark.png" alt="" class="lambang" width="123" height="160"></a><a class="keLab" href="/thinking-lab/#karir" aria-label="Thinking Lab, ke pilihan permainan"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 10L11 2l9 8v12H2z" fill="#142B5C" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 11h4v4H6zM12 11h4v4h-4z" fill="#F5B82E"/><path d="M9 17.5h4V22H9z" fill="#E06A1B"/></svg><span>Thinking Lab</span></a><div class="papanBabak"><span id="babak"></span><div id="titik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" id="lewati" hidden>Lewati</button><button type="button" id="suara"></button></div>
+</div>
+<main class="bawah"><div id="panel"></div></main>
+<p id="kabar" class="sr" role="status"></p>
+<script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
+<script src="/thinking-lab/suara.js?v=5"></script>
+<script src="/thinking-lab/panggung.js?v=5"></script>
+<script>
+/* Isi permainan Ceritakan Tentang Dirimu. Semua orang dan kejadiannya rekaan. */
+const MUAT = 60; // tas Rani muat cerita satu menit
+// tulis: baris di kartunya. nama: sebutan di kalimat. ucap: kalimat Rani. dengar: isi hati pewawancara dan raut wajahnya
+const CERITA = {
+  sekolah: { tulis: ['Lulus SMK', 'pemasaran'], nama: 'lulus SMK pemasaran', detik: 10, ucap: 'Saya lulusan SMK jurusan pemasaran.',
+    dengar: { kasir: ['Baik. Di sekolahnya, Rani pasti belajar tentang penjualan.', 'biasa'], gudang: ['Pemasaran? Kenapa melamarnya ke gudang, ya?', 'cemas'] } },
+  warung: { tulis: ['Dua tahun', 'jaga warung'], nama: 'dua tahun jaga warung', detik: 15, ucap: 'Saya dua tahun menjaga warung Ibu. Setiap hari saya melayani pembeli.',
+    dengar: { kasir: ['Dua tahun? Berarti Rani sudah biasa melayani pembeli.', 'senang'], gudang: ['Di gudang tidak ada pembeli. Tetapi di warung pasti ada barang yang ditata juga.', 'biasa'] } },
+  uang: { tulis: ['Menghitung', 'uang warung'], nama: 'menghitung uang warung', detik: 10, ucap: 'Setiap malam, saya menghitung uang warung dan mencocokkannya dengan catatan.',
+    dengar: { kasir: ['Bagus. Kasir di sini juga menghitung uang setiap malam.', 'senang'], gudang: ['Teliti, ya. Menghitung barang pasti juga bisa.', 'senang'] } },
+  marah: { tulis: ['Menghadapi', 'pembeli marah'], nama: 'menghadapi pembeli marah', detik: 15, ucap: 'Pernah ada pembeli yang marah karena kembaliannya kurang. Saya minta maaf, lalu kami hitung lagi bersama.',
+    dengar: { kasir: ['Rani bisa tenang. Di toko ini, kadang ada juga pembeli yang marah.', 'senang'], gudang: ['Sabar sekali. Tetapi di gudang tidak ada pembeli.', 'biasa'] } },
+  aplikasi: { tulis: ['Memakai', 'aplikasi kasir'], nama: 'memakai aplikasi kasir', detik: 10, ucap: 'Di warung, saya mencatat penjualan dengan aplikasi kasir di HP.',
+    dengar: { kasir: ['Kalau begitu, Rani bisa cepat belajar mesin kasir di sini.', 'senang'], gudang: ['Barang di sini dicatat di komputer. Rani bisa cepat belajar.', 'senang'] } },
+  subuh: { tulis: ['Buka warung', 'jam 5 pagi'], nama: 'buka warung jam 5 pagi', detik: 10, ucap: 'Setiap hari, saya membuka warung jam lima pagi.',
+    dengar: { kasir: ['Rajin sekali. Tetapi, kenapa tadi datangnya sambil lari?', 'biasa'], gudang: ['Truk barang di sini datang jam enam pagi. Cocok.', 'senang'] } },
+  alasan: { tulis: ['Alasan ingin', 'kerja di sini'], nama: 'alasan ingin kerja di sini', detik: 10,
+    ucap: { kasir: 'Saya melamar ke sini karena senang bertemu banyak orang, dan ingin belajar di toko yang lebih besar.', gudang: 'Saya melamar ke sini karena suka pekerjaan yang rapi, dan ingin belajar mengatur barang yang lebih banyak.' },
+    dengar: { kasir: ['Jadi, Rani memang ingin bekerja di toko ini.', 'senang'], gudang: ['Berarti Rani tahu pekerjaan di gudang seperti apa.', 'senang'] } },
+  stok: { tulis: ['Mencatat', 'stok barang'], nama: 'mencatat stok barang', detik: 10, ucap: 'Saya mencatat barang yang baru datang dan barang yang hampir habis di warung.',
+    dengar: { kasir: ['Rapi, ya. Di toko ini, stok dicatat oleh bagian gudang.', 'biasa'], gudang: ['Nah, pekerjaan di gudang ini memang seperti itu.', 'senang'] } },
+  angkat: { tulis: ['Mengangkat', 'galon air'], nama: 'mengangkat galon air', detik: 10, ucap: 'Saya biasa mengangkat galon air dan karung beras, lalu menatanya di belakang warung.',
+    dengar: { kasir: ['Kuat, ya. Tetapi kasir di sini tidak mengangkat galon.', 'biasa'], gudang: ['Bagus. Setiap hari ada banyak barang yang harus diangkat.', 'senang'] } },
+  drama: { tulis: ['Hobi', 'nonton drama'], nama: 'hobi nonton drama', detik: 10, ucap: 'Hobi saya nonton drama. Sekali duduk, saya bisa menonton sepuluh episode.',
+    dengar: { kasir: ['Sepuluh episode? Besoknya masih bisa bangun pagi, tidak?', 'melongo'], gudang: ['Sepuluh episode itu berapa jam, ya?', 'melongo'] } },
+  masak: { tulis: ['Hobi', 'memasak'], nama: 'hobi memasak', detik: 10, ucap: 'Hobi saya memasak. Sambal buatan saya terkenal pedas.',
+    dengar: { kasir: ['Aku jadi lapar. Tadi kami sedang membahas apa, ya?', 'melongo'], gudang: ['Wah, di gudang ini tidak ada dapur.', 'melongo'] } },
+  saudara: { tulis: ['Anak kedua', 'di keluarga'], nama: 'anak kedua di keluarga', detik: 10, ucap: 'Saya anak kedua dari tiga bersaudara.',
+    dengar: { kasir: ['Anak kedua. Lalu, apa hubungannya dengan kasir, ya?', 'cemas'], gudang: ['Aku anak pertama. Lalu, sekarang kami membahas apa?', 'melongo'] } },
+  kucing: { tulis: ['Punya', 'lima kucing'], nama: 'punya lima kucing', detik: 10, ucap: 'Di rumah, saya punya lima kucing. Yang paling gemuk namanya Bakso.',
+    dengar: { kasir: ['Kucing yang namanya Bakso? Kasihan sekali.', 'melongo'], gudang: ['Gudang ini banyak tikusnya. Boleh juga kalau Bakso ikut bekerja.', 'melongo'] } },
+  astronaut: { tulis: ['Dulu ingin', 'jadi astronaut'], nama: 'dulu ingin jadi astronaut', detik: 10, ucap: 'Waktu kecil, saya ingin jadi astronaut.',
+    dengar: { kasir: ['Toko kami belum punya cabang di bulan.', 'melongo'], gudang: ['Rak paling tinggi di sini hanya lima meter.', 'melongo'] } }
+};
+// Dua lowongan. deret: cerita yang lewat bersamaan. Tanda * berarti muncul lagi kalau belum tertangkap
+const KERJA = {
+  kasir: { sebut: 'kasir toko', papan: 'TOKO', siapa: 'laras', panggil: 'Bu Laras', tempat: 'toko', tugas: 'melayani pembeli dan memegang uang toko',
+    sapa: 'Silakan duduk, Rani. Coba ceritakan tentang dirimu.',
+    ingin: [['Apakah Rani bisa melayani pembeli?', ['warung', 'marah']], ['Apakah Rani teliti memegang uang?', ['uang', 'aplikasi']], ['Kenapa Rani ingin bekerja di toko ini?', ['alasan']]],
+    deret: [['sekolah', 'saudara'], ['drama', 'warung'], ['uang', 'kucing', 'stok'], ['masak', 'astronaut'], ['marah', 'angkat'], ['aplikasi', 'subuh', 'kucing*'], ['alasan', 'masak*'], ['warung*', 'astronaut*'], ['uang*', 'drama*'], ['alasan*', 'saudara*']] },
+  gudang: { sebut: 'staf gudang', papan: 'GUDANG', siapa: 'damar', panggil: 'Pak Damar', tempat: 'gudang', tugas: 'mencatat barang yang datang dan mengangkatnya ke rak',
+    sapa: 'Selamat pagi, Rani. Coba ceritakan tentang dirimu.',
+    ingin: [['Apakah Rani bisa mencatat barang?', ['stok', 'aplikasi']], ['Apakah Rani sanggup mengangkat barang?', ['angkat']], ['Kenapa Rani ingin bekerja di gudang ini?', ['alasan']]],
+    deret: [['masak', 'sekolah'], ['stok', 'marah', 'saudara'], ['kucing', 'drama'], ['warung', 'angkat'], ['aplikasi', 'astronaut', 'uang'], ['subuh', 'masak*'], ['alasan', 'kucing*'], ['stok*', 'drama*'], ['angkat*', 'marah*'], ['alasan*', 'saudara*']] }
+};
+// Tas milik pemain
+const ISIAN = {
+  nama: ['Namamu', '', 'contoh: Rani'],
+  kerja: ['Pekerjaan yang kamu lamar', '', 'contoh: kasir toko'],
+  kini: ['Lulusan atau kesibukanmu sekarang', 'Saya', 'contoh: lulusan SMK jurusan pemasaran'],
+  pernah: ['Pengalaman yang paling dekat dengan pekerjaan itu', 'Saya pernah', 'contoh: menjaga warung Ibu selama dua tahun'],
+  contoh: ['Yang kamu kerjakan di sana', 'Di sana, saya', 'contoh: melayani pembeli dan menghitung uang setiap malam'],
+  alasan: ['Kenapa kamu ingin pekerjaan itu', 'Saya melamar karena', 'contoh: senang bertemu banyak orang']
+};
+/* Gambar kecil tiap cerita, berpusat di 0,0 */
+const LAMBANG = {
+  sekolah: '<path d="M-17-3L0-11 17-3 0 5z" fill="#142B5C"/><path d="M-9 2v8q9 6 18 0V2M15-2v11"/>',
+  warung: '<path d="M-14-2v13h28V-2" fill="#FBF8F2"/><path d="M-17-2l4-10h26l4 10z" fill="#E06A1B"/><path d="M-4 11V3h8v8"/>',
+  uang: '<rect x="-16" y="-8" width="32" height="17" rx="3" fill="#8EDB9F"/><circle r="4.500" cy=".5" fill="#FBF8F2"/><path d="M-11-3v7M11-3v7"/>',
+  marah: '<circle r="13" fill="#FF9A78"/><path d="M-8-5l5 2M8-5l-5 2M-6 7q6-6 12 0"/>',
+  aplikasi: '<rect x="-9" y="-14" width="18" height="28" rx="4" fill="#FBF8F2"/><path d="M-4-7h8M-4-2h8M-4 3h4"/><path d="M-2 10h4"/>',
+  subuh: '<circle r="13" fill="#FBF8F2"/><path d="M0 0l-5 6M0 0V-8"/><path d="M-15-9l5-5M15-9l-5-5"/>',
+  alasan: '<path d="M0 12C-22-2-11-15 0-5 11-15 22-2 0 12z" fill="#FF9A78"/>',
+  stok: '<rect x="-11" y="-12" width="22" height="26" rx="3" fill="#FBF8F2"/><path d="M-5-14H5v4H-5z" fill="#E06A1B"/><path d="M-6-3l2 2 3-4M2-3h5M-6 6l2 2 3-4M2 6h5"/>',
+  angkat: '<path d="M-5-14H5v5q6 2 6 8v12q0 3-3 3H-8q-3 0-3-3V-1q0-6 6-8z" fill="#8FD3F5"/><path d="M-11 3h22"/>',
+  drama: '<rect x="-16" y="-11" width="32" height="21" rx="3" fill="#C9A7F5"/><path d="M-4-6L6-.5-4 5z" fill="#FBF8F2"/><path d="M-8 14H8"/>',
+  masak: '<path d="M-13-3H9v9q0 5-5 5H-8q-5 0-5-5z" fill="#8FA3CF"/><path d="M9-1h9M-7-8q3-3 0-6M2-8q3-3 0-6"/>',
+  saudara: '<circle cx="-11" cy="-4" r="4" fill="#FBF8F2"/><circle cx="11" cy="-1" r="3.500" fill="#FBF8F2"/><circle cy="-8" r="5" fill="#F5B82E"/><path d="M-8 12q0-14 8-14t8 14zM-17 12q0-10 6-11M17 12q0-8-6-9"/>',
+  kucing: '<path d="M-12-13l7 5H5l7-5V2q0 11-12 11T-12 2z" fill="#F5B82E"/><path d="M-5-1v1M5-1v1M-2 5l2 2 2-2M-16 4h5M16 4h-5"/>',
+  astronaut: '<path d="M0-15q9 7 7 18H-7q-2-11 7-18z" fill="#FBF8F2"/><circle cy="-4" r="3" fill="#8FD3F5"/><path d="M-7-1l-6 8 6-2M7-1l6 8-6-2M-3 5l3 8 3-8" fill="#E06A1B"/>'
+};
+</script>
+<script src="/thinking-lab/orang.js?v=5"></script>
+<script>
+/* Jalan tiga lajur dilihat dari belakang Rani. Lari menyimpan keadaan dan melangkah tiap waktu, gambarnya disusun dari keadaan itu,
+   jadi uji bisa menjalankannya tanpa menunggu. z: jarak ke depan. 0 tepat di Rani, 1 baru muncul di ujung layar. */
+const Lari = (() => {
+  const K = .9, JEDA = .64, AWAL = 1.12, H3 = 1.8, NS = 'http://www.w3.org/2000/svg';
+  const f = z => 1 / (1 + K * z), G = 'stroke="#142B5C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  let L = null, W = 390, H = 560, u = 1, cx = 195, y1 = 450, yv = -236, lebar = 118, raf = 0, dulu = 0, svg = null, kunci = '';
+  // Tempat cerita di tiap deret diacak dari benih, jadi mengulang layar tidak mengubahnya
+  const acak = (benih, n) => { let a = (benih + n * 2654435761) >>> 0; a = Math.imul(a ^ a >>> 15, a | 1); a ^= a + Math.imul(a ^ a >>> 7, a | 61); return ((a ^ a >>> 14) >>> 0) / 4294967296; };
+  function deret(kerja, benih) {
+    return KERJA[kerja].deret.map((r, i) => { const l = [0, 1, 2]; for (let k = 2; k > 0; k--) { const j = Math.floor(acak(benih, i * 7 + k) * (k + 1)); [l[k], l[j]] = [l[j], l[k]]; }
+      const o = [null, null, null]; r.forEach((c, k) => { o[l[k]] = c; }); return o; });
+  }
+  const isiDeret = (r, tas) => r.map(c => !c ? null : c.endsWith('*') ? tas.includes(c.slice(0, -1)) ? null : c.slice(0, -1) : c);
+  const berat = tas => tas.reduce((a, c) => a + CERITA[c].detik, 0);
+  const muat = (tas, c) => !tas.includes(c) && berat(tas) + CERITA[c].detik <= MUAT;
+
+  const sisi = [['pohon', -1], ['rumah', 1], ['lampu', -1], ['pohon', 1], ['rumah2', -1], ['lampu', 1], ['gerobak', -1], ['pohon', 1]];
+  const RUPA = {
+    pohon: `<g ${G}><path d="M-5 0v-34H5V0z" fill="#9A6233"/><circle cy="-62" r="34" fill="#5FA777"/><circle cx="-12" cy="-72" r="8" fill="#7CC091" stroke="none"/></g>`,
+    lampu: `<g ${G}><path d="M0 0v-104" stroke-width="7"/><path d="M-13-104h26l-5-20H-8z" fill="#F5B82E"/></g>`,
+    rumah: `<g ${G}><path d="M-52 0v-66H52V0z" fill="#FBF8F2"/><path d="M-62-62L0-108 62-62z" fill="#E06A1B"/><path d="M-12 0v-38h24V0z" fill="#8FA3CF"/><path d="M24-46h18v18H24zM-42-46h18v18h-18z" fill="#8FD3F5"/></g>`,
+    rumah2: `<g ${G}><path d="M-46 0v-104h92V0z" fill="#FFC98A"/><path d="M-52-104h104v-12H-52z" fill="#B9531A"/><path d="M-30-86h20v20h-20zM10-86h20v20H10zM-30-52h20v20h-20zM10-52h20v52H10z" fill="#8FD3F5"/></g>`,
+    gerobak: `<g ${G}><path d="M-34-14v-34h68v34z" fill="#8EDB9F"/><path d="M-40-74h80l-8-18h-64z" fill="#E06A1B"/><path d="M-32-48v-26M32-48v-26"/><circle cx="-18" cy="-8" r="9" fill="#FBF8F2"/><circle cx="18" cy="-8" r="9" fill="#FBF8F2"/></g>`
+  };
+  const gedung = k => `<g ${G} stroke-width="4"><path d="M-172 0v-188H172V0z" fill="${k === 'kasir' ? '#FFDE94' : '#B7C6EA'}"/><path d="M-182-188h364v-18H-182z" fill="#E06A1B"/><rect x="-84" y="-176" width="168" height="38" rx="8" fill="#142B5C"/><path d="M-150-122h62v58h-62zM88-122h62v58H88z" fill="#8FD3F5"/><path d="M-46 0v-118h92V0z" fill="#142B5C"/><path d="M-46-118l-26 10V6l26-6zM46-118l26 10V6L46 0z" fill="#B9531A"/></g><text y="-149" text-anchor="middle" font-size="25" font-weight="800" fill="#FBF8F2" letter-spacing="2">${KERJA[k].papan}</text>`;
+  const kartu = c => { const o = CERITA[c]; return `<ellipse cy="4" rx="40" ry="8" fill="#142B5C" opacity=".28"/><g class="ayun"><rect x="-56" y="-108" width="112" height="100" rx="16" fill="#FBF8F2" stroke="#142B5C" stroke-width="3"/><g transform="translate(-28 -84) scale(1.05)" ${G} stroke-width="2.400" fill="none">${LAMBANG[c]}</g><text x="50" y="-79" text-anchor="end" font-size="13" font-weight="800" fill="#B94E0B">${o.detik} detik</text><text text-anchor="middle" font-size="14.500" font-weight="800" fill="#141A2B"><tspan x="0" y="-43">${o.tulis[0]}</tspan><tspan x="0" y="-24">${o.tulis[1]}</tspan></text></g>`; };
+  // Rani dari belakang. Tasnya punya jendela kecil yang terisi oleh cerita
+  const RANI = `<ellipse cy="3" rx="30" ry="8" fill="#142B5C" opacity=".32"/><g id="badan"><g ${G}>
+<g id="kakiA"><path d="M-17 0v-40h14V0z" fill="#142B5C"/><path d="M-19 5v-9h18v9z" fill="#FBF8F2"/></g><g id="kakiB"><path d="M3 0v-40h14V0z" fill="#142B5C"/><path d="M1 5v-9h18v9z" fill="#FBF8F2"/></g>
+<g id="tanganA"><path d="M-22-88q-15 6-15 24v10" fill="none" stroke-width="15"/><path d="M-22-88q-15 6-15 24v10" fill="none" stroke="#8EDB9F" stroke-width="9"/><circle cx="-37" cy="-50" r="6" fill="#D89B6E"/></g><g id="tanganB"><path d="M22-88q15 6 15 24v10" fill="none" stroke-width="15"/><path d="M22-88q15 6 15 24v10" fill="none" stroke="#8EDB9F" stroke-width="9"/><circle cx="37" cy="-50" r="6" fill="#D89B6E"/></g>
+<path d="M-24-34v-44q0-18 16-18H8q16 0 16 18v44z" fill="#8EDB9F"/><path d="M-22-44h44v12h-44z" fill="#142B5C"/>
+<rect x="-8" y="-108" width="16" height="16" fill="#D89B6E"/><circle cx="-23" cy="-122" r="5" fill="#D89B6E"/><circle cx="23" cy="-122" r="5" fill="#D89B6E"/><path d="M-23-124q0-25 23-25t23 25-23 24-23-24z" fill="#1B1A22"/>
+<rect x="-21" y="-92" width="42" height="48" rx="11" fill="#E06A1B"/><path d="M-9-92v-6q0-5 9-5t9 5v6" fill="none"/></g>
+<rect x="-14" y="-80" width="28" height="28" rx="6" fill="#142B5C"/><clipPath id="jendelaTas"><rect x="-12" y="-78" width="24" height="24" rx="4"/></clipPath><rect id="isiTas" x="-12" y="-54" width="24" height="0" fill="#F5B82E" clip-path="url(#jendelaTas)"/>
+<g id="kuncir" stroke="#5B5A6B" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"><path d="M-9-130q-14 28 2 52 5 5 9-1 17-24 7-51z" fill="#1B1A22"/><path d="M-1-120q-5 18 0 34M5-118q3 16-1 28" fill="none"/><path d="M-9-132H9" stroke="#F5B82E" stroke-width="8"/></g></g>`;
+
+  function ukur(el) {
+    W = el.clientWidth || 390; H = el.clientHeight || 520; u = Math.max(.72, Math.min(W / 390, H / 520, 1.5)); lebar = 118 * u; cx = W / 2; y1 = H - 26 * u;
+    const a = ($('hud').offsetTop + $('hud').offsetHeight || 104) + 74 * u, f1 = f(1); yv = (a - f1 * y1) / (1 - f1); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  }
+  const Y = z => yv + (y1 - yv) * f(z), X = (l, z) => cx + l * lebar * f(z);
+  const taruh = (l, z, s = 1) => `translate(${X(l, z).toFixed(1)} ${Y(z).toFixed(1)}) scale(${(u * f(z) * s).toFixed(3)})`;
+  const $ = id => document.getElementById(id);
+  const anak = (isi, induk) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = isi; $(induk).appendChild(g); return g; };
+
+  const buat = (kerja, benih, tas = []) => ({ kerja, t: -H3, maju: 0, x: 0, l: 0, tas: [...tas], penuh: [], d: deret(kerja, benih).map((r, i) => ({ z: AWAL + i * JEDA, r })), habis: false, selesai: false, kejadian: [] });
+  const laju = s => .25 + Math.min(.07, s.maju * .012);
+  const ujung = s => AWAL + s.d.length * JEDA + .25;
+  /* Satu langkah waktu. Semua aturan permainan ada di sini */
+  function langkah(s, dt) {
+    const t0 = s.t; s.t += dt; s.kejadian = [];
+    s.x += Math.max(-dt * 7.5, Math.min(dt * 7.5, s.l - s.x));
+    if (s.t < 0) { const a = Math.ceil(-t0 / .6), b = Math.ceil(-s.t / .6); if (a !== b || t0 === -H3) s.kejadian.push(['hitung', b]); return s; }
+    if (s.habis) { s.masuk = (s.masuk || 0) + dt; if (s.masuk > .75) s.selesai = true; return s; }
+    s.maju += laju(s) * dt;
+    for (const d of s.d) {
+      if (d.lewat) continue;
+      if (!d.isi && d.z - s.maju < 1.05) d.isi = isiDeret(d.r, s.tas);
+      if (d.z - s.maju > 0) continue;
+      d.lewat = true; const i = Math.round(s.x) + 1, c = d.isi[i];
+      if (!c) continue;
+      if (muat(s.tas, c)) { s.tas.push(c); d.ambil = i; s.kejadian.push(['tangkap', c]); }
+      else { d.tolak = i; if (!s.penuh.includes(c)) s.penuh.push(c); s.kejadian.push(['penuh', c]); }
+    }
+    if (ujung(s) - s.maju < .34) { s.habis = true; s.kejadian.push(['pintu']); }
+    return s;
+  }
+
+  function siapkan(diamSaja) {
+    svg = $('jalan');
+    svg.innerHTML = `<rect id="rumput" width="4000" height="3000" x="-1000" fill="#A9D69A"/><path id="trotoar" fill="#EADFC6"/><path id="aspal" fill="#5C6F9E"/><path id="garisJalan" fill="#FBF8F2"/><g id="pinggir"></g><g id="gedung"></g><g id="kartu"></g><g id="rani">${RANI}</g><g id="kata2"></g><text id="hitung" text-anchor="middle" font-weight="800" fill="#FBF8F2" stroke="#142B5C" stroke-width="8" paint-order="stroke" stroke-linejoin="round"></text>`;
+    L.sisi = sisi.map(([n, s], i) => ({ s: s * (n === 'lampu' ? 1.86 : n === 'rumah' || n === 'rumah2' ? 2.35 : 2.15), z: i * .24 - .3, g: anak(RUPA[n], 'pinggir') })).reverse(); L.sisi.forEach(o => $('pinggir').appendChild(o.g));
+    L.g = anak(gedung(L.s.kerja), 'gedung'); L.teks = []; kunci = null;
+    ukur(svg.parentElement); lukis(); queueMicrotask(() => { if (L && svg.isConnected) { ukur(svg.parentElement); lukis(); } });
+    if (!diamSaja) { dulu = 0; raf = requestAnimationFrame(putar); }
+  }
+  function putar(t) {
+    if (!L) return; const dt = dulu ? Math.min(.05, (t - dulu) / 1000) : 0; dulu = t;
+    if (!L.jeda && dt) maju(dt);
+    if (L) raf = requestAnimationFrame(putar);
+  }
+  function maju(dt) {
+    langkah(L.s, dt); L.lama += dt;
+    for (const [k, c] of L.s.kejadian) {
+      if (k === 'hitung' && c > 0) Suara.main('detik');
+      if (k === 'tangkap') { Suara.main('lampu'); kabar(`Tertangkap: ${CERITA[c].nama}. Tas terisi ${berat(L.s.tas)} dari ${MUAT} detik.`); tulis(`+${CERITA[c].detik} detik`, '#FBF8F2'); }
+      if (k === 'penuh') { Suara.main('redup'); kabar(`Tidak muat: ${CERITA[c].nama}.`); tulis('Tasnya tidak muat', '#FFC98A'); }
+      if (k === 'pintu') Suara.main('pintu');
+    }
+    lukis(); if (L.s.selesai) { const s = L.s, a = L.akhir; henti(); a(s); }
+  }
+  const kabar = t => { $('kabar').textContent = t; };
+  const tulis = (t, w) => { const g = anak(`<text text-anchor="middle" font-size="21" font-weight="800" fill="${w}" stroke="#142B5C" stroke-width="6" paint-order="stroke" stroke-linejoin="round">${t}</text>`, 'kata2'); L.teks.push({ g, t: L.lama, x: L.s.x }); };
+  const jalur = (a, b, z0, z1) => `M${X(a, z0).toFixed(1)} ${Y(z0).toFixed(1)}L${X(b, z0).toFixed(1)} ${Y(z0).toFixed(1)}L${X(b, z1).toFixed(1)} ${Y(z1).toFixed(1)}L${X(a, z1).toFixed(1)} ${Y(z1).toFixed(1)}z`;
+
+  function lukis() {
+    const s = L.s, m = s.maju, set = (id, a, v) => $(id).setAttribute(a, v), dekat = -.3, jauh = 3.2;
+    set('trotoar', 'd', jalur(-1.92, 1.92, dekat, jauh)); set('aspal', 'd', jalur(-1.55, 1.55, dekat, jauh));
+    let p = ''; for (let z = dekat - (m % .3); z < 2.4; z += .3) p += jalur(-.52, -.48, z, z + .16) + jalur(.48, .52, z, z + .16); set('garisJalan', 'd', p);
+    for (const o of L.sisi) { let z = o.z - m; z = ((z + .35) % 1.92 + 1.92) % 1.92 - .35; if (o.lalu !== undefined && z > o.lalu + .5) $('pinggir').prepend(o.g); o.lalu = z; o.g.setAttribute('transform', taruh(o.s, z)); o.g.setAttribute('opacity', Math.max(0, Math.min(1, (1.57 - z) / .2)).toFixed(2)); }
+    const zg = ujung(s) - m; L.g.setAttribute('transform', taruh(0, zg)); L.g.style.display = zg < 1.9 ? '' : 'none';
+    s.d.forEach((d, i) => {
+      const z = d.z - m; if (!d.isi || z < -.42) { if (d.g) { d.g.forEach(g => g && g.remove()); d.g = null; } return; }
+      if (!d.g) { d.g = d.isi.map(c => c && anak(kartu(c), 'kartu')); d.g.forEach(g => g && $('kartu').prepend(g)); }
+      d.g.forEach((g, k) => { if (!g) return;
+        const naik = `translate(0 ${(-4 - 4 * Math.sin(L.lama * 4 + k + i)).toFixed(1)})`; g.querySelector('.ayun').setAttribute('transform', naik);
+        if (d.ambil === k) { d.w = d.w ?? L.lama; const q = Math.min(1, (L.lama - d.w) / .32), xa = X(k - 1, 0), xb = X(s.x, 0), ya = Y(0), yb = y1 - 40 * u; g.setAttribute('transform', `translate(${(xa + (xb - xa) * q).toFixed(1)} ${(ya + (yb - ya) * q).toFixed(1)}) scale(${(u * (1 - .85 * q)).toFixed(3)})`); if (q >= 1) g.style.display = 'none'; return; }
+        g.setAttribute('transform', d.tolak === k ? `${taruh(k - 1, z)} rotate(${(z * -60).toFixed(1)})` : taruh(k - 1, z));
+        g.setAttribute('opacity', Math.max(0, Math.min(1, z > .9 ? (1.08 - z) / .18 : z < -.05 ? 1 + (z + .05) * 5 : 1)).toFixed(2)); });
+    });
+    // Rani: kaki dan tangan bergantian, badannya naik turun, dan condong waktu pindah lajur
+    const zr = s.masuk ? Math.min(.32, s.masuk * .5) : 0, lari = s.t > 0 && !s.selesai, a = Math.sin(L.lama * 15), c = Math.abs(Math.cos(L.lama * 15)), cond = Math.max(-1, Math.min(1, s.l - s.x)) * 12;
+    set('rani', 'transform', taruh(s.x * (1 - (s.masuk ? Math.min(1, s.masuk * 2.4) : 0)), zr)); set('badan', 'transform', `translate(0 ${(lari ? -c * 6 : 0).toFixed(1)}) rotate(${cond.toFixed(1)})`);
+    const kaki = v => lari ? `translate(0 ${(-38 * (1 - v)).toFixed(1)}) scale(1 ${v.toFixed(2)})` : ''; set('kakiA', 'transform', kaki(.78 + .22 * a)); set('kakiB', 'transform', kaki(.78 - .22 * a));
+    const tgn = v => `translate(0 ${(lari ? v * 9 : 0).toFixed(1)})`; set('tanganA', 'transform', tgn(-a)); set('tanganB', 'transform', tgn(a)); set('kuncir', 'transform', `rotate(${(lari ? a * 13 : 0).toFixed(1)} 0 -132)`);
+    const b = berat(s.tas); set('isiTas', 'height', (24 * b / MUAT).toFixed(1)); set('isiTas', 'y', (-54 - 24 * b / MUAT).toFixed(1));
+    L.teks = L.teks.filter(o => { const q = (L.lama - o.t) / 1.1; if (q > 1) { o.g.remove(); return false; } o.g.setAttribute('transform', `translate(${X(o.x, 0).toFixed(1)} ${(y1 - (168 + q * 34) * u).toFixed(1)}) scale(${u.toFixed(2)})`); o.g.setAttribute('opacity', Math.min(1, (1 - q) * 3).toFixed(2)); return true; });
+    const h = $('hitung'); h.textContent = s.t < 0 ? Math.ceil(-s.t / .6) : ''; h.setAttribute('x', cx); h.setAttribute('y', H * .52); h.setAttribute('font-size', 110 * u);
+    if (kunci !== s.tas.join()) { kunci = s.tas.join(); hudTas(s.tas); }
+  }
+  function pindah(n) { if (!L || L.jeda || L.s.habis) return; const l = Math.max(-1, Math.min(1, n)); if (l !== L.s.l) { L.s.l = l; Suara.main('ketuk'); } }
+  function henti() { cancelAnimationFrame(raf); L = null; }
+  const api = { deret, isiDeret, berat, muat, buat, langkah, henti, ukurUlang: () => { if (L) { ukur(svg.parentElement); lukis(); } },
+    mulai(kerja, benih, akhir) { henti(); L = { s: buat(kerja, benih), lama: 0, jeda: false, akhir }; siapkan(); },
+    // Satu gambar diam: deret ke-i berada di depan Rani. Dipakai cara main selangkah demi selangkah
+    diam(kerja, benih, i, tas) { henti(); const s = buat(kerja, benih, tas); s.t = 1; s.maju = AWAL + i * JEDA - .3; s.d.forEach((d, k) => { if (k < i) d.lewat = true, d.isi = null; else if (k === i) d.isi = isiDeret(d.r, tas); }); L = { s, lama: 0, jeda: true }; siapkan(true); },
+    geser: d => L && pindah(L.s.l + d), ke: x => L && pindah(Math.round((x - cx) / lebar)), get jalan() { return !!L && !L.jeda; }, get ada() { return !!L; }, get s() { return L && L.s; },
+    jeda(v = !L.jeda) { if (L) L.jeda = v; return !!L && L.jeda; }, maju };
+  return api;
+})();
+</script>
+<script>
+{
+const JUDUL = 'Ceritakan Tentang Dirimu', DAFTAR = '/daftar', KATA_PER_DETIK = 2.2;
+ORANG.rani = { kulit: '#D89B6E', baju: '#8EDB9F', rambut: '#1B1A22', depan: 'M57 80c-5-38 17-58 43-58s48 20 43 58c-6-10-10-19-13-28-16 10-36 13-54 11-8 4-14 9-19 17z', belakang: 'M100 30c40-22 74 8 62 58-4 18 4 26 8 34-20 2-34-12-32-34 2-20-8-40-38-58z' };
+const melongo = k => orang(k).replace('<g class="r cemas">', '<g class="r melongo"><path d="M75 68q8-7 17-3M108 65q9-4 17 3"/><ellipse cx="100" cy="111" rx="6" ry="8" fill="#7A2E1D"/></g><g class="r cemas">');
+const baru = () => ({ di: 'sampul', benih: Math.floor(Math.random() * 1e9), cara: '', mode: '', i: 0, tas: { kasir: [], gudang: [] }, penuh: { kasir: [], gudang: [] }, isi: {}, latih: 0, salin: '' });
+let S, P, latihan = 0;
+const $ = id => document.getElementById(id);
+const kata = n => ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh'][n];
+const aman = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const kutip = c => `"${CERITA[c].nama}"`;
+const deretKata = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + (a.length > 2 ? ',' : '') + ' dan ' + a[a.length - 1];
+const ucap = (c, k) => typeof CERITA[c].ucap === 'string' ? CERITA[c].ucap : CERITA[c].ucap[k];
+
+/* Tanda di layar: tas dan isinya */
+const lambang = c => `<svg viewBox="-20 -19 40 38" aria-hidden="true"><g stroke="#142B5C" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round" fill="none">${LAMBANG[c]}</g></svg>`;
+function hudTas(tas) { const n = Lari.berat(tas); $('hudIsi').style.width = n / MUAT * 100 + '%'; $('hudTeks').textContent = `${n} dari ${MUAT} detik`; $('hud').setAttribute('aria-label', `Tas terisi ${n} dari ${MUAT} detik.`); }
+
+/* Yang ingin diketahui pewawancara, dan cerita mana yang menjawabnya */
+const jawaban = k => KERJA[k].ingin.map(([t, c]) => ({ t, c, dari: c.filter(x => S.tas[k].includes(x)) }));
+const terjawab = k => jawaban(k).filter(j => j.dari.length).length;
+function sebab(k, j) {
+  if (j.dari.length) return `Terjawab dari cerita ${deretKata(j.dari.map(kutip))}.`;
+  const p = j.c.filter(x => S.penuh[k].includes(x)), l = j.c.filter(x => !p.includes(x));
+  return p.length ? `Cerita ${kutip(p[0])} tidak muat, karena tasnya sudah hampir penuh.` : `Cerita ${l.map(kutip).join(' atau ')} tertinggal di jalan.`;
+}
+
+const caraMain = k => { const p = S.mode ? S.mode === 'pelan' : Lari.tenang, a = tombol('Mulai berlari', 'lari-' + k, p), b = tombol('Main tanpa berlari', 'pelan-' + k, !p); return p ? b + a : a + b; };
+const kantor = k => ({ bab: k === 'kasir' ? 2 : 3, tamu: k, kelas: 'kantor' });
+const kartuLari = k => ({ bab: k === 'kasir' ? 1 : 3, kelas: 'lari', lari: k, kata: `Tangkap cerita yang cocok untuk ${KERJA[k].sebut}.`,
+  isi: '<div class="setir"><button type="button" class="btn" id="kiri" aria-label="Geser ke kiri"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><path d="M12 2L3 11l9 9M4 11h20" fill="none" stroke="#141A2B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="btn line" id="jeda" aria-pressed="false">Berhenti dulu</button><button type="button" class="btn" id="kanan" aria-label="Geser ke kanan"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><path d="M14 2l9 9-9 9M22 11H2" fill="none" stroke="#141A2B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' });
+const deretIni = k => Lari.isiDeret(Lari.deret(k, S.benih)[S.i], S.tas[k]);
+const pelan = k => { const r = deretIni(k), n = r.filter(Boolean).length;
+  return { bab: k === 'kasir' ? 1 : 3, kelas: 'lari pelan', diam: k, kata: n ? `Di depan ada ${kata(n)} cerita. Rani lewat mana?` : 'Di depan jalannya kosong. Rani lewat mana?',
+    isi: `<div class="tiga">${['Kiri', 'Tengah', 'Kanan'].map((t, i) => `<button type="button" class="pilih" data-lajur="${i}"><b>${t}</b><small>${r[i] ? besar(CERITA[r[i]].nama) + (Lari.muat(S.tas[k], r[i]) ? '' : ' (tidak muat)') : 'Kosong'}</small></button>`).join('')}</div>` }; };
+
+const tanya = k => { const K = KERJA[k], n = S.tas[k].length;
+  return { ...kantor(k), mimik: 'senang', nama: K.panggil, jawab: K.sapa, kelas: 'kantor lawan', bunyi: 'pintu', kata: n ? `Sekarang tasnya dibuka. Rani akan menceritakan persis apa yang tadi kamu tangkap: ${kata(n)} cerita.` : 'Sekarang tasnya dibuka. Tetapi, tadi tidak ada cerita yang tertangkap.', isi: `<button type="button" class="btn" id="buka">Buka tasnya</button>` }; };
+const cerita = k => { const K = KERJA[k], c = S.tas[k][S.i];
+  if (!c) return { ...kantor(k), mimik: 'melongo', nama: 'Rani', jawab: 'Nama saya Rani. Sudah, itu saja.', kelas: 'kantor batin', bunyi: 'redup', oleh: '', kata: 'Sudah? Baru juga duduk.', isi: tombol('Lanjut', 'hasil-' + k) };
+  const [t, m] = CERITA[c].dengar[k];
+  return { ...kantor(k), mimik: m, nama: `Rani, cerita ${S.i + 1} dari ${S.tas[k].length}`, jawab: ucap(c, k), kelas: 'kantor batin', bunyi: m === 'senang' ? 'lampu' : m === 'biasa' ? '' : 'redup', kata: t, isi: S.i + 1 < S.tas[k].length ? '<button type="button" class="btn" id="lagi">Lanjut</button>' : tombol('Lanjut', 'hasil-' + k) }; };
+const hasil = k => { const K = KERJA[k], J = jawaban(k), n = terjawab(k);
+  return { ...kantor(k), mimik: n === 3 ? 'senang' : n ? 'biasa' : 'cemas', bunyi: n === 3 ? 'hore' : 'kertas', kelas: 'kantor kecilkan', senang: n === 3,
+    kata: n === 3 ? `Sejak tadi, ${K.panggil} ingin tahu tiga hal. Semuanya terjawab dari cerita yang kamu tangkap!` : `Sejak tadi, ${K.panggil} ingin tahu tiga hal. Dari cerita yang kamu tangkap, ${n ? `baru ${kata(n)} yang terjawab` : 'belum ada yang terjawab'}.`,
+    isi: `<ul class="ingin">${J.map(j => `<li class="${j.dari.length ? 'ya' : ''}"><b>${j.t}</b><span>${sebab(k, j)}</span></li>`).join('')}</ul>` + tombol('Lanjut', k === 'kasir' ? 'besok' : 'dua') + `<button type="button" class="linkbtn tengah" data-ulangi="${k}">Lari sekali lagi</button>` }; };
+
+const ADEGAN = {
+  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Rani hampir terlambat ke wawancara, dan ceritanya berceceran di jalan. Bantu Rani menangkap cerita yang tepat.', isi: tombol('Mulai bermain', 'kenal') }),
+  kenal: () => ({ bab: 1, tamu: 'rani', mimik: 'senang', bunyi: 'bel', kata: `Ini Rani. Pagi ini, Rani melamar jadi ${KERJA.kasir.sebut}. Pekerjaannya ${KERJA.kasir.tugas}. Di wawancara nanti, Rani pasti diminta menceritakan dirinya.`, isi: tombol('Lanjut', 'cara') }),
+  cara: () => ({ bab: 1, tamu: 'rani', mimik: 'cemas', bunyi: 'kertas', kata: 'Masalahnya, cerita Rani berceceran di sepanjang jalan. Geser Rani ke kiri atau ke kanan. Cerita yang ada di depannya akan masuk ke tas.', isi: '<ol class="ukuran"><li>Tasnya hanya muat cerita satu menit. Jadi, jangan asal tangkap.</li><li>Kalau ceritanya tidak cocok, hindari saja.</li></ol>' + caraMain('kasir') }),
+  'lari-kasir': () => kartuLari('kasir'), 'pelan-kasir': () => pelan('kasir'), 'tanya-kasir': () => tanya('kasir'), 'cerita-kasir': () => cerita('kasir'), 'hasil-kasir': () => hasil('kasir'),
+  besok: () => ({ bab: 3, tamu: 'rani', mimik: 'senang', bunyi: 'bel', kata: `Besoknya, Rani melamar lagi. Kali ini jadi ${KERJA.gudang.sebut}. Pekerjaannya ${KERJA.gudang.tugas}. Di sana tidak ada pembeli. Jadi, cerita mana yang sekarang perlu ditangkap?`, isi: caraMain('gudang') }),
+  'lari-gudang': () => kartuLari('gudang'), 'pelan-gudang': () => pelan('gudang'), 'tanya-gudang': () => tanya('gudang'), 'cerita-gudang': () => cerita('gudang'), 'hasil-gudang': () => hasil('gudang'),
+  dua: () => { const a = S.tas.kasir, b = S.tas.gudang, sama = a.length === b.length && a.every(c => b.includes(c)), kol = (k, t) => `<div><h2>${t}</h2>${S.tas[k].length ? `<ul>${S.tas[k].map(c => `<li>${lambang(c)}<span>${besar(CERITA[c].nama)}</span></li>`).join('')}</ul>` : '<p>Tasnya kosong.</p>'}</div>`;
+    return { bab: 4, tamu: 'rani', mimik: 'senang', kelas: 'kecilkan', bunyi: 'kertas', kata: !a.length && !b.length ? 'Dua tas Rani masih kosong. Padahal, di jalan tadi ada cerita yang cocok untuk kedua pekerjaan itu.' : sama ? 'Kamu membawa cerita yang sama ke dua wawancara. Padahal, yang ingin diketahui pewawancaranya berbeda.' : 'Ini dua tas yang tadi kamu isi. Raninya sama, warungnya juga sama. Yang berbeda hanya cerita yang kamu pilih.',
+      isi: `<div class="duaTas">${kol('kasir', 'Untuk kasir')}${kol('gudang', 'Untuk gudang')}</div><p>Cerita jaga warung membantu Rani di toko, karena di sana ada pembeli. Di gudang, yang lebih membantu adalah cerita mencatat stok. Padahal, keduanya terjadi di warung yang sama.</p>` + tombol('Lalu, bagaimana dengan ceritaku?', 'pagi') }; },
+  pagi: () => ({ bab: 5, senang: true, bunyi: 'pagi', kata: 'Tadi kamu memilih cerita Rani sesuai pekerjaan yang dilamar. Kamu juga bisa melakukannya waktu diminta menceritakan dirimu sendiri.',
+    isi: '<p>Sebelum wawancara, baca lagi tugas pekerjaannya. Lalu pilih pengalamanmu yang paling dekat dengan tugas itu.</p><p>Hobi dan keluarga tetap boleh diceritakan kalau ada hubungannya. Misalnya, hobi memasak cocok diceritakan waktu melamar kerja di dapur.</p><details><summary>Berapa lama sebaiknya bercerita?</summary><p class="small">Menurut <a href="https://careerservices.fas.harvard.edu/blog/2026/04/03/how-to-answer-tell-me-about-yourself/" target="_blank" rel="noopener">pusat karir Harvard</a>, biasanya cukup 30 sampai 90 detik. Isinya tiga hal: kegiatanmu sekarang, pengalaman yang membawamu ke sana, dan pekerjaan yang kamu inginkan. Urutannya bebas.</p><p class="small"><a href="https://cdc.itenas.ac.id/halaman/artikel/89" target="_blank" rel="noopener">Pusat karir ITENAS Bandung</a> juga menyarankan satu atau dua pengalaman yang berkaitan saja, bukan seluruh riwayat hidupmu.</p></details>' + tombol('Isi tasku sendiri', 'milik') }),
+  milik: () => ({ bab: 5, gulir: true, kata: 'Sekarang giliran tasmu. Isi satu per satu, dan nanti jadi satu perkenalan yang utuh.',
+    isi: `<div class="form">${Object.entries(ISIAN).map(([k, [t, awal, c]]) => `<div><label for="i-${k}">${t}</label><div class="kolom">${awal ? `<span>${awal}</span>` : ''}<textarea id="i-${k}" data-isi="${k}" maxlength="220" autocomplete="off" placeholder="${c}"${awal ? ' rows="2"' : ' rows="1"'}>${aman(S.isi[k] || '')}</textarea></div>${k === 'pernah' ? '<small>Belum pernah bekerja? Magang, organisasi, tugas sekolah, atau membantu keluarga juga boleh.</small>' : ''}</div>`).join('')}</div><div class="tasKu"><span><b>Isi tasmu</b><i id="lamaKu">${teksLama()}</i></span><em><i id="isiKu" style="width:${lebarKu()}%"></i></em></div><button type="button" class="btn" id="simpan">Buat perkenalanku</button><p class="warn" id="kurang" role="status"></p><p class="small muted" style="margin-top:10px">Isinya tidak dikirim ke Terang.</p>` }),
+  lembar: () => ({ bab: 5, gulir: true, senang: true, bunyi: 'kertas', kata: `Ini perkenalanmu untuk melamar jadi ${aman(rapi('kerja'))}. Coba ucapkan keras-keras, lalu ganti kalimat yang terasa kaku.`, isi: isiLembar() })
+};
+/* Perkenalan pemain */
+function rapi(k) {
+  let t = (S.isi[k] || '').replace(/\s+/g, ' ').trim().replace(/[.,;\s]+$/, ''); const awal = ISIAN[k][1].split(' ');
+  if (k === 'nama') return t;
+  // Awal kalimat yang ikut diketik lagi dibuang, misalnya "Saya pernah magang" menjadi "magang"
+  for (const w of [...awal, 'jadi', 'sebagai']) { const r = new RegExp('^' + w.replace(',', '') + '\\s+', 'i'); if ((w !== 'jadi' && w !== 'sebagai') || k === 'kerja') t = t.replace(r, ''); }
+  t = t.replace(/^saya\s+/i, '');
+  return /^[A-Z][a-z]/.test(t) && !/^(Indonesia|Jakarta|Semarang|Allah)\b/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
+}
+const perkenalan = () => [rapi('nama') && `Perkenalkan, nama saya ${rapi('nama')}.`, rapi('kini') && `Saya ${rapi('kini')}.`, rapi('pernah') && `Saya pernah ${rapi('pernah')}.`, rapi('contoh') && `Di sana, saya ${rapi('contoh')}.`, rapi('alasan') && (rapi('kerja') ? `Saya melamar jadi ${rapi('kerja')} karena ${rapi('alasan')}.` : `Saya melamar karena ${rapi('alasan')}.`)].filter(Boolean).join(' ');
+const lamaKu = () => { const t = perkenalan(); return t ? Math.max(1, Math.round(t.split(' ').length / KATA_PER_DETIK)) : 0; };
+const lebarKu = () => Math.min(100, lamaKu() / MUAT * 100).toFixed(0);
+const teksLama = () => { const n = lamaKu(); return !n ? 'Masih kosong' : n > 90 ? `Sekitar ${n} detik, sudah terlalu panjang` : `Sekitar ${n} detik kalau diucapkan`; };
+const teksLatih = () => S.latih ? `Tadi kamu bercerita selama ${S.latih} detik. ${S.latih > 90 ? 'Coba pilih lagi cerita yang paling dekat dengan pekerjaannya.' : 'Coba sekali lagi tanpa melihat tulisannya.'}` : 'Tekan tombolnya, lalu ucapkan perkenalanmu. Suaramu tidak direkam.';
+function isiLembar() {
+  return `<div class="lembar"><h2>Perkenalanku</h2><p class="ucapan" id="ucapan">${aman(perkenalan())}</p></div>
+  <button class="btn" type="button" id="salin">${S.salin === 'ya' ? 'Sudah disalin' : 'Salin perkenalanku'}</button>
+  <p class="baik small" role="status">${S.salin === 'ya' ? 'Silakan tempel di catatan HP-mu.' : S.salin === 'gagal' ? 'Belum bisa disalin otomatis. Kamu bisa menyalinnya dari kotak ini.' : ''}</p>
+  ${S.salin === 'gagal' ? `<textarea id="salinTeks" readonly aria-label="Perkenalanku">${aman(perkenalan())}</textarea>` : ''}
+  <div class="tasKu"><span><b id="jam">Latihan mengucapkannya</b><i id="jamDetik">0 detik</i></span><em><i id="jamIsi" style="width:0"></i></em></div>
+  <button class="btn line" type="button" id="latih">Mulai bercerita</button><p class="small" id="latihTeks" role="status">${teksLatih()}</p>
+  <h2>Mau lebih siap di hari wawancaranya?</h2>
+  <p>Kita latihan wawancara bersama, lalu kamu tahu jawaban mana yang sudah pas dan mana yang perlu diganti. Gratis untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja.</p>
+  <a class="btn" href="${DAFTAR}" target="_blank" rel="noopener">Daftar latihan wawancara</a>
+  <p class="small muted" style="margin-top:8px">Di formulirnya, pilih "Simulasi wawancara".</p>
+  <a class="btn line" href="${HUB}#karir"${LUAR}>Kembali ke Jalan Karir</a>
+  <button class="btn line" type="button" id="ulang">Main lagi</button>
+  <p class="small muted kaki">Rani, kedua pewawancara, dan isi hati mereka adalah rekaan. Pewawancara yang kamu temui nanti bisa bertanya hal lain.</p>`;
+}
+
+/* Ruangan */
+const garis = 'stroke="#142B5C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const LATAR = {
+  kasir: '<path d="M20 30h150v8H20zM20 84h150v8H20z" fill="#B9793F"/><path d="M30 10h20v20H30zM58 4h16v26H58zM82 14h26v16H82zM118 6h18v24h-18zM32 62h26v22H32zM68 58h16v26H68zM94 66h22v18H94zM126 56h20v28h-20z" fill="#F5B82E"/><path d="M58 4h16v26H58zM118 6h18v24h-18zM94 66h22v18H94z" fill="#FF9A78"/><path d="M82 14h26v16H82zM68 58h16v26H68z" fill="#8FD3F5"/>',
+  gudang: '<path d="M14 0v110M176 0v110M14 48h162M14 104h162" fill="none" stroke-width="7"/><path d="M26 14h42v34H26zM76 22h34v26H76zM118 8h46v40h-46zM28 72h34v32H28zM70 62h46v42H70zM124 74h40v30h-40z" fill="#D9A066"/><path d="M42 14h10v12H42zM88 22h10v9H88zM135 8h11v14h-11zM40 72h10v10H40zM87 62h12v14H87zM138 74h11v10h-11z" fill="#FBF8F2"/>' };
+function gambar(A) {
+  document.body.style.setProperty('--n', 5);
+  const T = $('tamu'), k = A.tamu, m = A.mimik || 'biasa';
+  const dua = k && k !== 'rani', siapa = k ? k : '';
+  if (T.dataset.siapa !== siapa) { T.dataset.siapa = siapa; T.innerHTML = !k ? '' : dua ? `<div class="sisi">${orang('rani')}</div><div class="sisi">${melongo(KERJA[k].siapa)}</div>` : `<div class="sisi">${orang('rani')}</div>`; }
+  T.className = dua ? 'berdua' : ''; const s = T.querySelectorAll('.sisi'); if (dua) { s[0].className = 'sisi m-senang'; s[1].className = 'sisi m-' + m; } else if (s[0]) s[0].className = 'sisi m-' + m;
+  const l = dua ? LATAR[k] : ''; if ($('latar').dataset.k !== (dua ? k : '')) { $('latar').dataset.k = dua ? k : ''; $('latar').innerHTML = l ? `<g ${garis}>${l}</g>` : ''; }
+  $('isiMeja').innerHTML = /^cerita/.test(S.di) ? S.tas[k].map((c, i) => `<i class="${i === S.i ? 'kini' : i < S.i ? 'sudah' : ''}">${lambang(c)}</i>`).join('') : '';
+  clearInterval(latihan); latihan = 0;
+  if (dua) queueMicrotask(() => $('kata')?.setAttribute('data-oleh', KERJA[k].panggil));
+  if (A.lari) Lari.mulai(A.lari, S.benih, selesaiLari); else if (A.diam) Lari.diam(A.diam, S.benih, S.i, S.tas[A.diam]); else { Lari.henti(); $('jalan').innerHTML = ''; }
+}
+const selesaiLari = s => P.ke('tanya-' + s.kerja, { tas: { ...S.tas, [s.kerja]: s.tas }, penuh: { ...S.penuh, [s.kerja]: s.penuh }, i: 0 }, true);
+const tenang = !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches); Lari.tenang = tenang;
+
+P = Panggung({
+  kunci: 'ceritakan-tentang-dirimu', babak: ['Kasir', 'Di kantor', 'Gudang', 'Dua tas', 'Terang'], baru, gambar,
+  adegan: (di, s) => { S = s; return ADEGAN[di](); },
+  masuk: (di, s, api) => { S = s; P = api; if (/^lari-/.test(di)) { const k = di.slice(5); S.tas = { ...S.tas, [k]: [] }; S.penuh = { ...S.penuh, [k]: [] }; S.cara = 'lari'; S.mode = 'lari'; } if (/^pelan-/.test(di) && S.cara !== di) { S.cara = di; S.mode = 'pelan'; S.i = 0; const k = di.slice(6); S.tas = { ...S.tas, [k]: [] }; S.penuh = { ...S.penuh, [k]: [] }; } if (di === 'dua') api.nyalakan(); },
+  masukan: e => { const k = e.dataset.isi; if (!k) return; S.isi = { ...S.isi, [k]: e.value }; tinggi(e); $('lamaKu').textContent = teksLama(); $('isiKu').style.width = lebarKu() + '%'; $('kurang').textContent = ''; },
+  klik: async (b, t, { ke, tetap, ulang }) => {
+    if (t.lajur) { const k = S.di.slice(6), c = deretIni(k)[+t.lajur], ok = c && Lari.muat(S.tas[k], c), u = { i: S.i + 1, tas: ok ? { ...S.tas, [k]: [...S.tas[k], c] } : S.tas, penuh: c && !ok ? { ...S.penuh, [k]: [...S.penuh[k], c] } : S.penuh };
+      if (u.i >= KERJA[k].deret.length) return ke('tanya-' + k, { ...u, i: 0, cara: '' }); if (c) Suara.main(ok ? 'lampu' : 'redup'); return ke(S.di, u); }
+    if (t.ulangi) return ke(S.mode === 'pelan' ? 'pelan-' + t.ulangi : 'lari-' + t.ulangi, { cara: '', benih: S.benih + 1 });
+    switch (b.id) {
+      case 'kiri': return Lari.geser(-1);
+      case 'kanan': return Lari.geser(1);
+      case 'jeda': { const j = Lari.jeda(); b.textContent = j ? 'Lari lagi' : 'Berhenti dulu'; return b.setAttribute('aria-pressed', j); }
+      case 'buka': return ke('cerita-' + S.di.slice(6), { i: 0 });
+      case 'lagi': return ke(S.di, { i: S.i + 1 });
+      case 'simpan': { const k = Object.keys(ISIAN).find(x => !rapi(x)); if (k) { $('kurang').textContent = `Bagian "${ISIAN[k][0]}" belum diisi.`; return $('i-' + k).focus(); } return ke('lembar', { salin: '', latih: 0 }); }
+      case 'latih': return latih(b);
+      case 'ulang': return ulang({ di: 'kenal' });
+      case 'salin': S.salin = await salinTeks(perkenalan()); tetap('salin'); if (S.salin === 'gagal') { const k = $('salinTeks'); k.focus(); k.select(); }
+    }
+  }
+});
+function latih(b) {
+  if (latihan) { clearInterval(latihan); latihan = 0; b.textContent = 'Ulangi latihannya'; $('latihTeks').textContent = teksLatih(); Suara.main('lampu'); return; }
+  const t = Date.now(); S.latih = 0; b.textContent = 'Selesai bercerita'; $('latihTeks').textContent = 'Silakan mulai. Anggap pewawancaranya ada di depanmu.'; $('jamDetik').textContent = '0 detik'; $('jamIsi').style.width = 0;
+  latihan = setInterval(() => { S.latih = Math.round((Date.now() - t) / 1000); $('jamDetik').textContent = `${S.latih} detik`; $('jamIsi').style.width = Math.min(100, S.latih / MUAT * 100) + '%'; }, 250);
+}
+const tinggi = e => { e.style.height = 'auto'; if (e.scrollHeight) e.style.height = e.scrollHeight + 'px'; };
+
+/* Geser, ketuk lajurnya, atau tombol panah */
+const J = $('jalan'); let awal = null;
+J.addEventListener('pointerdown', e => { if (!Lari.jalan) return; awal = { x: e.clientX, geser: false }; J.setPointerCapture?.(e.pointerId); });
+J.addEventListener('pointermove', e => { if (!awal || awal.geser) return; const d = e.clientX - awal.x; if (Math.abs(d) > 34) { Lari.geser(Math.sign(d)); awal.geser = true; } });
+J.addEventListener('pointerup', e => { if (awal && !awal.geser) Lari.ke(e.clientX - J.getBoundingClientRect().left); awal = null; });
+J.addEventListener('pointercancel', () => { awal = null; });
+addEventListener('keydown', e => { if (!Lari.jalan) return; const d = { ArrowLeft: -1, a: -1, ArrowRight: 1, d: 1 }[e.key]; if (d) { e.preventDefault(); Lari.geser(d); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && Lari.jalan) { Lari.jeda(true); const b = $('jeda'); if (b) { b.textContent = 'Lari lagi'; b.setAttribute('aria-pressed', true); } } });
+addEventListener('resize', () => Lari.ukurUlang());
+if (window.ResizeObserver) new ResizeObserver(() => Lari.ukurUlang()).observe(J.parentElement); // tinggi jalan berubah setelah hurufnya selesai dimuat
+}
+</script>
+</body>
+</html>
