@@ -13,7 +13,7 @@ const Panggung = ({ kunci, babak, baru, adegan, gambar, klik, masukan, masuk }) 
     const A = adegan(S.di, S), b = document.body, m1 = A.jawab ? 6 + jumlah(A.jawab) + 6 : 2, m2 = Math.min(m1 + jumlah(A.kata), m1 + 34);
     b.className = [`b${A.bab}`, A.gulir && 'gulir', A.tamu && 'tamu', A.jawab && 'bicara', A.senang && 'senang', A.lewati && 'adaLewati', A.kelas, diam && 'diam', S.di === 'sampul' && 'sampul'].filter(Boolean).join(' ');
     b.style.setProperty('--tunda', diam ? '0s' : `${(m1 - 6) * .025}s`);
-    $('babak').innerHTML = A.bab ? `<span class="ke">Babak ${A.bab} dari ${babak.length}</span> <b>${babak[A.bab - 1]}</b>` : '';
+    $('babak').innerHTML = A.bab ? `<span class="ke">Babak ${A.bab}<span> dari ${babak.length}</span></span> <b>${babak[A.bab - 1]}</b>` : '';
     $('kembali').hidden = !jejak.length;
     $('lewati').hidden = !A.lewati; $('lewati').dataset.ke = A.lewati || '';
     document.querySelectorAll('#titik i').forEach((e, i) => { e.className = i < A.bab ? 'on' : ''; });

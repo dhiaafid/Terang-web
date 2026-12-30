@@ -58,12 +58,18 @@ a{color:inherit;text-underline-offset:3px}
 #titik i{width:20px;height:4px;border-radius:9px;background:#3F5C9A}#titik i.on{background:var(--sun)}
 .sampul #titik{display:none}
 .sampul .papanBabak{display:none}
-.atas img{display:none;height:42px;width:auto;padding:6px 13px;background:var(--cream);border-radius:999px}
+/* Logo adalah tombol ke halaman utama: lengkap di sampul, lambangnya saja di layar lain */
+.keBeranda{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:var(--cream)}
+.keBeranda img{display:block;height:28px;width:auto}.keBeranda .utuh{display:none}
+.sampul .keBeranda{width:auto;padding:0 15px}.sampul .keBeranda .utuh{display:block;height:31px}.sampul .keBeranda .lambang{display:none}
+.keBeranda:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .atas .coba{display:none;margin-left:auto;padding:6px 13px;border-radius:999px;background:#0A1430;color:var(--cream);font-size:.82rem;font-weight:700}
-.sampul .atas img,.sampul .atas .coba{display:block}
+.sampul .atas .coba{display:block}
 .sampul #suara{margin-left:0}
 
-@media(max-width:430px){.adaLewati .ke{display:none}.adaLewati .papanBabak b{margin:0}}
+@media(max-width:430px){.ke span,.adaLewati .ke,.adaLewati #titik{display:none}.adaLewati .papanBabak b{margin:0}.atas .papanBabak{padding-left:12px;padding-right:12px}}
+@media(max-width:380px){.atas .papanBabak{font-size:.76rem;padding-left:10px;padding-right:10px}.papanBabak b{font-size:.84rem}.atas #lewati{padding:0 11px}}
+@media(max-width:345px){.ke,.adaLewati .papanBabak{display:none}.atas #lewati{margin-left:auto}.papanBabak b{margin:0}}
 
 /* Kotak percakapan */
 .bawah{position:relative;z-index:2;flex:0 1 auto;display:flex;flex-direction:column;min-height:0;background:#B9531A;max-height:76%}
