@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script>(function(){var p=location.pathname,q=location.search,c=p.replace(/\/index\.html$/,"/").replace(/\.html$/,""),s=q.replace(/([?&])v=[^&]*&?/,"$1").replace(/[?&]$/,"");if(c!==p||s!==q)history.replaceState(null,"",c+s+location.hash);})();</script>
+<title>Lowongan Ini Asli? | Terang Consulting</title>
+<meta name="description" content="Permainan singkat untuk pencari kerja. Geser kartunya, bedakan lowongan asli dan tipuan, lalu bawa pulang cara memeriksanya.">
+<link rel="canonical" href="https://terang.consulting/thinking-lab/lowongan-ini-asli">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/favicon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Terang Consulting">
+<meta property="og:title" content="Lowongan Ini Asli?">
+<meta property="og:description" content="Bisakah kamu membedakan lowongan asli dan tipuan?">
+<meta property="og:url" content="https://terang.consulting/thinking-lab/lowongan-ini-asli">
+<meta property="og:image" content="https://terang.consulting/hero.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/thinking-lab/panggung.css?v=1">
+<style>
+/* Kios lowongan: papan berisi delapan kertas di dinding */
+.jendela{top:20%;height:34%}
+#papan{right:max(10px,calc(50% - 330px));top:22%;width:clamp(112px,33cqw,210px);height:auto;overflow:visible}
+#papan .kertas{transition:opacity .4s}
+/* Kartu yang digeser */
+.kartuan .ruang{min-height:96px}.kartuan .bawah{max-height:86%}
+.kartuan .kata{min-height:0;font-size:1rem}.kartuan .isi{padding-top:10px}
+.tumpukan{position:relative;margin:0 0 14px}
+.tumpukan::before,.tumpukan::after{content:"";position:absolute;inset:0;border-radius:18px;background:#C9D3EA;transform:rotate(1.6deg)}
+.tumpukan::after{background:#E3E8F4;transform:rotate(-1.2deg)}
+.tumpukan.akhir::before,.tumpukan.akhir::after{display:none}
+#geser{position:relative;z-index:1;border-radius:18px;background:#FFFDF8;color:#141A2B;padding:15px 17px 13px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 10px 24px -14px #000a}
+#geser.ditarik{cursor:grabbing}
+#geser.lepas{transition:transform .28s ease-in,opacity .28s}
+#geser.balik{transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+#geser b{display:block;font-size:1.3rem;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+#geser .usaha{font-weight:700;font-size:.92rem;margin:0 0 4px}
+#geser p{margin:8px 0 0;font-weight:600;line-height:1.38;font-size:.97rem}
+#geser .halus{font-size:.86rem;font-weight:500;color:#525A6E}
+.g-resmi .usaha{display:flex;align-items:center;gap:9px;color:var(--navy);border-bottom:2.5px solid var(--navy);padding-bottom:8px;margin-bottom:10px!important}
+.g-resmi .usaha::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:conic-gradient(#142B5C 0 25%,#8FA3CF 0 50%,#142B5C 0 75%,#8FA3CF 0)}
+#geser.g-spidol{background:#FFE58A}.g-spidol b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+#geser.g-heboh{background:#E8480C;color:#fff}.g-heboh b{color:#FFE45C;font-size:1.5rem!important}#geser.g-heboh .halus{color:#FFE9DC}
+.cap{position:absolute;z-index:2;top:14px;padding:3px 12px;border:4px solid;border-radius:10px;background:#FFFDF8;font-size:1.25rem;font-weight:800;opacity:var(--o,0);pointer-events:none}
+.cap.asli{left:14px;color:#1C7A3E;transform:rotate(-9deg)}.cap.tipu{right:14px;color:#C22F16;transform:rotate(9deg)}
+.cek{display:grid;gap:6px;margin:11px 0 0}
+.cek button{display:block;width:100%;text-align:left;border:0;border-radius:11px;background:#142B5C;color:#FBF8F2;padding:9px 13px;min-height:44px;font-size:.93rem;font-weight:700;line-height:1.3;cursor:pointer}
+.cek button::after{content:"Ketuk";float:right;font-weight:600;font-size:.82rem;color:#F5B82E}
+.cek div{border-radius:11px;background:#EEF2FA;padding:8px 13px;font-size:.92rem;line-height:1.36;font-weight:500;animation:kata .3s both;color:#141A2B}
+.cek div small{display:block;font-weight:800;font-size:.82rem;color:#B94E0B}
+.diam .cek div{animation:none}
+.arah .btn{gap:9px;min-height:48px}
+.btn.tipu{background:#FF9A78}.btn.asli{background:#8EDB9F}
+.contohGeser{position:relative;height:122px;margin:0 0 14px}
+.contohGeser i{position:absolute;left:50%;top:6px;width:84px;height:108px;margin-left:-42px;border-radius:12px;background:#FFFDF8;animation:ayun 3.2s ease-in-out infinite;transform-origin:50% 130%}
+.contohGeser i::before{content:"";position:absolute;left:14px;right:14px;top:18px;height:52px;background:repeating-linear-gradient(#8A93A8 0 5px,transparent 5px 16px)}
+.contohGeser span{position:absolute;top:44px;font-weight:800;font-size:1.05rem}
+.contohGeser span:first-child{left:4px;color:#FF9A78}.contohGeser span:nth-child(2){right:4px;color:#8EDB9F}
+@keyframes ayun{0%,50%,100%{transform:none}20%,30%{transform:translateX(-46px) rotate(-12deg)}70%,80%{transform:translateX(46px) rotate(12deg)}}
+.rekap{list-style:none;margin:0 0 14px;padding:0}
+.rekap li{padding:8px 0;border-top:1px solid var(--hair);line-height:1.38}
+.rekap b{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.rekap b span{flex:none;font-weight:800}.rekap .ya span{color:#8EDB9F}.rekap .bukan span{color:#FF9A78}
+.rekap small{display:block;font-size:.92rem;color:var(--muted)}
+.gelembung{background:#fff;color:#141A2B;border-radius:4px 16px 16px 16px;padding:11px 15px;margin:0 0 12px;font-weight:500;line-height:1.42}
+.gelembung small{display:block;font-weight:800;font-size:.82rem;color:#B94E0B}
+.gelembung.aku{background:#DDF3D8;border-radius:16px 4px 16px 16px;margin-left:34px}
+.diam-saja{cursor:default}.isi p{line-height:1.5}.isi details+.btn{margin-top:10px}
+@media(max-height:600px){.kartuan .ruang{min-height:56px}}
+@media(prefers-reduced-motion:reduce){.contohGeser i{transform:rotate(6deg)}}
+</style>
+</head>
+<body class="b0">
+<div class="ruang">
+  <div class="lantai"></div>
+  <div class="jendela" aria-hidden="true"><i class="malam"></i><i class="fajar"></i><b></b></div>
+  <div class="gelap"></div>
+  <svg id="papan" viewBox="0 0 200 122" aria-hidden="true"></svg>
+  <div id="tamu"></div>
+  <div id="besar" class="maskot"><img src="/thinking-lab/maskot.png" alt="" class="m1" width="411" height="268"><img src="/thinking-lab/maskot-senang.png" alt="" class="m2" width="560" height="333"></div>
+  <div class="meja"></div>
+  <div class="atas"><button type="button" id="kembali" aria-label="Kembali satu layar" hidden><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#141A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img src="/logo.png" alt="Terang Consulting" width="265" height="120"><div class="papanBabak"><span id="babak"></span><div id="titik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" id="lewati" hidden>Lewati</button><button type="button" id="suara"></button></div>
+</div>
+<main class="bawah"><div id="panel"></div></main>
+<script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
+<script src="/thinking-lab/suara.js?v=1"></script>
+<script src="/thinking-lab/panggung.js?v=1"></script>
+<script>
+/* Isi permainan Lowongan Ini Asli? Semua usaha, orang, dan lowongannya rekaan.
+   Tanda-tandanya dari Kemnaker, OJK, Satgas PASTI, dan Komdigi (tautannya ada di layar terakhir).
+   gaya: tampilan iklan. asli: jawaban di dalam cerita. periksa: siapa, apa pekerjaannya, apa yang diminta. */
+const LOKER = [
+  { id: 'samudra', asli: false, gaya: 'resmi', usaha: 'PT Samudra Bintang Merpati', posisi: 'Staf Administrasi',
+    iklan: ['Selamat! Anda terpilih mengikuti tes tahap akhir di Surabaya.', 'Gaji dan tunjangan sesuai peraturan.'], kecil: 'Tiket dan hotel dipesan lewat biro perjalanan yang kami tunjuk. Biayanya diganti setelah tes.',
+    kenapa: 'Suratnya rapi, tetapi pelamar disuruh membayar tiket dan hotel dulu.' },
+  { id: 'kancil', asli: true, gaya: 'spidol', usaha: 'Kedai Kopi Tiga Kancil', posisi: 'DICARI BARISTA!!!',
+    iklan: ['Yang penting rajin & mau belajar', 'Gaji UMK + makan siang'], kecil: 'Langsung datang aja ke kedai jam 3 sore, ketemu Bu Ratih',
+    kenapa: 'Tulisannya seadanya, tetapi tempatnya jelas, orangnya jelas, dan tidak ada yang harus dibayar.' },
+  { id: 'jempol', asli: false, gaya: 'heboh', usaha: 'Kerja dari HP', posisi: 'Rp300.000 per hari!',
+    iklan: ['Cukup beri like dan subscribe', 'Tanpa wawancara, langsung dibayar'], kecil: 'Masuk grup dulu untuk mendapat tugas pertama',
+    kenapa: 'Awalnya memang dibayar. Setelah itu, pelamar diminta menyetor uang untuk tugas berikutnya.' },
+
+  { id: 'percetakan', asli: true, gaya: 'polos', usaha: 'Percetakan Lembar Senja', posisi: 'Operator mesin cetak', kecil: 'Kirim CV ke alamat Gmail kami.',
+    periksa: ['Emailnya memakai Gmail. Tokonya ada di peta, dan nomor di papan tokonya sama dengan nomor di iklan.', 'Memotong kertas, menjalankan mesin, dan mengemas pesanan. Senin sampai Sabtu.', 'CV, lalu datang wawancara ke toko. Tidak ada biaya.'],
+    benar: 'Aku sudah wawancara di tokonya. Pemiliknya ramah, dan mesinnya boleh aku coba!', salah: 'Yah, lowongannya aku lewatkan. Kata tetanggaku, percetakan itu memang sedang mencari orang.',
+    pelajaran: 'Usaha kecil yang jujur juga banyak yang memakai Gmail. Jadi, satu tanda saja belum cukup. Cocokkan dengan tanda yang lain.' },
+  { id: 'cakrawala', asli: false, gaya: 'resmi', usaha: 'PT Cakrawala Sinar Pualam', posisi: 'Staf gudang', kecil: 'Dibuka untuk 40 orang. Segera daftar!',
+    periksa: ['Namanya seperti perusahaan besar. Di situs resminya, lowongan ini tidak ada.', 'Tugas dan jam kerjanya ditulis lengkap dan rapi.', 'Setelah wawancara, pelamar membayar seragam Rp350.000.'],
+    benar: 'Untung kamu memeriksanya. Temanku sudah membayar seragam, dan sekarang nomornya tidak bisa dihubungi.', salah: 'Aku sudah membayar seragamnya, tetapi sekarang nomornya tidak bisa dihubungi.',
+    pelajaran: 'Iklan yang rapi bisa dibuat siapa saja. Kalau pelamar diminta membayar, Kemnaker menyebutnya hampir pasti penipuan.' },
+  { id: 'kelopak', asli: false, gaya: 'heboh', usaha: 'Butik Kelopak Rona', posisi: 'Admin toko online', kecil: 'Kerja santai dari rumah. Gaji besar!',
+    periksa: ['Akunnya baru dibuat minggu ini, dan alamat tokonya tidak ditulis.', 'Hanya tertulis "bantu-bantu online".', 'Foto KTP, nomor rekening, dan kode yang masuk lewat SMS.'],
+    benar: 'Hampir saja aku kirim kodenya. Ternyata itu kode untuk masuk ke akun bank-ku!', salah: 'Aku kirim kodenya, lalu ada yang mencoba masuk ke akun bank-ku. Untung bank cepat memblokirnya.',
+    pelajaran: 'Kode yang masuk ke HP adalah kunci akunmu. Tempat kerja yang asli tidak membutuhkannya untuk menerima lamaran.' },
+  { id: 'teknisi', asli: true, gaya: 'polos', usaha: 'PT Langit Jingga Merona', posisi: 'Teknisi listrik tambang', kecil: 'Gaji Rp11 juta sebulan.',
+    periksa: ['Lowongannya ada di situs resmi perusahaan, lengkap dengan alamat kantornya.', 'Bekerja di luar pulau, dua minggu kerja dan dua minggu libur. Harus punya sertifikat dan pengalaman tiga tahun.', 'CV dan sertifikat. Biaya perjalanan ditanggung perusahaan.'],
+    benar: 'Aku teruskan ke kakakku yang teknisi. Ia cocok, dan sekarang sudah dipanggil wawancara!', salah: 'Aku bilang ke kakakku itu tipuan, padahal ternyata lowongannya ada di situs perusahaannya.',
+    pelajaran: 'Gaji tinggi patut dicurigai kalau tugasnya tidak jelas. Yang ini ada alasannya: tempatnya jauh dan syaratnya berat.' },
+  { id: 'klinik', asli: true, gaya: 'polos', usaha: 'Klinik Gigi Daun Sirih', posisi: 'Resepsionis', kecil: 'Diteruskan dari grup WhatsApp, tanpa nama pengirim.',
+    periksa: ['Pesannya tidak jelas dari siapa. Waktu klinik ditelepon lewat nomor di situsnya, lowongannya memang ada.', 'Menerima pasien, mengatur jadwal, dan menjawab telepon.', 'CV dan salinan ijazah. Tidak ada biaya.'],
+    benar: 'Aku telepon kliniknya, dan mereka senang ada yang bertanya dulu. Besok aku wawancara!', salah: 'Aku lewatkan karena hanya pesan terusan, padahal kliniknya memang membuka lowongan.',
+    pelajaran: 'Pesan terusan belum tentu bohong. Kalau ragu, tanyakan langsung ke perusahaannya lewat nomor di situs resminya.' }
+];
+const PERIKSA = ['Siapa yang menawarkan?', 'Apa pekerjaannya?', 'Apa yang diminta?'];
+const CHAT = [
+  { dari: 'Selamat, Kakak lolos! Besok sudah bisa masuk kerja. Untuk seragam, transfer dulu Rp350.000 ya, Kak. Nanti diganti di gaji pertama.',
+    tanya: 'Raka senang sekali, tetapi ada yang mengganjal. Balasan mana yang kamu sarankan?',
+    balas: [
+      ['Baik, saya transfer sekarang.', 'cemas', 'Tunggu dulu! Ingat PT Cakrawala tadi? Di sana pelamar juga disuruh membayar seragam, lalu nomornya tidak bisa dihubungi. Untung Raka belum menekan kirim.'],
+      ['Boleh saya bayar di hari pertama kerja?', 'biasa', 'Boleh juga, Raka jadi punya waktu. Hanya saja, pertanyaannya belum terjawab: kenapa orang yang mau bekerja harus membayar dulu?'],
+      ['Saya cek dulu ke kantornya, ya.', 'senang', 'Bagus! Raka tidak menuduh siapa pun, dan ia punya waktu untuk memeriksa. Tempat kerja yang asli tidak akan keberatan.']
+    ] },
+  { dari: 'Kuotanya tinggal satu, Kak, harus hari ini. Atau begini saja, kirim foto KTP dan kode yang baru masuk ke HP Kakak. Nanti kami yang urus.',
+    tanya: 'Sekarang Raka didesak supaya cepat. Apa yang sebaiknya ia lakukan?',
+    balas: [
+      ['Kirim KTP dan kodenya supaya cepat selesai', 'cemas', 'Jangan, ya. Ingat Butik Kelopak Rona tadi? Mereka juga meminta kode dari HP, dan ternyata itu kunci untuk masuk ke akun bank. Jangan berikan ke siapa pun, walaupun orangnya terdengar ramah.'],
+      ['Kirim KTP saja, kodenya jangan', 'cemas', 'Kodenya memang harus dijaga. KTP juga, ya. Berikan setelah kamu yakin perusahaannya benar, misalnya saat tanda tangan kontrak.'],
+      ['Berhenti dulu, lalu telepon kantornya lewat nomor di situs resmi', 'senang', 'Tepat. Nomornya diambil dari situs resmi, karena nomor di chat bisa saja milik pelakunya.']
+    ] }
+];
+const LOWONGANKU = [
+  ['Apakah kamu diminta membayar sesuatu, atau mengirim kode dari SMS?', 'Ya', 'Tidak', 'Jangan bayar dan jangan kirim kode apa pun dulu. Hubungi perusahaannya lewat nomor di situs resminya, lalu tanyakan apakah lowongan itu memang ada.'],
+  ['Apakah kamu sudah mengecek perusahaannya di luar iklan itu, misalnya lewat situs resmi atau datang ke tempatnya?', 'Belum', 'Sudah', 'Cari situs resmi atau alamat perusahaannya, lalu tanyakan apakah lowongannya memang ada. Pakai nomor dari situs itu, jangan nomor dari iklan.'],
+  ['Pertanyaan terakhir. Apakah tugas dan tempat kerjanya sudah jelas?', 'Belum', 'Sudah', 'Tanyakan apa yang akan kamu kerjakan sehari-hari, di mana, dan siapa atasanmu. Tempat kerja yang asli bisa menjawabnya.']
+];
+const BAIK = 'Tandanya baik. Simpan iklan dan percakapannya, dan tetap berhenti dulu kalau suatu saat kamu diminta membayar.';
+</script>
+<script src="/thinking-lab/orang.js?v=1"></script>
+<script>
+{
+const JUDUL = 'Lowongan Ini Asli?', DAFTAR = '/daftar';
+ORANG.raka = { kulit: '#D89B6E', baju: '#8FD3F5', rambut: '#22181A', depan: ORANG.damar.depan };
+const AWAL = 3; // tiga kartu pertama hanya dilihat iklannya, sisanya diperiksa dulu
+const baru = () => ({ di: 'sampul', i: 0, pilih: {}, buka: [], yakin: false, chat: [], n: 0, jawab: [] });
+const tenang = !!window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S, P, sibuk = false;
+const $ = id => document.getElementById(id);
+const benar = L => S.pilih[L.id] === L.asli, kata = n => ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima'][n];
+const hasil = (n, t) => n ? `kamu benar ${kata(n)} dari ${t}` : 'belum ada yang benar';
+const jumlah = a => a.filter(benar).length;
+
+function kartu() {
+  const L = LOKER[S.i], akhir = S.i === AWAL - 1 || S.i === LOKER.length - 1;
+  return `<div class="tumpukan${akhir ? ' akhir' : ''}"><div id="geser" class="g-${L.gaya}" role="group" aria-label="Lowongan ${L.posisi} dari ${L.usaha}"><span class="cap asli" aria-hidden="true">Asli</span><span class="cap tipu" aria-hidden="true">Tipuan</span><div class="usaha">${L.usaha}</div><b>${L.posisi}</b>${(L.iklan || []).map(t => `<p>${t}</p>`).join('')}<p class="halus">${L.kecil}</p>` +
+    (L.periksa ? `<div class="cek">${PERIKSA.map((t, n) => S.buka.includes(n) ? `<div id="cek${n}" tabindex="-1"><small>${t}</small>${L.periksa[n]}</div>` : `<button type="button" data-cek="${n}">${t}</button>`).join('')}</div>` : '') +
+    `</div></div><div class="dua arah"><button type="button" class="btn tipu" data-pilih="0"><span aria-hidden="true">←</span> Tipuan</button><button type="button" class="btn asli" data-pilih="1">Asli <span aria-hidden="true">→</span></button></div><p class="warn" id="warn" role="status"></p>`;
+}
+const rekap = a => `<ul class="rekap">${a.map(L => `<li class="${L.asli ? 'ya' : 'bukan'}"><b>${L.usaha} <span>${L.asli ? 'Asli' : 'Tipuan'}</span></b><small>${L.kenapa}</small></li>`).join('')}</ul>`;
+const gelembung = (t, aku) => `<p class="gelembung${aku ? ' aku' : ''}"><small>${aku ? 'Raka' : 'Bagian rekrutmen'}</small>${t}</p>`;
+
+const ADEGAN = {
+  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Lowongan yang asli dan yang tipuan bisa terlihat sama. Ayo belajar membedakannya.', isi: tombol('Mulai bermain', 'halo') }),
+  halo: () => ({ bab: 1, bunyi: 'pintu', tamu: 'raka', mimik: 'cemas', nama: 'Raka, temanmu', jawab: 'Aku menemukan delapan lowongan minggu ini. Tetapi bulan lalu aku hampir tertipu, jadi sekarang aku ragu. Bantu aku memilih, ya?', kata: 'Raka percaya padamu. Kita bantu, ya. Kedelapan lowongannya sudah ditempel di papan itu.', isi: tombol('Ayo kita bantu', 'cara') }),
+  cara: () => ({ bab: 1, kata: 'Caranya mudah. Kalau menurutmu lowongannya tipuan, geser kartunya ke kiri. Kalau asli, geser ke kanan. Kamu juga bisa memakai tombol di bawah kartunya.', isi: '<div class="contohGeser" aria-hidden="true"><span>Tipuan</span><span>Asli</span><i></i></div>' + tombol('Aku mengerti', 'kilat') }),
+
+  kilat: () => ({ bab: 2, bunyi: 'bel', kata: 'Babak ini kita main cepat-cepatan. Ada tiga lowongan, dan kamu hanya boleh melihat iklannya. Pakai perasaanmu dulu. Nanti kita lihat, seberapa sering perasaan itu benar.', isi: '<button type="button" class="btn" id="mulaiKilat">Lihat kartu pertama</button>' }),
+  kartu: () => { const awal = S.i < AWAL, n = awal ? S.i + 1 : S.i - AWAL + 1, sisa = 3 - S.buka.length;
+    return { bab: awal ? 2 : 3, kelas: 'kartuan', kata: awal ? `Lowongan ${kata(n)} dari tiga. Asli atau tipuan?` : `Lowongan ${kata(n)} dari lima. ` + (sisa === 3 ? 'Ketuk pertanyaannya untuk memeriksa.' : sisa ? 'Lanjut periksa, atau sudah yakin?' : 'Jadi, asli atau tipuan?'), isi: kartu() }; },
+  hasilKilat: () => { const a = LOKER.slice(0, AWAL), n = jumlah(a);
+    return { bab: 2, senang: n === 3, bunyi: n === 3 ? 'hore' : 'redup', kata: n === 3 ? 'Ketiganya benar! Tetapi coba jujur, tadi kamu yakin atau hanya menebak?' : `${besar(hasil(n, 'tiga'))}. Wajar, kok. Iklan yang rapi bisa menipu, dan iklan yang berantakan bisa jujur.`,
+      isi: rekap(a) + tombol('Lalu, bagaimana memeriksanya?', 'alat') }; },
+
+  alat: () => ({ bab: 3, bunyi: 'lampu', kata: 'Tadi surat dari PT Samudra terlihat rapi, padahal pelamarnya disuruh membayar tiket dulu. Supaya tidak tertipu tampilan, sekarang kita tanyakan tiga hal ini di setiap lowongan.', isi: `<ol class="ukuran">${PERIKSA.map(t => `<li>${t}</li>`).join('')}</ol><p>Di setiap kartu, ketuk ketiga pertanyaannya untuk melihat jawabannya. Setelah itu, baru geser.</p><button type="button" class="btn" id="mulaiPeriksa">Periksa lima lowongan</button>` }),
+  dampak: () => { const L = LOKER[S.i], b = benar(L), akhir = S.i === LOKER.length - 1;
+    return { bab: 3, tamu: 'raka', mimik: b ? 'senang' : 'cemas', senang: b, bunyi: b ? 'lampu' : 'redup', nama: 'Raka, beberapa hari kemudian', jawab: b ? L.benar : L.salah, kata: `${b ? 'Kamu benar' : 'Ternyata'}, yang ini ${L.asli ? 'asli' : 'tipuan'}. ${L.pelajaran}`, isi: akhir ? tombol('Lihat hasilnya', 'skor') : '<button type="button" class="btn" id="kartuBerikut">Lowongan berikutnya</button>' }; },
+  skor: () => { const n = jumlah(LOKER.slice(AWAL)), a = jumlah(LOKER.slice(0, AWAL));
+    return { bab: 3, senang: n >= 4, bunyi: n >= 4 ? 'hore' : 'bel', kata: `Waktu hanya melihat iklannya, ${hasil(a, 'tiga')}. Setelah memeriksa, ${hasil(n, 'lima')}. ${n === 5 ? 'Hebat, semuanya tepat!' : n >= 3 ? 'Sudah bagus. Yang meleset tadi memang sengaja dibuat mirip.' : 'Tidak apa-apa. Lowongan tadi memang sengaja dibuat mirip, dan kamu boleh mengulangnya nanti.'}`,
+      isi: tombol('Lanjut ke babak berikutnya', 'pesan') }; },
+
+  pesan: () => ({ bab: 4, bunyi: 'bel', tamu: 'raka', mimik: 'senang', nama: 'Raka', jawab: 'Eh, ada pesan masuk! Aku diterima kerja, padahal belum wawancara. Kok bisa, ya?', kata: 'Di babak ini, kita baca chat-nya bersama. Tugasmu memilih balasan untuk Raka.', isi: tombol('Buka chat-nya', 'chat') }),
+  chat: () => { const C = CHAT[S.n]; return { bab: 4, bunyi: 'bel', kata: C.tanya, isi: gelembung(C.dari) + C.balas.map(([t], i) => `<button type="button" class="pilih" data-balas="${i}"><b>${t}</b></button>`).join('') }; },
+  balas: () => { const [t, m, k] = CHAT[S.n].balas[S.chat[S.n]];
+    return { bab: 4, senang: m === 'senang', bunyi: m === 'senang' ? 'lampu' : m === 'cemas' ? 'redup' : 'bel', kata: k, isi: gelembung(t, 1).replace('Raka</small>', 'Pilihanmu</small>') + (m === 'cemas' ? '<button type="button" class="btn line" id="gantiBalasan">Pilih balasan lain</button>' : '') + (S.n ? tombol('Apa yang terjadi kemudian?', 'telepon') : '<button type="button" class="btn" id="chatLanjut">Lihat balasan mereka</button>') }; },
+  telepon: () => ({ bab: 4, tamu: 'raka', mimik: 'biasa', bunyi: 'pintu', nama: 'Raka', jawab: 'Aku sudah menelepon kantornya. Kata mereka, tidak ada lowongan, dan tidak ada yang mengirim pesan ke aku.', kata: 'Satu telepon sudah menjawab semuanya. Raka tidak kehilangan uang, dan datanya tetap aman.', isi: tombol('Syukurlah', 'pagi') }),
+
+  pagi: () => ({ bab: 5, senang: true, bunyi: 'pagi', kata: `Sudah pagi, dan Raka ${S.pilih.klinik || S.pilih.percetakan ? 'bersiap berangkat wawancara' : 'mulai mencari lagi dengan lebih tenang'}. Sekarang ia tidak menebak dari tampilan iklannya. Ia bertanya dulu siapa yang menawarkan, apa pekerjaannya, dan apa yang diminta.`,
+    isi: `<p>Satu tanda saja belum bisa memastikan. Lowongan yang asli pun kadang terlihat aneh, jadi periksa beberapa hal sekaligus.</p><details><summary>Kalau sudah telanjur membayar?</summary><p class="small">Segera hubungi bank lewat nomor resminya. Lalu, laporkan di <a href="https://iasc.ojk.go.id" target="_blank" rel="noopener">iasc.ojk.go.id</a> atau telepon OJK di 157. Lowongannya bisa diadukan ke Kemnaker di 1500 630, dan kamu juga bisa melapor ke polisi.</p></details><details><summary>Dari mana tanda-tanda ini?</summary><p class="small">Dari ciri lowongan palsu menurut <a href="https://ekonomi.republika.co.id/berita/sq0416423/ini-5-ciriciri-lowongan-kerja-palsu-versi-kemnaker" target="_blank" rel="noopener">Kemnaker</a>, buku panduan <a href="https://www.ojk.go.id/id/berita-dan-kegiatan/info-terkini/Documents/Pages/Booklet-Waspada-Penipuan-Scam-OJK/Booklet%20Waspada%20Penipuan%20Mengintai%20Kita%2c%20Ayo%20Lawan%20dan%20Hindari%21.pdf" target="_blank" rel="noopener">OJK</a>, penjelasan <a href="https://finansial.bisnis.com/read/20240213/55/1740435/modus-penipuan-loker-merajalela-satgas-ojk-minta-masyarakat-waspada" target="_blank" rel="noopener">Satgas PASTI</a> tentang kerja like dan subscribe, dan imbauan <a href="https://katadata.co.id/digital/teknologi/6a9ec5336a97b/komdigi-blokir-7908-loker-luar-negeri-palsu-waspada-modus-perdagangan-orang" target="_blank" rel="noopener">Komdigi</a>. Kemnaker memasukkan email Gmail sebagai salah satu ciri. Di permainan ini, kami mengajak memeriksanya bersama tanda lain.</p></details>` + tombol('Sekarang giliran lowonganku', 'milikku') }),
+  milikku: () => ({ bab: 5, kata: 'Sekarang, ingat satu lowongan yang sedang kamu incar. Aku punya tiga pertanyaan singkat tentang lowongan itu.', isi: '<p class="muted">Kamu tidak perlu menulis nama perusahaannya.</p><button type="button" class="btn" id="mulaiTanya">Mulai</button><button type="button" class="linkbtn tengah" id="belumAda">Aku belum punya lowongan</button>' }),
+  tanya: () => { const [t, a, b] = LOWONGANKU[Math.min(S.jawab.length, 2)]; return { bab: 5, kata: t, isi: `<div class="dua"><button type="button" class="btn line" data-jawab="0">${a}</button><button type="button" class="btn" data-jawab="1">${b}</button></div>` }; },
+  saran: () => { const kosong = !S.jawab.length, i = S.jawab.indexOf(false);
+    return { bab: 5, gulir: true, senang: kosong || i < 0, bunyi: i === 0 ? 'bel' : 'hore', kata: kosong ? 'Tidak apa-apa. Simpan tiga pertanyaan tadi untuk lowongan pertama yang kamu temukan, ya.' : i < 0 ? 'Kamu sudah memeriksanya dengan baik!' : i === 0 ? 'Berhenti dulu, ya. Ini yang perlu kamu lakukan.' : 'Sudah hampir lengkap. Sebelum melamar, lakukan satu hal ini dulu.',
+      isi: (kosong ? `<ol class="ukuran">${PERIKSA.map(t => `<li>${t}</li>`).join('')}</ol>` : `<p class="kartu diam-saja" id="saranTeks">${i < 0 ? BAIK : LOWONGANKU[i][3]}</p>`) + `<h2>Mau CV-mu ditinjau sebelum melamar?</h2><p>Kita lihat bersama bagian mana yang sudah kuat dan mana yang masih bisa diperbaiki. Gratis untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja.</p><a class="btn" href="${DAFTAR}" target="_blank" rel="noopener">Daftar review CV</a><p class="small muted" style="margin-top:8px">Di formulirnya, pilih "Review CV".</p><a class="btn line" href="${HUB}#karir"${LUAR}>Kembali ke Jalan Karir</a><button class="btn line" type="button" id="ulang">Main lagi</button><p class="small muted kaki">Orang, usaha, dan lowongan di permainan ini tidak nyata, dan jawabanmu tidak dikirim ke Terang. Permainan ini untuk belajar, jadi tidak bisa memastikan apakah sebuah lowongan asli.</p>` }; }
+};
+
+const WARNA = { kosong: '#FBF8F2', ya: '#8EDB9F', bukan: '#FF9A78' };
+function gambar(A) {
+  document.body.style.setProperty('--n', A.bab === 5 ? 5 : Math.min(4, A.bab));
+  const tahu = L => L.id in S.pilih && (LOKER.indexOf(L) >= AWAL || S.i >= AWAL || S.di === 'hasilKilat');
+  $('papan').innerHTML = `<g stroke="#142B5C" stroke-width="4" stroke-linejoin="round"><rect x="4" y="4" width="192" height="114" rx="8" fill="#B9793F"/>${LOKER.map((L, n) => { const x = 16 + n % 4 * 44, y = 14 + (n > 3) * 50; return `<g transform="rotate(${[-4, 3, -2, 5, 3, -5, 2, -3][n]} ${x + 18} ${y + 20})"><rect x="${x}" y="${y}" width="36" height="42" rx="2" fill="${tahu(L) ? L.asli ? WARNA.ya : WARNA.bukan : L.id in S.pilih ? '#C6D1EA' : WARNA.kosong}" stroke-width="3"/><path d="M${x + 8} ${y + 15}h20M${x + 8} ${y + 24}h20M${x + 8} ${y + 33}h12" stroke-width="3" stroke-linecap="round"/><circle cx="${x + 18}" cy="${y + 3}" r="3.5" fill="#E06A1B" stroke-width="2"/></g>`; }).join('')}</g>`;
+  const T = $('tamu');
+  if (T.dataset.siapa !== (A.tamu || '')) { T.dataset.siapa = A.tamu || ''; T.innerHTML = A.tamu ? orang(A.tamu) : ''; }
+  T.className = 'm-' + (A.mimik || 'biasa');
+}
+
+/* Menggeser kartu. Tombol dan tombol panah memakai jalan yang sama. */
+function putuskan(asli) {
+  const L = LOKER[S.i], K = $('geser'); if (sibuk || S.di !== 'kartu' || !K) return;
+  if (L.periksa && !S.buka.length && !S.yakin) {
+    S.yakin = true; kembali(); Suara.main('redup');
+    $('warn').textContent = 'Kamu belum memeriksa apa pun. Ketuk dulu salah satu pertanyaannya, atau pilih sekali lagi kalau sudah yakin.'; return;
+  }
+  const lanjut = () => { sibuk = false; const pilih = { ...S.pilih, [L.id]: asli };
+    if (S.i >= AWAL) return P.ke('dampak', { pilih });
+    if (S.i === AWAL - 1) return P.ke('hasilKilat', { pilih });
+    P.ke('kartu', { pilih, i: S.i + 1 }); };
+  Suara.main('kertas');
+  if (tenang) return lanjut();
+  sibuk = true; K.classList.remove('ditarik', 'balik'); K.classList.add('lepas');
+  K.style.setProperty('transform', `translateX(${asli ? 120 : -120}%) rotate(${asli ? 16 : -16}deg)`); K.style.opacity = 0;
+  K.querySelector(asli ? '.cap.asli' : '.cap.tipu').style.setProperty('--o', 1);
+  setTimeout(lanjut, 280);
+}
+function kembali() { const K = $('geser'); if (!K) return; K.classList.remove('ditarik'); K.classList.add('balik'); K.style.transform = ''; K.querySelectorAll('.cap').forEach(c => c.style.setProperty('--o', 0)); }
+let tarik = null, baruGeser = false;
+document.addEventListener('pointerdown', e => { const K = e.target.closest && e.target.closest('#geser'); baruGeser = false; if (!K || sibuk || e.button) return; tarik = { x: e.clientX, y: e.clientY, id: e.pointerId, K, jalan: false, d: 0 }; });
+document.addEventListener('pointermove', e => {
+  if (!tarik || e.pointerId !== tarik.id) return;
+  const d = e.clientX - tarik.x;
+  if (!tarik.jalan) { if (Math.abs(d) < 9 || Math.abs(d) < Math.abs(e.clientY - tarik.y)) return; tarik.jalan = true; tarik.K.classList.add('ditarik'); tarik.K.classList.remove('balik'); try { tarik.K.setPointerCapture(e.pointerId); } catch { /* tetap bisa digeser */ } }
+  tarik.d = d; tarik.K.style.transform = `translateX(${d}px) rotate(${d / 18}deg)`;
+  tarik.K.querySelector('.cap.asli').style.setProperty('--o', Math.min(1, Math.max(0, d / 80)));
+  tarik.K.querySelector('.cap.tipu').style.setProperty('--o', Math.min(1, Math.max(0, -d / 80)));
+});
+const selesai = e => { if (!tarik || e.pointerId !== tarik.id) return; const { jalan, d, K } = tarik; tarik = null; if (!jalan) return; baruGeser = true;
+  if (e.type === 'pointerup' && Math.abs(d) > Math.min(90, K.offsetWidth * .28)) putuskan(d > 0); else kembali(); };
+document.addEventListener('pointerup', selesai); document.addEventListener('pointercancel', selesai);
+document.addEventListener('click', e => { if (baruGeser && e.target.closest('#geser')) { e.stopPropagation(); e.preventDefault(); } baruGeser = false; }, true); // melepas kartu di atas tombol tidak ikut menekannya
+document.addEventListener('keydown', e => { if (S && S.di === 'kartu' && !e.repeat && !e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); putuskan(e.key === 'ArrowRight'); } });
+
+P = Panggung({
+  kunci: 'lowongan-ini-asli', babak: ['Cerita', 'Kesan pertama', 'Memeriksa', 'Membalas chat', 'Terang'], baru, gambar,
+  adegan: (di, s) => { S = s; return ADEGAN[di](); },
+  masuk: (di, s, api) => { S = s; P = api; sibuk = false; tarik = null; if (di === 'kartu') { S.buka = S.buka && S.kartuBuka === S.i ? S.buka : []; S.kartuBuka = S.i; S.yakin = false; } if (di === 'pagi') api.nyalakan(); },
+  klik: (b, t, { ke, tetap, ulang }) => {
+    if (sibuk) return;
+    if (t.cek) { S.buka = [...S.buka, +t.cek]; Suara.main('ketuk'); return tetap('cek' + t.cek); }
+    if (t.pilih) return putuskan(t.pilih === '1');
+    if (t.balas) { const chat = S.chat.slice(0, S.n); chat[S.n] = +t.balas; return ke('balas', { chat }); }
+    if (t.jawab) { const j = [...S.jawab, t.jawab === '1']; return ke(j.length === 3 || (j.length === 1 && !j[0]) ? 'saran' : 'tanya', { jawab: j }); }
+    switch (b.id) {
+      case 'mulaiKilat': return ke('kartu', { i: 0, pilih: {} });
+      case 'mulaiPeriksa': return ke('kartu', { i: AWAL });
+      case 'kartuBerikut': return ke('kartu', { i: S.i + 1 });
+      case 'gantiBalasan': return ke('chat');
+      case 'chatLanjut': return ke('chat', { n: 1 });
+      case 'mulaiTanya': return ke('tanya', { jawab: [] });
+      case 'belumAda': return ke('saran', { jawab: [] });
+      case 'ulang': return ulang({ di: 'kilat' });
+    }
+  }
+});
+}
+</script>
+</body>
+</html>

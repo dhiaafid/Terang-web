@@ -19,110 +19,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/thinking-lab/panggung.css?v=1">
 <style>
-:root{--navy:#142B5C;--deep:#0E1A35;--orange:#E06A1B;--sun:#F5B82E}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{height:100%}
-/* Malam sampai langkah keempat, terang setelah CV disusun ulang. Langkah 6 memakai s5 juga. */
-body{--ground:#0E1A35;--sheet:#172F63;--field:#0F2149;--ink:#FBF8F2;--muted:#C6D1EA;--hair:#34508C;--mark:#F5B82E;--hot:#FF9A52;
-  color-scheme:dark;margin:0;min-height:100%;background:var(--ground);color:var(--ink);font:500 16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;transition:background-color .9s,color .5s}
-body.s5{--ground:#FBF8F2;--sheet:#FFFFFF;--field:#FBF8F2;--ink:#141A2B;--muted:#525A6E;--hair:#E9E3D7;--mark:#E06A1B;--hot:#B94E0B;color-scheme:light}
-
-.scene{position:relative;height:250px;overflow:hidden;transition:height .7s cubic-bezier(.2,.8,.2,1)}
-.s2 .scene,.s3 .scene,.s4 .scene{height:186px}
-.s5 .scene{height:310px}
-.sky,.sky::before,.sky::after{position:absolute;inset:0}
-.sky{background:linear-gradient(#0A1430,#1E3C7C)}
-.sky::before,.sky::after{content:"";opacity:0;transition:opacity 1s}
-.sky::before{background:linear-gradient(#27478C,#A8618A 58%,#F29A55)}
-.sky::after{background:linear-gradient(#BFD6FA,#FFF0C9 78%)}
-.s2 .sky::before{opacity:.3}.s3 .sky::before{opacity:.62}.s4 .sky::before{opacity:1}.s5 .sky::after{opacity:1}
-.stars{position:absolute;inset:0;transition:opacity 1s;background:
-  radial-gradient(circle at 12% 34%,#fff 1.4px,transparent 2px),radial-gradient(circle at 27% 58%,#fff 1px,transparent 1.6px),
-  radial-gradient(circle at 44% 30%,#fff 1.2px,transparent 1.8px),radial-gradient(circle at 63% 42%,#fff 1px,transparent 1.6px),
-  radial-gradient(circle at 83% 30%,#fff 1.5px,transparent 2.1px),radial-gradient(circle at 93% 55%,#fff 1px,transparent 1.6px)}
-.sun{position:absolute;left:4%;bottom:0;width:176px;height:auto;transform:translateY(104%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
-.s2 .sun{transform:translateY(62%)}.s3 .sun{transform:translateY(40%)}.s4 .sun{transform:translateY(16%)}
-.s5 .sun{width:210px;transform:translateY(-34px)}
-.hill{position:absolute;left:-12%;right:-12%;bottom:-96px;height:150px;border-radius:50%;background:#0A1533;transition:background-color 1s}
-.s4 .hill{background:#10234E}.s5 .hill{background:var(--navy)}
-.kantor{position:absolute;right:max(12px,5%);bottom:14px;height:150px;width:auto}
-.s2 .kantor,.s3 .kantor,.s4 .kantor{height:112px}
-.s5 .kantor{height:136px;right:max(8px,3%)}
-
-header{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 16px}
-header img{height:40px;width:auto;padding:5px 12px;background:#FBF8F2;border-radius:999px;display:block}
-header b{white-space:nowrap;font-weight:700;font-size:.95rem;color:#FBF8F2;transition:color .8s}.s5 header b{color:var(--navy)}
-header small{margin-left:auto;font-size:.82rem;font-weight:600;background:#FBF8F2;color:#141A2B;border-radius:999px;padding:5px 12px;white-space:nowrap}
-
-main{position:relative;z-index:1;margin-top:-18px;background:var(--sheet);border-radius:24px 24px 0 0;padding:20px 20px 32px;transition:background-color .9s}
-.nav{display:flex;align-items:center;gap:12px;min-height:44px;margin-bottom:8px}
-.nav button{flex:none;border:0;background:none;color:var(--ink);font:700 .95rem/1 "Plus Jakarta Sans",system-ui,sans-serif;padding:0 10px 0 0;min-height:44px;cursor:pointer}
-.nav ol{list-style:none;display:flex;gap:6px;margin:0 0 0 auto;padding:0}
-.nav li{width:16px;height:6px;border-radius:9px;background:var(--hair)}
-.nav li.on{background:var(--mark)}
-.nav span{white-space:nowrap;font-size:.88rem;color:var(--muted);font-weight:600}
-
-h1,h2{font-weight:800;line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;outline:0}
-h1{font-size:clamp(2rem,8.4vw,2.9rem)}
-h2{font-size:clamp(1.6rem,6.6vw,2.2rem)}
-h3{font-size:1.12rem;font-weight:800;margin:30px 0 10px;line-height:1.3}
-p{margin:0 0 14px;max-width:62ch}
-.muted{color:var(--muted)}
-.small{font-size:.92rem}
-.sub{font-size:1.12rem;font-weight:700;color:var(--mark)}
-a{color:inherit;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
-
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:13px 24px;border:0;border-radius:999px;background:var(--sun);color:#141A2B;font:700 1.05rem/1.2 "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;transition:transform .18s}
-.btn:active{transform:scale(.98)}
-.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);margin-top:12px}
-.btn[aria-disabled=true]{background:var(--hair);color:var(--ink)}
-
-.guess{font-size:clamp(2.6rem,13vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:18px 0 2px;color:var(--mark);font-variant-numeric:tabular-nums}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
-input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(to right,var(--mark) var(--p,0%),var(--hair) var(--p,0%))}
-input[type=range]::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(to right,var(--mark) var(--p,0%),var(--hair) var(--p,0%))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-11px;border-radius:50%;background:#FBF8F2;border:5px solid var(--orange)}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#FBF8F2;border:5px solid var(--orange)}
-.warn{color:var(--hot);font-weight:700;min-height:1.6em;margin:10px 0 0}
-
-
-.bars{display:grid;gap:14px;margin:18px 0}
-.bars div>span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-weight:600}
-.bars b{flex:none;margin-left:auto;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.track{position:relative;height:22px;border-radius:8px;background:var(--field);margin-top:6px;overflow:hidden}
-.track i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--bar,var(--mark));transition:width .5s,left .5s}
-details{border-top:1px solid var(--hair);margin-top:4px}
-
-summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.5rem;font-weight:600;color:var(--mark)}
-details[open] summary::after{content:"\2212"}
-.linkbtn{border:0;background:none;color:var(--ink);font:700 1rem/1.3 "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:48px;padding:0;cursor:pointer}
-
-
-footer{padding:22px 20px 34px;font-size:.9rem;color:var(--muted);background:var(--sheet);transition:background-color .9s}
-footer p{margin:0 0 6px}
-.act{margin-top:22px}
-
-.ends{display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);margin-bottom:12px}
-.btn+.linkbtn,.btn+.warn{margin-top:8px}
-.linkbtn{display:block}
-.loker{background:#FBF8F2;color:#141A2B;border-radius:16px;padding:18px 20px;margin:16px 0}
-.loker h3{margin:0 0 2px;color:var(--navy);font-size:1.25rem}.loker p b{color:#141A2B}.loker p{margin:0 0 10px;color:#525A6E;font-size:.95rem}
-.loker ol{margin:0;padding:0;list-style:none;counter-reset:n}
-.loker li{counter-increment:n;display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #E9E3D7;font-weight:700}
-.loker li::before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:.92rem}
-
+/* Kertas CV dan layar satu menit */
 /* Meja: satu layar penuh, kertas CV digeser di dalamnya */
-.meja{display:none}
-body.s3{overflow:hidden}
-.s3 .scene,.s3 main,.s3 footer{display:none}
-.s3 .meja{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#22407F}
-.atas{flex:none;background:var(--deep);padding:10px 16px 0}
-.atas>*,.bawah>*{max-width:560px;margin-inline:auto}
+#layarCv{display:none}
+.dimeja .ruang,.dimeja .bawah{display:none}
+.dimeja{display:block}
+.dimeja #layarCv{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#22407F}
+.mAtas{flex:none;background:var(--deep);padding:10px 16px 0}
+.mAtas>*,.mBawah>*{max-width:560px;margin-inline:auto}
 .waktu{display:flex;align-items:center;gap:12px}
 .waktu b{flex:none;font-size:1.5rem;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--sun)}
 .waktu i{flex:1;height:10px;border-radius:9px;background:#34508C;overflow:hidden}
@@ -146,181 +52,104 @@ body.s3{overflow:hidden}
 .kertas .nilai{list-style:none;padding:0}.nilai li{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .nilai i{flex:none;width:92px;height:12px;background:radial-gradient(circle at 6px 6px,var(--orange) 5.500px,transparent 6px) 0 0/19px 12px repeat-x;font-size:0}
 .nilai i[data-v="4"]{width:75px;margin-right:17px}
-.bawah{flex:none;background:var(--deep);padding:12px 16px 14px}
-.dua{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.dua .btn{margin:0;padding:10px 12px;font-size:1rem;min-height:50px}
-.bawah .btn.line{color:#FBF8F2;box-shadow:inset 0 0 0 1.5px #FBF8F2}
-.bawah .pilih[aria-pressed=true]{background:#FBF8F2}
-.bawah p{margin:0 auto 10px;font-size:.92rem;color:#FBF8F2;font-weight:600;min-height:1.5em}
+.mBawah{flex:none;background:var(--deep);padding:12px 16px 14px}
+.mDua{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mDua .btn{margin:0;padding:10px 12px;font-size:1rem;min-height:50px}
+.mBawah .btn.line{color:#FBF8F2;box-shadow:inset 0 0 0 1.5px #FBF8F2}
+.mBawah .ambilBtn[aria-pressed=true]{background:#FBF8F2}
+.mBawah p{margin:0 auto 10px;font-size:.92rem;color:#FBF8F2;font-weight:600;min-height:1.5em}
 .habis{max-width:560px;margin:0 auto;padding:28px 4px 20px}
-.habis h2{margin-bottom:8px}
-.orang{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 16px;margin:0 0 8px;border:0;border-radius:16px;background:var(--field);color:var(--ink);font:600 .95rem/1.35 "Plus Jakarta Sans",system-ui,sans-serif;text-align:left;cursor:pointer}
-.orang b{display:block;font-size:1.1rem;font-weight:800}
-.orang::before{content:"";box-sizing:border-box;flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--muted)}
-.orang[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--sun)}
-.orang[aria-pressed=true]::before{border:7px solid var(--sun)}
-
-summary span{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
-summary b{font-size:1.12rem;font-weight:800}
-summary small{font-size:.86rem;font-weight:700;color:var(--muted)}
-summary small.dipilih{background:var(--sun);color:#141A2B;border-radius:999px;padding:3px 10px}
-details .ada{list-style:none;margin:0 0 14px;padding:0}
-.ada li{padding:9px 0;border-top:1px solid var(--hair);line-height:1.4}
-.ada li b{display:block;font-weight:700}.ada small{font-size:.92rem;color:var(--muted)}
-.ada .contoh small{color:var(--mark);font-weight:700}
-.luput{color:var(--hot);font-weight:700}
-.ulas{margin:0 0 20px}.ulas dt{font-weight:800}.ulas dd{margin:0 0 10px}
-.daftar{border-bottom:1px solid var(--hair);margin-bottom:26px}
-.bars{margin-bottom:12px}
+.habis h2{margin:0 0 8px;font-size:1.7rem}
+.mOrang{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 16px;margin:0 0 8px;border:0;border-radius:16px;background:var(--field);color:var(--ink);font:600 .95rem/1.35 "Plus Jakarta Sans",system-ui,sans-serif;text-align:left;cursor:pointer}
+.mOrang b{display:block;font-size:1.1rem;font-weight:800}
+.mOrang::before{content:"";box-sizing:border-box;flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--muted)}
+.mOrang[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--sun)}
+.mOrang[aria-pressed=true]::before{border:7px solid var(--sun)}
 
 .urut{list-style:none;margin:18px 0 0;padding:0;counter-reset:u}
 .urut li{counter-increment:u;display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;margin:0 0 8px;border-radius:14px;background:var(--field);box-shadow:inset 0 0 0 1.5px var(--hair);font-weight:700}
 .urut li::before{content:counter(u);flex:none;width:28px;height:28px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:.92rem}
 .urut li.kosong{background:none;box-shadow:none;border:2px dashed var(--mark);color:var(--muted)}
-.kotak{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
-.kotak button{min-height:50px;padding:10px 18px;border:0;border-radius:999px;background:var(--navy);color:#FBF8F2;font:700 1rem/1.2 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+.susunan{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.susunan button{min-height:50px;padding:10px 18px;border:0;border-radius:999px;background:var(--navy);color:#FBF8F2;font:700 1rem/1.2 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
 .bingkai{overflow:hidden;border-radius:16px;background:#FFFDF8;box-shadow:0 0 0 1px var(--hair),0 14px 34px -18px #142b5c66;margin:16px 0}
 .bingkai .kertas{font-size:.92rem;padding:18px 20px}
 .bingkai .kertas h4{margin-top:14px}
 .bingkai mark{background:#FFE08A;color:inherit;border-radius:4px;padding:1px 3px;margin-left:-3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .kertas .kontak{font-size:.86rem;color:#525A6E;margin:0}
 .angka{font-size:6.500rem;font-weight:800;line-height:1;color:var(--mark);text-align:center;margin:18px auto;font-variant-numeric:tabular-nums}
-.tanya{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 0;border-bottom:1px solid var(--hair)}
-.tanya span{flex:1 1 210px;font-weight:600;line-height:1.4}
-.yb{display:flex;gap:8px;flex:none}
-.yb button{min-width:74px;min-height:46px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:700 .95rem/1 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
-.yb button[aria-pressed=true]{background:var(--navy);color:#FBF8F2;border-color:var(--navy)}
-.satu{background:#FFF0C9;color:#141A2B;border-radius:16px;padding:18px 20px;font-size:1.12rem;font-weight:700;line-height:1.45;margin:0 0 8px}
-@media(min-width:760px){.gulung .kertas{padding-left:40px;padding-right:40px}}
-@media(max-height:560px){.dicari{display:none}}
-@media(min-width:760px){
-  main,footer{max-width:680px;margin-left:auto;margin-right:auto;padding-left:40px;padding-right:40px}
-  footer{border-radius:0 0 24px 24px;margin-bottom:40px}
-  header{max-width:720px;margin:0 auto;padding-top:18px}
-  .scene{height:300px}.s2 .scene,.s3 .scene,.s4 .scene{height:230px}.s5 .scene{height:350px}
-  .kantor,.s5 .kantor{right:calc(50% - 300px);height:180px}.s2 .kantor,.s3 .kantor,.s4 .kantor{height:140px}
-  .sun,.s5 .sun{left:calc(50% - 300px)}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+.kertas .kontak{font-size:.86rem;color:#525A6E;margin:0}
+</style>
+<style>
+/* Meja HR: jam dinding di kanan, tumpukan CV di meja */
+:root{--deep:#0E1A35}
+.jam{right:max(14px,calc(50% - 310px));top:24%;width:clamp(66px,19cqw,120px);height:auto;overflow:visible}
+.jam .jarum{transform-origin:50px 50px;animation:putar 60s steps(60) infinite}
+.berdetak .jam .jarum{animation-duration:4s;animation-timing-function:linear}
+.berdetak .jam{animation:goyang .35s 6}
+@keyframes putar{to{transform:rotate(360deg)}}
+@keyframes goyang{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.tumpuk{left:max(12px,calc(50% - 290px));bottom:26px;height:min(34%,92px);width:auto;overflow:visible}
+.berdetak .tumpuk{animation:nyala 1.4s ease-in-out infinite}
+@keyframes nyala{0%,100%{filter:drop-shadow(0 0 3px #FFE9A8)}50%{filter:drop-shadow(0 0 16px #FFD34F)}}
+.jendela{top:20%;height:34%}
+#layarCv{position:fixed;inset:0;z-index:20}
+.besarAngka{font-size:clamp(1.7rem,7.4vw,2.3rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--mark);margin:0 0 4px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;margin:0;accent-color:#F5B82E;cursor:pointer}
+.ujung{display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);margin:-2px 0 14px}
+.loker{background:var(--cream);color:#141A2B;border-radius:18px;padding:13px 17px 8px;margin:0 0 14px}
+.loker b{display:block;font-size:1.12rem;font-weight:800;color:var(--navy)}
+.loker small{display:block;font-size:.92rem;color:#525A6E;margin:0 0 6px}
+.loker .ukuran{margin:0}
+.pelamar{display:grid;gap:8px;margin:0 0 14px}
+.pelamar .pilih{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:8px 14px}
+.pelamar small{margin:0;text-align:right}
+.pelamar .sudah{box-shadow:inset 0 0 0 1.5px var(--sun)}
+.pelamar .sorot{animation:nyala 1.4s ease-in-out infinite}
+.cocok{list-style:none;margin:0 0 14px;padding:0}
+.cocok li{padding:8px 0;border-top:1px solid var(--hair);line-height:1.38}
+.cocok b{display:block;font-weight:700}
+.cocok small{display:block;font-size:.92rem;color:var(--muted)}
+.cocok .contoh small{color:var(--mark);font-weight:700}
+.urut{margin:0}.urut li{min-height:40px;padding:5px 12px;margin:0 0 6px}
+.urut li::before{width:26px;height:26px}
+.susunan{margin:12px 0 0;gap:8px}
+.susunan button{background:var(--cream);color:#141A2B;min-height:46px;padding:9px 16px}
+.dua .btn[aria-pressed=true]{background:var(--sun);color:#141A2B;box-shadow:none}
+.diam-saja{cursor:default}
+.isi p{line-height:1.5}
+.isi details+.btn{margin-top:10px}
 </style>
 </head>
-<body class="s1">
-<div class="scene">
-  <div class="sky"></div><div class="stars"></div>
-  <img class="sun" src="/thinking-lab/maskot.png" alt="" width="411" height="268">
-  <div class="hill"></div>
-  <img class="kantor" src="/thinking-lab/meja-hr.svg" alt="Kantor HR dengan jam di atapnya dan lima CV di jendelanya" width="240" height="252">
-  <header><img src="/logo.png" alt="Terang Consulting" width="265" height="120"><b>Thinking Lab</b></header>
+<body class="b0">
+<div class="ruang">
+  <div class="lantai"></div>
+  <div class="jendela" aria-hidden="true"><i class="malam"></i><i class="fajar"></i><b></b></div>
+  <div class="gelap"></div>
+  <svg class="jam" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#FBF8F2" stroke="#142B5C" stroke-width="6"/><g stroke="#142B5C" stroke-width="5" stroke-linecap="round"><path d="M50 14v7M50 79v7M14 50h7M79 50h7"/><path d="M50 50L36 40" stroke-width="6"/></g><path class="jarum" d="M50 50V21" stroke="#E06A1B" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#142B5C"/></svg>
+  <div id="tamu"></div>
+  <div id="besar" class="maskot"><img src="/thinking-lab/maskot.png" alt="" class="m1" width="411" height="268"><img src="/thinking-lab/maskot-senang.png" alt="" class="m2" width="560" height="333"></div>
+  <div class="meja"></div>
+  <svg class="tumpuk" viewBox="0 0 110 92" aria-hidden="true"><g stroke="#142B5C" stroke-width="4" stroke-linejoin="round"><rect x="10" y="66" width="88" height="14" rx="3" fill="#F5B82E"/><rect x="5" y="52" width="90" height="14" rx="3" fill="#FBF8F2"/><rect x="14" y="38" width="86" height="14" rx="3" fill="#8FA3CF"/><rect x="8" y="24" width="88" height="14" rx="3" fill="#FBF8F2"/><rect x="12" y="10" width="88" height="14" rx="3" fill="#E06A1B"/></g><g stroke="#142B5C" stroke-width="3.5" stroke-linecap="round"><path d="M22 17h34M18 31h34M24 45h34M15 59h34M20 73h34"/></g></svg>
+  <div class="atas"><button type="button" id="kembali" aria-label="Kembali satu layar" hidden><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#141A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img src="/logo.png" alt="Terang Consulting" width="265" height="120"><div class="papanBabak"><span id="babak"></span><div id="titik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" id="lewati" hidden>Lewati</button><button type="button" id="suara"></button></div>
 </div>
-
-<div class="meja" id="meja">
-  <div class="atas">
+<div id="layarCv">
+  <div class="mAtas">
     <div class="waktu" id="waktu"><b id="detik"></b><i aria-hidden="true"></i><button type="button" id="lepasWaktu"></button></div>
-    <p class="dicari"><b>Tugasnya:</b> <span id="dicari"></span></p>
+    <p class="dicari"><b>Tugas di toko:</b> mencatat pesanan di Excel, menjawab pembeli, mengecek stok.</p>
     <div class="tab" id="tab" role="tablist" aria-label="Lima CV"></div>
   </div>
   <div class="gulung" id="gulung" tabindex="0" role="tabpanel" aria-label="CV"></div>
-  <div class="bawah">
+  <div class="mBawah">
     <p id="terpilih" role="status"></p>
-    <div class="dua" id="tombolMeja"></div>
+    <div class="mDua" id="tombolMeja"></div>
   </div>
-  <p id="umum" role="status" style="position:absolute;clip-path:inset(50%)"></p>
+  <p id="umum" role="status" class="sr"></p>
 </div>
-
-<main>
-  <div class="nav"><button type="button" id="kembali" hidden>‹ Kembali</button><span id="posisi">Langkah 1 dari 6</span><ol aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol></div>
-
-  <section id="l1">
-    <h1 tabindex="-1">Satu Menit di Meja HR</h1>
-    <p class="sub">Cari tahu kenapa CV yang bagus bisa terlewat.</p>
-    <p>Di sini kamu menjadi HR. Ada lima CV, dan kamu punya satu menit untuk memilih dua orang.</p>
-    <p>Sebelum mulai, coba tebak. Saat pertama membuka sebuah CV, berapa lama HR melihatnya?</p>
-    <p class="guess" id="tebakTeks" aria-live="polite">0 detik</p>
-    <input type="range" id="tebak" min="0" max="180" step="5" value="0" aria-label="Tebakan lama HR melihat satu CV">
-    <div class="ends"><span>0 detik</span><span>3 menit</span></div>
-    <button class="btn" type="button" data-ke="2">Simpan tebakan</button>
-    <p class="warn" id="geserDulu" role="status"></p>
-  </section>
-
-  <section id="l2" hidden>
-    <h2 tabindex="-1">Toko ini mencari satu karyawan baru.</h2>
-    <p>Lima orang sudah melamar. Pilih dua orang yang ingin kamu ajak wawancara.</p>
-    <div class="loker"><h3>Staf administrasi penjualan</h3><p>Toko perlengkapan rumah. Lulusan baru boleh melamar.</p><p><b>Tugasnya nanti:</b></p><ol id="butuh"></ol></div>
-    <p>Geser CV ke bawah untuk membaca lanjutannya. Jika waktunya habis, kamu tetap bisa memilih.</p>
-    <button class="btn" type="button" id="mulaiWaktu">Mulai satu menit</button>
-    <button class="btn line" type="button" id="mulaiBebas">Main tanpa batas waktu</button>
-  </section>
-
-  <section id="l4" hidden>
-    <h2 tabindex="-1" id="temuan"></h2>
-    <p id="temuanKet"></p>
-    <p>Pilihanmu tidak salah. Dari lima CV yang sama, HR lain mungkin memilih orang yang berbeda.</p>
-    <h3>Berapa lama kamu membaca satu CV?</h3>
-    <div class="bars" id="lama"></div>
-    <p>Angka 7 dan 20 detik berasal dari dua penelitian di Amerika: <a href="https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-74-seconds/541582/" target="_blank" rel="noopener">satu dari situs lowongan kerja</a>, satu lagi tentang <a href="https://oaktrust.library.tamu.edu/server/api/core/bitstreams/6430af69-8973-47a8-926a-126b764cf474/content" target="_blank" rel="noopener">CV lulusan ilmu komputer</a>. Di tempat lain bisa berbeda.</p>
-    <h3>Apa isi kelima CV itu?</h3>
-    <p>Kita cocokkan dengan tiga tugas di toko tadi.</p>
-    <div class="daftar" id="ulasan"></div>
-    <button class="btn" type="button" data-ke="5">Bantu Tirta menyusun CV-nya</button>
-  </section>
-
-  <section id="l5" hidden>
-    <h2 tabindex="-1" id="susunJudul"></h2>
-    <p id="susunKet" aria-live="polite"></p>
-    <div id="menyusun">
-      <ol class="urut" id="urut"></ol>
-      <div class="kotak" id="kotak" role="group" aria-label="Bagian yang belum disusun"></div>
-      <button class="linkbtn" type="button" id="susunUlang">Susun dari awal</button>
-    </div>
-    <div id="terang" hidden>
-      <p class="small muted" id="susunanmu"></p>
-      <div class="bingkai" id="bingkai"></div>
-      <button class="btn line" type="button" id="lihatAwal"></button>
-      <h3>Titik terangnya</h3>
-      <p>CV yang bagus bisa terlewat jika hal pentingnya sulit ditemukan. Tirta tidak menambah pengalaman. CV-nya hanya disusun ulang dan dibuat lebih ringkas.</p>
-      <p><b>Ikuti struktur yang umum, dan buat pengalamanmu mudah ditemukan.</b></p>
-      <p>Urutan ini kebiasaan yang umum, bukan aturan pasti. CV yang tersusun baik juga tidak menjamin seseorang diterima.</p>
-      <div class="daftar">
-      <details><summary>Dari mana urutan ini?</summary>
-        <p class="small">Dari panduan pusat karir kampus, misalnya <a href="https://ugm.ac.id/en/news/ugm-equips-graduates-with-ats-secrets-for-job-market-success/" target="_blank" rel="noopener">Fakultas Psikologi UGM</a> dan <a href="https://cdc.pnj.ac.id/readmore/639849f49df882cd62068f69/cara-membuat-cv-untuk-magang-fresh-graduate" target="_blank" rel="noopener">Politeknik Negeri Jakarta</a>. Panduan di <a href="https://alumni.unair.ac.id/articles/9e20cf86-1949-4102-87b2-541de6f93bd3" target="_blank" rel="noopener">Universitas Airlangga</a> menaruh pengalaman sebelum pendidikan.</p>
-        <p class="small">Kami belum menemukan penelitian yang membuktikan satu urutan paling benar.</p>
-      </details>
-      <details><summary>Apakah susunan CV memang berpengaruh?</summary>
-        <p class="small">Di Norwegia, CV dengan isi yang sama dinilai dalam beberapa tampilan. Peluang CV bergaya kreatif hanya sekitar setengah dari CV yang formal (<a href="https://partner.sciencenorway.no/bi-forskningno-job/thumbs-down-for-creative-rsums/1374873" target="_blank" rel="noopener">BI Norwegian Business School</a>).</p>
-        <p class="small">Penelitian lain melibatkan hampir setengah juta pencari kerja di sebuah situs kerja. Mereka yang dibantu alat penulisan saat menulis CV diterima 8% lebih sering (<a href="https://www.nber.org/papers/w30886" target="_blank" rel="noopener">NBER</a>).</p>
-        <p class="small">Keduanya bukan penelitian khusus di Indonesia.</p>
-      </details>
-      </div>
-      <button class="btn" type="button" data-ke="6">Sekarang giliran CV-mu</button>
-    </div>
-  </section>
-
-  <section id="l6" hidden>
-    <h2 tabindex="-1" id="cvJudul"></h2>
-    <div id="siap">
-      <p>Tadi kamu membaca CV orang lain dengan cepat. CV-mu juga bisa dibaca secepat itu.</p>
-      <p>Ambil atau buka CV-mu, lihat selama 7 detik, lalu tutup. Setelah itu ada tiga pertanyaan singkat.</p>
-      <p class="muted">CV-mu tidak perlu diunggah ke sini.</p>
-      <button class="btn" type="button" id="mulai7">Mulai 7 detik</button>
-      <button class="linkbtn" type="button" id="langsung">Lewati, langsung ke pertanyaan</button>
-      <button class="linkbtn" type="button" id="belumPunya">Aku belum punya CV</button>
-    </div>
-    <div id="hitung7" hidden><p class="angka" id="angka7" role="timer"></p><p style="text-align:center;margin-inline:auto">Lihat CV-mu sekarang.</p></div>
-    <div id="tanyaCv" hidden><p>Jawab tanpa membuka CV-nya lagi.</p><div id="tanya"></div></div>
-    <div id="saran" hidden>
-      <h3>Mulai dari satu hal ini</h3>
-      <p class="satu" id="saranTeks"></p>
-      <h3>Mau CV-mu ditinjau?</h3>
-      <p>Kita lihat bersama bagian mana yang sudah kuat dan mana yang perlu diperbaiki. Gratis untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja.</p>
-      <a class="btn" href="/daftar" target="_blank" rel="noopener">Daftar review CV</a>
-      <p class="small muted" style="margin:10px 0 0">Di formulirnya, pilih "Review CV".</p>
-      <a class="btn line" href="/thinking-lab/#karir">Kembali ke Jalan Karir</a>
-      <button class="btn line" type="button" id="ulang">Main lagi</button>
-    </div>
-  </section>
-</main>
-<footer><p>Orang, CV, dan toko di permainan ini tidak nyata. Jawabanmu tidak dikirim ke Terang.</p><p>Permainan ini untuk belajar. Ini bukan tes psikologi dan bukan panduan memilih karyawan.</p></footer>
-
+<main class="bawah"><div id="panel"></div></main>
+<script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
+<script src="/thinking-lab/suara.js?v=1"></script>
+<script src="/thinking-lab/panggung.js?v=1"></script>
 <script>
 // Isi permainan. Semua pelamar dan lowongan rekaan.
 // butuh: [status, bagian CV tempat hal itu tertulis, kalimat untuk pemain]. Status: contoh, sebut, tidak.
@@ -335,9 +164,10 @@ const CV = {
       pendidikan: ['Pendidikan', '<p><b>S1 Manajemen</b>, lulus 2026</p>']
     },
     butuh: [['sebut', 'kemampuan', 'Excel diberi nilai penuh, tetapi tidak ada contohnya.'], ['sebut', 'kemampuan', 'Komunikasi diberi nilai penuh, tetapi tidak ada contohnya.'], ['tidak', '', 'Tidak tertulis.']],
-    cepat: 'CV-nya rapi dan sifat baiknya banyak.',
-    lewat: 'Bintang pernah mencatat uang masuk dan keluar di acara kampus.',
-    sebab: 'Pengalaman itu hanya satu baris. Yang terlihat lebih dulu adalah kata seperti jujur dan disiplin, padahal siapa pun bisa menulisnya.'
+    letak: 'organisasi',
+    cepat: 'CV-nya rapi, dan sifat baiknya banyak.',
+    lewat: 'Ternyata, di sana tertulis Bintang pernah mencatat uang masuk dan keluar acara kampus. Itu dekat dengan tugas di toko Bu Wening.',
+    sebab: 'Ia hanya menulisnya satu baris. Yang paling atas malah kata seperti jujur dan disiplin, padahal siapa pun bisa menulis itu.'
   },
   tirta: {
     nama: 'Tirta', posisi: 'Lulusan baru Ilmu Komunikasi', urut: ['tentang', 'pendidikan', 'seminar', 'kemampuan', 'pengalaman'],
@@ -349,9 +179,10 @@ const CV = {
       pengalaman: ['Pengalaman', '<p><b>Membantu toko online keluarga</b>, 2023 sampai sekarang</p><ul><li data-n="0">Mencatat 30 sampai 40 pesanan sehari di Excel.</li><li data-n="1">Membalas chat pembeli setiap pagi dan malam.</li><li data-n="2">Mencocokkan stok dengan catatan setiap hari Minggu.</li></ul>']
     },
     butuh: [['contoh', 'pengalaman', 'Ada contohnya: 30 sampai 40 pesanan sehari.'], ['contoh', 'pengalaman', 'Ada contohnya: membalas chat setiap pagi dan malam.'], ['contoh', 'pengalaman', 'Ada contohnya: dicek setiap hari Minggu.']],
+    letak: 'pengalaman',
     cepat: 'Tirta senang belajar dan sering ikut seminar.',
-    lewat: 'Sejak 2023, Tirta membantu toko online keluarganya. Ketiga tugas tadi sudah pernah dikerjakan.',
-    sebab: 'Pengalaman itu ditulis paling bawah, setelah daftar seminar. Padahal, membantu usaha keluarga juga termasuk pengalaman kerja.'
+    lewat: 'Ternyata, di sana tertulis Tirta membantu toko online keluarganya sejak 2023. Ketiga tugas dari Bu Wening sudah pernah ia kerjakan!',
+    sebab: 'Ia menulisnya paling bawah, setelah daftar seminar. Mungkin ia merasa membantu keluarga bukan pengalaman kerja, padahal itu termasuk.'
   },
   lintang: {
     nama: 'Lintang', posisi: 'Melamar sebagai staf administrasi', urut: ['pendidikan', 'pengalaman', 'organisasi', 'kemampuan'],
@@ -362,9 +193,10 @@ const CV = {
       pendidikan: ['Pendidikan', '<p><b>D3 Administrasi Bisnis</b>, lulus 2026</p>']
     },
     butuh: [['contoh', 'pengalaman', 'Ada contohnya: sekitar 25 pesanan sehari.'], ['tidak', '', 'Tidak tertulis.'], ['contoh', 'pengalaman', 'Ada contohnya: 200 jenis barang setiap akhir bulan.']],
-    cepat: 'Lintang pernah magang dan mencatat pesanan di Excel.',
-    lewat: 'CV-nya tidak menyebut pengalaman melayani pembeli.',
-    sebab: 'Bagian lainnya sudah cocok, jadi yang kosong tidak terasa. Hal seperti ini bisa ditanyakan saat wawancara.'
+    letak: '',
+    cepat: 'Lintang pernah magang dan terbiasa mencatat pesanan di Excel.',
+    lewat: 'Bu Wening juga butuh orang yang bisa menjawab pertanyaan pembeli. Nah, di CV Lintang, hal itu belum tertulis.',
+    sebab: 'Bagian lainnya sudah cocok, jadi yang kosong ini tidak terasa. Nanti bisa ditanyakan saat wawancara.'
   },
   nara: {
     nama: 'Nara', posisi: 'Barista', urut: ['pengalaman', 'pendidikan', 'kursus'],
@@ -374,9 +206,10 @@ const CV = {
       kursus: ['Kursus', '<p>Excel dasar, kursus online, 2026</p>']
     },
     butuh: [['sebut', 'kursus', 'Hanya tertulis pernah ikut kursus Excel dasar.'], ['contoh', 'pengalaman', 'Ada contohnya: 80 sampai 100 pembeli sehari.'], ['contoh', 'pengalaman', 'Ada yang mirip: menghitung sisa bahan setiap kali kedai tutup.']],
+    letak: 'pengalaman',
     cepat: 'Nara pernah menjadi barista.',
-    lewat: 'Nara terbiasa melayani banyak pembeli dan menghitung sisa bahan. Keduanya mirip dengan tugas di toko ini.',
-    sebab: 'Nama pekerjaannya berbeda, dan CV-nya tidak menjelaskan kemiripan itu.'
+    lewat: 'Ternyata, di sana tertulis Nara biasa melayani banyak pembeli dan menghitung sisa bahan. Itu mirip dengan tugas di toko Bu Wening.',
+    sebab: 'Nama pekerjaannya berbeda, dan Nara tidak menjelaskan di mana miripnya. HR yang terburu-buru bisa melewatkannya.'
   },
   satya: {
     nama: 'Satya', posisi: 'Koordinator Operasional', urut: ['pengalaman', 'kemampuan', 'pendidikan'],
@@ -386,9 +219,10 @@ const CV = {
       pendidikan: ['Pendidikan', '<p><b>S1 Administrasi Bisnis</b>, lulus 2019</p>']
     },
     butuh: [['sebut', 'pengalaman', 'Hanya tertulis bertanggung jawab atas administrasi.'], ['sebut', 'pengalaman', 'Hanya tertulis berkoordinasi dengan pelanggan.'], ['sebut', 'pengalaman', 'Hanya tertulis memastikan persediaan berjalan baik.']],
+    letak: 'pengalaman',
     cepat: 'Satya pernah menjadi koordinator, dan pengalamannya paling lama.',
-    lewat: 'Kita belum tahu apa yang Satya kerjakan sehari-hari. Kegiatannya sejak Maret 2026 juga belum tertulis.',
-    sebab: 'Kalimatnya terlalu umum. Soal jeda kerja, lebih baik ditanyakan daripada ditebak.'
+    lewat: 'Coba baca sekali lagi. Jabatannya jelas, tetapi apa yang ia kerjakan sehari-hari belum tertulis. Kegiatannya sejak Maret 2026 juga belum ada.',
+    sebab: 'Jabatannya meyakinkan, tetapi penjelasannya terlalu umum. Soal jeda kerjanya, lebih baik ditanyakan daripada ditebak.'
   }
 };
 // CV Tirta setelah disusun ulang. Urutan umum untuk lulusan baru; pengalaman boleh sebelum pendidikan.
@@ -398,37 +232,45 @@ const SUSUN = {
   tentang: '<p>Lulusan baru Ilmu Komunikasi yang terbiasa mengurus pesanan toko online. Ingin bekerja sebagai staf administrasi penjualan.</p>'
 };
 </script>
+<script src="/thinking-lab/orang.js?v=1"></script>
 <script>
 {
-const $ = id => document.getElementById(id);
+const JUDUL = 'Satu Menit di Meja HR', DAFTAR = '/daftar';
+ORANG.wening = { kulit: '#D89B6E', baju: '#E06A1B', rambut: '#2A1B1B', depan: ORANG.laras.depan, belakang: 'M76 26a24 20 0 0 1 48 0z' };
+ORANG.tirta = { kulit: '#C98556', baju: '#8FD3F5', rambut: '#1B1A22', depan: ORANG.pelamar.depan };
 const LAMA = 60000;          // satu menit
 const CUKUP = 800;           // sebuah bagian dianggap sempat tampil setelah 0,8 detik di layar
 const PEREKRUT = [7.4, 20];  // detik: Ladders 2018, dan Petersheim 2022 (CV lulusan ilmu komputer)
+const PENGALAMAN_DULU = ['tentang', 'pengalaman', 'pendidikan', 'kemampuan', 'seminar'];
 const TANYA = [
-  ['Apakah susunannya sederhana dan judul tiap bagiannya jelas?', 'Pakai susunan yang sederhana dengan judul yang jelas: tentang saya, pendidikan, pengalaman, kemampuan, lalu pelatihan.'],
-  ['Apakah pengalaman yang paling cocok mudah ditemukan?', 'Buat pengalaman yang paling cocok dengan lowongan mudah ditemukan. Ringkas bagian sebelum itu, misalnya Tentang saya cukup 2 sampai 3 kalimat. Magang dan kegiatan kampus juga termasuk pengalaman.'],
-  ['Apakah tertulis apa yang kamu kerjakan dan seberapa banyak?', 'Tulis ulang satu pengalamanmu. Sebutkan apa yang kamu kerjakan dan seberapa banyak, seperti di CV Tirta: "Mencatat 30 sampai 40 pesanan sehari di Excel." Ini saran beberapa pusat karir kampus.']
+  ['Pertanyaan pertama. Apakah susunan CV-mu sederhana, dan judul bagiannya jelas?', 'Pakai susunan yang sederhana dengan judul yang jelas: tentang saya, pendidikan, pengalaman, kemampuan, lalu pelatihan.'],
+  ['Pertanyaan kedua. Apakah pengalaman yang paling cocok dengan pekerjaan incaranmu langsung terlihat?', 'Buat pengalaman yang paling cocok jadi mudah ditemukan. Bagian sebelumnya bisa diringkas, misalnya Tentang saya cukup dua atau tiga kalimat. Magang dan kegiatan kampus juga termasuk pengalaman.'],
+  ['Pertanyaan terakhir. Apakah tertulis apa yang kamu kerjakan, dan seberapa banyak?', 'Pilih satu pengalamanmu, lalu tulis apa yang kamu kerjakan dan seberapa banyak. Contohnya ada di CV Tirta: "Mencatat 30 sampai 40 pesanan sehari di Excel."']
 ];
-const SUDAH = 'Minta seorang teman melihat CV-mu selama 7 detik, lalu tanyakan apa yang diingatnya. Jika hal terpenting tidak disebut, buat hal itu lebih mudah ditemukan.';
-const BELUM = 'Tulis satu hal yang pernah kamu kerjakan, misalnya di kampus, saat magang, atau di usaha keluarga. Sebutkan juga seberapa banyak. Kalimat itu bisa menjadi awal CV-mu.';
+const BELUMNYA = ['susunan CV-mu belum sederhana.', 'pengalaman yang paling cocok belum langsung terlihat.', 'belum tertulis apa yang kamu kerjakan dan seberapa banyak.'];
+const SUDAH = 'Minta temanmu melihat CV-mu selama 7 detik, lalu tanya apa yang ia ingat. Kalau hal terpentingnya tidak disebut, berarti bagian itu masih sulit ditemukan.';
+const BELUM = 'Ingat satu hal yang pernah kamu kerjakan, misalnya di kampus, saat magang, atau di usaha keluarga. Tulis apa yang kamu lakukan dan seberapa banyak. Itu sudah bisa menjadi awal CV-mu.';
 
-const baru = () => ({ langkah: 1, tebak: 0, disentuh: false, urut: Object.keys(CV), buka: '', waktu: true, sisa: LAMA, habis: false,
-  pilih: [], lama: {}, tampil: {}, susun: [], awal: false, cv: 'siap', jawab: [null, null, null] });
-let S = baru(), jam = 0, tik = 0;
+const acak = a => { for (let i = a.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const baru = () => ({ di: 'sampul', tebak: 0, disentuh: false, urut: Object.keys(CV), buka: '', waktu: true, sisa: LAMA, habis: false,
+  pilih: [], lama: {}, tampil: {}, periksa: [], k: '', susun: [], awal: false, cv: '', jawab: [] });
+let S = baru(), jam = 0, tik = 0, P;
+const $ = id => document.getElementById(id);
 
-const nama = k => CV[k].nama;
+const nama = k => CV[k].nama, bagian = b => CV.tirta.bagian[b][0];
 const dtk = n => n >= 180 ? '3 menit lebih' : n >= 60 ? Math.floor(n / 60) + ' menit' + (n % 60 ? ` ${n % 60} detik` : '') : n + ' detik';
 const sempat = (k, b) => (S.tampil[k + '.' + b] || 0) >= CUKUP;
 const dibuka = k => (S.lama[k] || 0) >= CUKUP;
+const sama = a => a.join() === S.susun.join();
 
-function kertas(k, urut = CV[k].urut, baru = {}) {
+function kertas(k, urut = CV[k].urut, ganti = {}) {
   const c = CV[k];
-  return `<article class="kertas"><h3>${c.nama}</h3><p class="posisi">${baru.posisi || c.posisi}</p><p class="kontak">Nomor HP dan email disamarkan</p>` +
-    urut.map(b => `<section data-b="${b}"><h4>${c.bagian[b][0]}</h4>${baru[b] || c.bagian[b][1]}</section>`).join('') + '</article>';
+  return `<article class="kertas"><h3>${c.nama}</h3><p class="posisi">${ganti.posisi || c.posisi}</p><p class="kontak">Nomor HP dan email disamarkan</p>` +
+    urut.map(b => `<section data-b="${b}"><h4>${c.bagian[b][0]}</h4>${ganti[b] || c.bagian[b][1]}</section>`).join('') + '</article>';
 }
 
-// Meja
-function lukisMeja() {
+/* Meja: satu menit membaca lima CV */
+function lukisWaktu() {
   $('waktu').classList.toggle('akhir', S.waktu && S.sisa <= 15000);
   $('waktu').style.setProperty('--w', S.waktu ? S.sisa / LAMA * 100 + '%' : '100%');
   $('waktu').querySelector('i').style.visibility = S.waktu ? '' : 'hidden';
@@ -440,18 +282,17 @@ function lukisPilihan() {
   const n = S.pilih.length;
   $('tab').hidden = S.habis;
   $('tab').innerHTML = S.urut.map(k => `<button type="button" role="tab" data-buka="${k}" aria-selected="${k === S.buka}"${S.pilih.includes(k) ? ' class="ambil"' : ''} aria-label="${nama(k)}${S.pilih.includes(k) ? ', kamu pilih' : ''}">${nama(k)}</button>`).join('');
-  $('terpilih').textContent = n === 2 ? `Kamu memilih ${nama(S.pilih[0])} dan ${nama(S.pilih[1])}.` : n ? `Kamu memilih ${nama(S.pilih[0])}. Pilih satu orang lagi.` : 'Pilih dua orang untuk wawancara.';
-  const lihat = `<button type="button" class="btn" id="selesai">Lihat hasilnya</button>`;
+  $('terpilih').textContent = n === 2 ? `Kamu memilih ${nama(S.pilih[0])} dan ${nama(S.pilih[1])}.` : n ? `Kamu memilih ${nama(S.pilih[0])}. Pilih satu orang lagi, ya.` : 'Pilih dua orang untuk diwawancarai.';
+  const kirim = `<button type="button" class="btn"${n === 2 ? '' : ' aria-disabled="true"'} id="selesai">Serahkan pilihanku</button>`;
+  $('tombolMeja').style.gridTemplateColumns = S.habis ? 'minmax(0,1fr)' : '';
   if (S.habis) {
-    $('tombolMeja').style.gridTemplateColumns = 'minmax(0,1fr)';
-    $('tombolMeja').innerHTML = n === 2 ? lihat : lihat.replace('id=', 'aria-disabled="true" id=');
-    document.querySelectorAll('.orang').forEach(e => e.setAttribute('aria-pressed', S.pilih.includes(e.dataset.pilih)));
+    $('tombolMeja').innerHTML = kirim;
+    document.querySelectorAll('.mOrang').forEach(e => e.setAttribute('aria-pressed', S.pilih.includes(e.dataset.pilih)));
     return;
   }
   const ini = S.pilih.includes(S.buka);
-  $('tombolMeja').style.gridTemplateColumns = '';
-  $('tombolMeja').innerHTML = `<button type="button" class="btn pilih" data-pilih="${S.buka}" aria-pressed="${ini}">${ini ? 'Batal pilih' : 'Pilih'} ${nama(S.buka)}</button>` +
-    (n === 2 ? lihat : '<button type="button" class="btn line" id="berikut">CV berikutnya</button>');
+  $('tombolMeja').innerHTML = `<button type="button" class="btn ambilBtn" data-pilih="${S.buka}" aria-pressed="${ini}">${ini ? 'Batal pilih' : 'Pilih'} ${nama(S.buka)}</button>` +
+    (n === 2 ? kirim : '<button type="button" class="btn line" id="berikut">CV berikutnya</button>');
 }
 function bukaCv(k) {
   S.buka = k; $('gulung').innerHTML = kertas(k); $('gulung').scrollTop = 0;
@@ -461,15 +302,15 @@ function bukaCv(k) {
 }
 function tutupCv() {
   S.habis = true; clearInterval(jam);
-  $('gulung').innerHTML = `<div class="habis"><h2 tabindex="-1">Waktunya habis. Siapa yang kamu ingat?</h2><p>Pilih dua orang yang ingin kamu ajak wawancara.</p>` +
-    S.urut.map(k => `<button type="button" class="orang" data-pilih="${k}"><span><b>${nama(k)}</b>${CV[k].posisi}</span></button>`).join('') +
-    `<button type="button" class="linkbtn" id="bukaLagi">Baca lagi CV-nya, tanpa batas waktu</button></div>`;
+  $('gulung').innerHTML = `<div class="habis"><h2 tabindex="-1">Waktunya habis. Siapa yang masih kamu ingat?</h2><p>Pilih dua orang yang ingin kamu ajak wawancara.</p>` +
+    S.urut.map(k => `<button type="button" class="mOrang" data-pilih="${k}"><span><b>${nama(k)}</b>${CV[k].posisi}</span></button>`).join('') +
+    `<button type="button" class="linkbtn" id="bukaLagi">Aku ingin membaca lagi, tanpa batas waktu</button></div>`;
   $('gulung').scrollTop = 0;
-  lukisMeja(); lukisPilihan(); $('gulung').querySelector('h2').focus({ preventScroll: true });
+  lukisWaktu(); lukisPilihan(); $('gulung').querySelector('h2').focus({ preventScroll: true });
 }
 function catat() {
   const kini = performance.now(), d = Math.min(500, kini - tik); tik = kini;
-  if (document.hidden || S.langkah !== 3 || S.habis) return; // berhenti saat layar ditinggalkan
+  if (document.hidden || S.di !== 'meja' || S.habis) return; // berhenti saat layar ditinggalkan
   S.lama[S.buka] = (S.lama[S.buka] || 0) + d;
   const g = $('gulung').getBoundingClientRect();
   $('gulung').querySelectorAll('[data-b]').forEach(e => {
@@ -479,154 +320,131 @@ function catat() {
   if (!S.waktu) return;
   const dulu = S.sisa; S.sisa = Math.max(0, S.sisa - d);
   for (const b of [30000, 10000]) if (dulu > b && S.sisa <= b) $('umum').textContent = `Sisa waktu ${b / 1000} detik.`;
-  lukisMeja();
-  if (!S.sisa) tutupCv();
+  if (S.sisa && S.sisa <= 10000 && Math.ceil(dulu / 1000) !== Math.ceil(S.sisa / 1000)) Suara.main('detik');
+  lukisWaktu();
+  if (!S.sisa) { Suara.main('bel'); tutupCv(); }
 }
 function jalankan() { clearInterval(jam); tik = performance.now(); jam = setInterval(catat, 200); }
 function mulaiMeja(waktu) {
-  Object.assign(S, { waktu, sisa: LAMA, habis: false, pilih: [], lama: {}, tampil: {} });
   $('umum').textContent = '';
-  ke(3); bukaCv(S.urut[0]); lukisMeja(); jalankan();
+  P.ke('meja', { waktu, sisa: LAMA, habis: false, pilih: [], lama: {}, tampil: {}, periksa: [], buka: S.urut[0] });
+  $('gulung').focus({ preventScroll: true });
 }
 function pilih(k) {
+  Suara.main('ketuk');
   if (S.pilih.includes(k)) S.pilih = S.pilih.filter(x => x !== k);
-  else if (S.pilih.length === 2) { lukisPilihan(); return void ($('terpilih').textContent = `Sudah dua orang. Untuk mengganti, batalkan ${nama(S.pilih[0])} atau ${nama(S.pilih[1])} dulu.`); }
+  else if (S.pilih.length === 2) { lukisPilihan(); $('terpilih').textContent = `Sudah dua orang. Kalau ingin mengganti, batalkan ${nama(S.pilih[0])} atau ${nama(S.pilih[1])} dulu.`; return; }
   else S.pilih.push(k);
   lukisPilihan();
-  const e = document.querySelector(`[data-pilih=${k}]`); if (e) e.focus({ preventScroll: true });
+  const e = document.querySelector(`#layarCv [data-pilih=${k}]`); if (e) e.focus({ preventScroll: true });
 }
 
-// Hasil
-const luput = k => {
-  const b = [...new Set(CV[k].butuh.map(x => x[1]).filter(Boolean))].filter(x => dibuka(k) && !sempat(k, x)).map(x => CV[k].bagian[x][0]);
-  return b.length ? `<p class="luput">Tadi kamu belum sampai ke bagian ${b.join(' dan ')}.</p>` : '';
-};
-function lukisHasil() {
-  const p = S.pilih, sampai = sempat('tirta', 'pengalaman');
-  $('temuan').textContent = `Kamu memilih ${nama(p[0])} dan ${nama(p[1])}.`;
-  $('temuanKet').textContent = !p.includes('tirta') ? 'Ada satu CV yang mudah terlewat: Tirta. Contoh kerjanya paling lengkap, tetapi letaknya paling bawah.'
-    : sampai ? 'Contoh kerja Tirta memang paling lengkap, padahal letaknya paling bawah. HR yang terburu-buru bisa melewatkannya.'
-    : 'Ternyata, contoh kerja Tirta paling lengkap. Letaknya paling bawah, dan tadi kamu belum sampai ke sana.';
-  const n = S.urut.filter(dibuka), rata = n.length ? Math.max(1, Math.round(n.reduce((a, k) => a + S.lama[k], 0) / n.length / 1000)) : 0;
-  const M = Math.max(S.tebak, rata, PEREKRUT[1]);
-  $('lama').innerHTML = [['Tebakanmu di awal', S.tebak, dtk(S.tebak), '#FBF8F2'], ['Kamu tadi, rata-rata', rata, dtk(rata), 'var(--sun)'], ['Dua penelitian', PEREKRUT[1], '7 sampai 20 detik', '#8FD3F5', PEREKRUT[0]]]
-    .map(([l, v, t, w, dari = 0]) => `<div><span>${l} <b>${t}</b></span><div class="track"><i style="left:${dari / M * 100}%;width:${(v - dari) / M * 100}%;--bar:${w}"></i></div></div>`).join('');
-  $('ulasan').innerHTML = [...new Set([...p, 'tirta', ...S.urut])].map(k => {
-    const c = CV[k];
-    return `<details${p.includes(k) ? ' open' : ''}><summary><span><b>${c.nama}</b>${p.includes(k) ? '<small class="dipilih">Pilihanmu</small>' : ''}${dibuka(k) ? '' : '<small>Belum kamu buka</small>'}</span></summary>
-      <ul class="ada">${c.butuh.map(([s, , t], i) => `<li class="${s}"><b>${BUTUH[i]}</b><small>${t}</small></li>`).join('')}</ul>${luput(k)}
-      <dl class="ulas"><dt>Yang langsung terlihat</dt><dd>${c.cepat}</dd><dt>Yang mudah terlewat</dt><dd>${c.lewat}</dd><dt>Kenapa terlewat?</dt><dd>${c.sebab}</dd></dl></details>`;
-  }).join('');
-}
-
-// Menyusun CV Tirta
-function lukisSusun() {
-  const c = CV.tirta, j = b => c.bagian[b][0], n = S.susun.length, jadi = n === SUSUN.umum.length;
-  $('menyusun').hidden = jadi; $('terang').hidden = !jadi;
-  if (!jadi) {
-    $('susunJudul').textContent = 'Bantu Tirta menyusun CV-nya.';
-    $('susunKet').textContent = n ? 'Setelah itu, bagian apa?' : 'Kita mulai dari nama, kontak, dan posisi yang dilamar. Setelah itu, bagian apa? Ketuk satu per satu.';
-    $('urut').innerHTML = ['Nama, kontak, dan posisi', ...S.susun.map(j)].map(t => `<li>${t}</li>`).join('') + '<li class="kosong">Pilih bagian di bawah</li>';
-    $('kotak').innerHTML = c.urut.filter(b => !S.susun.includes(b)).map(b => `<button type="button" data-susun="${b}">${j(b)}</button>`).join('');
-    $('susunUlang').hidden = !n;
-    return;
-  }
-  const lain = ['tentang', 'pengalaman', 'pendidikan', 'kemampuan', 'seminar'], sama = a => a.join() === S.susun.join();
-  $('susunJudul').textContent = S.awal ? 'Ini CV Tirta sebelum disusun ulang.' : 'Sekarang pengalaman Tirta mudah ditemukan.';
-  $('susunKet').textContent = S.awal ? 'Pengalamannya ada di paling bawah, setelah daftar seminar.'
-    : sama(SUSUN.umum) ? 'Susunanmu sama dengan urutan yang umum untuk lulusan baru. Kami juga meringkas bagian Tentang saya.'
-    : 'Ini urutan yang umum untuk lulusan baru. Kami juga meringkas bagian Tentang saya.';
-  $('susunanmu').hidden = S.awal || sama(SUSUN.umum);
-  $('susunanmu').textContent = sama(lain) ? 'Susunanmu menaruh pengalaman sebelum pendidikan. Itu juga umum dan boleh dipakai.' : `Susunanmu: ${S.susun.map(j).join(', ')}.`;
-  $('bingkai').innerHTML = S.awal ? kertas('tirta') : kertas('tirta', sama(lain) ? lain : SUSUN.umum, SUSUN);
-  if (!S.awal) $('bingkai').querySelectorAll('[data-n]').forEach(e => { e.innerHTML = `<mark>${e.innerHTML}</mark>`; });
-  $('lihatAwal').textContent = S.awal ? 'Lihat CV yang sudah disusun' : 'Lihat CV sebelumnya';
-}
-
-// CV sendiri
-function lukisCv() {
-  const s = S.cv, i = S.jawab.indexOf(false), lengkap = !S.jawab.includes(null);
-  $('cvJudul').textContent = s === 'tanya' ? 'Apa yang kamu ingat dari CV-mu?' : s === 'tanpa' ? 'CV pertamamu bisa dimulai dari satu kalimat.' : 'Sekarang giliran CV-mu.';
-  $('siap').hidden = s !== 'siap'; $('hitung7').hidden = s !== 'hitung'; $('tanyaCv').hidden = s !== 'tanya';
-  $('tanya').innerHTML = TANYA.map(([t], n) => `<div class="tanya" role="group" aria-label="${t}"><span>${t}</span><div class="yb">${[['Ya', true], ['Belum', false]].map(([l, v]) => `<button type="button" id="j${n}${+v}" data-jawab="${n}" data-v="${+v}" aria-pressed="${S.jawab[n] === v}">${l}</button>`).join('')}</div></div>`).join('');
-  $('saran').hidden = !(s === 'tanpa' || (s === 'tanya' && lengkap));
-  $('saranTeks').textContent = s === 'tanpa' ? BELUM : i < 0 ? SUDAH : TANYA[i][1];
-}
+/* Tujuh detik melihat CV sendiri */
 function tujuh() {
-  S.cv = 'hitung'; lukisCv(); let n = 7; $('angka7').textContent = n; clearInterval(jam);
-  $('hitung7').scrollIntoView({ block: 'center' });
-  jam = setInterval(() => { if (--n) $('angka7').textContent = n; else { clearInterval(jam); S.cv = 'tanya'; lukisCv(); $('cvJudul').focus(); } }, 1000);
+  let n = 7; clearInterval(jam);
+  jam = setInterval(() => { if (S.di !== 'tujuh') return clearInterval(jam); if (--n) { $('angka7').textContent = n; Suara.main('detik'); } else { clearInterval(jam); Suara.main('bel'); P.ke('tanya', { jawab: [] }, true); } }, 1000);
 }
 
-// Menyalakan lampu bangunan ini di halaman Thinking Lab. Hanya disimpan di perangkat pemain.
-function nyalakan() {
-  try {
-    const v = JSON.parse(localStorage.getItem('thinking-lab')), s = Array.isArray(v) ? v : [];
-    if (!s.includes('satu-menit-di-meja-hr')) localStorage.setItem('thinking-lab', JSON.stringify([...s, 'satu-menit-di-meja-hr']));
-  } catch { /* permainan tetap berjalan */ }
+// Setiap penjelasan mulai dari apa yang tadi dilakukan pemain
+const lihat = k => dtk(Math.max(1, Math.round(S.lama[k] / 1000)));
+const tadi = k => !dibuka(k) ? `Tadi kamu belum sempat membuka CV ${nama(k)}${S.pilih.includes(k) ? ', tetapi tetap memilihnya' : ''}.`
+  : S.pilih.includes(k) ? `Tadi kamu melihat CV ${nama(k)} selama ${lihat(k)}, lalu memilihnya.` : `Tadi kamu melihat CV ${nama(k)} selama ${lihat(k)}, dan tidak memilihnya.`;
+const sampai = k => { const b = CV[k].letak; return !b || !dibuka(k) ? (b ? `Coba lihat bagian ${CV[k].bagian[b][0]}. ` : '') : sempat(k, b) ? `Tadi kamu sempat sampai ke bagian ${CV[k].bagian[b][0]}. ` : `Tadi kamu belum sampai ke bagian ${CV[k].bagian[b][0]}. `; };
+const rata = () => { const n = S.urut.filter(dibuka); return n.length ? Math.max(1, Math.round(n.reduce((a, k) => a + S.lama[k], 0) / n.length / 1000)) : 0; };
+const TUGAS = `<ol class="ukuran">${BUTUH.map(b => `<li>${b}</li>`).join('')}</ol>`;
+
+const ADEGAN = {
+  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Coba jadi HR sebentar, dan cari tahu kenapa CV yang bagus bisa terlewat.', isi: tombol('Mulai bermain', 'halo') }),
+  halo: () => ({ bab: 1, bunyi: 'pintu', kata: 'Halo! Hari ini kamu jadi HR di toko perlengkapan rumah. Tenang, aku temani. Eh, sepertinya ada yang datang.', isi: tombol('Persilakan masuk', 'toko') }),
+  toko: () => ({ bab: 1, tamu: 'wening', nama: 'Bu Wening, kepala toko', jawab: 'Toko kita butuh satu orang untuk mengurus pesanan. Sudah ada lima yang melamar. Tolong pilihkan dua orang untuk saya wawancarai, ya.', kata: 'Itu tugasmu hari ini. Sebelum mulai, kita main tebak-tebakan dulu, ya.', isi: tombol('Ayo', 'tebak') }),
+  tebak: () => ({ bab: 1, kata: 'Menurutmu, berapa lama HR melihat sebuah CV saat pertama kali membukanya? Geser ke angka tebakanmu.', isi: `<p class="besarAngka" id="tebakTeks" aria-live="polite">${dtk(S.tebak)}</p><input type="range" id="tebak" min="0" max="180" step="5" value="${S.tebak}" aria-label="Tebakan lama HR melihat satu CV" aria-valuetext="${dtk(S.tebak)}"><div class="ujung"><span>0 detik</span><span>3 menit</span></div><button type="button" class="btn" id="tebakOk" aria-disabled="${!S.disentuh}">Ini tebakanku</button><p class="warn" id="warn" role="status"></p>` }),
+  loker: () => ({ bab: 1, bunyi: 'kertas', kata: `Oke, ${dtk(S.tebak)}. Nanti kita cek, ya. Nah, ini pekerjaan yang dicari Bu Wening. Ingat tiga tugasnya, karena itu yang akan kamu cari di setiap CV.`, isi: `<div class="loker"><b>Staf administrasi penjualan</b><small>Lulusan baru boleh melamar.</small>${TUGAS}</div>` + tombol('Sudah kuingat', 'aturan') }),
+
+  aturan: () => ({ bab: 2, kelas: 'berdetak', bunyi: 'bel', kata: 'Babak baru, dan sekarang waktunya berjalan! Tadi Bu Wening butuh orang untuk mencatat pesanan, menjawab pembeli, dan mengecek stok. Di mejamu ada lima CV. Pilih dua orang yang paling cocok.', isi: '<p class="muted">Geser CV-nya ke bawah untuk membaca lanjutannya. Kalau satu menitnya habis, kamu tetap bisa memilih.</p><button type="button" class="btn" id="mulaiWaktu">Mulai satu menit</button><button type="button" class="btn line" id="mulaiBebas">Main tanpa batas waktu</button>' }),
+  meja: () => ({ bab: 2, kelas: 'dimeja', kata: '' }),
+
+  serah: () => ({ bab: 3, tamu: 'wening', mimik: 'senang', bunyi: 'pintu', nama: 'Bu Wening, kepala toko', jawab: `${nama(S.pilih[0])} dan ${nama(S.pilih[1])}, ya? Baik, nanti saya hubungi. Terima kasih!`, kata: 'Tugasmu selesai! Pilihanmu tidak salah, kok. Dari CV yang sama, HR lain bisa saja memilih orang yang berbeda. Sekarang, kita lihat lagi caramu membaca tadi.', isi: tombol('Ayo kita lihat', 'lama') }),
+  lama: () => { const r = rata(), M = Math.max(S.tebak, r, PEREKRUT[1]), j = r < PEREKRUT[0] ? 'lebih cepat dari mereka' : r > PEREKRUT[1] ? 'lebih lama dari mereka' : 'mirip dengan mereka';
+    const b = (l, t, dari, sampai, w) => `<div><span>${l} <b>${t}</b></span><div class="track"><i style="margin-left:${dari / M * 100}%;width:${(sampai - dari) / M * 100}%;--bar:${w}"></i></div></div>`;
+    return { bab: 3, kata: r ? `Di awal, kamu menebak HR melihat satu CV selama ${dtk(S.tebak)}. Waktu kamu sendiri yang jadi HR, rata-ratanya ${dtk(r)}. Di dua penelitian, HR melihatnya sekitar 7 sampai 20 detik. Jadi, kamu ${j}.` : `Di awal, kamu menebak HR melihat satu CV selama ${dtk(S.tebak)}. Waktu kamu sendiri yang jadi HR, belum ada CV yang sempat terbaca. Di dua penelitian, HR melihatnya sekitar 7 sampai 20 detik.`,
+      isi: `<div class="bars">${b('Tebakanmu di awal', dtk(S.tebak), 0, S.tebak, '#FBF8F2')}${b('Kamu tadi', dtk(r), 0, r, 'var(--sun)')}${b('HR di dua penelitian', '7 sampai 20 detik', PEREKRUT[0], PEREKRUT[1], '#8FD3F5')}</div><details><summary>Dari mana angka penelitiannya?</summary><p class="small">Angka ini untuk pandangan pertama saja. Keduanya dari Amerika: <a href="https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-74-seconds/541582/" target="_blank" rel="noopener">satu dari situs lowongan kerja</a>, satu lagi tentang <a href="https://oaktrust.library.tamu.edu/server/api/core/bitstreams/6430af69-8973-47a8-926a-126b764cf474/content" target="_blank" rel="noopener">CV lulusan ilmu komputer</a>. Di tempat lain hasilnya bisa berbeda.</p></details>` + tombol('Apa yang bisa terlewat?', 'periksa') }; },
+  periksa: () => { const p = S.pilih.includes('tirta'), sudah = S.periksa.includes('tirta'), n = S.periksa.length;
+    return { bab: 3, bunyi: n === 5 ? 'hore' : '', senang: n === 5,
+      kata: n === 5 ? 'Kelima CV sudah kamu baca lagi, dan semuanya punya sesuatu yang mudah terlewat. Sekarang, ayo bantu Tirta.' : sudah ? `Sudah ${n} dari 5 CV. Mau lihat yang lain dulu, atau langsung bantu Tirta?`
+        : `${n ? '' : `Tadi kamu memilih ${nama(S.pilih[0])} dan ${nama(S.pilih[1])}. Sekarang kita baca lagi, kali ini pelan-pelan. `}` + (p ? 'Coba buka CV Tirta dulu, yang tadi kamu pilih.' : 'Coba buka CV Tirta dulu. Tadi kamu tidak memilihnya, padahal ada yang menarik di sana.'),
+      isi: `<div class="pelamar">${[...new Set(['tirta', ...S.pilih, ...S.urut])].map(k => `<button type="button" class="pilih${S.periksa.includes(k) ? ' sudah' : k === 'tirta' ? ' sorot' : ''}" data-periksa="${k}"><b>${nama(k)}</b><small>${[S.pilih.includes(k) && 'pilihanmu', S.periksa.includes(k) && 'sudah dibaca'].filter(Boolean).join(', ')}</small></button>`).join('')}</div>` + (sudah ? tombol('Bantu Tirta', 'keluhan') : '') }; },
+  ulas: () => { const c = CV[S.k];
+    return { bab: 3, bunyi: 'kertas', kata: `${tadi(S.k)} Yang langsung terlihat, ${c.cepat} Cocokkah dengan tiga tugas dari Bu Wening?`, isi: `<ul class="cocok">${c.butuh.map(([s, , t], i) => `<li class="${s}"><b>${BUTUH[i]}</b><small>${t}</small></li>`).join('')}</ul>` + tombol('Lalu, apa yang terlewat?', 'lewat') }; },
+  lewat: () => { const c = CV[S.k];
+    return { bab: 3, bunyi: 'lampu', senang: S.k === 'tirta', kata: sampai(S.k) + c.lewat, isi: `<p><b>Kenapa bisa terlewat?</b> ${c.sebab}${S.k === 'tirta' && S.waktu ? ' Tadi kamu juga hanya punya satu menit untuk lima CV, jadi bagian paling bawah mudah tidak terbaca.' : ''}</p>` + tombol('Kembali ke tumpukan CV', 'periksa') }; },
+
+  keluhan: () => ({ bab: 4, tamu: 'tirta', mimik: 'cemas', bunyi: 'pintu', nama: 'Tirta', jawab: 'Aku sudah kirim CV ke mana-mana, tetapi jarang dibalas. Apa pengalamanku belum cukup, ya?', kata: 'Tadi kamu sudah melihat sendiri, pengalaman Tirta cocok dengan tugas dari Bu Wening. Hanya saja, letaknya paling bawah. Di babak ini, kamu bantu Tirta menyusun ulang CV-nya, ya.', isi: tombol('Siap, aku bantu', 'susun') }),
+  susun: () => { const n = S.susun.length;
+    return { bab: 4, kata: n ? `Oke, ${bagian(S.susun[n - 1])} sudah dipasang. Lalu, bagian apa?` : 'Paling atas sudah ada nama, kontak, dan posisi yang dilamar. Menurutmu, setelah itu bagian apa? Ketuk salah satu.',
+      isi: `<ol class="urut">${['Nama, kontak, dan posisi', ...S.susun.map(bagian)].map(t => `<li>${t}</li>`).join('')}<li class="kosong">Bagian berikutnya</li></ol><div class="susunan" role="group" aria-label="Bagian yang belum disusun">${CV.tirta.urut.filter(b => !S.susun.includes(b)).map(b => `<button type="button" data-susun="${b}">${bagian(b)}</button>`).join('')}</div>` + (n ? '<button class="linkbtn" type="button" id="susunUlang">Susun dari awal</button>' : '') }; },
+  jadi: () => { const u = sama(SUSUN.umum), p = sama(PENGALAMAN_DULU);
+    return { bab: 4, tamu: 'tirta', mimik: 'senang', senang: true, bunyi: 'hore', nama: 'Tirta', jawab: 'Wah, sekarang pengalamanku langsung kelihatan!',
+      kata: u ? 'Susunanmu sama dengan yang umum dipakai lulusan baru. Bagian Tentang saya aku ringkas sedikit, supaya pengalamannya lebih cepat terlihat.'
+        : p ? 'Kamu menaruh pengalaman sebelum pendidikan. Itu juga umum, jadi boleh dipakai. Bagian Tentang saya aku ringkas sedikit, supaya pengalamannya lebih cepat terlihat.'
+        : `Susunanmu tadi: ${S.susun.map(b => bagian(b)).join(', ')}. Untuk Tirta, aku pakai susunan yang umum untuk lulusan baru. Bagian Tentang saya juga aku ringkas sedikit.`,
+      isi: tombol('Lihat CV barunya', 'banding') }; },
+  banding: () => ({ bab: 4, gulir: true, bunyi: 'kertas', kata: S.awal ? 'Ini CV Tirta yang lama. Pengalamannya ada di paling bawah, setelah daftar seminar.' : 'Tadi pengalaman Tirta ada di paling bawah. Setelah kamu bantu, letaknya naik. Yang diberi warna adalah pengalaman yang tadi mudah terlewat.',
+    isi: `<div class="dua" role="group" aria-label="Pilih CV yang dilihat"><button type="button" class="btn line" id="cvLama" aria-pressed="${S.awal}">CV lama</button><button type="button" class="btn line" id="cvBaru" aria-pressed="${!S.awal}">CV baru</button></div><div class="bingkai">${S.awal ? kertas('tirta') : kertas('tirta', sama(PENGALAMAN_DULU) ? PENGALAMAN_DULU : SUSUN.umum, SUSUN).replace(/(<li data-n="\d">)(.*?)<\/li>/g, '$1<mark>$2</mark></li>')}</div>` + tombol('Lanjut', 'terang') }),
+
+  terang: () => ({ bab: 5, senang: true, bunyi: 'pagi', kata: `Sudah pagi! ${dibuka('tirta') ? `Tadi kamu melihat CV Tirta selama ${lihat('tirta')}. ` : 'Tadi CV Tirta belum sempat kamu buka. '}Sekarang pengalamannya lebih mudah ditemukan, padahal tidak ada yang ditambah.`,
+    isi: `<p><b>CV yang bagus bisa terlewat kalau hal pentingnya sulit ditemukan.</b></p><p>Susunan tadi hanya kebiasaan yang umum, jadi boleh disesuaikan. CV yang rapi juga belum tentu membuat seseorang diterima.</p><details><summary>Dari mana urutan ini?</summary><p class="small">Dari panduan pusat karir kampus, misalnya <a href="https://ugm.ac.id/en/news/ugm-equips-graduates-with-ats-secrets-for-job-market-success/" target="_blank" rel="noopener">Fakultas Psikologi UGM</a> dan <a href="https://cdc.pnj.ac.id/readmore/639849f49df882cd62068f69/cara-membuat-cv-untuk-magang-fresh-graduate" target="_blank" rel="noopener">Politeknik Negeri Jakarta</a>. Panduan di <a href="https://alumni.unair.ac.id/articles/9e20cf86-1949-4102-87b2-541de6f93bd3" target="_blank" rel="noopener">Universitas Airlangga</a> menaruh pengalaman sebelum pendidikan. Kami belum menemukan penelitian yang membuktikan satu urutan paling benar.</p></details><details><summary>Apakah susunannya berpengaruh?</summary><p class="small">Di Norwegia, CV dengan isi yang sama dinilai dalam beberapa tampilan. Peluang CV bergaya kreatif hanya sekitar setengah dari CV yang formal (<a href="https://partner.sciencenorway.no/bi-forskningno-job/thumbs-down-for-creative-rsums/1374873" target="_blank" rel="noopener">BI Norwegian Business School</a>).</p><p class="small">Penelitian lain melibatkan hampir setengah juta pencari kerja di sebuah situs kerja. Mereka yang dibantu alat penulisan saat menulis CV diterima 8% lebih sering (<a href="https://www.nber.org/papers/w30886" target="_blank" rel="noopener">NBER</a>). Keduanya bukan penelitian khusus di Indonesia.</p></details>` + tombol('Sekarang giliran CV-ku', 'cvku') }),
+  cvku: () => ({ bab: 5, kata: `${rata() ? `Tadi rata-rata kamu melihat satu CV selama ${dtk(rata())}. CV-mu juga bisa dibaca secepat itu. ` : 'Sekarang giliran CV-mu. '}Coba buka CV-mu, lihat selama 7 detik, lalu tutup lagi. Setelah itu, aku punya tiga pertanyaan singkat.`, isi: '<p class="muted">CV-mu tidak perlu diunggah ke sini.</p>' + tombol('CV-ku siap, mulai 7 detik', 'tujuh') + '<button class="linkbtn tengah" type="button" id="langsung">Langsung ke pertanyaannya</button><button class="linkbtn tengah" type="button" id="belumPunya">Aku belum punya CV</button>' }),
+  tujuh: () => ({ bab: 5, kelas: 'berdetak', kata: 'Lihat CV-mu sekarang.', isi: '<p class="angka" id="angka7" role="timer">7</p>' }),
+  tanya: () => { const n = S.jawab.length;
+    return { bab: 5, kata: (n ? '' : 'Sudah ditutup? Jawab dari ingatanmu saja, ya. ') + TANYA[Math.min(n, 2)][0], isi: '<div class="dua"><button type="button" class="btn" data-jawab="1">Ya</button><button type="button" class="btn line" data-jawab="0">Belum</button></div>' }; },
+  saran: () => { const i = S.jawab.indexOf(false);
+    return { bab: 5, gulir: true, senang: true, bunyi: 'hore', kata: S.cv === 'tanpa' ? 'Tidak apa-apa, semua CV dimulai dari satu kalimat. Mulai dari sini, ya.' : i < 0 ? 'Keren, ketiganya sudah ada di CV-mu! Kalau mau lebih yakin, coba satu hal ini.' : `Tadi kamu bilang, ${BELUMNYA[i]} Tidak apa-apa, mulai dari satu hal ini dulu, ya.`,
+      isi: `<p class="kartu diam-saja" id="saranTeks">${S.cv === 'tanpa' ? BELUM : i < 0 ? SUDAH : TANYA[i][1]}</p><h2>${S.cv === 'tanpa' ? 'Mau kita susun bersama?' : 'Mau CV-mu ditinjau?'}</h2><p>${S.cv === 'tanpa' ? 'Kita cari bersama pengalaman apa yang bisa kamu tulis.' : 'Kita lihat bersama bagian mana yang sudah kuat dan mana yang masih bisa diperbaiki.'} Gratis untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja.</p><a class="btn" href="${DAFTAR}" target="_blank" rel="noopener">Daftar review CV</a><p class="small muted" style="margin-top:8px">Di formulirnya, pilih "Review CV".</p><a class="btn line" href="${HUB}#karir"${LUAR}>Kembali ke Jalan Karir</a><button class="btn line" type="button" id="ulang">Main lagi</button><p class="small muted kaki">Orang, CV, dan toko di permainan ini tidak nyata, dan jawabanmu tidak dikirim ke Terang. Permainan ini untuk belajar. Ini bukan tes psikologi dan bukan panduan memilih karyawan.</p>` }; }
+};
+
+function gambar(A) {
+  document.body.style.setProperty('--n', A.bab === 5 ? 5 : A.bab === 4 ? 3 : A.bab === 3 ? 2 : 1);
+  const T = $('tamu');
+  if (T.dataset.siapa !== (A.tamu || '')) { T.dataset.siapa = A.tamu || ''; T.innerHTML = A.tamu ? orang(A.tamu) : ''; }
+  T.className = 'm-' + (A.mimik || 'biasa');
 }
 
-function lukis() {
-  const n = S.langkah;
-  document.body.className = n === 6 ? 's5 s6' : 's' + n;
-  for (const i of [1, 2, 4, 5, 6]) $('l' + i).hidden = i !== n;
-  document.querySelectorAll('.nav li').forEach((e, i) => e.classList.toggle('on', i < n));
-  $('posisi').textContent = `Langkah ${n} dari 6`;
-  $('kembali').hidden = n === 1;
-  $('tebak').value = S.tebak; $('tebak').style.setProperty('--p', S.tebak / 1.8 + '%');
-  $('tebakTeks').textContent = dtk(S.tebak); $('tebak').setAttribute('aria-valuetext', dtk(S.tebak));
-  if (S.disentuh) $('geserDulu').textContent = '';
-  if (n === 4) lukisHasil();
-  if (n === 5) lukisSusun();
-  if (n === 6) lukisCv();
-}
-function ke(n) {
-  if (n === 2 && !S.disentuh) return void ($('geserDulu').textContent = 'Silakan geser angkanya dulu. Tidak harus tepat.');
-  if (n !== 3) clearInterval(jam);
-  if (n === 6) { S.cv = 'siap'; S.jawab = [null, null, null]; nyalakan(); }
-  S.langkah = n; lukis(); window.scrollTo(0, 0);
-  if (n !== 3) $('l' + n).querySelector('h1,h2').focus({ preventScroll: true });
-}
-
-function mulai(d) {
-  if (d && d.S) S = { ...baru(), ...d.S };
-  if (S.cv === 'hitung') S.cv = 'siap';
-  $('butuh').innerHTML = BUTUH.map(b => `<li>${b}</li>`).join('');
-  $('dicari').textContent = 'mencatat pesanan di Excel, menjawab pembeli, mengecek stok';
-  lukis();
-  if (S.langkah === 3) { if (S.habis) tutupCv(); else { bukaCv(S.buka); lukisMeja(); jalankan(); } }
-
-  document.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    const t = b.dataset;
-    if (t.ke) return ke(+t.ke);
-    if (t.buka) return bukaCv(t.buka), document.querySelector(`[data-buka=${t.buka}]`).focus();
+P = Panggung({
+  kunci: 'satu-menit-di-meja-hr', babak: ['Cerita', 'Satu menit', 'Hasil', 'Bantu Tirta', 'CV-mu'], baru, gambar,
+  adegan: (di, s) => { S = s; return ADEGAN[di](); },
+  masuk: (di, s, api) => {
+    S = s; P = api; clearInterval(jam);
+    if (di === 'meja') { if (S.habis) tutupCv(); else { bukaCv(S.buka || S.urut[0]); lukisWaktu(); jalankan(); } }
+    if (di === 'tujuh') tujuh();
+    if (di === 'cvku') api.nyalakan();
+  },
+  klik: (b, t, { ke, tetap, ulang, lukis, fokus }) => {
+    if (t.buka) { Suara.main('kertas'); bukaCv(t.buka); return document.querySelector(`[data-buka=${t.buka}]`).focus(); }
     if (t.pilih) return pilih(t.pilih);
-    if (t.susun) { S.susun.push(t.susun); if (S.susun.length === 4) S.susun.push(CV.tirta.urut.find(x => !S.susun.includes(x))); lukisSusun(); const k = $('kotak').querySelector('button'); if (S.susun.length < 5) return k.focus({ preventScroll: true }); window.scrollTo(0, 0); return $('susunJudul').focus({ preventScroll: true }); }
-    if (t.jawab) { S.jawab[+t.jawab] = t.v === '1'; lukisCv(); return $(b.id).focus({ preventScroll: true }); }
+    if (t.periksa) return ke('ulas', { k: t.periksa, periksa: [...new Set([...S.periksa, t.periksa])] });
+    if (t.susun) { const s = [...S.susun, t.susun]; return s.length === 4 ? ke('jadi', { susun: [...s, CV.tirta.urut.find(x => !s.includes(x))], awal: false }) : ke('susun', { susun: s }); }
+    if (t.jawab) { const j = [...S.jawab, t.jawab === '1']; return ke(j.length === 3 ? 'saran' : 'tanya', { jawab: j }); }
     switch (b.id) {
-      case 'kembali': return ke(S.langkah === 4 ? 2 : S.langkah - 1);
+      case 'tebakOk': if (!S.disentuh) { $('warn').textContent = 'Silakan geser angkanya dulu, tidak harus tepat.'; return; } return ke('loker');
       case 'mulaiWaktu': return mulaiMeja(true);
       case 'mulaiBebas': return mulaiMeja(false);
-      case 'lepasWaktu': S.waktu = false; lukisMeja(); return $('gulung').focus({ preventScroll: true });
-      case 'berikut': return bukaCv(S.urut[(S.urut.indexOf(S.buka) + 1) % 5]), $('gulung').focus({ preventScroll: true });
-      case 'bukaLagi': Object.assign(S, { habis: false, waktu: false }); bukaCv(S.buka); lukisMeja(); jalankan(); return $('gulung').focus({ preventScroll: true });
-      case 'selesai': return S.pilih.length === 2 ? ke(4) : void ($('terpilih').textContent = 'Silakan pilih dua orang dulu.');
-      case 'susunUlang': S.susun = []; lukisSusun(); return $('susunJudul').focus({ preventScroll: true });
-      case 'lihatAwal': S.awal = !S.awal; lukisSusun(); return $('susunJudul').focus();
-      case 'mulai7': return tujuh();
-      case 'langsung': S.cv = 'tanya'; lukisCv(); return $('cvJudul').focus();
-      case 'belumPunya': S.cv = 'tanpa'; lukisCv(); return $('cvJudul').focus();
-      case 'ulang': { const u = S.urut.slice(); for (let i = 4; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [u[i], u[j]] = [u[j], u[i]]; } S = { ...baru(), tebak: S.tebak, disentuh: true, urut: u }; return ke(2); }
+      case 'lepasWaktu': S.waktu = false; lukisWaktu(); return $('gulung').focus({ preventScroll: true });
+      case 'berikut': Suara.main('kertas'); bukaCv(S.urut[(S.urut.indexOf(S.buka) + 1) % 5]); return $('gulung').focus({ preventScroll: true });
+      case 'bukaLagi': Object.assign(S, { habis: false, waktu: false }); bukaCv(S.buka); lukisWaktu(); jalankan(); return $('gulung').focus({ preventScroll: true });
+      case 'selesai': if (S.pilih.length < 2) { $('terpilih').textContent = 'Pilih dua orang dulu, ya.'; return; } return ke('serah', {}, true);
+      case 'susunUlang': return ke('susun', { susun: [] });
+      case 'cvLama': case 'cvBaru': S.awal = b.id === 'cvLama'; Suara.main('kertas'); return tetap(b.id);
+      case 'langsung': return ke('tanya', { jawab: [], cv: '' });
+      case 'belumPunya': return ke('saran', { cv: 'tanpa', jawab: [] });
+      case 'ulang': return ulang({ tebak: S.tebak, disentuh: true, urut: acak(S.urut.slice()), di: 'aturan' });
     }
-  });
-  $('tab').addEventListener('keydown', e => {
-    const a = { ArrowRight: 1, ArrowLeft: 4 }[e.key]; if (!a) return;
-    e.preventDefault(); const k = S.urut[(S.urut.indexOf(S.buka) + a) % 5]; bukaCv(k); document.querySelector(`[data-buka=${k}]`).focus();
-  });
-  $('tebak').addEventListener('input', e => { S.tebak = +e.target.value; S.disentuh = true; lukis(); });
-}
-mulai();
+  },
+  masukan: x => { if (x.id === 'tebak') { S.tebak = +x.value; S.disentuh = true; $('tebakTeks').textContent = dtk(S.tebak); x.setAttribute('aria-valuetext', dtk(S.tebak)); $('tebakOk').setAttribute('aria-disabled', 'false'); $('warn').textContent = ''; } }
+});
+$('tab').addEventListener('keydown', e => {
+  const a = { ArrowRight: 1, ArrowLeft: 4 }[e.key]; if (!a) return;
+  e.preventDefault(); const k = S.urut[(S.urut.indexOf(S.buka) + a) % 5]; bukaCv(k); document.querySelector(`[data-buka=${k}]`).focus();
+});
 }
 </script>
 </body>
