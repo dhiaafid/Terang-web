@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script>(function(){var p=location.pathname,q=location.search,c=p.replace(/\/index\.html$/,"/").replace(/\.html$/,""),s=q.replace(/([?&])v=[^&]*&?/,"$1").replace(/[?&]$/,"");if(c!==p||s!==q)history.replaceState(null,"",c+s+location.hash);})();</script>
+<title>Memilih Satu dari Lima | Terang Consulting</title>
+<meta name="description" content="Permainan singkat untuk pemilik usaha. Temui lima pelamar kasir, cek cara kerjanya, lalu lihat apa yang terjadi satu bulan kemudian.">
+<link rel="canonical" href="https://terang.consulting/thinking-lab/memilih-satu-dari-lima">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/favicon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Terang Consulting">
+<meta property="og:title" content="Memilih Satu dari Lima">
+<meta property="og:description" content="Lima pelamar, satu tempat. Siapa yang Bapak/Ibu pilih?">
+<meta property="og:url" content="https://terang.consulting/thinking-lab/memilih-satu-dari-lima">
+<meta property="og:image" content="https://terang.consulting/hero.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/thinking-lab/panggung.css?v=5">
+<style>
+/* Toko: rak barang di dinding, mesin kasir di meja, dan lima pelamar yang bisa diketuk */
+.jendela{top:20%;height:34%}
+#rak{right:max(10px,calc(50% - 330px));top:62px;width:clamp(130px,40cqw,250px);height:auto}
+#kasir{right:max(10px,calc(50% - 300px));bottom:30px;width:clamp(64px,17cqw,96px);height:auto}
+.orang>g:first-child>rect:first-child{display:none}
+#baris{left:0;right:0;bottom:0;top:58px;display:none;justify-content:center;align-items:flex-end;padding:0 4px}
+.jajar #baris{display:flex}.jajar #tamu,.jajar #kasir{display:none}
+.jajar .ruang{min-height:186px}
+.pel{position:relative;flex:none;width:min(19.6%,140px);height:100%;max-height:216px;padding:0 0 4px;border:0;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;color:#141A2B}
+.pel .orang{flex:0 1 auto;min-height:0;width:128%;height:auto;max-height:calc(100% - 26px);margin:0 -14% -3px;transition:transform .2s;animation-delay:calc(var(--u)*.07s)}
+.pel b{position:relative;padding:3px 9px 4px;border-radius:999px;background:var(--cream);font-size:.86rem;font-weight:800;line-height:1.2}
+.pel:hover .orang,.pel:focus-visible .orang{transform:translateY(-5px)}
+.pel:disabled{cursor:default}.pel:disabled .orang{transform:none}
+.pel.suka b{background:var(--sun)}
+.diam .pel .orang{animation:none}
+.isi>.pilih:disabled{opacity:1}
+/* Sisa kesempatan */
+.sisa{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 12px;font-weight:700;font-size:.95rem}
+.sisa i{width:17px;height:17px;border-radius:50%;background:var(--sun)}.sisa i.habis{background:none;box-shadow:inset 0 0 0 2px var(--hair)}
+.sisa span{margin-right:3px}
+/* Buku catatan */
+.buku{width:100%;border-collapse:separate;border-spacing:0 5px;margin:0 0 4px;table-layout:fixed}
+.buku th{font-size:.86rem;font-weight:700;color:var(--muted);padding:0 2px;text-align:center}
+.buku tbody th{text-align:left;font-size:1rem;color:var(--ink);width:auto}
+.buku td{padding:0 3px;text-align:center}
+.buku td span{display:block;height:29px;border-radius:9px;background:var(--field);font-weight:800;font-size:.86rem;line-height:29px;color:var(--muted)}
+.buku .baik span{background:#8EDB9F;color:#12331C}.buku .awas span{background:#FFB08F;color:#4A1605}
+.buku thead th:not(:first-child){font-size:.8rem}
+/* Kekurangan setiap orang, ketahuan atau terlewat */
+.kurang{list-style:none;margin:0 0 14px;padding:0}
+.kurang li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--hair);line-height:1.35}
+.kurang li:first-child{border-top:0;padding-top:0}
+.kurang b{display:block;font-weight:800}
+.kurang i{flex:none;padding:4px 11px 5px;border-radius:999px;font-style:normal;font-size:.84rem;font-weight:800;background:#FFB08F;color:#4A1605}
+.kurang .ya i{background:#8EDB9F;color:#12331C}
+.temuan{border-radius:16px;background:var(--field);padding:11px 15px;margin:0 0 10px;line-height:1.4;font-weight:500}
+.temuan b{display:block;font-size:.86rem;font-weight:800;color:var(--mark)}
+/* Lima kembalian */
+.nota{list-style:none;margin:0 0 14px;padding:9px 15px;border-radius:14px;background:#FFFDF8;color:#141A2B;font-variant-numeric:tabular-nums}
+.nota li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;font-weight:600;font-size:.94rem;line-height:1.3;animation:kata .3s calc(var(--u)*.45s + .2s) both}
+.nota li+li{border-top:1px dashed #C9C2B0}
+.nota b{white-space:nowrap}.nota .ya b{color:#1C7A3E}.nota .bukan b{color:#C22F16}
+.nota small{display:block;font-size:.82rem;font-weight:500;color:#525A6E}
+.diam .nota li{animation:none}
+.simpul{font-weight:700;animation:kata .3s 2.6s both}.diam .simpul{animation:none}
+.isi p{line-height:1.5}.isi details+.btn{margin-top:10px}
+@media(max-width:899px){.kecilkan .ruang{min-height:150px}.kecilkan .bawah{max-height:82%}}
+@media(max-height:600px){.jajar .ruang{min-height:150px}}
+</style>
+</head>
+<body class="b0">
+<div class="ruang">
+  <div class="lantai"></div>
+  <div class="jendela" aria-hidden="true"><i class="malam"></i><i class="fajar"></i><b></b></div>
+  <svg id="rak" viewBox="0 0 240 118" aria-hidden="true"><g stroke="#142B5C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 8h34v44H14zM54 20h24v32H54z" fill="#8FD3F5"/><path d="M14 22h34" fill="none"/><circle cx="100" cy="38" r="14" fill="#E06A1B"/><circle cx="126" cy="38" r="14" fill="#F5B82E"/><path d="M150 14h20v38h-20zM176 14h20v38h-20zM202 24h26v28h-26z" fill="#FBF8F2"/><path d="M150 26h20M176 26h20" fill="none"/><rect x="4" y="52" width="232" height="9" fill="#B9793F"/><path d="M18 74h30v34H18z" fill="#F5B82E"/><path d="M56 82h34v26H56z" fill="#FBF8F2"/><path d="M102 70q14-8 28 0v38h-28z" fill="#8EDB9F"/><path d="M142 78h20v30h-20zM168 78h20v30h-20zM194 78h20v30h-20z" fill="#E06A1B"/><rect x="4" y="106" width="232" height="9" fill="#B9793F"/></g></svg>
+  <div class="gelap"></div>
+  <div id="tamu"></div>
+  <div id="besar" class="maskot"><img src="/thinking-lab/maskot.png" alt="" class="m1" width="411" height="268"><img src="/thinking-lab/maskot-senang.png" alt="" class="m2" width="560" height="333"></div>
+  <div class="meja"></div>
+  <svg id="kasir" viewBox="0 0 100 84" aria-hidden="true"><g stroke="#142B5C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M22 34L30 8h40l8 26z" fill="#DCE6F7"/><rect x="36" y="14" width="28" height="12" rx="2" fill="#8EDB9F"/><rect x="8" y="34" width="84" height="26" rx="5" fill="#8FA3CF"/><rect x="4" y="60" width="92" height="20" rx="4" fill="#5F78B4"/><path d="M42 70h16" fill="none"/></g><g fill="#FBF8F2"><circle cx="28" cy="43" r="3"/><circle cx="42" cy="43" r="3"/><circle cx="56" cy="43" r="3"/><circle cx="70" cy="43" r="3"/><circle cx="28" cy="52" r="3"/><circle cx="42" cy="52" r="3"/><circle cx="56" cy="52" r="3"/><circle cx="70" cy="52" r="3"/></g></svg>
+  <div id="baris" role="group" aria-label="Lima pelamar"></div>
+  <div class="atas"><button type="button" id="kembali" aria-label="Kembali satu layar" hidden><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#141A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="keBeranda" href="/" aria-label="Terang Consulting, ke halaman utama"><img src="/logo.png" alt="" class="utuh" width="265" height="120"><img src="/logo-mark.png" alt="" class="lambang" width="123" height="160"></a><a class="keLab" href="/thinking-lab/#usaha" aria-label="Thinking Lab, ke pilihan permainan"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 10L11 2l9 8v12H2z" fill="#142B5C" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 11h4v4H6zM12 11h4v4h-4z" fill="#F5B82E"/><path d="M9 17.5h4V22H9z" fill="#E06A1B"/></svg><span>Thinking Lab</span></a><div class="papanBabak"><span id="babak"></span><div id="titik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" id="lewati" hidden>Lewati</button><button type="button" id="suara"></button></div>
+</div>
+<main class="bawah"><div id="panel"></div></main>
+<script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
+<script src="/thinking-lab/suara.js?v=5"></script>
+<script src="/thinking-lab/panggung.js?v=5"></script>
+<script>
+/* Isi permainan Memilih Satu dari Lima. Toko, pelamar, dan ceritanya rekaan.
+   k menghitung kembalian, l melayani pembeli, t cerita atasan lama. true berarti baik, false berarti ada yang kurang.
+   Setiap pelamar punya satu kekurangan. Yang berbeda hanya apakah pemain sudah tahu sebelum menerimanya.
+   Penjelasan selalu mulai dari yang tadi dilakukan pemain: "Tadi Bapak/Ibu ..., jadi ...". */
+const CARA = {
+  k: { pendek: 'Kembalian', nama: 'Minta ia menghitung uang kembalian', ket: 'Ada lima pembeli yang membayar', belum: s => `meminta ${s} menghitung uang kembalian` },
+  l: { pendek: 'Pembeli', nama: 'Lihat caranya melayani pembeli', ket: 'Ada pembeli yang sedang kesal', belum: s => `melihat ${s} melayani pembeli` },
+  t: { pendek: 'Atasan lama', nama: 'Telepon atasan lamanya', ket: 'Pelamar sudah mengizinkan', belum: s => `menelepon atasan lama ${s}` }
+};
+const BELANJA = [[37000, 50000], [18500, 20000], [62000, 100000], [45500, 50000], [8000, 10000]];
+const PELAMAR = {
+  murni: { nama: 'Murni', wajah: 'biasa', lemah: ['l'],
+    sapa: 'Permisi, Pak, Bu. Saya sengaja datang lebih awal.', lihat: 'Ini Murni. Ia datang paling awal, dan pakaiannya rapi.',
+    k: [true, {}, 'Semuanya benar. Uangnya juga langsung ia susun rapi.'],
+    l: [false, 'Iya, Bu, sebentar.', 'Murni menjawab sambil melihat HP. Ibu itu sampai harus bertanya dua kali.'],
+    t: [true, 'Murni teliti dan tidak pernah terlambat. Tapi coba lihat sendiri waktu dia melayani pembeli, ya.', 'Atasan lamanya memuji Murni. Tetapi ada satu hal yang perlu kita lihat sendiri.'],
+    kurang: 'Sering melihat HP waktu melayani pembeli',
+    belum: ['Maaf, Bu. Tadi Ibu tanya apa, ya?', 'ia sering melihat HP waktu bekerja, dan sudah ada pembeli yang mengeluh.'],
+    tahu: ['HP saya sudah di laci, Pak, Bu.', { l: 'Tadi {BI} melihat sendiri, Murni sering melihat HP waktu melayani pembeli.' }, 'Jadi, sejak hari pertama {BI} memintanya menyimpan HP di laci. Sekarang pembeli dilayani dengan baik.'],
+    ingat: ['sering melihat HP', 'memintanya menyimpan HP'] },
+  sari: { nama: 'Sari', wajah: 'senang', lemah: ['k'],
+    sapa: 'Halo, Pak, Bu! Wah, tokonya lengkap sekali, ya. Saya senang bisa datang ke sini.', lihat: 'Ini Sari. Orangnya ramah dan mudah tersenyum.',
+    k: [false, { 1: 2500, 3: 5500, 4: 3000 }, 'Sari salah tiga kali. Pembelinya menerima uang lebih, jadi toko yang rugi.'],
+    l: [true, 'Aduh, maaf ya, Bu. Saya cek dulu harganya.', 'Ibu itu tadinya kesal, tetapi sekarang ikut tersenyum.'],
+    t: [true, 'Sari rajin, jarang sekali izin. Sampai sekarang pembeli di sini masih suka menanyakan dia.', 'Berarti, Sari memang pandai melayani pembeli.'],
+    kurang: 'Sering salah menghitung kembalian',
+    belum: ['Pak, Bu, uangnya kurang lagi. Saya bingung salahnya di mana.', 'Sari sering memberi kembalian terlalu banyak. Bulan ini uang toko sudah empat kali kurang.'],
+    tahu: ['Pak, Bu, hari ini uangnya pas lagi!', { k: 'Tadi {BI} melihat Sari salah menghitung tiga kali.' }, 'Jadi, sejak hari pertama {BI} memberinya kalkulator. Sekarang uang di toko selalu pas.'],
+    ingat: ['sering salah menghitung', 'memberinya kalkulator'] },
+  dewi: { nama: 'Dewi', wajah: 'cemas', lemah: ['l'],
+    sapa: 'Permisi. Saya Dewi. Maaf, saya agak gugup.', lihat: 'Ini Dewi. Suaranya pelan, dan ia banyak menunduk.',
+    k: [true, {}, 'Semuanya benar. Waktu menghitung uang, Dewi tidak gugup lagi.'],
+    l: [false, 'Sebentar ya, Bu. Saya... sebentar.', 'Dewi bisa membantu ibu itu. Tetapi waktu antreannya makin panjang, ia panik.'],
+    t: [true, 'Dua tahun Dewi di sini, uang toko tidak pernah kurang.', 'Berarti, Dewi sudah terbiasa memegang uang toko.'],
+    kurang: 'Panik waktu toko sedang ramai',
+    belum: ['Maaf, Pak, Bu. Antreannya panjang sekali, saya jadi bingung.', 'Dewi panik setiap kali toko ramai. Ada pembeli yang pergi karena terlalu lama menunggu.'],
+    tahu: ['Tadi ramai sekali, Pak, Bu, tapi saya sudah tidak bingung lagi.', { l: 'Tadi {BI} melihat Dewi panik waktu antreannya panjang.' }, 'Jadi, di minggu pertama {BI} menemaninya setiap kali toko ramai. Sekarang ia sudah berani sendiri.'],
+    ingat: ['panik waktu toko ramai', 'menemaninya'] },
+  galih: { nama: 'Galih', wajah: 'senang', lemah: ['t'],
+    sapa: 'Pak, Bu, saya sudah empat tahun jadi kasir. Tenang saja.', lihat: 'Ini Galih. Ia percaya diri, dan sudah lama jadi kasir.',
+    k: [true, {}, 'Semuanya benar, dan cepat sekali.'],
+    l: [true, 'Saya tanyakan dulu ke pemiliknya ya, Bu.', 'Galih tetap tenang. Masalahnya selesai, dan antreannya tetap jalan.'],
+    t: [false, 'Kerjanya bagus. Tapi hampir setiap minggu dia terlambat, jadi toko saya telat buka.', 'Waktu bertemu tadi, Galih tidak menceritakan hal ini.'],
+    kurang: 'Sering datang terlambat',
+    belum: ['Maaf, Pak, Bu, saya kesiangan lagi.', 'Galih sering terlambat. Bulan ini sudah empat kali, padahal pembeli sudah menunggu di depan toko.'],
+    tahu: ['Selamat pagi, Pak, Bu. Tokonya sudah saya buka.', { t: 'Tadi atasan lamanya bercerita bahwa Galih sering terlambat.' }, 'Jadi, sejak hari pertama {BI} sudah membicarakan jam masuknya. Bulan ini ia hanya sekali terlambat.'],
+    ingat: ['sering terlambat', 'membicarakan jam masuknya'] },
+  yoga: { nama: 'Yoga', wajah: 'cemas', lemah: ['k', 't'],
+    sapa: 'Maaf saya terlambat, Pak, Bu. Ban motor saya bocor.', lihat: 'Ini Yoga. Ia datang terlambat, dan bajunya kusut.',
+    k: [false, {}, 'Semuanya benar, tetapi lama. Ternyata Yoga belum pernah jadi kasir.'],
+    l: [true, 'Saya lihat dulu ke raknya ya, Bu.', 'Yoga mengecek raknya, lalu membantu membawakan belanjaan ibu itu.'],
+    t: [true, 'Di sini Yoga di bagian gudang, belum pernah jadi kasir. Tapi dia cepat belajar, dan tidak pernah terlambat.', 'Berarti, baru hari ini saja Yoga terlambat.'],
+    kurang: 'Belum pernah jadi kasir, jadi masih lambat',
+    belum: ['Maaf, Pak, Bu. Saya masih pelan-pelan.', 'Yoga belum pernah jadi kasir. Kerjanya masih lambat, jadi antreannya sering panjang.'],
+    tahu: ['Sudah lancar, Pak, Bu. Tadi saya jaga kasir sendirian.', { k: 'Tadi {BI} melihat Yoga masih lambat, karena belum pernah jadi kasir.', t: 'Tadi atasan lamanya bercerita bahwa Yoga belum pernah jadi kasir.' }, 'Jadi, di minggu pertama ia berlatih waktu toko sepi. Sekarang ia sudah lancar.'],
+    ingat: ['belum pernah jadi kasir', 'melatihnya'] }
+};
+const URUT = ['murni', 'sari', 'dewi', 'galih', 'yoga'];
+const KELUHAN = 'Lho, kok harganya beda dengan yang di rak?';
+// Yang dibawa pulang: contoh tugas untuk posisi yang sedang dicari
+const POSISI = {
+  kasir: ['Kasir', 'kasir', 'Minta pelamar menghitung kembalian dari lima contoh belanja.', 'Lihat caranya melayani satu pembeli, sementara pembeli lain menunggu.'],
+  toko: ['Pelayan toko', 'pelayan toko', 'Minta pelamar mencarikan lima barang dari sebuah daftar.', 'Lihat caranya membantu pembeli yang bingung memilih.'],
+  admin: ['Admin', 'admin', 'Buat daftar pesanan yang sengaja ada dua salahnya, lalu minta pelamar menemukannya.', 'Minta pelamar membalas pesan dari pelanggan yang sedang kesal.'],
+  gudang: ['Staf gudang', 'staf gudang', 'Minta pelamar mencocokkan sepuluh barang dengan catatan stoknya.', 'Tanyakan apa yang akan ia lakukan kalau barang yang datang kurang dari pesanan.'],
+  lain: ['Posisi lain', 'karyawan', 'Minta pelamar mencoba satu tugas kecil yang nanti ia kerjakan setiap hari.', 'Lihat caranya menghadapi pelanggan atau teman kerja.']
+};
+</script>
+<script src="/thinking-lab/orang.js?v=5"></script>
+<script>
+{
+const JUDUL = 'Memilih Satu dari Lima', MAKS = 6;
+ORANG.murni = { kulit: '#D89B6E', baju: '#8EDB9F', rambut: '#1B1A22', depan: 'M57 80c-4-40 16-62 43-62s47 22 43 62c-6-14-14-26-22-34-17 6-32 8-44 5-9 7-16 17-20 29z', belakang: 'M84 14a17 15 0 1 1 32 0v14H84z' };
+ORANG.sari = { kulit: '#E2AB80', baju: '#F5B82E', rambut: '#3A2320', depan: ORANG.laras.depan, belakang: 'M50 84c0-42 20-66 50-66s50 24 50 66c0 34 6 52 14 66H36c8-14 14-32 14-66z' };
+ORANG.dewi = { kulit: '#E8B78E', baju: '#C6D1EA', rambut: '#1B1A22', depan: 'M55 92c-5-48 15-74 45-74s50 26 45 74c-6-10-9-20-10-30-24 5-48 5-70 0-1 10-4 20-10 30z', belakang: 'M50 84c0-42 20-66 50-66s50 24 50 66v34H50z' };
+ORANG.galih = { kulit: '#C98556', baju: '#8FD3F5', rambut: '#22181A', depan: ORANG.pelamar.depan };
+ORANG.yoga = { kulit: '#B9774A', baju: '#E06A1B', rambut: '#22181A', depan: 'M56 78c-9-20-6-34 2-41-2-12 10-19 18-16 6-10 22-11 28-4 9-6 24-2 27 9 12 2 18 16 13 26 4 8 2 18 0 26-5-6-8-14-10-22-22 6-46 5-66-2-5 6-9 14-12 24z' };
+
+const baru = () => ({ di: 'sampul', i: 0, suka: '', kini: '', cek: [], terima: '', posisi: '', salin: '' });
+let S, P, sudah = []; // sudah: semua pengecekan yang pernah dilakukan, agar tombol kembali tidak mengembalikan kesempatan
+const $ = id => document.getElementById(id);
+const kata = n => ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam'][n];
+const isiBI = t => t.replace(/\{BI\}/g, BI), nama = k => PELAMAR[k].nama;
+const dicek = (o, c) => S.cek.includes(o + c), sisa = () => MAKS - S.cek.length, banyak = o => S.cek.filter(x => x.startsWith(o)).length;
+const tahuan = o => PELAMAR[o].lemah.filter(c => dicek(o, c)).map(c => o + c).length > 0;
+const rp = n => 'Rp' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+const kembalian = i => BELANJA[i][1] - BELANJA[i][0];
+const temuan = (o, c) => { const p = PELAMAR[o]; return c === 't' ? `"${p.t[1]}"` : p[c][2]; };
+const titikSisa = () => `<p class="sisa"><span>Masih bisa cek ${kata(sisa())} kali</span>${Array.from({ length: MAKS }, (_, i) => `<i class="${i < sisa() ? '' : 'habis'}" aria-hidden="true"></i>`).join('')}</p>`;
+const buku = () => `<table class="buku"><thead><tr><th><span class="sr">Pelamar</span></th>${Object.values(CARA).map(c => `<th scope="col">${c.pendek}</th>`).join('')}</tr></thead><tbody>${URUT.map(o => `<tr><th scope="row">${nama(o)}</th>${Object.keys(CARA).map(c =>
+  dicek(o, c) ? `<td class="${PELAMAR[o][c][0] ? 'baik' : 'awas'}"><span>${PELAMAR[o][c][0] ? 'Baik' : 'Kurang'}</span></td>` : '<td><span aria-label="Belum dicek">?</span></td>').join('')}</tr>`).join('')}</tbody></table>`;
+const nota = o => `<ul class="nota">${BELANJA.map(([h, b], i) => { const beri = PELAMAR[o].k[1][i] || kembalian(i), ya = beri === kembalian(i);
+  return `<li style="--u:${i}" class="${ya ? 'ya' : 'bukan'}"><span>Belanja ${rp(h)}, dibayar ${rp(b)}<small>Kembalian dari ${nama(o)}: ${rp(beri)}</small></span><b>${ya ? 'Benar' : 'Salah'}</b></li>`; }).join('')}</ul>`;
+const temukan = () => URUT.filter(tahuan).length;
+
+const ADEGAN = {
+  sampul: () => ({ bab: 0, judul: JUDUL, kata: `Lima orang ingin jadi kasir, tetapi hanya satu yang bisa diterima. Siapa yang ${BI} pilih?`, isi: tombol('Mulai bermain', 'halo') }),
+  halo: () => ({ bab: 1, bunyi: 'bel', kata: `Kasir di toko ${BI} baru saja pindah ke kota lain. Sekarang ada lima orang yang ingin menggantikannya. Kita kenalan dulu dengan mereka.`, isi: '<button type="button" class="btn" id="mulaiSapa">Mulai kenalan</button>' }),
+  sapa: () => { const o = URUT[S.i], p = PELAMAR[o], akhir = S.i === 4;
+    return { bab: 1, bunyi: 'pintu', tamu: o, mimik: p.wajah, nama: p.nama, jawab: p.sapa, kata: p.lihat, isi: akhir ? tombol('Lanjut', 'suka') : '<button type="button" class="btn" id="sapaBerikut">Siapa berikutnya?</button>' }; },
+  suka: () => ({ bab: 1, tamu: 'semua', kelas: 'jajar', ketuk: 'suka', kata: `Dari kelima orang tadi, siapa yang paling ${BI} sukai?`, isi: '<p class="muted">Ketuk orangnya. Nanti pilihannya masih bisa diganti.</p>' }),
+  sukaIni: () => ({ bab: 1, tamu: S.suka, mimik: 'senang', bunyi: 'lampu', kata: `${BI} memilih ${nama(S.suka)}. Tetapi kita baru bertemu sebentar, jadi belum tahu bagaimana ia bekerja. Kita cek dulu sebelum menerimanya, ya.`, isi: tombol('Bagaimana cara mengeceknya?', 'aturan') }),
+
+  aturan: () => ({ bab: 2, bunyi: 'bel', kata: `Kita bisa mengecek dengan tiga cara ini. Waktunya hanya cukup untuk enam kali, jadi pilih yang paling ingin ${BI} ketahui.`,
+    isi: `<ol class="ukuran">${Object.values(CARA).map(c => `<li>${c.nama}</li>`).join('')}</ol><p>Satu orang boleh dicek sampai tiga kali. Boleh juga setiap orang dicek satu kali.</p>` + tombol('Mulai mengecek', 'depan') }),
+  depan: () => { const n = S.cek.length;
+    if (!sisa()) return { bab: 2, tamu: 'semua', kelas: 'jajar', kata: `Waktunya habis. Ini yang sudah ${BI} ketahui.`, isi: buku() + tombol('Pilih siapa yang diterima', 'pilih') };
+    return { bab: 2, tamu: 'semua', kelas: 'jajar', ketuk: 'orang', kata: n ? 'Siapa lagi yang ingin dicek? Ketuk orangnya.' : 'Siapa yang ingin dicek dulu? Ketuk orangnya.', isi: titikSisa() + (n ? buku() + '<button type="button" class="linkbtn tengah" data-ke="pilih">Sudah cukup, saya mau memilih</button>' : '') }; },
+  cara: () => { const o = S.kini, n = banyak(o);
+    return { bab: 2, tamu: o, mimik: PELAMAR[o].wajah === 'cemas' && n ? 'biasa' : PELAMAR[o].wajah, kelas: 'kecilkan', kata: n === 3 ? `${nama(o)} sudah dicek dengan ketiga cara.` : n ? `Mau cek apa lagi dari ${nama(o)}?` : `Mau cek ${nama(o)} dengan cara apa?`,
+      isi: titikSisa() + Object.entries(CARA).filter(([c]) => dicek(o, c)).map(([c, v]) => `<div class="temuan"><b>${{ k: 'Waktu menghitung kembalian', l: 'Waktu melayani pembeli', t: 'Kata atasan lamanya' }[c]}</b>${temuan(o, c)}</div>`).join('') + (sisa() ? Object.entries(CARA).filter(([c]) => !dicek(o, c)).map(([c, v]) => `<button type="button" class="pilih" data-cek="${c}"><b>${v.nama}</b><small>${v.ket}</small></button>`).join('') : '') + `<button type="button" class="linkbtn tengah" data-ke="depan">${sisa() ? 'Cek orang lain' : 'Lihat semua hasilnya'}</button>` }; },
+  hasil: () => { const [o, c] = [S.kini, S.cara], p = PELAMAR[o], b = p[c][0];
+    const tombolnya = tombol(sisa() ? 'Lanjut' : 'Lihat semua hasilnya', 'depan');
+    const dasar = { bab: 2, tamu: o, mimik: b ? 'senang' : 'cemas', kelas: 'kecilkan' };
+    if (c === 'k') return { ...dasar, bunyi: 'koin', kata: `Lima pembeli membayar ke ${p.nama}. Apakah kembaliannya benar?`, isi: nota(o) + `<p class="simpul">${p.k[2]}</p>` + tombolnya };
+    if (c === 'l') return { ...dasar, bunyi: 'pintu', oleh: 'Seorang ibu yang berbelanja', soal: KELUHAN, nama: p.nama, jawab: p.l[1], kata: p.l[2], isi: tombolnya };
+    return { ...dasar, bunyi: 'bel', nama: `Atasan lama ${p.nama}, di telepon`, jawab: p.t[1], kata: p.t[2], isi: tombolnya }; },
+
+  pilih: () => ({ bab: 3, tamu: 'semua', kelas: 'jajar', ketuk: 'terima', bunyi: 'bel', kata: `Sekarang, siapa yang ${BI} terima? Mau tetap ${nama(S.suka)} seperti tadi, atau ganti?`, isi: buku() + '<p class="muted small">Ketuk orangnya. Tanda tanya artinya belum dicek.</p>' }),
+  terima: () => { const o = S.terima, n = banyak(o);
+    return { bab: 3, tamu: o, mimik: 'senang', senang: true, bunyi: 'hore', nama: nama(o), jawab: 'Terima kasih, Pak, Bu! Besok saya mulai bekerja.',
+      kata: (o === S.suka ? `Tadi ${BI} paling suka ${nama(o)}, dan sekarang tetap memilihnya. ` : `Tadi ${BI} paling suka ${nama(S.suka)}, tetapi sekarang memilih ${nama(o)}. `) + (n === 3 ? 'Kita juga sudah mengeceknya dengan ketiga cara.' : n ? `${nama(o)} baru dicek ${kata(n)} kali. Kita lihat bagaimana kerjanya, ya.` : `${nama(o)} belum dicek sama sekali. Kita lihat bagaimana kerjanya, ya.`),
+      isi: tombol('Lihat satu bulan kemudian', 'sebulan') }; },
+
+  sebulan: () => { const o = S.terima, p = PELAMAR[o], t = tahuan(o), c = p.lemah.find(c => dicek(o, c));
+    return { bab: 4, tamu: o, mimik: t ? 'senang' : 'cemas', senang: t, bunyi: t ? 'lampu' : 'redup', nama: `${p.nama}, satu bulan kemudian`, jawab: t ? p.tahu[0] : p.belum[0],
+      kata: isiBI(t ? `${p.tahu[1][c]} ${p.tahu[2]}` : `Tadi {BI} belum ${CARA[p.lemah[0]].belum(p.nama)}. Sekarang baru ketahuan, ${p.belum[1]}`), isi: tombol('Bagaimana dengan yang lain?', 'semua') }; },
+  semua: () => { const n = temukan();
+    return { bab: 4, bunyi: n === 5 ? 'hore' : 'kertas', senang: n === 5, kata: `Ternyata, setiap orang punya satu kekurangan. ${n === 5 ? `${BI} menemukan semuanya!` : n ? `Tadi ${BI} menemukan ${kata(n)} dari lima.` : 'Tadi belum ada yang ketahuan.'}`,
+      isi: `<ul class="kurang">${URUT.map(o => `<li class="${tahuan(o) ? 'ya' : ''}"><span><b>${nama(o)}</b>${PELAMAR[o].kurang}</span><i>${tahuan(o) ? 'Ketahuan' : 'Terlewat'}</i></li>`).join('')}</ul>` + tombol('Jadi, siapa yang paling tepat?', 'pagi') + `<button type="button" class="linkbtn tengah" id="ulangCek">${n === 5 ? 'Coba pilih orang lain' : 'Coba lagi, cari yang terlewat'}</button>` }; },
+
+  pagi: () => { const o = S.terima, [apa, bantu] = PELAMAR[o].ingat;
+    return { bab: 5, senang: true, bunyi: 'pagi', kata: `Tidak ada yang sempurna. Jadi, siapa pun yang dipilih, ${BI} perlu tahu kekurangannya sebelum ia mulai bekerja.`,
+      isi: `<p>${tahuan(o) ? `Tadi ${BI} sudah tahu ${nama(o)} ${apa}, jadi bisa ${bantu} sejak hari pertama.` : `Kalau tadi ${BI} sudah tahu ${nama(o)} ${apa}, ${BI} bisa ${bantu} sejak hari pertama, atau memilih orang lain.`}</p><details><summary>Apa kata penelitian?</summary><p class="small">Pelamar yang kesan pertamanya bagus cenderung mendapat nilai lebih tinggi sampai wawancara selesai. Kesan itu kadang memang benar, tetapi belum cukup (<a href="https://doi.org/10.1037/a0019918" target="_blank" rel="noopener">Barrick dan rekan, 2010</a>).</p><p class="small">Kalau pelamar mencoba contoh pekerjaannya, kita bisa memperkirakan cara ia bekerja nanti (<a href="https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/work-samples-and-simulations/" target="_blank" rel="noopener">panduan lembaga kepegawaian Amerika</a>). Bertanya ke atasan lamanya juga membantu, terutama kalau pelamarnya tinggal beberapa orang (<a href="https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/reference-checking/" target="_blank" rel="noopener">panduan yang sama</a>).</p><p class="small">Penelitian dan panduan ini berasal dari luar Indonesia.</p></details>` + tombol(`Coba di usaha ${BI}`, 'milik') }; },
+  milik: () => ({ bab: 5, kata: `Sekarang untuk usaha ${BI} sendiri. Sedang mencari siapa?`, isi: Object.entries(POSISI).map(([k, v]) => `<button type="button" class="pilih" data-posisi="${k}"><b>${v[0]}</b></button>`).join('') }),
+  lembar: () => ({ bab: 5, gulir: true, senang: true, bunyi: 'kertas', kata: `Sebelum menerima ${POSISI[S.posisi][1]} baru, coba tiga hal ini. Lakukan ke semua pelamar, supaya mudah dibandingkan.`, isi: isiLembar() })
+};
+
+const TANYA_ATASAN = 'Telepon atasan lamanya, kalau pelamar mengizinkan. Tanyakan, "Apa yang perlu saya bantu kalau ia bekerja di sini?"';
+const langkah = () => [...POSISI[S.posisi].slice(2), TANYA_ATASAN];
+const ADIL = 'Cukup 10 sampai 15 menit. Pakai contoh saja, jangan pekerjaan sungguhan, karena pelamar belum dibayar.';
+const teksLembar = () => `Sebelum menerima ${POSISI[S.posisi][1]} baru\n\n` + langkah().map((t, i) => `${i + 1}. ${t}`).join('\n') + `\n\n${ADIL}`;
+function isiLembar() {
+  const pos = POSISI[S.posisi][1], ps = `Halo Terang, saya baru bermain "${JUDUL}" di Thinking Lab. Saya sedang mencari ${pos} dan ingin dibantu memilihnya.`;
+  return `<div class="lembar"><h2>Sebelum menerima ${pos} baru</h2><ol>${langkah().map(t => `<li><p>${t}</p></li>`).join('')}</ol><p class="lanjutan">${ADIL}</p></div>
+  <button class="btn" type="button" id="salin">${S.salin === 'ya' ? 'Sudah disalin' : 'Salin daftar ini'}</button>
+  <p class="baik small" role="status">${S.salin === 'ya' ? 'Silakan tempel di WhatsApp atau catatan.' : S.salin === 'gagal' ? 'Daftarnya belum bisa disalin otomatis. Silakan salin sendiri dari kotak ini.' : ''}</p>
+  ${S.salin === 'gagal' ? `<textarea id="salinTeks" readonly aria-label="Daftar sebelum menerima karyawan">${teksLembar()}</textarea>` : ''}
+  <h2>Mau dibantu memilih karyawan?</h2>
+  <p>Kita siapkan contoh tugasnya bersama, lalu lihat siapa yang paling cocok untuk usaha ${BI}.</p>
+  <p class="wa" id="pesan">${ps}</p>
+  <a class="btn" id="wa" href="${waTeks(ps)}" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
+  <p class="small muted" style="margin-top:8px">Pesannya baru terkirim setelah ${BI} menekan kirim di WhatsApp.</p>
+  <a class="btn line" href="${HUB}#usaha"${LUAR}>Kembali ke Jalan Usaha</a>
+  <button class="btn line" type="button" id="ulang">Main lagi</button>
+  <p class="small muted kaki">Toko dan pelamar di permainan ini tidak nyata, dan pilihan ${BI} tidak dikirim ke Terang. Permainan ini untuk belajar, bukan tes psikologi.</p>`;
+}
+
+function gambar(A) {
+  document.body.style.setProperty('--n', A.bab === 5 ? 5 : Math.min(4, A.bab));
+  const T = $('tamu'), B = $('baris'), satu = A.tamu && A.tamu !== 'semua' ? A.tamu : '';
+  if (T.dataset.siapa !== satu) { T.dataset.siapa = satu; T.innerHTML = satu ? orang(satu) : ''; }
+  T.className = 'm-' + (A.mimik || 'biasa');
+  B.innerHTML = A.tamu !== 'semua' ? '' : URUT.map((o, i) => `<button type="button" class="pel m-${PELAMAR[o].wajah}${S.suka === o ? ' suka' : ''}" style="--u:${i}" ${A.ketuk ? `data-${A.ketuk}="${o}"` : 'disabled'}>${orang(o)}<b>${nama(o)}</b></button>`).join('');
+}
+
+P = Panggung({
+  kunci: 'memilih', babak: ['Bertemu', 'Mengecek', 'Memilih', 'Sebulan', 'Terang'], baru, gambar,
+  adegan: (di, s) => { S = s; return ADEGAN[di](); },
+  masuk: (di, s, api) => { S = s; P = api; sudah = [...new Set([...sudah, ...S.cek])]; S.cek = [...sudah]; if (di === 'pagi') api.nyalakan(); },
+  klik: async (b, t, { ke, tetap, ulang }) => {
+    if (t.suka) return ke('sukaIni', { suka: t.suka });
+    if (t.orang) return ke('cara', { kini: t.orang });
+    if (t.cek) return ke('hasil', { cara: t.cek, cek: [...S.cek, S.kini + t.cek] });
+    if (t.terima) return ke('terima', { terima: t.terima });
+    if (t.posisi) return ke('lembar', { posisi: t.posisi, salin: '' });
+    switch (b.id) {
+      case 'mulaiSapa': return ke('sapa', { i: 0 });
+      case 'sapaBerikut': return ke('sapa', { i: S.i + 1 });
+      case 'ulangCek': { const suka = S.suka; sudah = []; return ulang({ di: 'depan', suka }); }
+      case 'ulang': sudah = []; return ulang({ di: 'halo' });
+      case 'salin': S.salin = await salinTeks(teksLembar()); tetap('salin'); if (S.salin === 'gagal') { const k = $('salinTeks'); k.focus(); k.select(); }
+    }
+  }
+});
+}
+</script>
+</body>
+</html>
