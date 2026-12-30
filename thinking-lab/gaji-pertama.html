@@ -374,7 +374,7 @@ let penuh = false, bergerak = 0, pusat = [180, 174]; // penuh: seluruh jalan ter
 const ukur = () => { const r = $('papan').parentElement; return [r.clientWidth || 390, r.clientHeight || 470, $('hud').offsetTop + $('hud').offsetHeight + 6 || 100]; };
 // Letak papan supaya titik p ada di tengah layar, tanpa melewati tepi jalannya
 function kamera(p, semua = penuh) {
-  const [W, H, atas] = ukur(), t = H - atas, muat = Math.min((W - 12) / 360, (t - 10) / 350), z = semua ? muat : Math.max(muat, Math.min(W / 215, t / 150, 2.7));
+  const [W, H, atas] = ukur(), t = H - atas, muat = Math.min((W - 24) / 366, (t - 10) / 350), z = semua ? muat : Math.max(muat, Math.min(W / 215, t / 150, 2.7));
   const geser = (c, a, b, pjg) => pjg * z <= b - a ? (a + b - pjg * z) / 2 : Math.max(b - pjg * z, Math.min(a, (a + b) / 2 - c * z));
   return [geser(p[0], 8, W - 8, 360), semua ? atas + (t - 350 * z) / 2 : geser(p[1], atas + 6, H - 14, 350), z];
 }
@@ -402,7 +402,7 @@ function lukisPapan(A, diam) {
   function gerakkan() {
     let i = 0; putar = setInterval(() => { if (++i > 9) { clearInterval(putar); $('mata').innerHTML = mata(S.dadu); } else $('mata').innerHTML = mata(1 + (S.dadu + i) % 6); }, 70);
     // Dadu dilempar besar di tengah papan, berhenti sebentar, lalu kembali ke pojok
-    const [W, H, atas] = ukur(), D = $('dadu'), c = D.offsetWidth || 64, bs = Math.min(3, Math.min(W * .42, (H - atas) * .62) / c), dx = W / 2 - D.offsetLeft - c / 2, dy = (atas + H) / 2 - D.offsetTop - c / 2, di = r => `translate(${dx}px,${dy}px) rotate(${r}deg) scale(${bs.toFixed(2)})`;
+    const [W, H, atas] = ukur(), D = $('dadu'), kd = D.getBoundingClientRect(), kr = D.parentElement.getBoundingClientRect(), c = kd.width || 64, bs = Math.min(3, Math.min(W * .42, (H - atas) * .62) / c), dx = W / 2 - (kd.left - kr.left) - c / 2, dy = (atas + H) / 2 - (kd.top - kr.top) - c / 2, di = r => `translate(${dx}px,${dy}px) rotate(${r}deg) scale(${bs.toFixed(2)})`;
     D.animate([{ transform: `translate(${dx - W * .3}px,${dy - 60}px) rotate(-300deg) scale(${(bs * .5).toFixed(2)})`, opacity: 0 }, { transform: di(20), opacity: 1, offset: .42 }, { transform: di(0), offset: .54 }, { transform: di(0), offset: .82 }, { transform: 'none' }], { duration: LEMPAR, easing: 'ease-out' });
     const lama = { duration: Math.max(1, langkah * SATU), delay: LEMPAR, fill: 'backwards' };
     $('pion').animate(L.map(([a, b]) => ({ transform: `translate(${a}px,${b + 8}px)`, easing: 'ease-in-out' })), lama);
