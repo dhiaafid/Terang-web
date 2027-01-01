@@ -16,10 +16,10 @@
 <meta property="og:url" content="https://terang.consulting/thinking-lab/lowongan-ini-asli">
 <meta property="og:image" content="https://terang.consulting/hero.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/thinking-lab/panggung.css?v=5">
+
+
+
+<link rel="stylesheet" href="/thinking-lab/panggung.css?v=51">
 <style>
 /* Kios lowongan: papan berisi delapan kertas di dinding */
 .jendela{top:20%;height:34%}
@@ -72,6 +72,7 @@
 @media(max-height:600px){.kartuan .ruang{min-height:56px}}
 @media(prefers-reduced-motion:reduce){.contohGeser i{transform:rotate(6deg)}}
 </style>
+<link rel="stylesheet" href="/assets/t51/ui.css">
 </head>
 <body class="b0">
 <div class="ruang">
@@ -87,7 +88,7 @@
 <main class="bawah"><div id="panel"></div></main>
 <script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
 <script src="/thinking-lab/suara.js?v=5"></script>
-<script src="/thinking-lab/panggung.js?v=5"></script>
+<script src="/thinking-lab/panggung.js?v=51"></script>
 <script>
 /* Isi permainan Lowongan Ini Asli? Semua usaha, orang, dan lowongannya rekaan.
    Tanda-tandanya dari Kemnaker, OJK, Satgas PASTI, dan Komdigi (tautannya ada di layar terakhir).
@@ -172,18 +173,19 @@ const rekap = a => `<ul class="rekap">${a.map(L => `<li class="${L.asli ? 'ya' :
 const gelembung = (t, aku) => `<p class="gelembung${aku ? ' aku' : ''}"><small>${aku ? 'Raka' : 'Bagian rekrutmen'}</small>${t}</p>`;
 
 const ADEGAN = {
-  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Lowongan yang asli dan yang tipuan bisa terlihat sama. Ayo belajar membedakannya.', isi: tombol('Mulai bermain', 'halo') }),
+  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Iklan ini terlihat meyakinkan. Apa yang perlu kamu cek?', isi: '<p class="tl-tip">Bantu Raka menilai delapan lowongan. Geser kartu, ketuk tombol, atau pakai tombol panah kiri dan kanan.</p>' + tombol('Periksa delapan lowongan', 'halo') }),
   halo: () => ({ bab: 1, bunyi: 'pintu', tamu: 'raka', mimik: 'cemas', nama: 'Raka, temanmu', jawab: 'Aku menemukan delapan lowongan minggu ini. Tetapi bulan lalu aku hampir tertipu, jadi sekarang aku ragu. Bantu aku memilih, ya?', kata: 'Raka percaya padamu. Kita bantu, ya. Kedelapan lowongannya sudah ditempel di papan itu.', isi: tombol('Ayo kita bantu', 'cara') }),
   cara: () => ({ bab: 1, kata: 'Caranya mudah. Kalau menurutmu lowongannya tipuan, geser kartunya ke kiri. Kalau asli, geser ke kanan. Kamu juga bisa memakai tombol di bawah kartunya.', isi: '<div class="contohGeser" aria-hidden="true"><span>Tipuan</span><span>Asli</span><i></i></div>' + tombol('Aku mengerti', 'kilat') }),
 
   kilat: () => ({ bab: 2, bunyi: 'bel', kata: 'Babak ini kita main cepat-cepatan. Ada tiga lowongan, dan kamu hanya boleh melihat iklannya. Pakai perasaanmu dulu. Nanti kita lihat, seberapa sering perasaan itu benar.', isi: '<button type="button" class="btn" id="mulaiKilat">Lihat kartu pertama</button>' }),
   kartu: () => { const awal = S.i < AWAL, n = awal ? S.i + 1 : S.i - AWAL + 1, sisa = 3 - S.buka.length;
     return { bab: awal ? 2 : 3, kelas: 'kartuan', kata: awal ? `Lowongan ${kata(n)} dari tiga. Asli atau tipuan?` : `Lowongan ${kata(n)} dari lima. ` + (sisa === 3 ? 'Ketuk pertanyaannya untuk memeriksa.' : sisa ? 'Lanjut periksa, atau sudah yakin?' : 'Jadi, asli atau tipuan?'), isi: kartu() }; },
+  petunjuk: () => { const l=LOKER[S.i], b=benar(l); return {bab:2,senang:b,kata:(b?'Tepat! ':'Coba lihat lagi. ')+l.usaha+' dalam cerita ini '+(l.asli?'asli.':'tipuan.'),isi:`<p class="tl-note">${l.kenapa}</p><button class="btn" type="button" id="kilatLanjut">${S.i===AWAL-1?'Lihat hasilnya':'Lowongan berikutnya'}</button>`}; },
   hasilKilat: () => { const a = LOKER.slice(0, AWAL), n = jumlah(a);
     return { bab: 2, senang: n === 3, bunyi: n === 3 ? 'hore' : 'redup', kata: n === 3 ? 'Ketiganya benar! Tetapi coba jujur, tadi kamu yakin atau hanya menebak?' : `${besar(hasil(n, 'tiga'))}. Wajar, kok. Iklan yang rapi bisa menipu, dan iklan yang berantakan bisa jujur.`,
       isi: rekap(a) + tombol('Lalu, bagaimana memeriksanya?', 'alat') }; },
 
-  alat: () => ({ bab: 3, bunyi: 'lampu', kata: 'Tadi surat dari PT Samudra terlihat rapi, padahal pelamarnya disuruh membayar tiket dulu. Supaya tidak tertipu tampilan, sekarang kita tanyakan tiga hal ini di setiap lowongan.', isi: `<ol class="ukuran">${PERIKSA.map(t => `<li>${t}</li>`).join('')}</ol><p>Di setiap kartu, ketuk ketiga pertanyaannya untuk melihat jawabannya. Setelah itu, baru geser.</p><button type="button" class="btn" id="mulaiPeriksa">Periksa lima lowongan</button>` }),
+  alat: () => ({ bab: 3, bunyi: 'lampu', kata: 'Tadi surat dari PT Samudra terlihat rapi, padahal pelamarnya disuruh membayar tiket dulu. Supaya tidak tertipu tampilan, sekarang kita tanyakan tiga hal ini di setiap lowongan.', isi: `<ol class="ukuran">${PERIKSA.map(t => `<li>${t}</li>`).join('')}</ol><p>Di setiap kartu, ketuk ketiga pertanyaannya untuk melihat jawabannya. Lalu geser atau pilih tombol di bawah kartu.</p><button type="button" class="btn" id="mulaiPeriksa">Periksa lima lowongan</button>` }),
   dampak: () => { const L = LOKER[S.i], b = benar(L), akhir = S.i === LOKER.length - 1;
     return { bab: 3, tamu: 'raka', mimik: b ? 'senang' : 'cemas', senang: b, bunyi: b ? 'lampu' : 'redup', nama: 'Raka, beberapa hari kemudian', jawab: b ? L.benar : L.salah, kata: `${b ? 'Kamu benar' : 'Ternyata'}, yang ini ${L.asli ? 'asli' : 'tipuan'}. ${L.pelajaran}`, isi: akhir ? tombol('Lihat hasilnya', 'skor') : '<button type="button" class="btn" id="kartuBerikut">Lowongan berikutnya</button>' }; },
   skor: () => { const n = jumlah(LOKER.slice(AWAL)), a = jumlah(LOKER.slice(0, AWAL));
@@ -202,7 +204,7 @@ const ADEGAN = {
   tanya: () => { const [t, a, b] = LOWONGANKU[Math.min(S.jawab.length, 2)]; return { bab: 5, kata: t, isi: `<div class="dua"><button type="button" class="btn line" data-jawab="0">${a}</button><button type="button" class="btn" data-jawab="1">${b}</button></div>` }; },
   saran: () => { const kosong = !S.jawab.length, i = S.jawab.indexOf(false);
     return { bab: 5, gulir: true, senang: kosong || i < 0, bunyi: i === 0 ? 'bel' : 'hore', kata: kosong ? 'Tidak apa-apa. Simpan tiga pertanyaan tadi untuk lowongan pertama yang kamu temukan, ya.' : i < 0 ? 'Kamu sudah memeriksanya dengan baik!' : i === 0 ? 'Berhenti dulu, ya. Ini yang perlu kamu lakukan.' : 'Sudah hampir lengkap. Sebelum melamar, lakukan satu hal ini dulu.',
-      isi: (kosong ? `<ol class="ukuran">${PERIKSA.map(t => `<li>${t}</li>`).join('')}</ol>` : `<p class="kartu diam-saja" id="saranTeks">${i < 0 ? BAIK : LOWONGANKU[i][3]}</p>`) + `<h2>Mau CV-mu ditinjau sebelum melamar?</h2><p>Kita lihat bersama bagian mana yang sudah kuat dan mana yang masih bisa diperbaiki. Gratis untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja.</p><a class="btn" href="${DAFTAR}" target="_blank" rel="noopener">Daftar review CV</a><p class="small muted" style="margin-top:8px">Di formulirnya, pilih "Review CV".</p><a class="btn line" href="${HUB}#karir"${LUAR}>Kembali ke Jalan Karir</a><button class="btn line" type="button" id="ulang">Main lagi</button><p class="small muted kaki">Orang, usaha, dan lowongan di permainan ini tidak nyata, dan jawabanmu tidak dikirim ke Terang. Permainan ini untuk belajar, jadi tidak bisa memastikan apakah sebuah lowongan asli.</p>` }; }
+      isi: (kosong ? `<ol class="ukuran">${PERIKSA.map(t => `<li>${t}</li>`).join('')}</ol>` : `<p class="kartu diam-saja" id="saranTeks">${i < 0 ? BAIK : LOWONGANKU[i][3]}</p>`) + `<h2>Mau CV-mu ditinjau sebelum melamar?</h2><p>Kita lihat bersama bagian mana yang sudah kuat dan mana yang masih bisa diperbaiki. Gratis untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja.</p><a class="btn" href="${DAFTAR}" target="_blank" rel="noopener">Daftar review CV</a><p class="small muted" style="margin-top:8px">Di formulirnya, pilih "Review CV".</p><a class="btn line" href="${HUB}#karir"${LUAR}>Kembali ke Jalan Karier</a><button class="btn line" type="button" id="ulang">Main lagi</button><p class="small muted kaki">Orang, usaha, dan lowongan di permainan ini tidak nyata, dan jawabanmu tidak dikirim ke Terang. Permainan ini untuk belajar, jadi tidak bisa memastikan apakah sebuah lowongan asli.</p>` }; }
 };
 
 const WARNA = { kosong: '#FBF8F2', ya: '#8EDB9F', bukan: '#FF9A78' };
@@ -224,8 +226,7 @@ function putuskan(asli) {
   }
   const lanjut = () => { sibuk = false; const pilih = { ...S.pilih, [L.id]: asli };
     if (S.i >= AWAL) return P.ke('dampak', { pilih });
-    if (S.i === AWAL - 1) return P.ke('hasilKilat', { pilih });
-    P.ke('kartu', { pilih, i: S.i + 1 }); };
+    P.ke('petunjuk', { pilih }); };
   Suara.main('kertas');
   if (tenang) return lanjut();
   sibuk = true; K.classList.remove('ditarik', 'balik'); K.classList.add('lepas');
@@ -262,6 +263,7 @@ P = Panggung({
     if (t.jawab) { const j = [...S.jawab, t.jawab === '1']; return ke(j.length === 3 || (j.length === 1 && !j[0]) ? 'saran' : 'tanya', { jawab: j }); }
     switch (b.id) {
       case 'mulaiKilat': return ke('kartu', { i: 0, pilih: {} });
+      case 'kilatLanjut': return S.i===AWAL-1 ? ke('hasilKilat') : ke('kartu',{i:S.i+1});
       case 'mulaiPeriksa': return ke('kartu', { i: AWAL });
       case 'kartuBerikut': return ke('kartu', { i: S.i + 1 });
       case 'gantiBalasan': return ke('chat');

@@ -5,10 +5,10 @@
 <script>(function(){var p=location.pathname,q=location.search,c=p.replace(/\/index\.html$/,"/").replace(/\.html$/,""),s=q.replace(/([?&])v=[^&]*&?/,"$1").replace(/[?&]$/,"");if(c!==p||s!==q)history.replaceState(null,"",c+s+location.hash);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ajukan Kerja Sama | Terang Consulting</title>
-<meta name="description" content="Ceritakan kebutuhan organisasi Bapak/Ibu kepada Terang Consulting.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Ceritakan kebutuhan organisasi Anda kepada Terang Consulting.">
+
+
+
 <style>
 :root{--bg:#FBF8F2;--surface:#FFFFFF;--ink:#141A2B;--muted:#525A6E;--hair:#E3DCCD;--navy:#142B5C;--deep:#0E1A35;--orange:#E06A1B;--sun:#F5B82E;--sky:#DCE6F7}
 *{box-sizing:border-box;margin:0}
@@ -69,7 +69,9 @@ footer a{color:var(--muted)}
 .switch-note{color:var(--muted);font-size:.9rem;text-align:center;margin:10px 0 26px}
 .switch-note a{color:var(--navy);font-weight:700}
 .sos{display:flex;gap:10px;justify-content:center;margin:0 0 14px}.sos a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;color:#142B5C;background:rgba(20,43,92,.08);transition:color .2s,background .2s}.sos a:hover,.sos a:focus-visible{color:#FBF8F2;background:#E06A1B}
+#ringkas{scroll-margin-top:16px;margin-bottom:20px}#ringkas h2{color:var(--navy);letter-spacing:-.03em;font-size:1.35rem}#ringkas dl{margin:16px 0;padding:18px 20px;border-radius:18px;background:#e9eff8;color:#0e1a35}#ringkas dt{font-size:13px;font-weight:700;color:#475875}#ringkas dd{white-space:pre-line;overflow-wrap:anywhere;font-weight:650;margin:0 0 11px}#ringkas dd:last-child{margin:0}#ubah{margin-top:0;min-height:44px}#ubah:disabled{opacity:.55}
 </style>
+<link rel="stylesheet" href="/assets/t51/ui.css">
 </head>
 <body>
 <nav><div class="wrap">
@@ -84,39 +86,17 @@ footer a{color:var(--muted)}
       <img class="sun" src="maskot-4.jpg" alt="Maskot matahari Terang" width="124" height="124">
       <img class="face" src="wajah-2.png" alt="" width="88" height="88">
     </div>
-    <h1>Apa yang sedang dihadapi<br><span>organisasi Bapak/Ibu?</span></h1>
-    <p>Ceritakan singkat kebutuhannya. Kami akan menghubungi Bapak/Ibu untuk mengatur waktu diskusi awal tanpa biaya.</p>
+    <h1>Apa yang dibutuhkan<br><span>tim Anda?</span></h1>
+    <p>Diskusi awal gratis. Pilih topik yang ingin dibahas, lalu isi kontak agar kami bisa mengatur jadwal dengan Anda.</p>
   </div>
 </header>
 
 <main class="wrap">
   <div class="card">
-    <div id="pindah"><div class="switch" role="navigation" aria-label="Pilih form"><a href="/daftar">Untuk pribadi</a><span aria-current="page">Untuk lembaga</span></div>
-    <p class="switch-note">Ingin konsultasi karir untuk diri sendiri? Pilih <a href="/daftar">Untuk pribadi</a>.</p></div>
+    <div id="pindah"><div class="switch" role="navigation" aria-label="Pilih form"><a href="/daftar">Konsultasi karier</a><span aria-current="page">Untuk organisasi</span></div>
+    <p class="switch-note">Ingin konsultasi karier untuk diri sendiri? Pilih <a href="/daftar">Konsultasi karier</a>.</p></div>
     <form id="form" novalidate>
       <input type="hidden" name="jenis_form" value="klien">
-      <fieldset>
-        <p class="sec">Dengan siapa kami berbicara?</p>
-        <p class="sec-sub">Agar kami dapat menghubungi Bapak/Ibu.</p>
-        <div class="f"><label class="t" for="nama">Nama lengkap <span class="req">*</span></label><input type="text" id="nama" name="nama" autocomplete="name" required></div>
-        <div class="f"><label class="t" for="jabatan">Jabatan</label><input type="text" id="jabatan" name="jabatan" autocomplete="organization-title"></div>
-        <div class="f"><label class="t" for="wa">Nomor WhatsApp <span class="req">*</span></label><input type="tel" id="wa" name="wa" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required></div>
-        <div class="f"><label class="t" for="email">Email kantor</label><input type="email" id="email" name="email" autocomplete="email"></div>
-      </fieldset>
-
-      <fieldset>
-        <p class="sec">Organisasi seperti apa?</p>
-        <p class="sec-sub">Agar kami datang dengan gambaran yang tepat.</p>
-        <div class="f"><label class="t" for="instansi">Nama instansi <span class="req">*</span></label><input type="text" id="instansi" name="instansi" autocomplete="organization" required></div>
-        <div class="f"><p class="t" style="font-weight:700;margin-bottom:6px">Jenis instansi <span class="req">*</span></p>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="jenis" value="UMKM" required><span>UMKM</span></label>
-            <label class="chip"><input type="radio" name="jenis" value="Perusahaan atau instansi"><span>Perusahaan atau instansi</span></label>
-            <label class="chip"><input type="radio" name="jenis" value="Sekolah atau kampus"><span>Sekolah atau kampus</span></label>
-          </div></div>
-        <div class="f"><label class="t" for="kota">Kota</label><input type="text" id="kota" name="kota" autocomplete="address-level2"></div>
-      </fieldset>
-
       <fieldset>
         <p class="sec">Apa yang ingin dibahas?</p>
         <p class="sec-sub">Boleh pilih lebih dari satu.</p>
@@ -128,12 +108,33 @@ footer a{color:var(--muted)}
         </div></div>
         <div class="f"><label class="t" for="layanan">Jenis layanan yang dibutuhkan</label>
           <select id="layanan">
-            <option value="">Pilih salah satu</option><option>Asesmen atau psikotes</option><option>Pelatihan</option><option>Pendampingan</option><option>Belum tahu</option>
+            <option value="">Pilih salah satu</option><option>Asesmen atau psikotes</option><option>Rekrutmen</option><option>Pemetaan potensi tim</option><option>Kesejahteraan karyawan</option><option>Pelatihan</option><option>Pendampingan</option><option>Belum tahu</option>
           </select></div>
         <div class="f"><label class="t" for="peserta">Perkiraan jumlah peserta</label><input type="number" id="peserta" inputmode="numeric" min="1" max="10000" step="1" placeholder="Contoh: 20"></div>
         <div class="f"><label class="t" for="waktu">Perkiraan waktu pelaksanaan</label><input type="text" id="waktu" maxlength="100" placeholder="Contoh: Februari 2027"></div>
         <div class="f"><label class="t" for="cerita">Ceritakan singkat kebutuhan atau tantangan yang sedang dihadapi</label><textarea id="cerita" name="cerita" maxlength="1800"></textarea></div>
-        <div class="f"><label class="t" for="sumber">Tahu Terang dari mana?</label>
+        </fieldset>
+<fieldset>
+        <p class="sec">Organisasi seperti apa?</p>
+        <p class="sec-sub">Agar kami datang dengan gambaran yang tepat.</p>
+        <div class="f"><label class="t" for="instansi">Nama instansi <span class="req">*</span></label><input type="text" id="instansi" name="instansi" autocomplete="organization" required></div>
+        <div class="f"><p class="t" style="font-weight:700;margin-bottom:6px">Jenis instansi <span class="req">*</span></p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="jenis" value="UMKM" required><span>UMKM</span></label>
+            <label class="chip"><input type="radio" name="jenis" value="Perusahaan atau instansi"><span>Perusahaan atau instansi</span></label>
+            <label class="chip"><input type="radio" name="jenis" value="Sekolah atau kampus"><span>Sekolah atau kampus</span></label>
+          </div></div>
+        <div class="f"><label class="t" for="kota">Kota</label><input type="text" id="kota" name="kota" autocomplete="address-level2"></div>
+      </fieldset>
+<fieldset>
+        <p class="sec">Dengan siapa kami berbicara?</p>
+        <p class="sec-sub">Agar kami dapat menghubungi Anda.</p>
+        <div class="f"><label class="t" for="nama">Nama lengkap <span class="req">*</span></label><input type="text" id="nama" name="nama" autocomplete="name" required></div>
+        <div class="f"><label class="t" for="jabatan">Jabatan</label><input type="text" id="jabatan" name="jabatan" autocomplete="organization-title"></div>
+        <div class="f"><label class="t" for="wa">Nomor WhatsApp <span class="req">*</span></label><input type="tel" id="wa" name="wa" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required></div>
+        <div class="f"><label class="t" for="email">Email kantor</label><input type="email" id="email" name="email" autocomplete="email"></div>
+      </fieldset>
+<fieldset><p class="sec">Sumber informasi dan persetujuan</p><div class="f"><label class="t" for="sumber">Tahu Terang dari mana?</label>
           <select id="sumber" name="sumber">
             <option value="">Pilih salah satu</option><option>Instagram</option><option>LinkedIn</option><option>TikTok</option><option>Rekan atau kenalan</option><option>Lainnya</option>
           </select></div>
@@ -142,14 +143,15 @@ footer a{color:var(--muted)}
       </fieldset>
 
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" type="submit" id="kirim">Kirim kebutuhan</button>
+      <section id="ringkas" hidden><h2>Periksa sebelum mengirim</h2><dl></dl><button type="button" id="ubah" class="ghost">Ubah isian</button></section>
+      <button class="btn" type="submit" id="kirim">Cek kebutuhan tim</button>
       <p class="err" id="err" role="alert"></p>
     </form>
 
     <div class="done" id="done" role="status">
       <img src="maskot-4.jpg" alt="" width="132" height="132">
-      <h2>Terima kasih, kebutuhan Bapak/Ibu sudah kami terima.</h2>
-      <p>Kami akan menghubungi Bapak/Ibu dalam waktu dekat untuk mengatur waktu diskusi awal.</p>
+      <h2>Terima kasih, kebutuhan Anda sudah kami terima.</h2>
+      <p>Kami akan menghubungi Anda dalam waktu dekat untuk mengatur waktu diskusi awal.</p>
       <a class="ghost" href="/">Kembali ke web Terang</a>
     </div>
   </div>
@@ -170,22 +172,93 @@ form.sumber.addEventListener('change', () => {
 const err = document.getElementById('err');
 const tombol = document.getElementById('kirim');
 
+const rangkum=document.getElementById('ringkas'),editData=document.getElementById('ubah');
+const labelCek=tombol.textContent;
+let ditinjau=null, siapKirim=0;
+function ubahIsian(){
+  ditinjau=null;
+  rangkum.hidden=true;
+  rangkum.querySelector('dl').replaceChildren();
+  for(const item of form.querySelectorAll('fieldset'))item.hidden=false;
+  tombol.textContent=labelCek;
+}
+editData.onclick=()=>{if(tombol.disabled)return;ubahIsian();form.scrollIntoView({block:'start'})};
+function periksa(d){
+  const baru=JSON.stringify([...d]);
+  if(ditinjau===baru)return Date.now()>=siapKirim;
+  siapKirim=Date.now()+500;
+  ditinjau=baru;
+  const daftar=rangkum.querySelector('dl');
+  daftar.replaceChildren();
+  const daftarLabel={bantuan:'Topik',cerita:'Kebutuhan',jenis:'Jenis organisasi',instansi:'Organisasi',status:'Status saat ini',pendidikan:'Pendidikan',jurusan:'Jurusan',nama:'Nama lengkap',wa:'WhatsApp',email:'Email',kota:'Kota',jabatan:'Jabatan',komunitas:'Komunitas',sumber:'Sumber informasi',setuju:'Penggunaan data',setuju_wa:'Pengingat WhatsApp'};
+  for (const [key,label] of Object.entries(daftarLabel)){
+    let val=d.getAll(key).map(x=>x==='Review CV'?'Tinjau CV':x==='Konsultasi arah karir'?'Konsultasi arah karier':x).join(', ').trim();
+    if(key==='setuju_wa'&&d.get('jenis_form')==='karir')val=val?'Ya':'Tidak';
+    if(key==='setuju')val='Setuju';
+    if(!val)continue;
+    const dt=document.createElement('dt'),dd=document.createElement('dd');
+    dt.textContent=label;dd.textContent=val;daftar.append(dt,dd);
+  }
+  for(const item of form.querySelectorAll('fieldset'))item.hidden=true;
+  rangkum.hidden=false;
+  tombol.textContent=d.get('jenis_form')==='karir'?'Kirim pendaftaran':'Kirim kebutuhan';
+  editData.focus();rangkum.scrollIntoView({block:'start'});
+  return false;
+}
+
 function salah(pesan, el){
+  if(ditinjau&&!tombol.disabled)ubahIsian();
   err.textContent = pesan; err.style.display = 'block';
   if (el) el.focus();
 }
 
+// Respons yang tidak dapat dibaca belum membuktikan apakah isian tersimpan.
+async function konfirmasi(alamat, opsi) {
+  const kontrol = new AbortController();
+  const batas = setTimeout(() => kontrol.abort(), 20000);
+  try {
+    const respons = await fetch(alamat, { ...opsi, mode: 'cors', signal: kontrol.signal });
+    if (!respons.ok) throw new Error('status');
+    const hasil = await respons.json();
+    if (hasil?.ok === false) return false;
+    if (hasil?.ok !== true) throw new Error('format');
+    return true;
+  } finally {
+    clearTimeout(batas);
+  }
+}
+
+function hubungiTim(wadah) {
+  const link = document.createElement('a');
+  link.href = 'https://wa.me/6285157781125?text=' + encodeURIComponent('Halo Terang, mohon bantu cek status formulir saya.');
+  link.textContent = 'Hubungi Terang lewat WhatsApp';
+  link.rel = 'noopener noreferrer';
+  link.target = '_blank';
+  wadah.append(document.createElement('br'), link);
+}
+
+function kunci(aktif, label) {
+  for (const bagian of form.querySelectorAll('fieldset')) bagian.disabled = aktif;
+  editData.disabled=aktif;
+  tombol.disabled = aktif;
+  tombol.textContent = label;
+}
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (tombol.disabled) return;
   err.style.display = 'none';
   const d = new FormData(form);
+  if (d.get('website')) return salah('Formulir belum dapat diproses. Hubungi tim Terang.');
+  if (!form.email.validity.valid) return salah('Periksa kembali alamat email.', form.email);
+  if (!form.peserta.validity.valid) return salah('Gunakan angka bulat 1 sampai 10.000 untuk jumlah peserta.', form.peserta);
   if (!d.get('nama').trim()) return salah('Nama lengkap wajib diisi.', form.nama);
   if (!d.get('instansi').trim()) return salah('Nama instansi wajib diisi.', form.instansi);
   if (d.get('wa').replace(/\D/g,'').length < 9) return salah('Nomor WhatsApp belum lengkap.', form.wa);
   if (!d.get('jenis')) return salah('Pilih jenis instansi.');
   if (d.get('sumber') === 'Lainnya') {
     const lain = form.sumber_lain.value.trim();
-    if (!lain) return salah('Sebutkan dari mana Bapak atau Ibu tahu Terang.', form.sumber_lain);
+    if (!lain) return salah('Sebutkan dari mana Anda tahu Terang.', form.sumber_lain);
     d.set('sumber', 'Lainnya: ' + lain);
   }
   const rinci = [['Jenis layanan', form.layanan.value], ['Perkiraan peserta', form.peserta.value.trim()], ['Perkiraan waktu', form.waktu.value.trim()]]
@@ -193,20 +266,42 @@ form.addEventListener('submit', async (e) => {
   if (rinci) d.set('cerita', rinci + '\n' + (d.get('cerita') || '').trim());
   if (!d.get('setuju')) return salah('Centang persetujuan penggunaan data terlebih dahulu.', form.setuju);
 
-  tombol.disabled = true; tombol.textContent = 'Mengirim...';
+  if(!periksa(d))return;
+  const labelAwal = labelCek;
+  kunci(true, 'Mengirim...');
   try {
-    await fetch(ALAMAT_PENERIMA, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) });
+    const diterima = await konfirmasi(ALAMAT_PENERIMA, {
+      method: 'POST', body: new URLSearchParams(d)
+    });
+    if (!diterima) {
+      kunci(false, labelAwal);ubahIsian();
+      salah('Sistem menolak isian. Periksa kembali formulir atau hubungi tim Terang.');
+      hubungiTim(err);
+      return;
+    }
     form.style.display = 'none';
     document.getElementById('pindah').style.display = 'none';
     document.getElementById('done').style.display = 'block';
     window.scrollTo({ top: document.querySelector('.card').offsetTop - 20, behavior: 'smooth' });
-  } catch (x) {
-    salah('Pesan belum terkirim. Mohon periksa koneksi internet lalu coba lagi.');
-    tombol.disabled = false; tombol.textContent = 'Kirim kebutuhan';
+  } catch {
+    kunci(true, 'Menunggu konfirmasi');
+    salah('Status pengiriman belum dapat dipastikan. Agar data tidak tercatat dua kali, hubungi kami sebelum mengirim ulang.');
+    hubungiTim(err);
   }
 });
 </script>
-<script src="chatbot-data.js?v=5"></script>
-<script src="chatbot.js?v=5"></script>
-</body>
+<script src="chatbot-data.js?v=51"></script>
+<script src="chatbot.js?v=51"></script>
+<script>
+(()=>{
+ const params=new URLSearchParams(location.search),key=params.get('topik');
+ const opsi={pelatihan:[1,'Pelatihan'],rekrutmen:[0,'Rekrutmen'],asesmen:[0,'Asesmen atau psikotes'],pemetaan:[0,'Pemetaan potensi tim'],pendampingan:[1,'Pendampingan'],kesejahteraan:[2,'Kesejahteraan karyawan']};
+ const item=Object.hasOwn(opsi,key)?opsi[key]:null;
+ if(item&&!form.querySelector('[name="bantuan"]:checked')&&!form.layanan.value){
+   form.querySelectorAll('[name="bantuan"]')[item[0]].checked=true;
+   form.layanan.value=item[1];
+ }
+ if(params.get('jenis')==='sekolah'&&!form.querySelector('[name="jenis"]:checked'))form.querySelector('[value="Sekolah atau kampus"]').checked=true;
+})();
+</script></body>
 </html>

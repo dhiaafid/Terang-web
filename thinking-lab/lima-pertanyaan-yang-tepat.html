@@ -12,14 +12,14 @@
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="Terang Consulting">
 <meta property="og:title" content="Lima Pertanyaan yang Tepat">
-<meta property="og:description" content="Temukan pertanyaan yang membantu Bapak/Ibu memilih orang.">
+<meta property="og:description" content="Temukan pertanyaan yang membantu Anda memilih orang.">
 <meta property="og:url" content="https://terang.consulting/thinking-lab/lima-pertanyaan-yang-tepat">
 <meta property="og:image" content="https://terang.consulting/hero.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/thinking-lab/panggung.css?v=5">
+
+
+
+<link rel="stylesheet" href="/thinking-lab/panggung.css?v=51">
 <style>
 /* Lima lampu di ruang wawancara */
 #lampu{left:50%;top:46px;width:min(100%,560px);transform:translateX(-50%);display:flex;justify-content:space-around;padding:0 6px;pointer-events:none}
@@ -37,6 +37,7 @@
 @container (max-height:235px){.lp{width:36px}}
 .diam-saja{margin:0 0 14px;cursor:default}
 </style>
+<link rel="stylesheet" href="/assets/t51/ui.css">
 </head>
 <body class="b0">
 <div class="ruang">
@@ -55,7 +56,7 @@
 <p class="sr" id="lampuKet" role="status"></p>
 <script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
 <script src="/thinking-lab/suara.js?v=5"></script>
-<script src="/thinking-lab/panggung.js?v=5"></script>
+<script src="/thinking-lab/panggung.js?v=51"></script>
 <script>
 // Isi permainan: posisi, sifat yang dicari, pertanyaan, dan jawaban rekaan
 const POSISI = {
@@ -69,7 +70,7 @@ const POSISI = {
     situasi: { a: ['Suka bertemu orang?', 'Suka sekali.'],
       b: ['Pembeli mencari barang yang sedang habis. Apa yang Anda lakukan?', 'Saya tanya dulu untuk keperluan apa, lalu tawarkan yang mirip. Kalau tidak cocok, saya catat pesanannya dan kabari saat barangnya datang.'], cari: 'apakah ia bertanya dulu, lalu memberi jalan keluar' },
     tugas: { a: ['Pernah berjualan?', 'Pernah.'],
-      b: ['Anggap saya pembeli. Silakan tawarkan satu barang di ruangan ini.', 'Bapak/Ibu mencari untuk di rumah atau di kantor? Kalau untuk di rumah, yang ini lebih ringan dan mudah dibersihkan.'], cari: 'apakah ia mencari tahu kebutuhan pembeli sebelum menawarkan' },
+      b: ['Anggap saya pembeli. Silakan tawarkan satu barang di ruangan ini.', 'Anda mencari untuk di rumah atau di kantor? Kalau untuk di rumah, yang ini lebih ringan dan mudah dibersihkan.'], cari: 'apakah ia mencari tahu kebutuhan pembeli sebelum menawarkan' },
     kondisi: { b: ['Toko ini buka Sabtu dan Minggu, jadi liburnya bergantian di hari biasa. Apakah ada yang perlu kita bicarakan soal itu?', 'Sabtu dan Minggu saya bisa. Boleh saya tahu jadwalnya seminggu sebelumnya?'] } },
   admin: { nama: 'Staf administrasi', ket: 'Mencatat pesanan dan merapikan data.',
     situasi: { a: ['Bisa bekerja di bawah tekanan?', 'Bisa, saya sudah terbiasa.'],
@@ -180,7 +181,7 @@ const skor = siapa => `<div class="skor">${[1, 2, 3].map(v => `<button type="but
 const waLain = () => waTeks(`Halo Terang, saya baru bermain "${JUDUL}" di Thinking Lab. Posisi yang saya cari belum ada di permainannya. Apakah pertanyaan wawancaranya bisa kita susun bersama?`);
 
 const ADEGAN = {
-  sampul: () => ({ bab: 0, judul: JUDUL, kata: `Cari tahu pertanyaan apa yang benar-benar membantu ${BI} memilih karyawan.`, isi: tombol('Mulai bermain', 'misi') }),
+  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Pertanyaan mana yang mengungkap cara kerja pelamar?', isi: '<p class="tl-tip">Pilih posisi dan dua sifat yang Anda cari. Bandingkan jawaban pelamar, lalu susun lima pertanyaan wawancara.</p>' + tombol('Susun pertanyaan wawancara', 'misi') }),
   misi: () => ({ bab: 1, bunyi: 'pintu', kata: `Halo, ${BI}! Ceritanya, hari ini ${BI} sedang mencari karyawan baru, dan ada pelamar yang datang untuk diwawancarai. ${BI} yang bertanya, saya temani dari samping.`, isi: tombol('Baik, saya siap', 'lampu') }),
   lampu: () => ({ bab: 1, kelas: 'tunjuk', kata: 'Coba lihat lima lampu di atas. Semuanya masih mati. Nanti, setiap kali pelamar memberi jawaban yang membantu kita mengenalnya, satu lampu akan menyala. Tugas kita menyalakan kelimanya.', isi: tombol('Saya mengerti', 'posisi') }),
   posisi: () => ({ bab: 1, kata: `Untuk posisi apa ${BI} mencari karyawan?`, isi: `<div class="petak">${Object.entries(POSISI).map(([k, x]) => `<button type="button" id="p-${k}" class="pilih" data-posisi="${k}" aria-pressed="${S.posisi === k}"><b>${x.nama}</b><small>${x.ket}</small></button>`).join('')}</div><button type="button" class="linkbtn tengah" data-ke="lain">Posisi yang saya cari tidak ada</button>` }),
@@ -203,7 +204,7 @@ const ADEGAN = {
     return { bab: 3, tamu: 'pelamar', bunyi: t === 'b' ? 'lampu' : 'redup', mimik: t === 'b' ? 'senang' : akhir ? 'cemas' : 'biasa', senang: t === 'b', soal: q[t][0], jawab: q[t][1], kata: q['n' + t],
       isi: (t === 'a' ? `<button type="button" class="btn" data-tanya="b">Coba pertanyaan yang satunya</button>` : '') + `<button type="button" class="btn${t === 'a' ? ' line' : ''}" id="lanjut">${akhir ? 'Selesai bertanya' : t === 'a' ? 'Lanjut saja' : 'Pertanyaan berikutnya'}</button>` }; },
   ringkas: () => { const n = nyala();
-    return { bab: 3, tamu: 'pelamar', bunyi: n > 2 ? 'hore' : '', mimik: 'senang', senang: n > 2, kata: n === 5 ? `Kelima lampunya menyala! Artinya, semua jawaban tadi bisa ${BI} bandingkan dengan jawaban pelamar lain.` : n ? `Wawancaranya selesai, dan ${n} dari 5 lampu menyala. Untuk lampu yang masih mati, pertanyaannya bisa kita perbaiki bersama di akhir permainan.` : 'Wawancaranya selesai, tetapi belum ada lampu yang menyala. Tidak apa-apa. Di akhir permainan, pertanyaannya bisa kita perbaiki bersama.', isi: tombol('Masuk babak berikutnya', 'babakNilai') }; },
+    return { bab: 3, tamu: 'pelamar', bunyi: n > 2 ? 'hore' : '', mimik: 'senang', senang: n > 2, kata: n === 5 ? `Kelima lampunya menyala! Artinya, semua jawaban tadi bisa ${BI} bandingkan dengan jawaban pelamar lain.` : n ? `Wawancaranya selesai, dan ${n} dari 5 lampu menyala. Untuk lampu yang masih mati, pertanyaannya bisa kita perbaiki bersama di akhir permainan.` : 'Wawancaranya selesai, tetapi belum ada lampu yang menyala. Tidak apa-apa. Di akhir permainan, pertanyaannya bisa kita perbaiki bersama.', isi: `<details class="tl-note"><summary>Tinjau lima pertanyaan Anda</summary><ol>${lima().map((q,i) => `<li><b>${q[S.tanya[i]][0]}</b><p>Yang ingin digali • ${[sifat(S.sifat[0]), sifat(S.sifat[1]),'cara menangani situasi sulit','kemampuan menjalankan tugas','kesiapan mengikuti jadwal kerja'][i]}.</p>${S.tanya[i]==='a' ? `<p>Coba ganti dengan “${q.b[0]}”</p>` : ''}</li>`).join('')}</ol></details>` + tombol('Masuk babak berikutnya', 'babakNilai') }; },
 
   babakNilai: () => ({ bab: 4, bunyi: 'bel', kata: `Sekarang kita masuk babak baru. Tadi ${BI} belajar bertanya. Di babak ini, tugas ${BI} adalah menilai jawaban pelamar.`, isi: tombol('Baik, lanjut', 'kandidat') }),
   kandidat: () => ({ bab: 4, bunyi: 'pintu', tamu: 'duo', kata: `Bayangkan ada dua kandidat untuk posisi ${posisi()}: Damar yang duduk di kiri, dan Laras di kanan. Keduanya mendapat pertanyaan yang sama, yaitu:`, isi: `<p class="kartu diam-saja">${uji().b[0]}</p>` + tombol('Lalu, bagaimana menilainya?', 'cara') }),

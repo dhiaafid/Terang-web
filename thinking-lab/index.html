@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>(function(){var p=location.pathname,q=location.search,c=p.replace(/\/index\.html$/,"/").replace(/\.html$/,""),s=q.replace(/([?&])v=[^&]*&?/,"$1").replace(/[?&]$/,"");if(c!==p||s!==q)history.replaceState(null,"",c+s+location.hash);})();</script>
 <title>Thinking Lab | Terang Consulting</title>
-<meta name="description" content="Permainan singkat untuk mencoba sebelum memutuskan. Jalan Usaha untuk pemilik usaha, HR, dan pimpinan. Jalan Karir untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja.">
+<meta name="description" content="Coba ambil keputusan. Lihat apa yang terjadi setelahnya. Jalan Usaha untuk pemilik usaha, HR, dan pimpinan. Jalan Karier untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja.">
 <link rel="canonical" href="https://terang.consulting/thinking-lab/">
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/favicon.png?v=2">
@@ -12,13 +12,13 @@
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="Terang Consulting">
 <meta property="og:title" content="Thinking Lab">
-<meta property="og:description" content="Permainan singkat untuk mencoba sebelum memutuskan.">
+<meta property="og:description" content="Coba ambil keputusan. Lihat apa yang terjadi setelahnya.">
 <meta property="og:url" content="https://terang.consulting/thinking-lab/">
 <meta property="og:image" content="https://terang.consulting/hero.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+
+
 <style>
 :root{--navy:#142B5C;--deep:#0E1A35;--orange:#E06A1B;--sun:#F5B82E}
 *{box-sizing:border-box;min-width:0}
@@ -111,7 +111,62 @@ footer p{margin:0 0 8px}footer a{color:inherit;text-underline-offset:3px}
 
 @media(min-width:760px){.sky{height:334px}h1{font-size:2.9rem}h2{font-size:1.5rem}.simpang .sky{height:262px}.untuk{font-size:1.05rem;min-height:74px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+/* Dua jalur Terang, dengan pintasan ke setiap permainan */
+:root{--cream:#FBF8F2}
+.simpang .sky{height:auto;padding-bottom:32px}
+.simpang .judul{padding-top:12px;padding-bottom:40px;text-align:center}
+.simpang .judul p{margin-inline:auto;max-width:34ch;text-wrap:balance}
+.simpang .judul h1{font-size:clamp(2.3rem,6vw,4.2rem);letter-spacing:-.055em}
+.simpang main{margin-top:-32px;position:relative}
+.simpang .cabang,.simpang .bawah,.simpang header{max-width:810px}
+.simpang .dua{align-items:stretch;gap:clamp(10px,4vw,40px)}
+.dua>a{position:relative;padding:0 4px;border-radius:20px}
+.dua .muka{height:auto;aspect-ratio:240 / 224;max-width:210px;margin-top:auto;align-items:end;justify-content:center}
+.dua .muka img,.dua .muka>svg{max-height:100%;object-fit:contain;object-position:center bottom;transition:transform .3s}
+.dua a:hover .muka img,.dua a:focus-visible .muka img,.dua a:hover .muka svg,.dua a:focus-visible .muka svg{transform:translateY(-6px)}
+.simpang .papan{font-size:clamp(1rem,3vw,1.48rem);padding:16px 5px;letter-spacing:-.04em;border-radius:16px}
+.dua .untuk{display:block;min-height:auto;max-width:24ch;font-weight:600;color:var(--cream);text-wrap:balance;padding:17px 0 8px}
+.dua .tbl{gap:7px;min-height:48px;max-width:220px;padding:10px;font-weight:800}
+.dua .hitung{color:var(--muted);padding-top:9px;min-height:36px}
+.dua>a:hover .tbl,.dua>a:focus-visible .tbl{background:#ffda78}
+.dua .muka .cahaya{opacity:.55;inset-inline:max(-22%,-17px)}
+.dua .muka.on .cahaya{opacity:.96}
+.bawah .garpu{top:-52px}
+.bundaran{top:66px;width:152px;height:152px;margin-left:-76px;border-width:22px}
+.bundaran img{bottom:32px}
+.bawah{height:228px}
+footer{text-align:center;font-size:.91rem}
+#cepat{max-width:524px;margin:0 auto 8px;padding:0 16px}
+#cepat summary{cursor:pointer;font-weight:700;min-height:46px;padding:11px 18px;border-radius:24px;color:var(--navy);background:var(--cream)}
+#daftar a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 6px;font-weight:700;text-decoration:none;color:inherit;border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+#daftar small{white-space:nowrap;color:var(--sun);font-weight:800}.penuh #daftar small{color:var(--navy)}
+#daftar a:hover span{text-decoration:underline}
+#nanti{margin:24px auto 12px;text-align:center;color:var(--muted);font-size:.94rem}
+body:not(.simpang) .sky{height:auto;min-height:300px;padding-bottom:54px}
+body:not(.simpang) .judul p{max-width:min(72%,34ch)}
+.stop .teks{padding-bottom:18px}
+.stop .rumah{width:43%}
+.stop .teks p{text-wrap:pretty}
+@media(max-width:480px){
+ .dua .tbl{font-size:.88rem;padding:8px 4px}.dua .tbl span{display:none}
+ .dua .untuk{font-size:.94rem}.dua .hitung{font-size:.83rem}
+ .pindah a{font-size:.81rem}.pindah{gap:2px}.pindah a{padding:0 5px}
+ body:not(.simpang) header{padding-inline:10px;gap:6px}
+ body:not(.simpang) header img{height:23px}
+ body:not(.simpang) .sun{width:88px}
+ .stop .teks{padding-bottom:8px}.stop h2{font-size:1.13rem}.stop .teks p,.stop .tbl{font-size:.91rem}
+ .stop .tbl{padding-inline:10px}.stop .ok{font-size:.86rem}
+ .stop .rumah{width:40%}
+ .stop>a,.stop>div{gap:10px}
+ .seberang a{flex-wrap:wrap}
+}
+@media(max-width:355px){.pindah a{font-size:.73rem}.stop .rumah{width:35%}.stop .teks p{font-size:.86rem}.dua .untuk{font-size:.86rem}}
+@media(prefers-reduced-motion:reduce){.dua .muka>*{transition:none!important}}
+.simpang .dua .muka{min-height:0}
+.simpang .dua .muka>svg{height:auto;max-width:100%}
+@media(max-width:420px){.pindah a{min-height:44px}.seberang a{justify-content:center;text-align:center}}
 </style>
+<link rel="stylesheet" href="/assets/t51/ui.css">
 </head>
 <body class="simpang">
 <div class="sky">
@@ -120,21 +175,21 @@ footer p{margin:0 0 8px}footer a{color:inherit;text-underline-offset:3px}
   <div class="bukit"></div>
   <header>
     <a class="logo" href="/"><img src="/logo.png" alt="Terang Consulting, ke beranda" width="265" height="120"></a>
-    <nav class="pindah" id="pindah" aria-label="Pilih jalan" hidden><a href="#usaha" data-ke="usaha">Jalan Usaha</a><a href="#karir" data-ke="karir">Jalan Karir</a></nav>
+    <nav class="pindah" id="pindah" aria-label="Pilih jalan" hidden><a href="#usaha" data-ke="usaha">Jalan Usaha</a><a href="#karir" data-ke="karir">Jalan Karier</a></nav>
   </header>
   <div class="judul">
     <a class="kembali" id="kembali" href="#" data-ke="" hidden>&#8249; Thinking Lab</a>
     <h1 id="h1" tabindex="-1">Thinking Lab</h1>
-    <p id="ajak">Permainan singkat untuk mencoba sebelum memutuskan.</p>
-    <p class="lampu" id="lampu" aria-live="polite">Pilih jalan yang sesuai.</p>
+    <p id="ajak">Coba ambil keputusan. Lihat apa yang terjadi setelahnya.</p>
+    <p class="lampu" id="lampu" aria-live="polite">Pilih satu dari dua jalur permainan.</p>
   </div>
 </div>
 
 <main>
 <section id="simpang">
   <div class="cabang"><div class="dua">
-    <a href="#usaha" data-ke="usaha"><span class="papan">Jalan Usaha</span><span class="untuk">Untuk pemilik usaha, HR, dan pimpinan</span><span class="muka" id="m-usaha"></span><span class="tbl">Masuk</span><span class="hitung" id="h-usaha"></span></a>
-    <a href="#karir" data-ke="karir"><span class="papan">Jalan Karir</span><span class="untuk">Untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja</span><span class="muka" id="m-karir"></span><span class="tbl">Masuk</span><span class="hitung" id="h-karir"></span></a>
+    <a href="#usaha" data-ke="usaha"><span class="papan">Jalan Usaha</span><span class="untuk">Siapa yang akan Anda pilih dari lima pelamar?</span><span class="muka" id="m-usaha"></span><span class="tbl">Lihat 3 permainan <span aria-hidden="true">→</span></span><span class="hitung" id="h-usaha"></span></a>
+    <a href="#karir" data-ke="karir"><span class="papan">Jalan Karier</span><span class="untuk">Dari dua tawaran kerja, mana yang kamu ambil?</span><span class="muka" id="m-karir"></span><span class="tbl">Lihat 4 permainan <span aria-hidden="true">→</span></span><span class="hitung" id="h-karir"></span></a>
   </div></div>
   <div class="bawah">
     <svg class="garpu" viewBox="0 0 390 190" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#2B3F7C" stroke-width="38"><path d="M98 0C98 90 150 90 160 190" vector-effect="non-scaling-stroke"/><path d="M292 0C292 90 240 90 230 190" vector-effect="non-scaling-stroke"/></g><g fill="none" stroke="#7E90C4" stroke-width="3" stroke-dasharray="14 14"><path d="M98 0C98 90 150 90 160 190" vector-effect="non-scaling-stroke"/><path d="M292 0C292 90 240 90 230 190" vector-effect="non-scaling-stroke"/></g></svg>
@@ -142,12 +197,13 @@ footer p{margin:0 0 8px}footer a{color:inherit;text-underline-offset:3px}
   </div>
 </section>
 <section id="isi" hidden>
+  <details id="cepat"><summary>Lihat semua permainan</summary><div id="daftar"></div></details>
   <ul class="jalan" id="jalan"></ul>
-  <div class="seberang"><a id="seberang" href="#"><span id="tanya"></span><span class="papan" id="kejalan"></span></a></div>
+  <p id="nanti" hidden></p><div class="seberang"><a id="seberang" href="#"><span id="tanya"></span><span class="papan" id="kejalan"></span></a></div>
 </section>
 </main>
 <footer>
-  <p>Permainan di sini untuk belajar, bukan tes psikologi.</p>
+  <p>Gunakan permainan ini untuk berlatih mengambil keputusan. Hasilnya tidak menilai kepribadian atau kemampuanmu.</p>
 </footer>
 <script>
 {
@@ -291,26 +347,26 @@ const warung = on => `<img src="/thinking-lab/warung${on ? '' : '-gelap'}.png" a
 // Menambah permainan cukup dengan satu baris di sini. Jalannya memanjang sendiri.
 const JALAN = {
   usaha: {
-    nama: 'Jalan Usaha', sapa: 'Bapak/Ibu', muka: warung, awal: 'Dari satu orang keluar sampai memilih penggantinya.', mulai: 'Ketuk warung untuk mulai bermain.',
+    nama: 'Jalan Usaha', sapa: 'Anda', muka: warung, awal: 'Dari satu orang keluar sampai memilih penggantinya.', mulai: 'Ketuk warung untuk mulai bermain.',
     tanya: 'Sedang mencari kerja?', lain: 'karir',
     permainan: [
       { id: 'harga-kehilangan-karyawan', tahap: 'Memahami biayanya', nama: 'Harga Kehilangan Karyawan', isi: 'Satu orang keluar. Berapa biaya sebenarnya?', url: '/thinking-lab/harga-kehilangan-karyawan', gambar: warung },
       { id: 'wawancara', tahap: 'Menyiapkan wawancara', nama: 'Lima Pertanyaan yang Tepat', isi: 'Pertanyaan apa yang membantu memilih orang?', url: '/thinking-lab/lima-pertanyaan-yang-tepat', gambar: kantor },
       { id: 'memilih', tahap: 'Memilih orangnya', nama: 'Memilih Satu dari Lima', isi: 'Lima pelamar, satu tempat. Siapa yang dipilih?', url: '/thinking-lab/memilih-satu-dari-lima', gambar: rumah }
     ],
-    ujung: { tahap: 'Mengambil langkah', nama: 'Bicarakan dengan Terang', isi: 'Ceritakan kebutuhan usaha Bapak/Ibu. Kami bantu mencari langkah pertamanya.', url: 'https://wa.me/6285157781125?text=' + encodeURIComponent('Halo Terang, saya ingin membicarakan kebutuhan usaha saya.'), tombol: 'Chat lewat WhatsApp', gambar: kantorTerang }
+    ujung: { tahap: 'Mengambil langkah', nama: 'Bicarakan dengan Terang', isi: 'Ceritakan kebutuhan usaha Anda. Kami bantu mencari langkah pertamanya.', url: '/kerjasama', tombol: 'Diskusikan kebutuhan tim', gambar: kantorTerang }
   },
   karir: {
-    nama: 'Jalan Karir', sapa: 'kamu', muka: gedung, awal: 'Dari mencari arah sampai menerima tawaran kerja.', mulai: 'Mulai dari Satu Menit di Meja HR. Permainan lainnya segera hadir.',
+    nama: 'Jalan Karier', sapa: 'kamu', muka: gedung, awal: 'Dari mengecek lowongan sampai memilih tawaran kerja.', mulai: 'Pilih permainan yang ingin kamu coba.',
     tanya: 'Memiliki usaha atau mengurus karyawan?', lain: 'usaha',
     permainan: [
       { id: 'coba-sehari-kerja', tahap: 'Mencari arah', nama: 'Coba Sehari Kerja', isi: 'Kerjakan tugas kecil dari beberapa pekerjaan. Mana yang ingin kamu ulang?', gambar: gedung },
-      { id: 'lowongan-ini-asli', tahap: 'Mencari lowongan', nama: 'Lowongan Ini Asli?', isi: 'Baca tanda-tandanya. Asli atau penipuan?', url: '/thinking-lab/lowongan-ini-asli', gambar: kios },
-      { id: 'satu-menit-di-meja-hr', tahap: 'Menyiapkan CV', nama: 'Satu Menit di Meja HR', isi: 'Kamu menjadi HR. Pilih dua dari lima CV dalam satu menit.', url: '/thinking-lab/satu-menit-di-meja-hr', gambar: mejaHR },
-      { id: 'ceritakan-tentang-dirimu', tahap: 'Menghadapi wawancara', nama: 'Ceritakan Tentang Dirimu', isi: 'Tangkap cerita yang tepat sebelum sampai di kantor.', url: '/thinking-lab/ceritakan-tentang-dirimu', gambar: panggung },
-      { id: 'gaji-pertama', tahap: 'Menerima tawaran', nama: 'Gaji Pertama', isi: 'Dua tawaran kerja. Berapa yang tersisa setelah kos, makan, dan transportasi?', url: '/thinking-lab/gaji-pertama', gambar: duaPintu }
+      { id: 'lowongan-ini-asli', tahap: 'Mencari lowongan', nama: 'Lowongan Ini Asli?', isi: 'Iklannya meyakinkan. Apa yang perlu kamu cek?', url: '/thinking-lab/lowongan-ini-asli', gambar: kios },
+      { id: 'satu-menit-di-meja-hr', tahap: 'Menyiapkan CV', nama: 'Satu Menit di Meja HR', isi: 'Kalau kamu jadi HR, bagian CV mana yang terlihat duluan?', url: '/thinking-lab/satu-menit-di-meja-hr', gambar: mejaHR },
+      { id: 'ceritakan-tentang-dirimu', tahap: 'Menghadapi wawancara', nama: 'Ceritakan Tentang Dirimu', isi: 'Pengalaman mana yang cocok kamu ceritakan saat wawancara?', url: '/thinking-lab/ceritakan-tentang-dirimu', gambar: panggung },
+      { id: 'gaji-pertama', tahap: 'Menerima tawaran', nama: 'Gaji Pertama', isi: 'Setelah bayar kos, makan, dan ongkos, berapa sisanya?', url: '/thinking-lab/gaji-pertama', gambar: duaPintu }
     ],
-    ujung: { tahap: 'Butuh bantuan', nama: 'Konsultasi karir gratis', isi: 'Cari arah karir, tinjau CV, atau latihan wawancara bersama kami.', url: '/daftar', tombol: 'Lihat dan daftar', gambar: ruangTerang }
+    ujung: { tahap: 'Butuh bantuan', nama: 'Konsultasi karier gratis', isi: 'Cari arah karier, tinjau CV, atau latihan wawancara bersama kami.', url: '/daftar', tombol: 'Lihat dan daftar', gambar: ruangTerang }
   }
 };
 
@@ -326,31 +382,34 @@ const ruas = k => Array.from({ length: k }, (_, i) => {
   if (i === k - 1) return `M${dari} ${y}H${genap ? 420 : -30}`;
   return genap ? `M${dari} ${y}H300C396 ${y} 396 ${z} 300 ${z}` : `M${dari} ${y}H90C-6 ${y}-6 ${z} 90 ${z}`;
 });
-const nyala = j => JALAN[j].permainan.filter(p => selesai.includes(p.id)).length;
+const tersedia = j => JALAN[j].permainan.filter(p => p.url);
+const nyala = j => tersedia(j).filter(p => selesai.includes(p.id)).length;
 let kini = '';
 
 function simpang() {
   document.body.className = 'simpang'; document.body.style.setProperty('--fajar', 0);
   $('h1').textContent = 'Thinking Lab';
-  $('ajak').textContent = 'Permainan singkat untuk mencoba sebelum memutuskan.';
-  $('lampu').textContent = 'Pilih jalan yang sesuai.';
+  $('ajak').textContent = 'Coba ambil keputusan. Lihat apa yang terjadi setelahnya.';
+  $('lampu').textContent = 'Pilih satu dari dua jalur permainan.';
   for (const j in JALAN) {
     const n = nyala(j), m = $('m-' + j);
     m.className = 'muka' + (n ? ' on' : '');
     m.innerHTML = '<span class="cahaya"></span>' + JALAN[j].muka(n > 0);
-    $('h-' + j).textContent = n ? `${n} dari ${JALAN[j].permainan.length} menyala` : '';
+    $('h-' + j).textContent = n ? `${n} dari ${tersedia(j).length} selesai` : `${tersedia(j).length} permainan`;
   }
 }
 
 function jalan() {
-  const J = JALAN[kini], P = J.permainan, n = nyala(kini), penuh = n === P.length;
+  const J = JALAN[kini], P = tersedia(kini), n = nyala(kini), penuh = n === P.length;
   document.body.className = penuh ? 'penuh' : n > P.length / 2 ? 'mulai ramai' : n ? 'mulai' : '';
   document.body.style.setProperty('--fajar', penuh ? 0 : n / P.length);
   $('h1').textContent = J.nama;
-  $('ajak').textContent = penuh ? 'Semua lampu menyala. Jalannya sudah terang.' : `${J.awal} Setiap permainan yang ${J.sapa} selesaikan menyalakan satu lampu.`;
-  $('lampu').textContent = n ? `${n} dari ${P.length} lampu sudah menyala.` : P.filter(p => p.url).length > 1 ? 'Boleh mulai dari bangunan mana saja.' : J.mulai;
+  $('ajak').textContent = penuh ? 'Semua lampu menyala. Jalannya sudah terang.' : `${J.awal} Selesaikan satu permainan untuk menyalakan satu lampu.`;
+  $('lampu').textContent = n ? `${n} dari ${P.length} lampu sudah menyala.` : P.filter(p => p.url).length > 1 ? 'Pilih permainan di bawah ini.' : J.mulai;
   const semua = J.ujung ? [...P, J.ujung] : P, ada = semua.map(p => p === J.ujung || selesai.includes(p.id)), garis = ruas(semua.length), t = TINGGI * semua.length + 30;
   const cat = (w, on, off, x) => garis.map((d, i) => `<path d="${d}" fill="none" stroke="${ada[i] ? on : penuh ? on : off}" stroke-width="${w}"${x} vector-effect="non-scaling-stroke"/>`).join('');
+  $('cepat').open = false;
+  $('daftar').innerHTML = P.map(p => `<a href="${p.url}"><span>${p.nama}</span><small>${selesai.includes(p.id) ? 'Main lagi' : 'Main'} →</small></a>`).join('');
   $('jalan').style.height = t + 'px';
   $('jalan').innerHTML = `<svg viewBox="0 0 390 ${t}" preserveAspectRatio="none" aria-hidden="true">${cat(38, penuh ? '#C4D3EF' : '#5B6FB0', '#2B3F7C', '')}${cat(3, penuh ? '#FFFFFF' : '#FFD873', '#7E90C4', ' stroke-dasharray="14 14"')}</svg>` + semua.map((p, i) => {
     const on = ada[i], ujung = p === J.ujung, kelas = (ujung ? 'ujung nyala' : on ? 'nyala' : p.url ? 'belum' : 'segera') + (i % 2 ? ' balik' : '');
@@ -359,6 +418,9 @@ function jalan() {
       (p.url ? `<span class="tbl">${ujung ? p.tombol : on ? 'Main lagi' : 'Main sekarang'}</span>` : on ? '' : '<span class="tanda">Segera</span>') + '</span>';
     return `<li class="stop ${kelas}" style="top:${TINGGI * i}px">${p.url ? `<a href="${p.url}"${p.url.startsWith('/') ? '' : ' target="_blank" rel="noopener"'}>${isi}</a>` : `<div>${isi}</div>`}<span class="tahap">${p.tahap}</span></li>`;
   }).join('');
+  const nanti = J.permainan.filter(p => !p.url);
+  $('nanti').hidden = !nanti.length;
+  $('nanti').textContent = nanti.map(p => p.nama + ' sedang disiapkan.').join(' ');
   $('tanya').textContent = J.tanya;
   $('kejalan').textContent = `Ke ${JALAN[J.lain].nama} \u203a`;
   $('seberang').href = '#' + J.lain; $('seberang').dataset.ke = J.lain;
@@ -371,7 +433,7 @@ const lukis = () => {
   kini ? jalan() : simpang();
 };
 // Setiap jalan punya alamat sendiri: #usaha dan #karir
-const dariAlamat = () => { const h = location.hash.slice(1).toLowerCase().replace('karier', 'karir'); return JALAN[h] ? h : ''; };
+const dariAlamat = () => { const h = location.hash.slice(1).toLowerCase().replace('karier', 'karir'); return Object.hasOwn(JALAN,h) ? h : ''; };
 function pergi(j) {
   if (j === kini) return;
   kini = j; lukis(); window.scrollTo(0, 0); $('h1').focus({ preventScroll: true });

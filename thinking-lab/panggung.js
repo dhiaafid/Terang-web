@@ -59,7 +59,7 @@ const Panggung = ({ kunci, babak, baru, adegan, gambar, klik, masukan, masuk }) 
       if (e.isTrusted && performance.now() - pindah < 350) return; // ketukan ganda tidak melompati satu layar
       if (!b) { if (!e.target.closest('a,summary,textarea,input,label')) document.body.classList.add('diam'); return; }
       if (b.id === 'suara') { Suara.ganti(); return ikon(); }
-      if (b.id === 'kembali') { S = JSON.parse(jejak.pop()); if (masuk) masuk(S.di, S, api); lukis(true); return fokus(); }
+      if (b.id === 'kembali') { if(!jejak.length) return; S = JSON.parse(jejak.pop()); if (masuk) masuk(S.di, S, api); lukis(true); return fokus(); }
       if (b.dataset.ke) return ke(b.dataset.ke);
       klik(b, b.dataset, api);
     });
@@ -71,7 +71,7 @@ const Panggung = ({ kunci, babak, baru, adegan, gambar, klik, masukan, masuk }) 
   return api;
 };
 const tombol = (t, ke, garis) => `<button type="button" class="btn${garis ? ' line' : ''}" data-ke="${ke}">${t}</button>`;
-const BI = 'Bapak/\u2060Ibu';
+const BI = 'Anda';
 const kecil = t => t[0].toLowerCase() + t.slice(1);
 const besar = t => t[0].toUpperCase() + t.slice(1);
 const waTeks = t => `https://wa.me/6285157781125?text=${encodeURIComponent(t.replace(/\u2060/g, '').replace(/\u00a0/g, ' '))}`;

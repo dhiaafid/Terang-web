@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <script>(function(){var p=location.pathname,q=location.search,c=p.replace(/\/index\.html$/,"/").replace(/\.html$/,""),s=q.replace(/([?&])v=[^&]*&?/,"$1").replace(/[?&]$/,"");if(c!==p||s!==q)history.replaceState(null,"",c+s+location.hash);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daftar Konsultasi Karir Gratis | Terang Consulting</title>
-<meta name="description" content="Daftar konsultasi karir gratis bersama psikolog Terang Consulting.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Daftar Konsultasi Karier Gratis | Terang Consulting</title>
+<meta name="description" content="Daftar konsultasi karier gratis bersama psikolog Terang Consulting.">
+
+
+
 <style>
 :root{--bg:#FBF8F2;--surface:#FFFFFF;--ink:#141A2B;--muted:#525A6E;--hair:#E3DCCD;--navy:#142B5C;--deep:#0E1A35;--orange:#E06A1B;--sun:#F5B82E;--sky:#DCE6F7}
 *{box-sizing:border-box;margin:0}
@@ -71,7 +71,9 @@ footer a{color:var(--muted)}
 .switch-note{color:var(--muted);font-size:.9rem;text-align:center;margin:10px 0 26px}
 .switch-note a{color:var(--navy);font-weight:700}
 .sos{display:flex;gap:10px;justify-content:center;margin:0 0 14px}.sos a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;color:#142B5C;background:rgba(20,43,92,.08);transition:color .2s,background .2s}.sos a:hover,.sos a:focus-visible{color:#FBF8F2;background:#E06A1B}
+#ringkas{scroll-margin-top:16px;margin-bottom:20px}#ringkas h2{color:var(--navy);letter-spacing:-.03em;font-size:1.35rem}#ringkas dl{margin:16px 0;padding:18px 20px;border-radius:18px;background:#e9eff8;color:#0e1a35}#ringkas dt{font-size:13px;font-weight:700;color:#475875}#ringkas dd{white-space:pre-line;overflow-wrap:anywhere;font-weight:650;margin:0 0 11px}#ringkas dd:last-child{margin:0}#ubah{margin-top:0;min-height:44px}#ubah:disabled{opacity:.55}
 </style>
+<link rel="stylesheet" href="/assets/t51/ui.css">
 </head>
 <body>
 <nav><div class="wrap">
@@ -86,25 +88,16 @@ footer a{color:var(--muted)}
       <img class="sun" src="maskot-4.jpg" alt="Maskot matahari Terang" width="124" height="124">
       <img class="face" src="wajah-2.png" alt="" width="88" height="88">
     </div>
-    <h1>Bingung arah karir?<br><span>Mari temukan bersama.</span></h1>
-    <p>Konsultasi karir gratis bersama psikolog Terang, untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja. Setelah mengisi form, kamu mendapat halaman pribadi untuk mengirim CV dan memilih jadwal Sabtu.</p>
+    <h1>Konsultasi karier<br><span>gratis bersama psikolog</span></h1>
+    <p>Untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja. Sesi lewat Zoom setiap Sabtu pukul 10.00 atau 13.00 WIB, maksimal empat orang per Sabtu. Setelah mendaftar, isi refleksi dan unggah CV untuk memilih jadwal.</p>
   </div>
 </header>
 
 <main class="wrap">
   <div class="card">
-    <div id="pindah"><div class="switch" role="navigation" aria-label="Pilih form"><span aria-current="page">Untuk pribadi</span><a href="/kerjasama">Untuk lembaga</a></div>
-    <p class="switch-note">Mengisi untuk perusahaan, sekolah, atau UMKM? Pilih <a href="/kerjasama">Untuk lembaga</a>.</p></div>
+    <div id="pindah"><div class="switch" role="navigation" aria-label="Pilih form"><span aria-current="page">Konsultasi karier</span><a href="/kerjasama">Untuk organisasi</a></div>
+    <p class="switch-note">Mengisi untuk perusahaan, sekolah, atau UMKM? Pilih <a href="/kerjasama">Untuk organisasi</a>.</p></div>
     <form id="form" novalidate>
-      <fieldset>
-        <p class="sec">Boleh kenalan dulu?</p>
-        <p class="sec-sub">Agar kami dapat menghubungimu.</p>
-        <div class="f"><label class="t" for="nama">Nama lengkap <span class="req">*</span></label><input type="text" id="nama" name="nama" autocomplete="name" required></div>
-        <div class="f"><label class="t" for="wa">Nomor WhatsApp <span class="req">*</span></label><input type="tel" id="wa" name="wa" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required></div>
-        <div class="f"><label class="t" for="email">Email</label><input type="email" id="email" name="email" autocomplete="email"></div>
-        <div class="f"><label class="t" for="kota">Kota domisili</label><input type="text" id="kota" name="kota" autocomplete="address-level2"></div>
-      </fieldset>
-
       <fieldset>
         <p class="sec">Di mana posisimu sekarang?</p>
         <p class="sec-sub">Agar sesi kita sesuai dengan kebutuhanmu.</p>
@@ -121,21 +114,27 @@ footer a{color:var(--muted)}
           </select></div>
         <div class="f"><label class="t" for="jurusan">Jurusan</label><input type="text" id="jurusan" name="jurusan"></div>
       </fieldset>
-
-      <fieldset>
+<fieldset>
         <p class="sec">Apa yang ingin kamu bahas?</p>
         <p class="sec-sub">Boleh pilih lebih dari satu.</p>
         <div class="f"><div class="chips">
           <label class="chip"><input type="checkbox" name="bantuan" value="Tes minat bakat"><span>Tes minat bakat</span></label>
-          <label class="chip"><input type="checkbox" name="bantuan" value="Review CV"><span>Review CV</span></label>
+          <label class="chip"><input type="checkbox" name="bantuan" value="Review CV"><span>Tinjau CV</span></label>
           <label class="chip"><input type="checkbox" name="bantuan" value="Simulasi wawancara"><span>Simulasi wawancara</span></label>
-          <label class="chip"><input type="checkbox" name="bantuan" value="Konsultasi arah karir"><span>Konsultasi arah karir</span></label>
+          <label class="chip"><input type="checkbox" name="bantuan" value="Konsultasi arah karir"><span>Konsultasi arah karier</span></label>
         </div></div>
-        <div class="f"><label class="t" for="cerita">Ceritakan singkat apa yang sedang membuatmu bingung soal karir</label><textarea id="cerita" name="cerita" maxlength="2000"></textarea></div>
+        <div class="f"><label class="t" for="cerita">Ceritakan singkat apa yang sedang membuatmu bingung soal karier</label><textarea id="cerita" name="cerita" maxlength="2000"></textarea></div>
       </fieldset>
-
-      <fieldset>
-        <p class="sec">Sedikit lagi</p>
+<fieldset>
+        <p class="sec">Bagaimana kami bisa menghubungimu?</p>
+        <p class="sec-sub">Agar kami dapat menghubungimu.</p>
+        <div class="f"><label class="t" for="nama">Nama lengkap <span class="req">*</span></label><input type="text" id="nama" name="nama" autocomplete="name" required></div>
+        <div class="f"><label class="t" for="wa">Nomor WhatsApp <span class="req">*</span></label><input type="tel" id="wa" name="wa" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required></div>
+        <div class="f"><label class="t" for="email">Email</label><input type="email" id="email" name="email" autocomplete="email"></div>
+        <div class="f"><label class="t" for="kota">Kota domisili</label><input type="text" id="kota" name="kota" autocomplete="address-level2"></div>
+      </fieldset>
+<fieldset>
+        <p class="sec">Sumber informasi dan persetujuan</p>
         <div class="f"><label class="t" for="sumber">Tahu Terang dari mana?</label>
           <select id="sumber" name="sumber">
             <option value="">Pilih salah satu</option><option>Instagram</option><option>LinkedIn</option><option>TikTok</option><option>Threads</option><option>YouTube</option><option>Teman atau keluarga</option><option>Lainnya</option>
@@ -152,7 +151,8 @@ footer a{color:var(--muted)}
 
       <input type="hidden" name="jenis_form" value="karir">
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" type="submit" id="kirim">Daftar sekarang</button>
+      <section id="ringkas" hidden><h2>Periksa sebelum mengirim</h2><dl></dl><button type="button" id="ubah" class="ghost">Ubah isian</button></section>
+      <button class="btn" type="submit" id="kirim">Cek pendaftaran</button>
       <p class="err" id="err" role="alert"></p>
     </form>
 
@@ -160,10 +160,10 @@ footer a{color:var(--muted)}
       <img src="maskot-4.jpg" alt="" width="132" height="132">
       <h2>Terima kasih, pendaftaranmu sudah kami terima.</h2>
       <p id="kabarDone">Kamu mendapat halaman pribadi untuk mengirim CV dan memilih jadwal Sabtu.</p>
-      <div id="blokKarir"><p>Ini halaman pribadimu:</p>
+      <div id="blokKarir"><p>Link pribadi untuk memilih jadwal</p>
       <p class="tautan"><a id="tautanKarir" href="#" rel="noopener"></a></p>
-      <p><button type="button" class="ghost" id="salinKarir">Salin tautan</button></p>
-      <p class="kecilkan">Simpan tautan ini. Halaman itu khusus untukmu, jadi jangan dibagikan.</p></div>
+      <p><button type="button" class="ghost" id="salinKarir">Salin link</button></p>
+      <p class="kecilkan">Simpan link ini. Halaman itu khusus untukmu, jadi jangan dibagikan.</p></div>
       <a class="ghost" href="/">Kembali ke web Terang</a>
     </div>
   </div>
@@ -186,15 +186,139 @@ form.sumber.addEventListener('change', () => {
 const err = document.getElementById('err');
 const tombol = document.getElementById('kirim');
 
+const rangkum=document.getElementById('ringkas'),editData=document.getElementById('ubah');
+const labelCek=tombol.textContent;
+let ditinjau=null, siapKirim=0;
+function ubahIsian(){
+  ditinjau=null;
+  rangkum.hidden=true;
+  rangkum.querySelector('dl').replaceChildren();
+  for(const item of form.querySelectorAll('fieldset'))item.hidden=false;
+  tombol.textContent=labelCek;
+}
+editData.onclick=()=>{if(tombol.disabled)return;ubahIsian();form.scrollIntoView({block:'start'})};
+function periksa(d){
+  const baru=JSON.stringify([...d]);
+  if(ditinjau===baru)return Date.now()>=siapKirim;
+  siapKirim=Date.now()+500;
+  ditinjau=baru;
+  const daftar=rangkum.querySelector('dl');
+  daftar.replaceChildren();
+  const daftarLabel={bantuan:'Topik',cerita:'Kebutuhan',jenis:'Jenis organisasi',instansi:'Organisasi',status:'Status saat ini',pendidikan:'Pendidikan',jurusan:'Jurusan',nama:'Nama lengkap',wa:'WhatsApp',email:'Email',kota:'Kota',jabatan:'Jabatan',komunitas:'Komunitas',sumber:'Sumber informasi',setuju:'Penggunaan data',setuju_wa:'Pengingat WhatsApp'};
+  for (const [key,label] of Object.entries(daftarLabel)){
+    let val=d.getAll(key).map(x=>x==='Review CV'?'Tinjau CV':x==='Konsultasi arah karir'?'Konsultasi arah karier':x).join(', ').trim();
+    if(key==='setuju_wa'&&d.get('jenis_form')==='karir')val=val?'Ya':'Tidak';
+    if(key==='setuju')val='Setuju';
+    if(!val)continue;
+    const dt=document.createElement('dt'),dd=document.createElement('dd');
+    dt.textContent=label;dd.textContent=val;daftar.append(dt,dd);
+  }
+  for(const item of form.querySelectorAll('fieldset'))item.hidden=true;
+  rangkum.hidden=false;
+  tombol.textContent=d.get('jenis_form')==='karir'?'Kirim pendaftaran':'Kirim kebutuhan';
+  editData.focus();rangkum.scrollIntoView({block:'start'});
+  return false;
+}
+
 function salah(pesan, el){
+  if(ditinjau&&!tombol.disabled)ubahIsian();
   err.textContent = pesan; err.style.display = 'block';
   if (el) el.focus();
 }
 
+// Respons yang tidak dapat dibaca belum membuktikan apakah isian tersimpan.
+async function konfirmasi(alamat, opsi) {
+  const kontrol = new AbortController();
+  const batas = setTimeout(() => kontrol.abort(), 20000);
+  try {
+    const respons = await fetch(alamat, { ...opsi, mode: 'cors', signal: kontrol.signal });
+    if (!respons.ok) throw new Error('status');
+    const hasil = await respons.json();
+    if (hasil?.ok === false) return false;
+    if (hasil?.ok !== true) throw new Error('format');
+    return true;
+  } finally {
+    clearTimeout(batas);
+  }
+}
+
+function hubungiTim(wadah) {
+  const link = document.createElement('a');
+  link.href = 'https://wa.me/6285157781125?text=' + encodeURIComponent('Halo Terang, mohon bantu cek status formulir saya.');
+  link.textContent = 'Hubungi Terang lewat WhatsApp';
+  link.rel = 'noopener noreferrer';
+  link.target = '_blank';
+  wadah.append(document.createElement('br'), link);
+}
+
+// Sesudah konfirmasi tahap pertama, cek status dengan kode yang sama tanpa mengirim ulang data.
+async function cekHalaman(kode) {
+  const kontrol = new AbortController();
+  const batas = setTimeout(() => kontrol.abort(), 8000);
+  try {
+    const r = await fetch(ALAMAT_KANTOR + '?kk=' + encodeURIComponent(kode), {
+      method: 'GET', cache: 'no-store', signal: kontrol.signal, referrerPolicy: 'no-referrer'
+    });
+    if (!r.ok) return false;
+    const j = await r.json();
+    return j?.ok === true && j.data?.keadaan === 'Aktif' &&
+      ['Pendaftaran diterima','Persiapan','Pilih jadwal'].includes(j.data.tahap);
+  } catch { return false; }
+  finally { clearTimeout(batas); }
+}
+
+function tampilkanLink(kode) {
+  document.getElementById('blokKarir').hidden = false;
+  document.getElementById('kabarDone').textContent = 'Di halaman pribadi ini, kamu bisa menyiapkan CV dan memilih jadwal setelah tahap persiapan selesai.';
+  const url = 'https://terang.consulting/karir?k=' + kode;
+  const a = document.getElementById('tautanKarir');
+  a.href = url;
+  a.textContent = url;
+  const salin = document.getElementById('salinKarir');
+  salin.onclick = async () => {
+    try { await navigator.clipboard.writeText(url); salin.textContent = 'Tersalin'; }
+    catch { salin.textContent = 'Salin link di atas secara manual'; }
+  };
+}
+
+function bantuanHalaman(kode) {
+  document.getElementById('blokKarir').hidden = true;
+  const pesan = document.getElementById('kabarDone');
+  pesan.textContent = 'Pendaftaranmu sudah tercatat. Tidak perlu mendaftar lagi. Cek lagi apakah halaman pribadimu sudah siap atau hubungi kami.';
+  const cek = document.createElement('button');
+  cek.type = 'button';
+  cek.className = 'ghost';
+  cek.textContent = 'Cek halaman pribadi';
+  cek.onclick = async () => {
+    if (cek.disabled) return;
+    cek.disabled = true;
+    cek.textContent = 'Mengecek...';
+    if (await cekHalaman(kode)) {
+      tampilkanLink(kode);
+      document.getElementById('tautanKarir').focus();
+    } else {
+      cek.textContent = 'Belum tersedia. Cek lagi';
+      cek.disabled = false;
+    }
+  };
+  pesan.append(document.createElement('br'), cek);
+  hubungiTim(pesan);
+}
+
+function kunci(aktif, label) {
+  for (const bagian of form.querySelectorAll('fieldset')) bagian.disabled = aktif;
+  editData.disabled=aktif;
+  tombol.disabled = aktif;
+  tombol.textContent = label;
+}
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (tombol.disabled) return;
   err.style.display = 'none';
   const d = new FormData(form);
+  if (d.get('website')) return salah('Formulir belum dapat diproses. Hubungi tim Terang.');
+  if (!form.email.validity.valid) return salah('Periksa kembali alamat email.', form.email);
   if (!d.get('nama').trim()) return salah('Nama lengkap wajib diisi.', form.nama);
   if (d.get('wa').replace(/\D/g,'').length < 9) return salah('Nomor WhatsApp belum lengkap.', form.wa);
   if (!d.get('status')) return salah('Pilih status kamu saat ini.');
@@ -205,31 +329,55 @@ form.addEventListener('submit', async (e) => {
   }
   if (!d.get('setuju')) return salah('Centang persetujuan penggunaan data terlebih dahulu.', form.setuju);
 
-  tombol.disabled = true; tombol.textContent = 'Mengirim...';
-  const acak = crypto.getRandomValues(new Uint8Array(18));
-  const kode = 'KK-' + btoa(String.fromCharCode(...acak)).replace(/\+/g, '-').replace(/\//g, '_');
-  d.set('kode', kode);
+  if(!periksa(d))return;
+  const labelAwal = labelCek;
+  kunci(true, 'Mengirim...');
   try {
-    await fetch(ALAMAT_PENERIMA, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) });
+    const acak = crypto.getRandomValues(new Uint8Array(18));
+    const kode = 'KK-' + btoa(String.fromCharCode(...acak)).replaceAll('+', '-').replaceAll('/', '_');
+    d.set('kode', kode);
+    const diterima = await konfirmasi(ALAMAT_PENERIMA, {
+      method: 'POST', body: new URLSearchParams(d)
+    });
+    if (!diterima) {
+      kunci(false, labelAwal);ubahIsian();
+      salah('Sistem menolak isian. Periksa kembali formulir atau hubungi tim Terang.');
+      hubungiTim(err);
+      return;
+    }
+    tombol.textContent = 'Menyiapkan halaman pribadi...';
     try {
-      await fetch(ALAMAT_KANTOR, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
-        aksi: 'karirDaftar', kode, nama: d.get('nama'), wa: d.get('wa'), status: d.get('status'), bantuan: d.getAll('bantuan').join(', '),
-        setuju: d.get('setuju') || '', setuju_wa: d.get('setuju_wa') || '', website: d.get('website') || '' }) });
-      const url = 'https://terang.consulting/karir?k=' + kode;
-      const a = document.getElementById('tautanKarir'); a.href = url; a.textContent = url;
-      document.getElementById('salinKarir').onclick = () => navigator.clipboard.writeText(url).then(() => { document.getElementById('salinKarir').textContent = 'Tersalin'; });
-    } catch (y) { document.getElementById('blokKarir').remove(); document.getElementById('kabarDone').textContent = 'Kami akan menghubungimu lewat WhatsApp untuk mengatur jadwal sesi. Sampai bertemu!'; }
+      let siap;
+      try {
+        siap = await konfirmasi(ALAMAT_KANTOR, {
+          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            aksi: 'karirDaftar', kode, nama: d.get('nama'), wa: d.get('wa'), status: d.get('status'),
+            bantuan: d.getAll('bantuan').join(', '), setuju: d.get('setuju') || '',
+            setuju_wa: d.get('setuju_wa') || '', website: d.get('website') || ''
+          })
+        });
+      } catch {
+        tombol.textContent = 'Mengecek halaman pribadimu...';
+        siap = await cekHalaman(kode);
+      }
+      if (siap) tampilkanLink(kode);
+      else bantuanHalaman(kode);
+    } catch {
+      bantuanHalaman(kode);
+    }
     form.style.display = 'none';
     document.getElementById('pindah').style.display = 'none';
     document.getElementById('done').style.display = 'block';
     window.scrollTo({ top: document.querySelector('.card').offsetTop - 20, behavior: 'smooth' });
-  } catch (x) {
-    salah('Pendaftaran belum terkirim. Periksa koneksi internetmu lalu coba lagi.');
-    tombol.disabled = false; tombol.textContent = 'Daftar sekarang';
+  } catch {
+    kunci(true, 'Menunggu konfirmasi');
+    salah('Status pengiriman belum dapat dipastikan. Agar data tidak tercatat dua kali, hubungi kami sebelum mengirim ulang.');
+    hubungiTim(err);
   }
 });
 </script>
-<script src="chatbot-data.js?v=5"></script>
-<script src="chatbot.js?v=5"></script>
+<script src="chatbot-data.js?v=51"></script>
+<script src="chatbot.js?v=51"></script>
 </body>
 </html>

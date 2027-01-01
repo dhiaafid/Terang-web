@@ -3,7 +3,7 @@
 {
 const WA_NO = "6285157781125";
 const WA_URL = "https://wa.me/" + WA_NO + "?text=" + encodeURIComponent("Halo Terang");
-const LABEL = {"daftar":"Isi form konsultasi karir","kerjasama":"Isi form kerja sama lembaga","privasi":"Baca kebijakan privasi"};
+const LABEL = {"daftar":"Isi form konsultasi karier","kerjasama":"Isi form kerja sama lembaga","privasi":"Baca kebijakan privasi"};
 /* Cadangan apabila kolom tujuan di sheet kosong */
 const CADANGAN = {KARIR:{5:"CERITA"},UMUM:{5:"U_PRIVASI"}};
 /* Kode yang diteruskan ke manusia. Di web, pengunjung diarahkan ke WA. */
@@ -128,7 +128,7 @@ const isi = panel.querySelector(".tb-isi");
 
 document.body.append(panel, sapa, bot, wa);
 
-/* Teks jawaban: tautan lama diganti tautan web ini, URL jadi tombol */
+/* Teks jawaban: link lama diganti link web ini, URL jadi tombol */
 function tulisPesan(teks) {
   const m = el("div", "tb-msg bot");
   const tombol = [];

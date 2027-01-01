@@ -16,10 +16,10 @@
 <meta property="og:url" content="https://terang.consulting/thinking-lab/satu-menit-di-meja-hr">
 <meta property="og:image" content="https://terang.consulting/hero.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/thinking-lab/panggung.css?v=5">
+
+
+
+<link rel="stylesheet" href="/thinking-lab/panggung.css?v=51">
 <style>
 /* Kertas CV dan layar satu menit */
 /* Meja: satu layar penuh, kertas CV digeser di dalamnya */
@@ -120,6 +120,7 @@ input[type=range]{width:100%;height:40px;margin:0;accent-color:#F5B82E;cursor:po
 .isi p{line-height:1.5}
 .isi details+.btn{margin-top:10px}
 </style>
+<link rel="stylesheet" href="/assets/t51/ui.css">
 </head>
 <body class="b0">
 <div class="ruang">
@@ -149,7 +150,7 @@ input[type=range]{width:100%;height:40px;margin:0;accent-color:#F5B82E;cursor:po
 <main class="bawah"><div id="panel"></div></main>
 <script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
 <script src="/thinking-lab/suara.js?v=5"></script>
-<script src="/thinking-lab/panggung.js?v=5"></script>
+<script src="/thinking-lab/panggung.js?v=51"></script>
 <script>
 // Isi permainan. Semua pelamar dan lowongan rekaan.
 // butuh: [status, bagian CV tempat hal itu tertulis, kalimat untuk pemain]. Status: contoh, sebut, tidak.
@@ -354,7 +355,7 @@ const rata = () => { const n = S.urut.filter(dibuka); return n.length ? Math.max
 const TUGAS = `<ol class="ukuran">${BUTUH.map(b => `<li>${b}</li>`).join('')}</ol>`;
 
 const ADEGAN = {
-  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Coba jadi HR sebentar, dan cari tahu kenapa CV yang bagus bisa terlewat.', isi: tombol('Mulai bermain', 'halo') }),
+  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Kamu punya satu menit untuk membaca lima CV. Mana yang menarik perhatianmu?', isi: '<p class="tl-tip">Pilih dua kandidat, lihat apa yang terlewat, lalu cek CV kamu sendiri tanpa mengunggahnya.</p>' + tombol('Baca lima CV', 'halo') }),
   halo: () => ({ bab: 1, bunyi: 'pintu', kata: 'Halo! Hari ini kamu jadi HR di toko perlengkapan rumah. Tenang, aku temani. Eh, sepertinya ada yang datang.', isi: tombol('Persilakan masuk', 'toko') }),
   toko: () => ({ bab: 1, tamu: 'wening', nama: 'Bu Wening, kepala toko', jawab: 'Toko kita butuh satu orang untuk mengurus pesanan. Sudah ada lima yang melamar. Tolong pilihkan dua orang untuk saya wawancarai, ya.', kata: 'Itu tugasmu hari ini. Sebelum mulai, kita main tebak-tebakan dulu, ya.', isi: tombol('Ayo', 'tebak') }),
   tebak: () => ({ bab: 1, kata: 'Menurutmu, berapa lama HR melihat sebuah CV saat pertama kali membukanya? Geser ke angka tebakanmu.', isi: `<p class="besarAngka" id="tebakTeks" aria-live="polite">${dtk(S.tebak)}</p><input type="range" id="tebak" min="0" max="180" step="5" value="${S.tebak}" aria-label="Tebakan lama HR melihat satu CV" aria-valuetext="${dtk(S.tebak)}"><div class="ujung"><span>0 detik</span><span>3 menit</span></div><button type="button" class="btn" id="tebakOk" aria-disabled="${!S.disentuh}">Ini tebakanku</button><p class="warn" id="warn" role="status"></p>` }),
@@ -399,7 +400,7 @@ const ADEGAN = {
     return { bab: 5, kata: (n ? '' : 'Sudah ditutup? Jawab dari ingatanmu saja, ya. ') + TANYA[Math.min(n, 2)][0], isi: '<div class="dua"><button type="button" class="btn" data-jawab="1">Ya</button><button type="button" class="btn line" data-jawab="0">Belum</button></div>' }; },
   saran: () => { const i = S.jawab.indexOf(false);
     return { bab: 5, gulir: true, senang: true, bunyi: 'hore', kata: S.cv === 'tanpa' ? 'Tidak apa-apa, semua CV dimulai dari satu kalimat. Mulai dari sini, ya.' : i < 0 ? 'Keren, ketiganya sudah ada di CV-mu! Kalau mau lebih yakin, coba satu hal ini.' : `Tadi kamu bilang, ${BELUMNYA[i]} Tidak apa-apa, mulai dari satu hal ini dulu, ya.`,
-      isi: `<p class="kartu diam-saja" id="saranTeks">${S.cv === 'tanpa' ? BELUM : i < 0 ? SUDAH : TANYA[i][1]}</p><h2>${S.cv === 'tanpa' ? 'Mau kita susun bersama?' : 'Mau CV-mu ditinjau?'}</h2><p>${S.cv === 'tanpa' ? 'Kita cari bersama pengalaman apa yang bisa kamu tulis.' : 'Kita lihat bersama bagian mana yang sudah kuat dan mana yang masih bisa diperbaiki.'} Gratis untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja.</p><a class="btn" href="${DAFTAR}" target="_blank" rel="noopener">Daftar review CV</a><p class="small muted" style="margin-top:8px">Di formulirnya, pilih "Review CV".</p><a class="btn line" href="${HUB}#karir"${LUAR}>Kembali ke Jalan Karir</a><button class="btn line" type="button" id="ulang">Main lagi</button><p class="small muted kaki">Orang, CV, dan toko di permainan ini tidak nyata, dan jawabanmu tidak dikirim ke Terang. Permainan ini untuk belajar. Ini bukan tes psikologi dan bukan panduan memilih karyawan.</p>` }; }
+      isi: (S.cv!=='tanpa' && i>=0 ? `<div class="tl-note"><b>Bagian yang masih sulit ditemukan</b><ul>${['Judul dan susunan bagian CV','Pengalaman yang sesuai dengan posisi','Tugas dan hasil yang bisa dihitung'].map((x,n)=>S.jawab[n]===false?`<li>${x}</li>`:'').join('')}</ul>Mulai dari satu perubahan ini.</div>`:'') + `<p class="kartu diam-saja" id="saranTeks">${S.cv === 'tanpa' ? BELUM : i < 0 ? SUDAH : TANYA[i][1]}</p><h2>${S.cv === 'tanpa' ? 'Mau kita susun bersama?' : 'Mau CV-mu ditinjau?'}</h2><p>${S.cv === 'tanpa' ? 'Kita cari bersama pengalaman apa yang bisa kamu tulis.' : 'Kita lihat bersama bagian mana yang sudah kuat dan mana yang masih bisa diperbaiki.'} Gratis untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja.</p><a class="btn" href="${DAFTAR}" target="_blank" rel="noopener">Daftar review CV</a><p class="small muted" style="margin-top:8px">Di formulirnya, pilih "Review CV".</p><a class="btn line" href="${HUB}#karir"${LUAR}>Kembali ke Jalan Karier</a><button class="btn line" type="button" id="ulang">Main lagi</button><p class="small muted kaki">Orang, CV, dan toko di permainan ini tidak nyata, dan jawabanmu tidak dikirim ke Terang. Permainan ini untuk belajar. Ini bukan tes psikologi dan bukan panduan memilih karyawan.</p>` }; }
 };
 
 function gambar(A) {

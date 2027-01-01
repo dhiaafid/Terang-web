@@ -16,10 +16,10 @@
 <meta property="og:url" content="https://terang.consulting/thinking-lab/ceritakan-tentang-dirimu">
 <meta property="og:image" content="https://terang.consulting/hero.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/thinking-lab/panggung.css?v=5">
+
+
+
+<link rel="stylesheet" href="/thinking-lab/panggung.css?v=51">
 <style>
 /* Siang hari: ruangannya terang */
 .gelap{display:none}.malam{background:linear-gradient(#8EC5F5,#DDF0FF)}
@@ -88,6 +88,7 @@
 @media(max-height:680px) and (max-width:899px){#hud{top:54px;height:32px}.setir .btn{min-height:48px}}
 @container (max-height:200px){#latar,.jendela{display:none}}
 </style>
+<link rel="stylesheet" href="/assets/t51/ui.css">
 </head>
 <body class="b0">
 <div class="ruang">
@@ -107,7 +108,7 @@
 <p id="kabar" class="sr" role="status"></p>
 <script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
 <script src="/thinking-lab/suara.js?v=5"></script>
-<script src="/thinking-lab/panggung.js?v=5"></script>
+<script src="/thinking-lab/panggung.js?v=51"></script>
 <script>
 /* Isi permainan Ceritakan Tentang Dirimu. Semua orang dan kejadiannya rekaan. */
 const MUAT = 60; // tas Rani muat cerita satu menit
@@ -359,10 +360,10 @@ const cerita = k => { const K = KERJA[k], c = S.tas[k][S.i];
 const hasil = k => { const K = KERJA[k], J = jawaban(k), n = terjawab(k);
   return { ...kantor(k), mimik: n === 3 ? 'senang' : n ? 'biasa' : 'cemas', bunyi: n === 3 ? 'hore' : 'kertas', kelas: 'kantor kecilkan', senang: n === 3,
     kata: n === 3 ? `Sejak tadi, ${K.panggil} ingin tahu tiga hal. Semuanya terjawab dari cerita yang kamu tangkap!` : `Sejak tadi, ${K.panggil} ingin tahu tiga hal. Dari cerita yang kamu tangkap, ${n ? `baru ${kata(n)} yang terjawab` : 'belum ada yang terjawab'}.`,
-    isi: `<ul class="ingin">${J.map(j => `<li class="${j.dari.length ? 'ya' : ''}"><b>${j.t}</b><span>${sebab(k, j)}</span></li>`).join('')}</ul>` + tombol('Lanjut', k === 'kasir' ? 'besok' : 'dua') + `<button type="button" class="linkbtn tengah" data-ulangi="${k}">Lari sekali lagi</button>` }; };
+    isi: `<details class="tl-note"><summary>Contoh jawaban Rani</summary><p>${n ? '“Nama saya Rani. ' + [...new Set(J.flatMap(j=>j.dari))].slice(0,2).map(c=>ucap(c,k)).join(' ') + '”' : 'Belum ada cerita yang sesuai. Coba lagi dan pilih pengalaman yang berkaitan dengan pekerjaan ini.'}</p></details><ul class="ingin">${J.map(j => `<li class="${j.dari.length ? 'ya' : ''}"><b>${j.t}</b><span>${sebab(k, j)}</span></li>`).join('')}</ul>` + tombol('Lanjut', k === 'kasir' ? 'besok' : 'dua') + `<button type="button" class="linkbtn tengah" data-ulangi="${k}">Lari sekali lagi</button>` }; };
 
 const ADEGAN = {
-  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Rani hampir terlambat ke wawancara, dan ceritanya berceceran di jalan. Bantu Rani menangkap cerita yang tepat.', isi: tombol('Mulai bermain', 'kenal') }),
+  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Rani akan wawancara untuk dua pekerjaan. Cerita apa yang perlu ia bawa?', isi: '<p class="tl-tip">Bantu Rani memilih pengalaman yang sesuai. Kamu bisa bermain pelan, lalu mencoba menyusun perkenalan sendiri.</p>' + tombol('Bantu Rani berlatih', 'kenal') }),
   kenal: () => ({ bab: 1, tamu: 'rani', mimik: 'senang', bunyi: 'bel', kata: `Ini Rani. Pagi ini, Rani melamar jadi ${KERJA.kasir.sebut}. Pekerjaannya ${KERJA.kasir.tugas}. Di wawancara nanti, Rani pasti diminta menceritakan dirinya.`, isi: tombol('Lanjut', 'cara') }),
   cara: () => ({ bab: 1, tamu: 'rani', mimik: 'cemas', bunyi: 'kertas', kata: 'Masalahnya, cerita Rani berceceran di sepanjang jalan. Geser Rani ke kiri atau ke kanan. Cerita yang ada di depannya akan masuk ke tas.', isi: '<ol class="ukuran"><li>Tasnya hanya muat cerita satu menit. Jadi, jangan asal tangkap.</li><li>Kalau ceritanya tidak cocok, hindari saja.</li></ol>' + caraMain('kasir') }),
   'lari-kasir': () => kartuLari('kasir'), 'pelan-kasir': () => pelan('kasir'), 'tanya-kasir': () => tanya('kasir'), 'cerita-kasir': () => cerita('kasir'), 'hasil-kasir': () => hasil('kasir'),
@@ -372,7 +373,7 @@ const ADEGAN = {
     return { bab: 4, tamu: 'rani', mimik: 'senang', kelas: 'kecilkan', bunyi: 'kertas', kata: !a.length && !b.length ? 'Dua tas Rani masih kosong. Padahal, di jalan tadi ada cerita yang cocok untuk kedua pekerjaan itu.' : sama ? 'Kamu membawa cerita yang sama ke dua wawancara. Padahal, yang ingin diketahui pewawancaranya berbeda.' : 'Ini dua tas yang tadi kamu isi. Raninya sama, warungnya juga sama. Yang berbeda hanya cerita yang kamu pilih.',
       isi: `<div class="duaTas">${kol('kasir', 'Untuk kasir')}${kol('gudang', 'Untuk gudang')}</div><p>Cerita jaga warung membantu Rani di toko, karena di sana ada pembeli. Di gudang, yang lebih membantu adalah cerita mencatat stok. Padahal, keduanya terjadi di warung yang sama.</p>` + tombol('Lalu, bagaimana dengan ceritaku?', 'pagi') }; },
   pagi: () => ({ bab: 5, senang: true, bunyi: 'pagi', kata: 'Tadi cerita Rani perlu berganti, karena pekerjaan yang dilamarnya berbeda. Ceritamu juga begitu, waktu kamu diminta menceritakan dirimu sendiri.',
-    isi: '<p>Sebelum wawancara, baca lagi tugas pekerjaannya. Lalu pilih pengalamanmu yang paling dekat dengan tugas itu.</p><p>Hobi dan keluarga tetap boleh diceritakan kalau ada hubungannya. Misalnya, hobi memasak cocok diceritakan waktu melamar kerja di dapur.</p><details><summary>Berapa lama sebaiknya bercerita?</summary><p class="small">Menurut <a href="https://careerservices.fas.harvard.edu/blog/2026/04/03/how-to-answer-tell-me-about-yourself/" target="_blank" rel="noopener">pusat karir Harvard</a>, biasanya cukup 30 sampai 90 detik. Isinya tiga hal: kegiatanmu sekarang, pengalaman yang membawamu ke sana, dan pekerjaan yang kamu inginkan. Urutannya bebas.</p><p class="small"><a href="https://cdc.itenas.ac.id/halaman/artikel/89" target="_blank" rel="noopener">Pusat karir ITENAS Bandung</a> juga menyarankan satu atau dua pengalaman yang berkaitan saja, bukan seluruh riwayat hidupmu.</p></details>' + tombol('Isi tasku sendiri', 'milik') }),
+    isi: '<p>Sebelum wawancara, baca lagi tugas pekerjaannya. Lalu pilih pengalamanmu yang paling dekat dengan tugas itu.</p><p>Hobi dan keluarga tetap boleh diceritakan kalau ada hubungannya. Misalnya, hobi memasak cocok diceritakan waktu melamar kerja di dapur.</p><details><summary>Berapa lama sebaiknya bercerita?</summary><p class="small">Menurut <a href="https://careerservices.fas.harvard.edu/blog/2026/04/03/how-to-answer-tell-me-about-yourself/" target="_blank" rel="noopener">pusat karier Harvard</a>, biasanya cukup 30 sampai 90 detik. Isinya tiga hal: kegiatanmu sekarang, pengalaman yang membawamu ke sana, dan pekerjaan yang kamu inginkan. Urutannya bebas.</p><p class="small"><a href="https://cdc.itenas.ac.id/halaman/artikel/89" target="_blank" rel="noopener">Pusat karir ITENAS Bandung</a> juga menyarankan satu atau dua pengalaman yang berkaitan saja, bukan seluruh riwayat hidupmu.</p></details>' + tombol('Isi tasku sendiri', 'milik') }),
   milik: () => ({ bab: 5, gulir: true, kata: 'Sekarang giliran tasmu. Isi satu per satu, dan nanti jadi satu perkenalan yang utuh.',
     isi: `<div class="form">${Object.entries(ISIAN).map(([k, [t, awal, c]]) => `<div><label for="i-${k}">${t}</label><div class="kolom">${awal ? `<span>${awal}</span>` : ''}<textarea id="i-${k}" data-isi="${k}" maxlength="220" autocomplete="off" placeholder="${c}"${awal ? ' rows="2"' : ' rows="1"'}>${aman(S.isi[k] || '')}</textarea></div>${k === 'pernah' ? '<small>Belum pernah bekerja? Magang, organisasi, tugas sekolah, atau membantu keluarga juga boleh.</small>' : ''}</div>`).join('')}</div><div class="tasKu"><span><b>Isi tasmu</b><i id="lamaKu">${teksLama()}</i></span><em><i id="isiKu" style="width:${lebarKu()}%"></i></em></div><button type="button" class="btn" id="simpan">Buat perkenalanku</button><p class="warn" id="kurang" role="status"></p><p class="small muted" style="margin-top:10px">Isinya tidak dikirim ke Terang.</p>` }),
   lembar: () => ({ bab: 5, gulir: true, senang: true, bunyi: 'kertas', kata: `Ini perkenalanmu untuk melamar jadi ${aman(rapi('kerja'))}. Coba ucapkan keras-keras, lalu ganti kalimat yang terasa kaku.`, isi: isiLembar() })
@@ -402,7 +403,7 @@ function isiLembar() {
   <p>Kita latihan wawancara bersama, lalu kamu tahu jawaban mana yang sudah pas dan mana yang perlu diganti. Gratis untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja.</p>
   <a class="btn" href="${DAFTAR}" target="_blank" rel="noopener">Daftar latihan wawancara</a>
   <p class="small muted" style="margin-top:8px">Di formulirnya, pilih "Simulasi wawancara".</p>
-  <a class="btn line" href="${HUB}#karir"${LUAR}>Kembali ke Jalan Karir</a>
+  <a class="btn line" href="${HUB}#karir"${LUAR}>Kembali ke Jalan Karier</a>
   <button class="btn line" type="button" id="ulang">Main lagi</button>
   <p class="small muted kaki">Rani, kedua pewawancara, dan isi hati mereka adalah rekaan. Pewawancara yang kamu temui nanti bisa bertanya hal lain.</p>`;
 }

@@ -12,14 +12,14 @@
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="Terang Consulting">
 <meta property="og:title" content="Memilih Satu dari Lima">
-<meta property="og:description" content="Lima pelamar, satu tempat. Siapa yang Bapak/Ibu pilih?">
+<meta property="og:description" content="Lima pelamar, satu tempat. Siapa yang Anda pilih?">
 <meta property="og:url" content="https://terang.consulting/thinking-lab/memilih-satu-dari-lima">
 <meta property="og:image" content="https://terang.consulting/hero.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/thinking-lab/panggung.css?v=5">
+
+
+
+<link rel="stylesheet" href="/thinking-lab/panggung.css?v=51">
 <style>
 /* Toko: rak barang di dinding, mesin kasir di meja, dan lima pelamar yang bisa diketuk */
 .jendela{top:20%;height:34%}
@@ -70,6 +70,7 @@
 @media(max-width:899px){.kecilkan .ruang{min-height:150px}.kecilkan .bawah{max-height:82%}}
 @media(max-height:600px){.jajar .ruang{min-height:150px}}
 </style>
+<link rel="stylesheet" href="/assets/t51/ui.css">
 </head>
 <body class="b0">
 <div class="ruang">
@@ -87,12 +88,12 @@
 <main class="bawah"><div id="panel"></div></main>
 <script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
 <script src="/thinking-lab/suara.js?v=5"></script>
-<script src="/thinking-lab/panggung.js?v=5"></script>
+<script src="/thinking-lab/panggung.js?v=51"></script>
 <script>
 /* Isi permainan Memilih Satu dari Lima. Toko, pelamar, dan ceritanya rekaan.
    k menghitung kembalian, l melayani pembeli, t cerita atasan lama. true berarti baik, false berarti ada yang kurang.
    Setiap pelamar punya satu kekurangan. Yang berbeda hanya apakah pemain sudah tahu sebelum menerimanya.
-   Penjelasan selalu mulai dari yang tadi dilakukan pemain: "Tadi Bapak/Ibu ..., jadi ...". */
+   Penjelasan selalu mulai dari yang tadi dilakukan pemain: "Tadi Anda ..., jadi ...". */
 const CARA = {
   k: { pendek: 'Kembalian', nama: 'Minta ia menghitung uang kembalian', ket: 'Ada lima pembeli yang membayar', belum: s => `meminta ${s} menghitung uang kembalian` },
   l: { pendek: 'Pembeli', nama: 'Lihat caranya melayani pembeli', ket: 'Ada pembeli yang sedang kesal', belum: s => `melihat ${s} melayani pembeli` },
@@ -185,7 +186,7 @@ const nota = o => `<ul class="nota">${BELANJA.map(([h, b], i) => { const beri = 
 const temukan = () => URUT.filter(tahuan).length;
 
 const ADEGAN = {
-  sampul: () => ({ bab: 0, judul: JUDUL, kata: `Lima orang ingin jadi kasir, tetapi hanya satu yang bisa diterima. Siapa yang ${BI} pilih?`, isi: tombol('Mulai bermain', 'halo') }),
+  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Lima pelamar, satu posisi kasir. Siapa yang Anda pilih?', isi: '<p class="tl-tip">Gunakan enam kesempatan untuk mengenal pelamar. Lihat apa yang terjadi sebulan setelah Anda memilih.</p>' + tombol('Kenali lima pelamar', 'halo') }),
   halo: () => ({ bab: 1, bunyi: 'bel', kata: `Kasir di toko ${BI} baru saja pindah ke kota lain. Sekarang ada lima orang yang ingin menggantikannya. Kita kenalan dulu dengan mereka.`, isi: '<button type="button" class="btn" id="mulaiSapa">Mulai kenalan</button>' }),
   sapa: () => { const o = URUT[S.i], p = PELAMAR[o], akhir = S.i === 4;
     return { bab: 1, bunyi: 'pintu', tamu: o, mimik: p.wajah, nama: p.nama, jawab: p.sapa, kata: p.lihat, isi: akhir ? tombol('Lanjut', 'suka') : '<button type="button" class="btn" id="sapaBerikut">Siapa berikutnya?</button>' }; },
@@ -215,7 +216,7 @@ const ADEGAN = {
 
   sebulan: () => { const o = S.terima, p = PELAMAR[o], t = tahuan(o), c = p.lemah.find(c => dicek(o, c));
     return { bab: 4, tamu: o, mimik: t ? 'senang' : 'cemas', senang: t, bunyi: t ? 'lampu' : 'redup', nama: `${p.nama}, satu bulan kemudian`, jawab: t ? p.tahu[0] : p.belum[0],
-      kata: isiBI(t ? `${p.tahu[1][c]} ${p.tahu[2]}` : `Tadi {BI} belum ${CARA[p.lemah[0]].belum(p.nama)}. Sekarang baru ketahuan, ${p.belum[1]}`), isi: tombol('Bagaimana dengan yang lain?', 'semua') }; },
+      kata: isiBI(t ? `${p.tahu[1][c]} ${p.tahu[2]}` : `Tadi {BI} belum ${CARA[p.lemah[0]].belum(p.nama)}. Sekarang baru ketahuan, ${p.belum[1]}`), isi: `<details class="tl-note"><summary>Bandingkan dengan pelamar lain</summary><p>Jika pilihannya berbeda, apa yang mungkin terjadi dalam cerita ini?</p>${URUT.filter(x=>x!==o).map(x=>`<details><summary>${nama(x)} · ${banyak(x)} kali dicek</summary><p>${tahuan(x) ? isiBI(PELAMAR[x].tahu[2]) : besar(PELAMAR[x].belum[1])}</p><p><b>Perlu diperhatikan</b> · ${PELAMAR[x].kurang}</p></details>`).join('')}</details>` + tombol('Bagaimana dengan yang lain?', 'semua') }; },
   semua: () => { const n = temukan();
     return { bab: 4, bunyi: n === 5 ? 'hore' : 'kertas', senang: n === 5, kata: `Ternyata, setiap orang punya satu kekurangan. ${n === 5 ? `${BI} menemukan semuanya!` : n ? `Tadi ${BI} menemukan ${kata(n)} dari lima.` : 'Tadi belum ada yang ketahuan.'}`,
       isi: `<ul class="kurang">${URUT.map(o => `<li class="${tahuan(o) ? 'ya' : ''}"><span><b>${nama(o)}</b>${PELAMAR[o].kurang}</span><i>${tahuan(o) ? 'Ketahuan' : 'Terlewat'}</i></li>`).join('')}</ul>` + tombol('Jadi, siapa yang paling tepat?', 'pagi') + `<button type="button" class="linkbtn tengah" id="ulangCek">${n === 5 ? 'Coba pilih orang lain' : 'Coba lagi, cari yang terlewat'}</button>` }; },

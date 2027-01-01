@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Perjalanan Konsultasi Karir | Terang Consulting</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Perjalanan Konsultasi Karier | Terang Consulting</title>
+
+
+
 <style>
 :root{--bg:#FBF8F2;--surface:#FFFFFF;--ink:#141A2B;--muted:#525A6E;--hair:#E3DCCD;--navy:#142B5C;--deep:#0E1A35;--orange:#E06A1B;--sun:#F5B82E;--sky:#DCE6F7;--soft:#FCEBDD}
 *{box-sizing:border-box;margin:0}
@@ -104,12 +104,13 @@ footer a{color:var(--navy);font-weight:700}
 .sy .t{flex:1}
 .besar{font-size:1.25rem;font-weight:800;color:var(--navy)}
 </style>
+<link rel="stylesheet" href="/assets/t51/ui.css">
 </head>
 <body>
-<div id="demo" class="demo" hidden>Contoh tampilan dengan data rekaan</div>
-<nav><div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="Terang Consulting"></a><span class="tag">Konsultasi karir</span></div></nav>
+<div id="demo" class="demo" hidden>Contoh jadwal · Belum terhubung ke kalender</div>
+<nav><div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="Terang Consulting"></a><span class="tag">Konsultasi karier</span></div></nav>
 <section class="hero"><div class="wrap">
-  <div class="eyebrow">Konsultasi karir gratis</div>
+  <div class="eyebrow">Konsultasi karier gratis</div>
   <h1 id="judul">Memuat perjalananmu<span class="klien">&nbsp;</span></h1>
   <p id="sub"></p>
   <div class="bar"><i id="barIsi"></i></div>
@@ -118,7 +119,7 @@ footer a{color:var(--navy);font-weight:700}
 <main class="wrap" id="isi">
   <div class="card"><div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:40%"></div></div>
 </main>
-<footer>Ada kendala? Kabari kami lewat <a href="https://wa.me/6285157781125" target="_blank" rel="noopener">WhatsApp Terang</a>.<br>Halaman ini khusus untukmu. Mohon tidak membagikan tautannya.</footer>
+<footer>Ada kendala? Kabari kami lewat <a href="https://wa.me/6285157781125" target="_blank" rel="noopener">WhatsApp Terang</a>.<br>Halaman ini khusus untukmu. Mohon tidak membagikan linknya.</footer>
 
 <script>
 const ALAMAT_DATA = 'https://script.google.com/macros/s/AKfycbwzf9vQHV1TeO6wQh08FXN0Ivr8mgKsRuvN9wwxu5gMQRbukcv5-GfjfSlgDpsZES8Adg/exec';
@@ -139,8 +140,8 @@ let D = null, L = null;
 const LT = {id: '', qi: 0, jawab: {}, susun: '', pernah: ''};
 
 const CONTOH_DASAR = {namaDepan: 'Rina', tahap: 'Pilih jadwal', keadaan: 'Aktif', sesiKe: 0, masuk: '20/12/2026', pj: 'Annita', refleksi: true, cv: true,
-  pertanyaan: ['Bagaimana keadaanmu sekarang soal karir? Ceritakan apa yang sedang kamu jalani.', 'Pilihan apa saja yang sedang kamu timbang?', 'Apa yang sudah kamu coba sejauh ini?', 'Apa yang ingin kamu bawa pulang dari sesi nanti?'],
-  usulan: [], slot: [{mulai: '2027-01-02T03:00:00.000Z', sisa: 2}, {mulai: '2027-01-02T06:00:00.000Z', sisa: 1}, {mulai: '2027-01-09T03:00:00.000Z', sisa: 2}, {mulai: '2027-01-09T06:00:00.000Z', sisa: 2}],
+  pertanyaan: ['Bagaimana keadaanmu sekarang soal karier? Ceritakan apa yang sedang kamu jalani.', 'Pilihan apa saja yang sedang kamu timbang?', 'Apa yang sudah kamu coba sejauh ini?', 'Apa yang ingin kamu bawa pulang dari sesi nanti?'],
+  usulan: [], slot: [{mulai: '2027-01-02T03:00:00.000Z', sisa: 0}, {mulai: '2027-01-02T06:00:00.000Z', sisa: 1}, {mulai: '2027-01-09T03:00:00.000Z', sisa: 1}, {mulai: '2027-01-09T06:00:00.000Z', sisa: 1}],
   jadwal: '', tempat: '', zoom: '', konfirmasi: false, bisaKonfirmasi: false, mintaUlang: false, langkah: [], dihapus: '', bulanHapus: 6};
 const CONTOH_TAHAP = {
   persiapan: {tahap: 'Persiapan', refleksi: false, cv: false, usulan: []},
@@ -150,7 +151,7 @@ const CONTOH_TAHAP = {
   selesai: {tahap: 'Selesai', keadaan: 'Selesai', sesiKe: 2, usulan: []}
 };
 const CONTOH = Object.assign({}, CONTOH_DASAR, CONTOH_TAHAP[new URLSearchParams(location.search).get('t')] || {});
-CONTOH.cvLatihan = CONTOH.cv ? {ada: true, dibuka: false, selesai: 0, total: 3, kiriman: CONTOH.tahap === 'Langkah kecil' ? {waktu: '2027-01-02T05:00:00.000Z', kuat: ['Pengalaman magang HR sudah relevan dengan tujuanmu'], kalimat: [{asli: 'Saya bertanggung jawab atas acara seminar di himpunan mahasiswa.', baru: 'Memimpin 12 panitia seminar karir himpunan mahasiswa, dihadiri 150 mahasiswa tingkat akhir.'}], perbaikan: [{teks: 'Urutkan pengalaman dari yang terbaru di atas.', selesai: false}]} : null} : null;
+CONTOH.cvLatihan = CONTOH.cv ? {ada: true, dibuka: false, selesai: 0, total: 3, kiriman: CONTOH.tahap === 'Langkah kecil' ? {waktu: '2027-01-02T05:00:00.000Z', kuat: ['Pengalaman magang HR sudah relevan dengan tujuanmu'], kalimat: [{asli: 'Saya bertanggung jawab atas acara seminar di himpunan mahasiswa.', baru: 'Memimpin 12 panitia seminar karier himpunan mahasiswa, dihadiri 150 mahasiswa tingkat akhir.'}], perbaikan: [{teks: 'Urutkan pengalaman dari yang terbaru di atas.', selesai: false}]} : null} : null;
 const CONTOH_LATIHAN = {ada: true, terbaca: true, kiriman: CONTOH.cvLatihan && CONTOH.cvLatihan.kiriman,
   temuan: [
     {id: 't1', jenis: 'lemah', kriteria: 'Isi poin', asli: 'Saya bertanggung jawab atas acara seminar di himpunan mahasiswa.', alasan: 'Poin ini dibuka dengan "bertanggung jawab atas", sehingga yang kamu kerjakan belum terlihat.', pilihan: ['Memimpin', 'Mengelola', 'Mengoordinasikan'],
@@ -186,8 +187,9 @@ async function kirimLatihan(aksiKarir, data, tombol) {
   if (tombol) { tombol.disabled = true; if (aksiKarir === 'latihan' || aksiKarir === 'lowongan') tombol.textContent = 'Membaca, tunggu sebentar...'; }
   try {
     const r = await fetch(ALAMAT_DATA, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({aksi: 'karir', k: kode, aksiKarir}, data || {}))});
+    if(!r.ok)throw Error('Status belum terkonfirmasi. Cek kembali halaman ini.');
     const j = await r.json();
-    if (!j.ok) throw new Error(j.pesan || 'Belum berhasil. Coba lagi, ya.');
+    if (j.ok!==true) throw new Error(j.pesan || 'Belum berhasil. Coba lagi, ya.');
     D = j.data; if (j.latihan) L = j.latihan; tampil(); return true;
   } catch (e) { pesan(e.message, true); if (tombol) { tombol.disabled = false; } return false; }
 }
@@ -201,21 +203,70 @@ function demoLatihan(aksi, d) {
 }
 
 async function kirim(aksiKarir, data, tombol) {
-  if (demo) { pesan('Ini halaman contoh, jadi tidak ada yang tersimpan.'); return; }
+  if (demo) {
+ if(aksiKarir==='pilih'){Object.assign(D,CONTOH_TAHAP.sesi,{jadwal:data.mulai});tampil();return true}
+ if(aksiKarir==='konfirmasi'){D.konfirmasi=true;tampil();return true}
+ if(aksiKarir==='ulang'||aksiKarir==='mintaUlang'){D={...CONTOH_DASAR,mintaUlang:true,slot:[]};tampil();return true}
+ pesan('Simulasi saja. Tidak ada data yang dikirim.');return false;
+}
   if (tombol) tombol.disabled = true;
   try {
-    const r = await fetch(ALAMAT_DATA, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({aksi: 'karir', k: kode, aksiKarir}, data || {}))});
-    const j = await r.json();
-    if (!j.ok) throw new Error(j.pesan || 'Belum berhasil. Coba lagi, ya.');
+    const j = await ambilKarir(ALAMAT_DATA, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({aksi: 'karir', k: kode, aksiKarir}, data || {}))});
+    if (j.ok!==true) throw new Error(j.pesan || 'Belum berhasil. Coba lagi, ya.');
+    if (!j.data || typeof j.data.tahap !== 'string') throw Error('Status belum bisa dicek.');
     D = j.data; tampil(); return true;
-  } catch (e) { pesan(e.message, true); if (tombol) tombol.disabled = false; return false; }
+  } catch (e) {
+    if (!demo && ['konfirmasi','ulang'].includes(aksiKarir)) {
+      const sebelum = D;
+      try {
+        const baru = await bacaStatus();
+        if (D !== sebelum) return false;
+        const hadir = baru.tahap === 'Sesi terjadwal' && baru.konfirmasi === true && baru.jadwal === sebelum.jadwal;
+        const dilepas = sebelum.tahap === 'Sesi terjadwal' && baru.tahap === 'Pilih jadwal';
+        const usulan = !sebelum.mintaUlang && baru.mintaUlang === true;
+        if (aksiKarir === 'konfirmasi' ? hadir : dilepas || usulan) {
+          D = baru;
+          tampil();
+          return true;
+        }
+      } catch {}
+      if (tombol?.closest) {
+        const kotak = tombol.closest('.card');
+        const info = kotak?.querySelector('.msg');
+        if (info) {
+          info.setAttribute('role','status');
+          info.className = 'msg err';
+          info.textContent = 'Statusnya belum bisa kami pastikan. Cek dulu sebelum mengirim lagi.';
+          const cek = document.createElement('button');
+          cek.className = 'btn alt';
+          cek.textContent = 'Cek status';
+          cek.onclick = async () => {
+            if (cek.disabled) return;
+            cek.disabled = true;
+            try {
+              const baru = await bacaStatus();
+              if (D === sebelum) { D = baru; tampil(); }
+            } catch {
+              cek.textContent = 'Belum terhubung. Cek lagi';
+              cek.disabled = false;
+            }
+          };
+          info.append(document.createElement('br'),cek);
+          return false;
+        }
+      }
+    }
+    if (aksiKarir !== 'pilih') pesan(e.message, true);
+    if (tombol && aksiKarir !== 'pilih') tombol.disabled = false;
+    return false;
+  }
 }
 function pesan(t, salah) { const m = document.querySelectorAll('.msg'); const el = m[m.length - 1]; if (el) { el.textContent = t; el.className = 'msg' + (salah ? ' err' : ''); } else alert(t); }
 
 function tampil() {
   const d = D, idx = Math.max(0, TAHAP.indexOf(d.tahap));
-  $('#judul').innerHTML = 'Halo ' + esc(d.namaDepan) + ',<span class="klien">ini perjalanan konsultasimu.</span>';
-  $('#sub').textContent = d.pj ? 'Psikolog yang menemanimu: ' + d.pj + '.' : 'Kami sedang menentukan psikolog yang akan menemanimu.';
+  $('#judul').innerHTML = (d.keadaan!=='Aktif'?esc(({Dijeda:'Konsultasi dijeda',Berhenti:'Konsultasi dihentikan',Selesai:'Konsultasi selesai'})[d.keadaan]||'Konsultasi karier'):d.tahap==='Pilih jadwal'?'Pilih jadwal konsultasimu':esc(d.tahap))+'<span class="klien">'+(d.tahap==='Pilih jadwal'?'Pendamping saat ini · ':'Bersama ')+esc(d.pj||'psikolog Terang')+'</span>';
+  $('#sub').textContent = d.keadaan==='Aktif' && d.tahap==='Pilih jadwal' ? 'Sabtu · Zoom · Waktu Indonesia Barat' : (demo?'Jadwal contoh untuk ':'Konsultasi karier untuk ')+(d.namaDepan||'kamu')+'.';
   const persen = d.keadaan === 'Selesai' || d.keadaan === 'Berhenti' ? 100 : Math.round(idx / (TAHAP.length - 1) * 100);
   $('#barIsi').style.width = persen + '%';
   $('#barLbl').textContent = d.sesiKe ? 'Sesi yang sudah berjalan: ' + d.sesiKe : 'Daftar sejak ' + d.masuk;
@@ -247,16 +298,17 @@ function langkahSekarang(d) {
     return h;
   }
   if (d.tahap === 'Pilih jadwal') {
-    const slot = d.slot || [], per = {};
+    const slot = slotTerlihat(d.slot,demo?0:Date.now()), per = {};
     slot.forEach(z => { const t = tanggal(z.mulai); (per[t] = per[t] || []).push(z); });
     const minta = `<div class="msg"></div><button class="btn alt" id="bUlangBuka">${slot.length ? 'Tidak ada yang pas' : 'Tulis Sabtu yang kamu bisa'}</button><div class="form" id="fUlang"><label for="alasan">Sesi kita hanya hari Sabtu. Sabtu mana yang kamu bisa, dan lebih pas jam 10.00 atau 13.00?</label><textarea id="alasan" maxlength="300"></textarea><div class="acts"><button class="btn" id="bUlang">Kirim ke psikolog</button></div></div>`;
-    if (!slot.length) return `<div class="card kabar"><h2>${d.mintaUlang ? 'Pesanmu sudah kami terima' : 'Semua Sabtu terdekat sudah penuh'}</h2><p>${d.mintaUlang ? esc(d.pj || 'Psikolog') + ' akan mengabarimu lewat WhatsApp.' : 'Sabtu berikutnya akan muncul di halaman ini. Kamu juga dapat menulis Sabtu yang kamu bisa.'}</p>${d.mintaUlang ? '' : minta}</div>`;
-    return `<div class="card wait"><h2>Pilih Sabtu dan jam sesimu</h2><p class="kecil">Sesi berjalan lewat Zoom. Pilih satu yang paling pas.</p>${Object.keys(per).map(t => `<div class="kecil" style="margin:12px 0 4px"><b>${esc(t)}</b></div>` + per[t].map(z => `<button class="slot" data-mulai="${esc(z.mulai)}"><span><b>Pukul ${esc(jam(z.mulai))} WIB</b><br><span class="kecil">${z.sisa > 1 ? 'Masih ada tempat' : 'Tinggal satu tempat'}</span></span><span class="pill">Pilih</span></button>`).join('')).join('')}
+    if (d.jadwalGagal || !Array.isArray(d.slot)) return '<div class="card kabar" id="pilihSabtu"><h2>Jadwal belum bisa dicek</h2><button class="btn" id="cekLagi">Coba lagi</button></div>';
+    if (!slot.length) return `<div class="card kabar" id="pilihSabtu"><h2>${d.mintaUlang ? 'Pesanmu sudah kami terima' : 'Belum ada jadwal yang tersedia'}</h2><p>${d.mintaUlang ? esc(d.pj || 'Psikolog') + ' akan mengabarimu lewat WhatsApp.' : 'Sabtu berikutnya akan muncul di halaman ini. Kamu juga dapat menulis Sabtu yang kamu bisa.'}</p>${d.mintaUlang ? '' : minta}</div>`;
+    return `<div class="card wait" id="pilihSabtu"><h2>Jam yang tersedia</h2><p class="kecil">${demo?'Pilih jam yang cocok. Jadwal ini hanya contoh.':'Untuk setiap sesi Sabtu, pilih jam sebelum pukul 09.00 WIB pada hari Jumat sebelumnya. Kalau pendampingmu sedang sibuk, psikolog lain yang tersedia bisa mendampingimu.'}</p>${Object.keys(per).map(t => `<div class="kecil" style="margin:12px 0 4px"><b>${esc(t)}</b></div>` + per[t].map(z => `<button class="slot" data-mulai="${esc(z.mulai)}"><span><b>Pukul ${esc(jam(z.mulai))} WIB</b><br><span class="kecil">${z.sisa > 1 ? 'Masih ada tempat' : 'Tersedia'}</span></span><span class="pill">Pilih</span></button>`).join('')).join('')}
       ${minta}</div>`;
   }
   if (d.tahap === 'Sesi terjadwal') {
     const tempat = /^https:\/\//.test(d.zoom || '') ? `<a class="link" href="${esc(d.zoom)}" target="_blank" rel="noopener">Masuk Zoom</a><br><span class="kecil">Setelah masuk, kamu akan diarahkan ke ruang ${esc(d.pj)}.</span>`
-      : d.tempat === 'Zoom' ? `Lewat Zoom. Tautannya akan muncul di halaman ini sebelum sesi. Di Zoom, kamu akan diarahkan ke ruang ${esc(d.pj)}.` : esc(d.tempat);
+      : d.tempat === 'Zoom' ? `Lewat Zoom. Linknya akan muncul di halaman ini sebelum sesi. Di Zoom, kamu akan diarahkan ke ruang ${esc(d.pj)}.` : esc(d.tempat);
     return `<div class="card wait"><h2>Sesimu sudah terjadwal</h2><p>${esc(waktu(d.jadwal))} WIB bersama ${esc(d.pj)}.</p><p style="margin-top:6px">${tempat}</p>
       ${d.konfirmasi ? '<p class="ok" style="margin-top:10px">&#10003; Kehadiranmu sudah terkonfirmasi. Sampai jumpa!</p>' : d.bisaKonfirmasi ? '<p style="margin-top:12px"><button class="btn" id="bKonfirmasi">Aku akan hadir</button></p>' : '<p class="kecil" style="margin-top:10px">Tombol konfirmasi muncul sehari sebelum sesi.</p>'}
       <div class="msg"></div><p style="margin-top:12px"><button class="btn alt" id="bUlangBuka">Minta jadwal ulang</button></p><div class="form" id="fUlang"><label for="alasan">Jadwalmu akan dilepas, lalu kamu dapat memilih Sabtu atau jam lain. Alasan singkat (boleh dikosongkan)</label><textarea id="alasan" maxlength="300"></textarea><div class="acts"><button class="btn" id="bUlang">Lepas dan pilih ulang</button></div></div></div>`;
@@ -345,7 +397,20 @@ function pasang(d) {
     rd.onload = () => kirim('cv', {namaBerkas: f.name, isi: String(rd.result).split(',')[1]}, b);
     rd.readAsDataURL(f);
   });
-  document.querySelectorAll('.slot').forEach(s => s.onclick = () => kirim('pilih', {mulai: s.dataset.mulai}, s));
+  on('#cekLagi', () => muat());
+  document.querySelectorAll('.slot').forEach(s => s.onclick = async () => {
+    if (sedangPesan) return;
+    sedangPesan = true;
+    const tombol = Array.from(document.querySelectorAll('.slot'));
+    tombol.forEach(b=>b.disabled=true);
+    try {
+      const ok = await kirim('pilih', {mulai: s.dataset.mulai}, s);
+      if (!ok && !demo) await cekJadwal(true);
+    } finally {
+      sedangPesan = false;
+      tombol.forEach(b=>b.disabled=false);
+    }
+  });
   on('#bUlangBuka', () => { $('#fUlang').style.display = 'block'; });
   on('#bUlang', b => kirim('ulang', {alasan: $('#alasan').value}, b));
   on('#bKonfirmasi', b => kirim('konfirmasi', {}, b));
@@ -389,13 +454,62 @@ function pasang(d) {
   on('#bBerhenti', b => { if (b.dataset.yakin) return kirim('berhenti', {}, b); b.dataset.yakin = 1; b.textContent = 'Tekan sekali lagi untuk berhenti'; });
 }
 
+function slotTerlihat(list, saat=Date.now()) {
+  const hari=new Set(), unik=new Set();
+  return (Array.isArray(list)?list:[])
+    .filter(z=>z && Number(z.sisa)>0 && Date.parse(z.mulai)>saat)
+    .sort((a,b)=>Date.parse(a.mulai)-Date.parse(b.mulai))
+    .filter(z=>{
+      const t=Date.parse(z.mulai), wib=new Date(t+7*3600000);
+      if((saat>0&&Math.floor((t+25200000)/86400000)-Math.floor((saat+25200000)/86400000)>28)||(saat>0&&saat>=Date.UTC(wib.getUTCFullYear(),wib.getUTCMonth(),wib.getUTCDate()-1,2))||unik.has(t)||wib.getUTCDay()!==6||![10,13].includes(wib.getUTCHours())||t%3600000!==0)return false;
+      const key=wib.toISOString().slice(0,10);
+      if(!hari.has(key)&&hari.size>=4)return false;
+      hari.add(key);unik.add(t);return true;
+    });
+}
+async function ambilKarir(url, opsi) {
+  const kontrol = new AbortController();
+  const batas = setTimeout(() => kontrol.abort(), 20000);
+  try {
+    const r = await fetch(url, {...opsi, signal:kontrol.signal});
+    if (!r.ok) throw Error('Status belum terkonfirmasi. Cek kembali halaman ini.');
+    return await r.json();
+  } finally { clearTimeout(batas); }
+}
+async function bacaStatus() {
+  const j = await ambilKarir(ALAMAT_DATA+'?kk='+encodeURIComponent(kode),{cache:'no-store'});
+  if (j?.ok !== true || !j.data || typeof j.data.tahap !== 'string') throw Error('Jadwal belum bisa dicek.');
+  return j.data;
+}
+let sedangPesan=false, nomorCek=0;
+async function cekJadwal(paksa=false) {
+  if(demo||!D||D.tahap!=='Pilih jadwal'||D.keadaan!=='Aktif'||!$('#pilihSabtu'))return;
+  if(!paksa&&(document.hidden||sedangPesan||$('#fUlang')?.style.display==='block'||L))return;
+  const sebelum=D,n=++nomorCek;
+  try {
+    const a=await bacaStatus();
+    if(n!==nomorCek||D!==sebelum||(!paksa&&(sedangPesan||$('#fUlang')?.style.display==='block'||L)))return;
+    if(!paksa&&!D.jadwalGagal&&!a.jadwalGagal&&a.tahap===D.tahap&&a.keadaan===D.keadaan&&a.pj===D.pj&&
+       Array.isArray(a.slot)&&Array.isArray(D.slot)&&JSON.stringify(slotTerlihat(a.slot))===JSON.stringify(D.slot))return;
+    D=a;tampil();
+    if(paksa&&!D.jadwalGagal&&D.tahap==='Pilih jadwal'&&$('#pilihSabtu')){
+      const info=document.createElement('p');info.setAttribute('role','status');
+      info.textContent='Jadwalmu belum terkonfirmasi. Cek lagi pilihan yang tersedia.';
+      $('#pilihSabtu').prepend(info);
+    }
+  } catch(e) {
+    if(n!==nomorCek||D!==sebelum||(!paksa&&(sedangPesan||$('#fUlang')?.style.display==='block'||L)))return;
+    D=Object.assign({},D,{slot:[],jadwalGagal:true});tampil();
+  }
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)cekJadwal()});
+setInterval(()=>cekJadwal(),60000);
 async function muat() {
   if (demo) { $('#demo').hidden = false; D = CONTOH; return tampil(); }
-  if (!/^KK-[A-Za-z0-9_-]{24}$/.test(kode)) return gagal('Tautan ini tidak lengkap. Buka lagi tautan dari Terang, atau minta tautan baru lewat WhatsApp.');
+  if (!/^KK-[A-Za-z0-9_-]{24}$/.test(kode)) return gagal('Link ini tidak lengkap. Buka lagi link dari Terang, atau minta link baru lewat WhatsApp.');
   try {
-    const r = await fetch(ALAMAT_DATA + '?kk=' + encodeURIComponent(kode));
-    const j = await r.json();
-    if (!j.ok) return gagal(j.pesan);
+    const j = await ambilKarir(ALAMAT_DATA + '?kk=' + encodeURIComponent(kode),{cache:'no-store'});
+    if (j.ok!==true) return gagal(j.pesan);
     D = j.data; tampil();
   } catch (e) { gagal('Halaman belum dapat dimuat. Periksa koneksimu lalu muat ulang.'); }
 }

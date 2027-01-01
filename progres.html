@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Progres Kerja Sama | Terang Consulting</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Ruang Terang | Terang Consulting</title>
+
+
+
 <style>
 :root{--bg:#FBF8F2;--surface:#FFFFFF;--ink:#141A2B;--muted:#525A6E;--hair:#E3DCCD;--navy:#142B5C;--deep:#0E1A35;--orange:#E06A1B;--sun:#F5B82E;--sky:#DCE6F7;--soft:#FCEBDD}
 *{box-sizing:border-box;margin:0}
@@ -74,22 +74,97 @@ footer a{color:var(--navy);font-weight:700}
 .sk{background:linear-gradient(90deg,#eee8dc,#f7f3ea,#eee8dc);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:12px;height:18px;margin:10px 0}
 @keyframes sh{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}.sk{animation:none}}
+[hidden]{display:none!important}
+body{color:var(--deep);overflow-wrap:anywhere}
+.wrap,nav .wrap{max-width:860px}
+nav .wrap{border-bottom:1px solid #ffffff26;min-height:74px}
+.tag{font-size:1.02rem;color:#fbf8f2;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
+.tag:before{content:"";width:13px;height:13px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px #f5b82e33}
+.demo{font-size:.81rem;padding:8px 14px;display:flex;gap:8px 16px;align-items:center;justify-content:center;flex-wrap:wrap}
+.demo select{background:#fff9eb;border:none;border-radius:14px;padding:9px 12px;color:var(--deep);font:inherit;max-width:100%;min-height:42px}
+.logo img{height:33px}
+.hero{padding:28px 0 77px}
+.hero:before{background:none;width:185px;height:185px;right:-82px;top:-48px;border:2px solid #f5b82e33;border-radius:50%;box-shadow:0 0 0 23px #f5b82e0a,0 0 0 45px #f5b82e09}
+h1{letter-spacing:-.045em;color:var(--bg);text-wrap:balance;font-size:clamp(1.6rem,4.6vw,2.15rem)}
+.eyebrow{font-size:.8rem;text-transform:none;letter-spacing:0}
+.hero p{font-size:.93rem;max-width:62ch;margin-top:8px}
+.bar{display:flex;gap:5px;background:none;height:7px;border-radius:0;margin-top:17px}
+.bar i{flex:1;background:#ffffff36}
+.bar .pass{background:var(--sun)}
+.bar .now{background:#fbf8f2}
+.barlbl{font-weight:750}
+.line{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}
+#dicek{position:relative;font-size:.78rem;color:#e7ebf6}
+main.wrap{margin-top:-48px}
+.bagian{display:grid;grid-template-columns:repeat(3,1fr);background:white;border:1px solid #e5e0d7;border-radius:22px;padding:6px;gap:4px;margin-bottom:18px;box-shadow:0 6px 20px #0e1a3508}
+.bagian button{font:750 .96rem/1.3 "Plus Jakarta Sans",sans-serif;background:none;color:var(--navy);border-radius:17px;border:0;min-height:46px;padding:8px 4px}
+.bagian button[aria-pressed=true]{background:var(--navy);color:white}
+button,summary{cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2f75cf;outline-offset:3px}
+.card{padding:clamp(18px,4vw,29px);border-radius:22px;box-shadow:0 7px 19px #0e1a3507;border:1px solid #eee6d9}
+.card h2,.card summary{font:800 1.16rem/1.28 "Plus Jakarta Sans",sans-serif;color:var(--navy);letter-spacing:-.032em}
+.wait{border:0;background:#ffdf8b}
+.wait h2{color:var(--deep)}
+.wait .row{border-color:#52381233}
+.wait .s{color:#4c3a14}
+.wait .note{color:#453715}
+.kabar{background:#e4edfc;border:0}
+.row{flex-wrap:wrap;gap:8px}
+.row>div{min-width:0;max-width:100%}
+.row>div:first-child{flex:1 1 200px}
+.amt{white-space:normal}
+.pill{max-width:100%}
+.pill.tunggu{background:#fce6cf;color:#704117}
+.btn{background:var(--navy);color:white;font-weight:750;padding:10px 20px;line-height:1.32}
+.btn:hover{background:var(--deep)}
+.btn.alt:hover{color:white}
+.form select{display:block;font:inherit;width:100%;padding:10px;border-radius:12px;margin-bottom:14px;background:white;border:1px solid var(--hair);color:var(--ink)}
+.form .acts+.acts{margin-top:10px}
+.form .note{color:#525a6e}
+.form input,.form textarea{color:var(--ink)}
+.form input[type=checkbox]{accent-color:var(--navy);height:19px;width:19px!important;vertical-align:middle}
+.tl{margin-top:18px}
+.tl .berjalan b{color:#95420d}
+.berjalan .dot{background:#a04407}
+.card summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary:after{content:"+";font-size:1.45rem}
+.card[open] summary:after{content:"−"}
+#pesanSim:not(:empty){display:block;background:#dce6f7;color:var(--navy);font-weight:700;padding:14px 19px;border-radius:16px;margin-bottom:15px}
+footer{max-width:54ch;margin:auto;padding:12px 20px 27px}
+@media(max-width:540px){
+.wrap{padding-inline:14px}
+.bagian{gap:2px;padding:4px}
+.bagian button{font-size:.82rem}
+.form{padding:13px}
+.form .btn{width:100%}
+.tag{font-size:.9rem}
+.logo img{height:28px}
+.card h2,.card summary{font-size:1.09rem}
+.hero{padding:20px 0 68px}
+.hero p{font-size:.88rem}
+nav .wrap{min-height:60px}
+.demo{gap:4px 10px}
+.demo select{font-size:16px}
+}
+
 </style>
+<link rel="stylesheet" href="/assets/t51/ui.css">
 </head>
 <body>
-<div id="demo" class="demo" hidden>Contoh tampilan dengan data rekaan</div>
-<nav><div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="Terang Consulting"></a><span class="tag">Progres kerja sama</span></div></nav>
+<div id="demo" class="demo" hidden><label for="adegan">Simulasi · Data rekaan</label><select id="adegan" aria-label="Pilih contoh"><option value="jadwal">Persiapan tes</option><option value="awal">Penawaran</option><option value="kontrak">Draf perjanjian</option><option value="unggah">Unggah PDF</option><option value="nilai">Penilaian akhir</option><option value="kosong">Belum ada data</option><option value="gagal">Koneksi terputus</option><option value="akhir">Akses berakhir</option></select></div>
+<nav><div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="Terang Consulting"></a><span class="tag">Ruang Terang</span></div></nav>
 <section class="hero"><div class="wrap">
-  <div class="eyebrow" id="idOrder">Memuat</div>
-  <h1>Progres kerja sama<span class="klien" id="klien">&nbsp;</span></h1>
+  <div class="eyebrow" id="idOrder">Memuat…</div>
+  <h1 id="klien">Ruang Terang</h1>
   <p id="layanan"></p>
-  <div class="bar"><i id="barIsi"></i></div>
-  <div class="barlbl" id="barLbl"></div>
+  <div class="bar" id="barIsi" aria-hidden="true"></div>
+  <div class="line"><div class="barlbl" id="barLbl"></div><span id="dicek"></span></div>
 </div></section>
 <main class="wrap" id="isi">
   <div class="card"><div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:40%"></div></div>
 </main>
-<footer>Ada pertanyaan? Silakan hubungi tim Terang yang mendampingi Bapak/Ibu.<br>Halaman ini khusus untuk Bapak/Ibu. Mohon tidak membagikan tautannya.</footer>
+<footer id="kaki">Link ini khusus untuk Anda. Jika ada pertanyaan, hubungi tim Terang yang mendampingi Anda.</footer>
 
 <script>
 // Alamat /exec Apps Script Buku Order. Diisi setelah Mas memasang dan menerapkan skripnya.
@@ -98,12 +173,12 @@ const ALAMAT_DATA = 'https://script.google.com/macros/s/AKfycbwzf9vQHV1TeO6wQh08
 const CONTOH = {ok:true,
   order:{id:'ORD-2027-002',layanan:'Asesmen potensi untuk promosi supervisor, 24 peserta',klien:'Universitas Contoh Semarang',psikolog:'Annita, M.Psi., Psikolog',
     ditunggu:'Daftar nama peserta dan jadwal ruang tes paling lambat Jumat, 15 Januari 2027.',
-    kabar:'Materi tes sudah kami sesuaikan dengan profil jabatan supervisor yang Bapak/Ibu kirimkan.'},
+    kabar:'Materi tes sudah kami sesuaikan dengan profil jabatan supervisor yang Anda kirimkan.'},
   tahap:[['Kebutuhan','selesai','04/01/2027'],['Penawaran','selesai','06/01/2027'],['Perjanjian','selesai','08/01/2027'],['Uang muka','selesai','11/01/2027'],['Persiapan','berjalan',''],['Pelaksanaan','belum',''],['Berita Acara','belum',''],['Laporan','belum',''],['Pelunasan','belum',''],['Arsip','belum','']]
-    .map((t,i)=>({no:i+1,nama:t[0],status:t[1],tanggal:t[2],kalimat:['Kami memahami kebutuhan Bapak/Ibu.','Penawaran kami siapkan sesuai kebutuhan tersebut.','Kesepakatan kerja sama dituangkan dalam perjanjian.','Uang muka diterima, persiapan dapat dimulai.','Materi dan alat kami sesuaikan dengan hasil analisis kebutuhan.','Kegiatan berlangsung bersama peserta.','Pelaksanaan dicatat dalam berita acara.','Laporan disusun dan diperiksa psikolog penanggung jawab.','Pelunasan diterima.','Seluruh dokumen diarsipkan. Terima kasih atas kepercayaan Bapak/Ibu.'][i]})),
+    .map((t,i)=>({no:i+1,nama:t[0],status:t[1],tanggal:t[2],kalimat:['Kami memahami kebutuhan Anda.','Penawaran kami siapkan sesuai kebutuhan tersebut.','Kesepakatan kerja sama dituangkan dalam perjanjian.','Uang muka diterima, persiapan dapat dimulai.','Materi dan alat kami sesuaikan dengan hasil analisis kebutuhan.','Kegiatan berlangsung bersama peserta.','Pelaksanaan dicatat dalam berita acara.','Laporan disusun dan diperiksa psikolog penanggung jawab.','Pelunasan diterima.','Seluruh dokumen diarsipkan. Terima kasih atas kepercayaan Anda.'][i]})),
   invoice:[{no:'001/INV/TC/I/2027',jenis:'Uang muka',jumlah:9000000,jatuhTempo:'22/01/2027',status:'Lunas',lunas:'11/01/2027'}],
   perjanjian:{nomor:'001/PKS/TC/I/2027',jenis:'Asesmen',status:'Berlaku',kalimat:'Perjanjian sudah berlaku.',cara:'Elektronik',perluIsian:false,field:[],isian:{},idPersetujuan:'',bolehUnggah:false,berlaku:'08/01/2027',adendum:[]},
-  persetujuan:[{id:'PST-contoh2',yang:'Jadwal dan susunan tes',status:'Menunggu Bapak/Ibu',giliranKlien:true}],
+  persetujuan:[{id:'PST-contoh2',yang:'Jadwal dan susunan tes',status:'Menunggu Anda',giliranKlien:true}],
   asesmen:{peserta:24,dites:0,laporanDiserahkan:0,batasLaporan:'05/02/2027'},
   penawaran:{nomor:'001/PNW/TC/I/2027',revisi:0,perihal:'Asesmen potensi calon supervisor',status:'Disetujui klien',berlaku:'05/02/2027',normal:20400000,potongan:2400000,alasanPotongan:'Potongan perkenalan',akhir:18000000,idPersetujuan:'PST-contoh0',
     rincian:[{uraian:'Paket asesmen supervisor',jumlah:24,satuan:'Per peserta',harga:850000,total:20400000}]}};
@@ -112,44 +187,96 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp = n => 'Rp' + Number(n||0).toLocaleString('id-ID');
 const kode = new URLSearchParams(location.search).get('k') || '';
-const demo = kode === 'contoh' || !ALAMAT_DATA.startsWith('https://');
+const demo = kode === 'contoh';
 
-function gagal(teks){
-  $('#idOrder').textContent = 'Terang Consulting';
-  $('#isi').innerHTML = `<div class="card state"><img src="maskot-halo.jpg" alt=""><h2>${esc(teks)}</h2><p class="note">Apabila Bapak/Ibu merasa ini keliru, silakan hubungi tim Terang yang mendampingi Bapak/Ibu.</p></div>`;
+
+function sampel(mode){
+ const d=JSON.parse(JSON.stringify(CONTOH));
+ const o=d.order;
+ const pk=d.perjanjian;
+ o.layanan='Asesmen promosi supervisor · 24 peserta';
+ o.ditunggu='Kirim daftar peserta dan jadwal pemakaian ruang tes ke tim Terang paling lambat Jumat, 15 Januari 2027.';
+ d.persetujuan[0].yang='Jadwal tes · Senin, 18 Januari 2027, pukul 09.00–12.00 WIB';
+ if(mode==='awal'||mode==='kontrak'||mode==='unggah'){
+   o.ditunggu='';o.kabar='';d.persetujuan=[];d.invoice=[];d.asesmen=null;
+   const tahap=mode==='awal'?2:3;
+   d.tahap.forEach(t=>{if(t.no>=tahap){t.tanggal='';t.status=t.no===tahap?'berjalan':'belum'}});
+   if(mode==='awal'){
+    d.penawaran.status='Terkirim';d.perjanjian=null;
+    d.persetujuan.push({id:d.penawaran.idPersetujuan,giliranKlien:true,yang:'Penawaran'});
+   }else{
+    pk.status='Perlu ditinjau';pk.berlaku='';pk.kalimat='Cek draf perjanjian yang kami kirim lewat email.';
+    if(mode==='kontrak')pk.idPersetujuan='contoh-1';
+    else {pk.status='Menunggu PDF';pk.bolehUnggah=true;pk.cara='Manual';pk.kalimat='Siapkan PDF yang sudah ditandatangani.'}
+   }
+ }
+ if(mode==='nilai'){
+  d.persetujuan=[];o.ditunggu='';o.kabar='Seluruh laporan sudah diserahkan kepada penerima yang ditunjuk.';
+  d.tahap.forEach(t=>{t.status='selesai'});
+  d.asesmen.dites=24;d.asesmen.laporanDiserahkan=24;
+  d.invoice.push({no:'002/INV/TC/II/2027',jenis:'Pelunasan',jumlah:9000000,status:'Lunas',lunas:'08/02/2027'});
+  d.penilaian={boleh:true,sudah:false,pertanyaan:['Seberapa sesuai layanan kami dengan kebutuhan tim Anda?','Seberapa jelas hasil asesmen yang Anda terima?']};
+ }
+ return d;
+}
+function contohSelesai(d,teks){
+ tampil(d);
+ $('#pesanSim').textContent=teks+' Ini hanya contoh. Tidak ada data yang dikirim.';
+}
+function contohKeputusan(d,id,pilihan){
+ const p=d.persetujuan.find(x=>x.id===id);
+ const setuju=pilihan==='Setuju',tolak=pilihan==='Tolak';
+ if(p){p.giliranKlien=false;p.status=setuju?'Disetujui':tolak?'Tidak dilanjutkan':'Perubahan diminta'}
+ if(d.penawaran?.idPersetujuan===id){d.penawaran.status=setuju?'Disetujui klien':tolak?'Ditolak':'Revisi diminta'}
+ if(d.perjanjian?.idPersetujuan===id){
+  Object.assign(d.perjanjian,{idPersetujuan:'',status:setuju?'Siap ditandatangani':'Perubahan diminta',kalimat:setuju?'Tim Terang akan menyiapkan proses tanda tangan.':'Tim Terang akan meninjau catatan Anda.'});
+ }
+ contohSelesai(d,setuju?'Anda menyetujui '+(p?.yang||'draf perjanjian')+'.':tolak?'Anda memilih untuk tidak melanjutkan.':'Anda meminta perubahan. Tim Terang akan meninjau catatan Anda.');
+}
+
+function gagal(teks,ulang=false){
+  $('#klien').textContent='Ruang Terang';
+  for(const id of ['layanan','barIsi','barLbl','dicek'])$('#'+id).textContent='';
+  $('#idOrder').textContent='Terang Consulting';
+  $('#isi').innerHTML = `<section class="card state" role="status"><img src="maskot-halo.jpg" alt=""><h2>${esc(teks)}</h2>${ulang?'<button class="btn" id="ulang">Coba muat ulang</button>':'<p class="note">Hubungi tim Terang untuk mengecek akses Anda.</p>'}</section>`;
+  if(ulang)$('#ulang').onclick=()=>{if(demo)$('#adegan').value='jadwal';muat()};
 }
 
 function tampil(d){
-  if (!d.ok) return gagal(d.pesan || 'Tautan tidak dikenal.');
+  if (!d?.ok) return gagal(d?.pesan || 'Link ini tidak dapat dibuka.');
+  if(!d.order||!Array.isArray(d.tahap))return gagal('Data kerja sama belum tersedia.',true);
   const o = d.order;
-  document.title = 'Progres ' + o.klien + ' | Terang Consulting';
+  document.title = 'Ruang Terang | Terang Consulting';
   $('#idOrder').textContent = o.id;
   $('#klien').textContent = o.klien;
-  $('#layanan').textContent = o.layanan + (o.psikolog ? '. Psikolog penanggung jawab: ' + o.psikolog + '.' : '');
-  const sel = d.tahap.filter(t => t.status !== 'belum' && t.status !== 'berjalan').length;
+  $('#layanan').textContent = [o.layanan,o.psikolog?'Psikolog pendamping · '+o.psikolog:''].filter(Boolean).join(' · ');
+  const selesai=d.tahap.length>0 && d.tahap.every(t=>t.status==='selesai'||t.status==='dilewati');
   const skr = d.tahap.find(t => t.status === 'berjalan');
-  requestAnimationFrame(() => $('#barIsi').style.width = (sel / 10 * 100) + '%');
-  $('#barLbl').textContent = skr ? `Tahap ${skr.no} dari 10: ${skr.nama}` : 'Seluruh tahap selesai';
+  $('#barIsi').innerHTML=d.tahap.map(t=>'<i class="'+(t.status==='berjalan'?'now':['selesai','dilewati'].includes(t.status)?'pass':'')+'"></i>').join('');
+  $('#barLbl').textContent = skr ? `Tahap ${skr.no} dari ${d.tahap.length} · ${skr.nama}` : selesai?'Seluruh tahap selesai':'Tahap belum ditentukan';
+  $('#dicek').textContent = demo?'Contoh proyek':'Terakhir dicek '+new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date())+' WIB';
 
   let h = '';
-  if (o.ditunggu) h += `<div class="card wait"><h2>Yang kami tunggu dari Bapak/Ibu</h2><p>${esc(o.ditunggu)}</p></div>`;
+  if (o.ditunggu) h += `<div class="card wait"><h2>Yang perlu Anda siapkan</h2><p>${esc(o.ditunggu)}</p></div>`;
   const w = d.penawaran, idPw = w && w.status === 'Terkirim' ? w.idPersetujuan : '';
-  const giliran = d.persetujuan.filter(p => p.giliranKlien && p.id !== idPw);
+  const giliran = d.persetujuan.filter(p => p.giliranKlien && p.id !== idPw && p.id !== d.perjanjian?.idPersetujuan);
+  const siap=h;let dokumen='',prioritas='';h='';
   if (w) {
     const giliranPw = idPw && d.persetujuan.some(p => p.id === idPw && p.giliranKlien);
-    const ket = {'Terkirim': 'Menunggu keputusan Bapak/Ibu', 'Disetujui klien': 'Disetujui', 'Revisi diminta': 'Sedang kami perbaiki', 'Ditolak': 'Tidak dilanjutkan', 'Kedaluwarsa': 'Masa berlaku sudah lewat'}[w.status] || w.status;
+    const ket = {'Terkirim': 'Perlu keputusan Anda', 'Disetujui klien': 'Disetujui', 'Revisi diminta': 'Sedang kami perbaiki', 'Ditolak': 'Tidak dilanjutkan', 'Kedaluwarsa': 'Masa berlaku sudah lewat'}[w.status] || w.status;
     h += `<div class="card ${giliranPw ? 'wait' : ''}"><h2>Penawaran</h2>
-      <div class="row"><div><div class="m">${esc(w.perihal)}</div><div class="s">${esc(w.nomor)}${w.revisi ? ' revisi ' + w.revisi : ''}${w.berlaku && w.status === 'Terkirim' ? ' · berlaku sampai ' + esc(w.berlaku) : ''}</div></div>
+      <div class="row"><div><div class="m">${esc(w.perihal)}</div><div class="s">${esc(w.nomor)}${w.revisi ? ' revisi ' + esc(w.revisi) : ''}${w.berlaku && w.status === 'Terkirim' ? ' · berlaku sampai ' + esc(w.berlaku) : ''}</div></div>
       <span class="pill ${w.status === 'Disetujui klien' ? 'lunas' : 'tunggu'}">${esc(ket)}</span></div>
       ${w.rincian.map(x => `<div class="row"><div><div class="m">${esc(x.uraian)}</div><div class="s">${esc(x.jumlah)} × ${rp(x.harga)}${x.satuan ? ' ' + esc(String(x.satuan).toLowerCase()) : ''}</div></div><div class="amt">${rp(x.total)}</div></div>`).join('')}
       ${w.potongan ? `<div class="row"><div><div class="m">Potongan</div>${w.alasanPotongan ? `<div class="s">${esc(w.alasanPotongan)}</div>` : ''}</div><div class="amt">-${rp(w.potongan)}</div></div>` : ''}
       <div class="row"><div class="m"><b>Total biaya</b></div><div class="amt">${rp(w.akhir)}</div></div>
       <p class="note">Harga belum termasuk pajak. Surat penawaran lengkap dikirim terpisah oleh tim Terang.</p>
-      ${giliranPw ? `<div class="form" id="f-${esc(idPw)}" style="display:block"><label for="n-${esc(idPw)}">Nama Bapak/Ibu</label><input id="n-${esc(idPw)}" maxlength="80" autocomplete="name">
+      ${giliranPw ? `<div class="form" id="f-${esc(idPw)}" style="display:block"><label for="n-${esc(idPw)}">Nama Anda</label><input id="n-${esc(idPw)}" maxlength="80" autocomplete="name">
         <label for="c-${esc(idPw)}">Catatan (wajib apabila meminta perubahan atau tidak melanjutkan)</label><textarea id="c-${esc(idPw)}" rows="2" maxlength="500"></textarea>
         <div class="acts"><button class="btn" data-kirim="${esc(idPw)}" data-k="Setuju">Setujui penawaran</button><button class="btn alt" data-kirim="${esc(idPw)}" data-k="Minta perbaikan">Minta perubahan</button></div>
         <div class="acts"><button class="btn alt" data-kirim="${esc(idPw)}" data-k="Tolak">Tidak melanjutkan</button></div>
         <p class="note" id="m-${esc(idPw)}"></p></div>` : ''}</div>`;
+    if(giliranPw){prioritas+=h;dokumen+='<div class="card"><h2>Penawaran</h2><button class="btn" data-tinjau>Periksa di Progres</button></div>'}else dokumen+=h;h='';
   }
   const pk = d.perjanjian;
   if (pk) {
@@ -158,58 +285,86 @@ function tampil(d){
     const perlu = pk.perluIsian || giliranPk || pk.bolehUnggah;
     h += `<div class="card ${perlu ? 'wait' : ''}"><h2>Perjanjian kerja sama</h2>
       <div class="row"><div><div class="m">${esc(pk.nomor)}</div><div class="s">${esc(pk.kalimat)}</div></div><span class="pill ${pk.status === 'Berlaku' ? 'lunas' : 'tunggu'}">${esc(pk.status === 'Berlaku' ? 'Berlaku ' + pk.berlaku : pk.status)}</span></div>
-      ${pk.perluIsian ? `<div class="form" style="display:block" id="pkf">${pk.field.filter(f => f !== 'izinNama').map(f => `<label for="pk-${f}">${LBL[f]}</label><input id="pk-${f}" data-pk="${f}" maxlength="200" value="${esc(pk.isian[f] || '')}">`).join('')}
+      ${pk.perluIsian ? `<div class="form" style="display:block" id="pkf">${pk.field.filter(f => f !== 'izinNama').map(f => `<label for="pk-${f}">${esc(LBL[f]||f)}</label><input id="pk-${f}" data-pk="${f}" maxlength="200" value="${esc(pk.isian[f] || '')}">`).join('')}
         ${pk.field.includes('izinNama') ? `<label for="pk-izinNama">Nama instansi boleh kami sebut sebagai klien</label><select id="pk-izinNama" data-pk="izinNama"><option value="">Pilih</option>${['Diizinkan', 'Tidak diizinkan'].map(x => `<option ${pk.isian.izinNama === x ? 'selected' : ''}>${x}</option>`).join('')}</select>` : ''}
         <div class="acts"><button class="btn" id="pkSimpan">Simpan data perjanjian</button></div><p class="note" id="pkm"></p></div>` : ''}
-      ${giliranPk ? `<p class="note">Draf perjanjian kami kirimkan dalam bentuk PDF. Setelah Bapak/Ibu tinjau, pilih salah satu di bawah ini.</p>
-        <div class="form" id="f-${esc(pk.idPersetujuan)}" style="display:block"><label for="n-${esc(pk.idPersetujuan)}">Nama Bapak/Ibu</label><input id="n-${esc(pk.idPersetujuan)}" maxlength="80" autocomplete="name">
+      ${giliranPk ? `<p class="note">Draf perjanjian kami kirimkan dalam bentuk PDF. Setelah Anda tinjau, pilih salah satu di bawah ini.</p>
+        <div class="form" id="f-${esc(pk.idPersetujuan)}" style="display:block"><label for="n-${esc(pk.idPersetujuan)}">Nama Anda</label><input id="n-${esc(pk.idPersetujuan)}" maxlength="80" autocomplete="name">
         <label for="c-${esc(pk.idPersetujuan)}">Catatan (wajib apabila meminta perbaikan)</label><textarea id="c-${esc(pk.idPersetujuan)}" rows="2" maxlength="500"></textarea>
         <div class="acts"><button class="btn" data-kirim="${esc(pk.idPersetujuan)}" data-k="Setuju">Setuju untuk ditandatangani</button><button class="btn alt" data-kirim="${esc(pk.idPersetujuan)}" data-k="Minta perbaikan">Minta perbaikan</button></div>
         <p class="note" id="m-${esc(pk.idPersetujuan)}"></p></div>` : ''}
-      ${pk.bolehUnggah ? `<p class="note">${pk.cara === 'Elektronik' ? 'Undangan tanda tangan elektronik Bapak/Ibu terima dari layanan tanda tangan elektronik yang kami gunakan, dengan meterai elektronik dibubuhkan bersamaan.' : 'Mohon perjanjian dicetak dua rangkap dan ditandatangani di atas meterai Rp10.000.'} Setelah ditandatangani, Bapak/Ibu dapat mengunggah salinan PDF-nya di sini.</p>
-        <div class="form" style="display:block"><label for="pku-n">Nama Bapak/Ibu</label><input id="pku-n" maxlength="80" autocomplete="name">
+      ${pk.bolehUnggah ? `<p class="note">${pk.cara === 'Elektronik' ? 'Undangan tanda tangan elektronik Anda terima dari layanan tanda tangan elektronik yang kami gunakan, dengan meterai elektronik dibubuhkan bersamaan.' : 'Mohon perjanjian dicetak dua rangkap dan ditandatangani di atas meterai Rp10.000.'} Setelah ditandatangani, Anda dapat mengunggah salinan PDF-nya di sini.</p>
+        <div class="form" style="display:block"><label for="pku-n">Nama Anda</label><input id="pku-n" maxlength="80" autocomplete="name">
         <label for="pku-f">PDF bertanda tangan (paling besar 8 MB)</label><input id="pku-f" type="file" accept="application/pdf">
         <div class="acts"><button class="btn" id="pkUnggah">Unggah dokumen</button></div><p class="note" id="pkum"></p></div>` : ''}
       ${(pk.adendum || []).map(a => `<div class="row"><div><div class="m">Adendum ${esc(a.nomor)}</div><div class="s">${esc(a.kalimat)}</div></div></div>`).join('')}</div>`;
+    if(perlu){prioritas+=h;dokumen+='<div class="card"><h2>Perjanjian kerja sama</h2><button class="btn" data-tinjau>Periksa di Progres</button></div>'}else dokumen+=h;h='';
   }
-  if (giliran.length) h += `<div class="card wait"><h2>Menunggu persetujuan Bapak/Ibu</h2>${giliran.map(p => `
-    <div class="row"><div><div class="m">${esc(p.yang)}</div><div class="s">Dokumen dikirim terpisah oleh tim Terang</div></div>
-    <button class="btn" data-buka="${esc(p.id)}">Tinjau</button></div>
-    <div class="form" id="f-${esc(p.id)}"><label for="n-${esc(p.id)}">Nama Bapak/Ibu</label><input id="n-${esc(p.id)}" maxlength="80" autocomplete="name">
-    <label for="c-${esc(p.id)}">Catatan (tidak wajib)</label><textarea id="c-${esc(p.id)}" rows="2" maxlength="500"></textarea>
+  if (giliran.length) h += `<div class="card wait"><h2>Tinjau sebelum menyetujui</h2>${giliran.map(p => `
+    <div class="row"><div><div class="m">${esc(p.yang)}</div><div class="s">Cek dokumen yang dikirim tim Terang sebelum menyetujui.</div></div>
+    <button class="btn" aria-expanded="false" aria-controls="f-${esc(p.id)}" data-buka="${esc(p.id)}">Tinjau</button></div>
+    <div class="form" id="f-${esc(p.id)}"><label for="n-${esc(p.id)}">Nama Anda</label><input id="n-${esc(p.id)}" maxlength="80" autocomplete="name">
+    <label for="c-${esc(p.id)}">Catatan (wajib jika meminta perubahan)</label><textarea id="c-${esc(p.id)}" rows="2" maxlength="500"></textarea>
     <div class="acts"><button class="btn" data-kirim="${esc(p.id)}" data-k="Setuju">Setuju</button><button class="btn alt" data-kirim="${esc(p.id)}" data-k="Minta perbaikan">Minta perbaikan</button></div>
     <p class="note" id="m-${esc(p.id)}"></p></div>`).join('')}</div>`;
+  const tindakan=siap+prioritas+h;h='';
   if (o.kabar) h += `<div class="card kabar"><h2>Kabar terbaru</h2><p>${esc(o.kabar)}</p></div>`;
-  h += `<div class="card"><h2>Perjalanan kerja sama</h2><ol class="tl">${d.tahap.map(t => `
-    <li class="${t.status}"><span class="dot">${t.status === 'selesai' ? '&#10003;' : t.no}</span>
-    <b>${esc(t.nama)}</b><div class="k">${t.status === 'dilewati' ? 'Tidak diperlukan untuk kerja sama ini.' : esc(t.kalimat)}</div>
-    ${t.tanggal ? `<div class="tg">${esc(t.tanggal)}</div>` : ''}</li>`).join('')}</ol></div>`;
+  const kabar=h;h='';
+  h += `<details class="card"><summary>Lihat semua tahap</summary><ol class="tl">${d.tahap.map(t => `
+    <li class="${esc(t.status)}"><span class="dot">${t.status === 'selesai' ? '&#10003;' : esc(t.no)}</span>
+    <b>${esc(t.nama)} · ${esc(({selesai:"Selesai",belum:"Belum mulai",berjalan:"Sedang berjalan",dilewati:"Dilewati"})[t.status]||t.status)}</b><div class="k">${t.status === 'dilewati' ? 'Tidak diperlukan untuk kerja sama ini.' : esc(t.kalimat)}</div>
+    ${t.tanggal ? `<div class="tg">${esc(t.tanggal)}</div>` : ''}</li>`).join('')}</ol></details>`;
   if (d.asesmen) { const a = d.asesmen; h += `<div class="card"><h2>Peserta asesmen</h2>
-    <div class="row"><div class="m">Peserta yang menyetujui</div><div class="amt">${a.peserta}</div></div>
-    <div class="row"><div class="m">Sudah mengikuti tes</div><div class="amt">${a.dites}</div></div>
-    <div class="row"><div><div class="m">Laporan diserahkan</div>${a.batasLaporan ? `<div class="s">Batas laporan ${esc(a.batasLaporan)}</div>` : ''}</div><div class="amt">${a.laporanDiserahkan}</div></div>
+    <div class="row"><div class="m">Peserta yang menyetujui</div><div class="amt">${esc(a.peserta)}</div></div>
+    <div class="row"><div class="m">Sudah mengikuti tes</div><div class="amt">${esc(a.dites)}</div></div>
+    <div class="row"><div><div class="m">Laporan diserahkan</div>${a.batasLaporan ? `<div class="s">Batas laporan ${esc(a.batasLaporan)}</div>` : ''}</div><div class="amt">${esc(a.laporanDiserahkan)}</div></div>
     <p class="note">Nama dan hasil peserta tidak ditampilkan di halaman ini. Laporan diserahkan langsung oleh psikolog penanggung jawab.</p></div>`; }
+  const tahap=h;h='';
   h += `<div class="card"><h2>Tagihan</h2>${d.invoice.length ? d.invoice.map(v => `
     <div class="row"><div><div class="m">${esc(v.jenis)} · ${esc(v.no)}</div><div class="s">${v.status === 'Lunas' ? 'Dibayar ' + esc(v.lunas) : 'Jatuh tempo ' + esc(v.jatuhTempo)}</div></div>
     <div style="text-align:right"><div class="amt">${rp(v.jumlah)}</div><span class="pill ${v.status === 'Lunas' ? 'lunas' : 'tunggu'}">${v.status === 'Lunas' ? 'Lunas' : 'Belum dibayar'}</span></div></div>`).join('')
     : '<p class="empty">Belum ada tagihan untuk kerja sama ini.</p>'}</div>`;
+  const biaya=h;h='';
   const nl = d.penilaian;
   if (nl && nl.boleh && !nl.sudah) h += `<div class="card"><h2>Bagaimana kerja sama kita?</h2><p class="note" style="margin-top:0">Penilaian ini membantu kami memperbaiki layanan. Hanya tim Terang yang membacanya.</p>
     <div class="form" style="display:block">${nl.pertanyaan.map((q, i) => q ? `<label for="nl${i}">${esc(q)}</label><select id="nl${i}" data-nl="${i + 1}" style="width:100%;font:inherit;border:1.5px solid var(--hair);border-radius:12px;padding:10px;margin-bottom:12px"><option value="">Pilih 1 sampai 5</option>${[5,4,3,2,1].map(n => `<option value="${n}">${n}${n === 5 ? ' (sangat baik)' : n === 1 ? ' (kurang)' : ''}</option>`).join('')}</select>` : '').join('')}
-    <label for="nlRek">Seberapa mungkin Bapak/Ibu merekomendasikan Terang kepada rekan? (0 sampai 10)</label><select id="nlRek" style="width:100%;font:inherit;border:1.5px solid var(--hair);border-radius:12px;padding:10px;margin-bottom:12px"><option value="">Pilih</option>${[10,9,8,7,6,5,4,3,2,1,0].map(n => `<option>${n}</option>`).join('')}</select>
+    <label for="nlRek">Seberapa mungkin Anda merekomendasikan Terang kepada rekan? (0 sampai 10)</label><select id="nlRek" style="width:100%;font:inherit;border:1.5px solid var(--hair);border-radius:12px;padding:10px;margin-bottom:12px"><option value="">Pilih</option>${[10,9,8,7,6,5,4,3,2,1,0].map(n => `<option>${n}</option>`).join('')}</select>
     <label for="nlSaran">Saran untuk kami (tidak wajib)</label><textarea id="nlSaran" rows="2" maxlength="800"></textarea>
-    <label for="nlTesti">Testimoni satu sampai dua kalimat (tidak wajib)</label><textarea id="nlTesti" rows="2" maxlength="600"></textarea>
+    <label><input type="checkbox" id="nlBagikan"> Saya mengizinkan Terang menampilkan testimoni berikut.</label>
+    <div id="nlPublik" hidden>
+    <label for="nlTesti">Testimoni yang boleh dibagikan</label><textarea id="nlTesti" rows="2" maxlength="600"></textarea>
     <div class="note" style="margin:-4px 0 10px">Testimoni hanya kami pakai sesuai izin di bawah ini, dan izinnya dapat ditarik kapan saja dari halaman ini.</div>
     <label style="font-weight:600"><input type="checkbox" id="nlIzinL" style="width:auto;margin:0 6px 0 0"> Nama lembaga boleh dicantumkan</label>
     <label style="font-weight:600"><input type="checkbox" id="nlIzinG" style="width:auto;margin:0 6px 0 0"> Logo lembaga boleh dicantumkan</label>
     <label style="font-weight:600"><input type="checkbox" id="nlIzinN" style="width:auto;margin:0 6px 0 0"> Nama dan jabatan saya boleh dicantumkan</label>
-    <input id="nlNama" maxlength="100" placeholder="Nama dan jabatan yang ditampilkan" hidden>
+    <input id="nlNama" maxlength="100" aria-label="Nama dan jabatan" placeholder="Nama dan jabatan yang ditampilkan" hidden>
+    </div>
     <div class="acts"><button class="btn" id="nlKirim">Kirim penilaian</button></div><p class="note" id="nlm"></p></div></div>`;
-  else if (nl && nl.sudah) h += `<div class="card"><h2>Terima kasih atas penilaian Bapak/Ibu</h2>${nl.testimoni && nl.testimoni.status !== 'Ditarik' ? `<p class="note" style="margin-top:0">Testimoni Bapak/Ibu: "${esc(nl.testimoni.teks)}"</p><div class="acts" style="margin-top:10px"><button class="btn alt" id="nlTarik">Tarik izin testimoni</button></div><p class="note" id="nltm"></p>` : nl.testimoni ? '<p class="note">Izin testimoni sudah ditarik.</p>' : ''}</div>`;
+  else if (nl && nl.sudah) h += `<div class="card"><h2>Terima kasih atas penilaian Anda</h2>${nl.testimoni && nl.testimoni.status !== 'Ditarik' ? `<p class="note" style="margin-top:0">Testimoni Anda: "${esc(nl.testimoni.teks)}"</p><div class="acts" style="margin-top:10px"><button class="btn alt" id="nlTarik">Tarik izin testimoni</button></div><p class="note" id="nltm"></p>` : nl.testimoni ? '<p class="note">Izin testimoni sudah ditarik.</p>' : ''}</div>`;
+  const nilai=h;h='';
   const lain = d.persetujuan.filter(p => !p.giliranKlien);
   if (lain.length) h += `<div class="card"><h2>Persetujuan dokumen</h2>${lain.map(p => `
     <div class="row"><div class="m">${esc(p.yang)}</div><span class="pill ${p.status === 'Disetujui' ? 'lunas' : ''}">${esc(p.status)}</span></div>`).join('')}</div>`;
-  $('#isi').innerHTML = h;
+  dokumen+=h;
+  const tidakAda='<div class="card"><h2>Belum ada dokumen di sini</h2><p>Jika ada dokumen yang perlu Anda tinjau, cek bagian Progres.</p></div>';
+  const progres=tindakan+nilai+kabar+tahap;
+  $('#isi').innerHTML=`<div class="bagian" role="group" aria-label="Bagian Ruang Terang">
+   <button aria-pressed="true" aria-controls="progres">Progres</button>
+   <button aria-pressed="false" aria-controls="dokumen">Dokumen</button>
+   <button aria-pressed="false" aria-controls="tagihan">Tagihan</button>
+  </div><div id="pesanSim" role="status"></div>
+  <section id="progres">${progres}</section><section id="dokumen" hidden>${dokumen||tidakAda}</section><section id="tagihan" hidden>${biaya}</section>`;
+  const bagian=[...document.querySelectorAll('.bagian button')];
+  for(const b of bagian)b.onclick=()=>{
+   for(const a of bagian){a.setAttribute('aria-pressed',String(a===b));$('#'+a.getAttribute('aria-controls')).hidden=a!==b}
+  };
+  document.querySelectorAll('[data-tinjau]').forEach(b=>b.onclick=()=>{bagian[0].click();bagian[0].focus()});
+  if(demo){
+    document.querySelectorAll('input[autocomplete="name"]').forEach(el=>{el.value='Rina (contoh)';el.readOnly=true});
+    const n=$('#pku-n');if(n){n.value='Rina (contoh)';n.readOnly=true}
+    const f=$('#pku-f');if(f){f.disabled=true;f.hidden=true;document.querySelector('label[for="pku-f"]').textContent='Contoh dokumen · Perjanjian.pdf (420 KB)';$('#pkUnggah').textContent='Coba unggah PDF'}
+  }
+  document.querySelectorAll('.form .note').forEach(m=>m.setAttribute('role','status'));
 
   const pkBtn = $('#pkSimpan');
   if (pkBtn) pkBtn.onclick = async () => {
@@ -217,68 +372,88 @@ function tampil(d){
     if (demo) { m.textContent = 'Ini contoh tampilan.'; return; }
     pkBtn.disabled = true; m.textContent = 'Menyimpan...';
     try { const r = await fetch(ALAMAT_DATA, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({aksi:'pksIsian', k:kode, nomor:d.perjanjian.nomor, isian})});
-      const j = await r.json(); m.textContent = j.pesan; if (j.ok) setTimeout(muat, 1500); else pkBtn.disabled = false; }
-    catch(e) { m.textContent = 'Koneksi terputus. Silakan coba lagi.'; pkBtn.disabled = false; }
+      if(!r.ok)throw Error(); const j = await r.json(); m.textContent = j.pesan; if (j.ok===true) setTimeout(muat, 1500); else pkBtn.disabled = false; }
+    catch(e) { m.textContent = 'Status belum terkonfirmasi. Cek progres sebelum mencoba lagi.'; pkBtn.disabled = false; }
   };
   const pkU = $('#pkUnggah');
   if (pkU) pkU.onclick = async () => {
     const m = $('#pkum'), nama = $('#pku-n').value.trim(), f = $('#pku-f').files[0];
-    if (!nama) { m.textContent = 'Mohon isi nama Bapak/Ibu.'; return; }
+    if(demo){Object.assign(pk,{bolehUnggah:false,status:'Sedang diperiksa',kalimat:'Menunggu pemeriksaan tim Terang.'});contohSelesai(d,'Simulasi unggah PDF selesai.');return}
+    if (!nama) { m.textContent = 'Mohon isi nama Anda.'; return; }
     if (!f || !/pdf$/i.test(f.type || f.name)) { m.textContent = 'Pilih berkas PDF yang sudah ditandatangani.'; return; }
-    if (f.size > 8 * 1024 * 1024) { m.textContent = 'Berkas lebih dari 8 MB. Silakan kirim lewat surel kepada tim Terang.'; return; }
-    if (demo) { m.textContent = 'Ini contoh tampilan.'; return; }
+    if (f.size > 8 * 1024 * 1024) { m.textContent = 'Berkas lebih dari 8 MB. Silakan kirim lewat email kepada tim Terang.'; return; }
+
     pkU.disabled = true; m.textContent = 'Mengunggah...';
-    const data = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.readAsDataURL(f); });
-    try { const r = await fetch(ALAMAT_DATA, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({aksi:'pksUnggah', k:kode, nomor:d.perjanjian.nomor, nama, berkas:{nama:f.name, tipe:'application/pdf', data}})});
-      const j = await r.json(); m.textContent = j.pesan; if (j.ok) setTimeout(muat, 1500); else pkU.disabled = false; }
-    catch(e) { m.textContent = 'Koneksi terputus. Silakan coba lagi.'; pkU.disabled = false; }
+    try { const data = await new Promise((ok,batal) => { const r = new FileReader(); r.onerror=batal; r.onabort=batal; r.onload = () => ok(String(r.result).split(',')[1]); r.readAsDataURL(f); });
+    const r = await fetch(ALAMAT_DATA, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({aksi:'pksUnggah', k:kode, nomor:d.perjanjian.nomor, nama, berkas:{nama:f.name, tipe:'application/pdf', data}})});
+      if(!r.ok)throw Error(); const j = await r.json(); m.textContent = j.pesan; if (j.ok===true) setTimeout(muat, 1500); else pkU.disabled = false; }
+    catch(e) { m.textContent = 'Status belum terkonfirmasi. Cek progres sebelum mencoba lagi.'; pkU.disabled = false; }
   };
-  const izinN = $('#nlIzinN'); if (izinN) izinN.onchange = () => { $('#nlNama').hidden = !izinN.checked; };
+  const izinN=$('#nlIzinN'),bagikan=$('#nlBagikan');
+  if(izinN)izinN.onchange=()=>{$('#nlNama').hidden=!izinN.checked;if(!izinN.checked)$('#nlNama').value=''};
+  if(bagikan)bagikan.onchange=()=>{
+    $('#nlPublik').hidden=!bagikan.checked;
+    if(!bagikan.checked){$('#nlTesti').value='';$('#nlIzinL').checked=$('#nlIzinG').checked=izinN.checked=false;izinN.onchange()}
+  };
   const nlK = $('#nlKirim');
   if (nlK) nlK.onclick = async () => {
-    const m = $('#nlm'), arg = {aksi: 'nilai', k: kode, rekomendasi: $('#nlRek').value, saran: $('#nlSaran').value.trim(), testimoni: $('#nlTesti').value.trim(),
-      izinLembaga: $('#nlIzinL').checked, izinLogo: $('#nlIzinG').checked, izinNama: izinN.checked, namaTampil: $('#nlNama').value.trim()};
+    const m = $('#nlm'), arg = {aksi: 'nilai', k: kode, rekomendasi: $('#nlRek').value, saran: $('#nlSaran').value.trim(), testimoni: bagikan.checked?$('#nlTesti').value.trim():'',
+      izinLembaga:bagikan.checked&&$('#nlIzinL').checked, izinLogo:bagikan.checked&&$('#nlIzinG').checked, izinNama:bagikan.checked&&izinN.checked, namaTampil:bagikan.checked&&izinN.checked?$('#nlNama').value.trim():''};
     document.querySelectorAll('[data-nl]').forEach(x => arg['n' + x.dataset.nl] = x.value);
     if ([...document.querySelectorAll('[data-nl]')].some(x => !x.value) || arg.rekomendasi === '') { m.textContent = 'Mohon isi semua nilai.'; return; }
+    if(bagikan.checked&&!arg.testimoni){m.textContent='Tulis testimoni atau hapus centang izin.';return}
     if (arg.izinNama && !arg.namaTampil) { m.textContent = 'Mohon tulis nama dan jabatan yang boleh ditampilkan.'; return; }
-    if (demo) { m.textContent = 'Ini contoh tampilan.'; return; }
+    if(demo){nl.sudah=true;nl.testimoni=arg.testimoni?{teks:arg.testimoni,status:'Contoh'}:null;contohSelesai(d,'Simulasi penilaian selesai.');return}
     nlK.disabled = true; m.textContent = 'Mengirim...';
     try { const r = await fetch(ALAMAT_DATA, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(arg)});
-      const j = await r.json(); m.textContent = j.pesan; if (j.ok) setTimeout(muat, 1500); else nlK.disabled = false; }
-    catch(e) { m.textContent = 'Koneksi terputus. Silakan coba lagi.'; nlK.disabled = false; }
+      if(!r.ok)throw Error(); const j = await r.json(); m.textContent = j.pesan; if (j.ok===true) setTimeout(muat, 1500); else nlK.disabled = false; }
+    catch(e) { m.textContent = 'Status belum terkonfirmasi. Cek progres sebelum mencoba lagi.'; nlK.disabled = false; }
   };
   const nlT = $('#nlTarik');
   if (nlT) nlT.onclick = async () => {
-    if (!confirm('Tarik izin testimoni? Testimoni tidak akan kami pakai lagi.')) return;
-    if (demo) { $('#nltm').textContent = 'Ini contoh tampilan.'; return; }
+    if (!demo && !confirm('Tarik izin testimoni? Testimoni tidak akan kami pakai lagi.')) return;
+    if(demo){nl.testimoni=null;contohSelesai(d,'Izin testimoni ditarik.');return}
     nlT.disabled = true;
     try { const r = await fetch(ALAMAT_DATA, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({aksi: 'tarikIzin', k: kode})});
-      const j = await r.json(); $('#nltm').textContent = j.pesan; if (j.ok) setTimeout(muat, 1500); else nlT.disabled = false; }
-    catch(e) { $('#nltm').textContent = 'Koneksi terputus. Silakan coba lagi.'; nlT.disabled = false; }
+      if(!r.ok)throw Error(); const j = await r.json(); $('#nltm').textContent = j.pesan; if (j.ok===true) setTimeout(muat, 1500); else nlT.disabled = false; }
+    catch(e) { $('#nltm').textContent = 'Status belum terkonfirmasi. Cek progres sebelum mencoba lagi.'; nlT.disabled = false; }
   };
-  document.querySelectorAll('[data-buka]').forEach(b => b.onclick = () => { const f = $('#f-' + b.dataset.buka); f.style.display = f.style.display === 'block' ? 'none' : 'block'; });
+  document.querySelectorAll('[data-buka]').forEach(b => b.onclick = () => { const f = document.getElementById('f-' + b.dataset.buka); const buka=f.style.display!=='block';f.style.display=buka?'block':'none';b.textContent=buka?'Tutup':'Tinjau';b.setAttribute('aria-expanded',String(buka)) });
   document.querySelectorAll('[data-kirim]').forEach(b => b.onclick = async () => {
-    const id = b.dataset.kirim, nama = $('#n-' + id).value.trim(), m = $('#m-' + id);
-    if (!nama) { m.textContent = 'Mohon isi nama Bapak/Ibu terlebih dahulu.'; return; }
-    if (b.dataset.k !== 'Setuju' && !$('#c-' + id).value.trim()) { m.textContent = 'Mohon tulis catatan agar kami tahu apa yang perlu diubah.'; return; }
+    const id = b.dataset.kirim, nama = document.getElementById('n-' + id).value.trim(), m = document.getElementById('m-' + id);
+    if (!nama) { m.textContent = 'Mohon isi nama Anda terlebih dahulu.'; return; }
+    if (b.dataset.k !== 'Setuju' && !document.getElementById('c-' + id).value.trim()) { m.textContent = 'Mohon tulis catatan agar kami tahu apa yang perlu diubah.'; return; }
     b.disabled = true; m.textContent = 'Mengirim...';
-    if (demo) { m.textContent = 'Ini contoh tampilan. Pada halaman sebenarnya keputusan Bapak/Ibu tercatat di sistem Terang.'; b.disabled = false; return; }
+    if(demo){contohKeputusan(d,id,b.dataset.k);return}
+    const grup=[...document.querySelectorAll('[data-kirim]')].filter(x=>x.dataset.kirim===id);
+    grup.forEach(x=>x.disabled=true);
+    const pulih=()=>grup.forEach(x=>x.disabled=false);
     try {
       const r = await fetch(ALAMAT_DATA, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body: JSON.stringify({k:kode, id, keputusan:b.dataset.k, nama, catatan:$('#c-' + id).value.trim()})});
-      const j = await r.json(); m.textContent = j.pesan;
-      if (j.ok) setTimeout(muat, 1200); else b.disabled = false;
-    } catch(e) { m.textContent = 'Koneksi terputus. Silakan coba lagi.'; b.disabled = false; }
+        body: JSON.stringify({k:kode, id, keputusan:b.dataset.k, nama, catatan:document.getElementById('c-' + id).value.trim()})});
+      if(!r.ok)throw Error(); const j = await r.json(); m.textContent = j.pesan;
+      if (j.ok===true) setTimeout(muat, 1200); else pulih();
+    } catch(e) { m.textContent = 'Status belum terkonfirmasi. Cek progres sebelum mencoba lagi.'; pulih(); }
   });
 }
 
 async function muat(){
-  if (demo) { $('#demo').hidden = false; return tampil(CONTOH); }
-  if (!/^[a-f0-9]{32}$/.test(kode)) return gagal('Tautan ini tidak lengkap.');
+  if(demo){
+    $('#demo').hidden=false;$('#adegan').onchange=muat;$('#kaki').textContent='Simulasi Ruang Terang · Pakai data rekaan. Tidak ada data yang dikirim.';
+    const mode=$('#adegan').value;
+    if(mode==='kosong')return gagal('Belum ada proyek yang bisa ditampilkan.',true);
+    if(mode==='gagal')return gagal('Progres belum bisa dimuat.',true);
+    if(mode==='akhir')return gagal('Masa berlaku link sudah berakhir.');
+    return tampil(sampel(mode))
+  }
+  if(!ALAMAT_DATA.startsWith('https://'))return gagal('Progres belum tersedia.');
+  $('#isi').innerHTML='<div class="card" role="status">Memuat progres…</div>';
+  if (!/^[a-f0-9]{32}$/.test(kode)) return gagal('Link ini tidak lengkap.');
   try {
-    const r = await fetch(ALAMAT_DATA + '?k=' + encodeURIComponent(kode));
+    const r = await fetch(ALAMAT_DATA + '?k=' + encodeURIComponent(kode),{cache:'no-store'});
+    if(!r.ok)throw Error('Koneksi gagal');
     tampil(await r.json());
-  } catch(e) { gagal('Halaman belum dapat dimuat. Silakan muat ulang beberapa saat lagi.'); }
+  } catch(e) { gagal('Progres belum bisa dimuat.',true); }
 }
 muat();
 </script>

@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Halaman Pribadi | Terang Consulting</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+
 <style>
 :root{--bg:#FBF8F2;--surface:#FFFFFF;--ink:#141A2B;--muted:#525A6E;--hair:#E3DCCD;--navy:#142B5C;--deep:#0E1A35;--orange:#E06A1B;--sun:#F5B82E;--sky:#DCE6F7;--soft:#FCEBDD}
 *{box-sizing:border-box;margin:0}
@@ -83,18 +83,45 @@ footer a{color:var(--navy);font-weight:700}
 .darurat{background:var(--soft);border:1.5px solid var(--orange);border-radius:16px;padding:14px;font-weight:600;margin-top:12px}
 ul.syarat{padding-left:18px;margin:8px 0}ul.syarat li{margin-bottom:6px}
 </style>
+<style>
+[hidden]{display:none!important}body{overflow-wrap:anywhere}
+.hero{padding:32px 0 72px;background:#0e1a35}.hero:before{display:none}
+.hero .wrap{position:relative}.hero h1{letter-spacing:-.042em;text-wrap:balance}
+.hero h1 .klien,.hero h1 em{color:#ffc13d;font-style:normal}.hero h1 .klien{font-size:.62em;line-height:1.35;margin-top:10px;letter-spacing:-.015em}
+.hero p{color:#e2e9f9;font-weight:500}.hero .eyebrow{font-size:.79rem;letter-spacing:.1em;color:#ffc13d}
+main.wrap{max-width:800px;padding:0 clamp(12px,3vw,24px);margin:-40px auto 0;position:relative}
+main .card{border-radius:26px;padding:clamp(18px,4vw,32px);box-shadow:0 12px 30px -24px #0e1a3550}
+main .card h2{color:#10254f;font-size:1.26rem;line-height:1.28;letter-spacing:-.025em}
+main .card p{max-width:64ch}main .note{font-size:.94rem;color:#47546a}
+main .form{padding:0;background:transparent}main .form input,main .form textarea,main .form select{font-size:16px;max-width:100%;min-width:0}
+main .form .cek{align-items:flex-start;min-height:44px;display:flex;gap:10px;font-size:.94rem;line-height:1.5}
+main .form .cek input{accent-color:#142b5c;width:20px;height:20px;flex:none;margin:2px 0}
+main .btn:not(.alt),main .card a.btn{background:#ffc13d;color:#0e1a35;text-decoration:none}
+main .btn{min-height:46px;padding:10px 20px;white-space:normal;text-align:center;margin:4px 4px 4px 0}
+main .row{flex-wrap:wrap;align-items:flex-start}main .row .m{font-size:1.04rem;color:#142b5c}
+main .row .s{font-size:.95rem;margin:5px 0}.row>div{min-width:0}
+main summary{font-weight:750;color:#10254f;cursor:pointer;padding:11px 0;min-height:46px}
+main .sheet{padding:16px;border-radius:18px;margin:16px 0;background:#f1f5fc;color:#142b5c}
+main .rule{margin:22px 0;border:0;border-top:1px solid var(--hair)}
+main .form .eyebrow,main .card .eyebrow{color:#905108;margin-bottom:6px;font-size:.79rem}
+main :focus-visible{outline:3px solid #3665ad;outline-offset:3px}main #m:not(:empty){padding:12px;background:#fff2ce;color:#142b5c;border-radius:12px}
+footer{padding:12px 20px 32px}.tag{text-align:right}
+@media(max-width:420px){nav .wrap{padding:0 14px;gap:10px}.tag{font-size:.82rem}.hero h1{font-size:1.72rem}.hero{padding:20px 0 60px}.hero p{font-size:.94rem}}
+
+</style>
+<link rel="stylesheet" href="/assets/t51/ui.css">
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="Terang Consulting"></a><span class="tag">Halaman pribadi</span></div></nav>
-<section class="hero"><div class="wrap"><div class="eyebrow" id="kode">Memuat</div><h1>Konseling bersama Terang<span class="klien" id="layanan">&nbsp;</span></h1><p id="ket"></p></div></section>
+<section class="hero"><div class="wrap"><div class="eyebrow" id="kode">Memuat</div><h1>Jadwal konselingmu<span class="klien" id="layanan">&nbsp;</span></h1><p id="ket"></p></div></section>
 <main class="wrap" id="isi"><div class="card"><div class="sk"></div><div class="sk"></div></div></main>
-<footer>Halaman ini khusus untukmu. Mohon tidak membagikan tautannya.<br>Terang bukan layanan darurat. Dalam bahaya, hubungi 112 atau Healing119 di 119 ekstensi 8.</footer>
+<footer>Halaman ini khusus untukmu. Mohon tidak membagikan link ini.<br>Terang bukan layanan darurat. Dalam bahaya, hubungi 112 atau Healing119 di 119 ekstensi 8.</footer>
 <script>
 const ALAMAT_DATA = 'https://script.google.com/macros/s/AKfycbwzf9vQHV1TeO6wQh08FXN0Ivr8mgKsRuvN9wwxu5gMQRbukcv5-GfjfSlgDpsZES8Adg/exec';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
-async function kirim(arg) { const r = await fetch(ALAMAT_DATA, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(arg)}); return r.json(); }
+async function kirim(arg) { const r = await fetch(ALAMAT_DATA, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(arg)}); if(!r.ok)throw Error('Koneksi gagal');const j=await r.json();if(typeof j?.ok!=='boolean')throw Error('Belum terkonfirmasi');return j; }
 const k = new URLSearchParams(location.search).get('k') || '';
 const waktu = iso => new Date(iso).toLocaleString('id-ID', {timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).replace(':', '.');
 const hariKey = iso => new Date(iso).toLocaleDateString('id-ID', {timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long'});
@@ -109,26 +136,26 @@ function pilihSlot(op, idSesi) {
 function tampil(d) {
   if (!d.ok) return gagal(d.pesan);
   D = d.data;
-  $('#kode').textContent = D.kode; $('#layanan').textContent = D.layanan; $('#ket').textContent = D.psikolog ? 'Psikolog: ' + D.psikolog + '.' : 'Psikolog sedang kami siapkan.';
+  $('#kode').textContent = D.kode; $('#layanan').textContent = D.layanan; $('#ket').textContent = (D.psikolog ? 'Bersama ' + D.psikolog + '.' : 'Kami sedang menyiapkan psikolog untukmu.') + ' Simpan link ini untukmu sendiri, ya.';
   let h = D.pesanBahaya ? `<div class="card"><div class="darurat">${esc(D.pesanBahaya)}</div></div>` : '';
-  if (['Baru', 'Perlu dihubungi segera'].includes(D.status)) h += `<div class="card"><h2>Pendaftaranmu sedang kami pelajari</h2><p>Psikolog kami akan menghubungimu lewat WhatsApp. Setelah itu kamu dapat membaca ketentuan layanan dan memilih jadwal di halaman ini.</p></div>`;
+  if (['Baru', 'Perlu dihubungi segera'].includes(D.status)) h += `<div class="card"><h2>Kami sedang mengecek pendaftaranmu</h2><p>Psikolog kami akan menghubungimu lewat WhatsApp. Setelah itu kamu dapat membaca ketentuan layanan dan memilih jadwal di halaman ini.</p></div>`;
   if (['Diterima', 'Aktif'].includes(D.status) && !D.setuju) h += `<div class="card wait"><h2>Ketentuan layanan</h2><ul class="syarat">${D.persetujuan.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-    <div class="form" style="display:block"><label for="nmSetuju">Tulis namamu sebagai tanda setuju</label><input id="nmSetuju" maxlength="80" autocomplete="name"><div class="acts"><button class="btn" data-op="setuju">Saya setuju</button></div></div></div>`;
-  if (D.setuju) h += `<div class="card"><h2>Ketentuan layanan</h2><p class="note" style="margin-top:0">Kamu menyetujuinya pada ${esc(D.setuju)}.</p><details><summary class="note">Baca lagi</summary><ul class="syarat">${D.persetujuan.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details></div>`;
-  const aktif = D.sesi.filter(s => ['Menunggu bayar', 'Terjadwal'].includes(s.status));
-  if (aktif.length) h += `<div class="card"><h2>Sesi yang akan datang</h2>${aktif.map(s => `<div class="row"><div><div class="m">${esc(waktu(s.mulai))}</div><div class="s">${esc(s.tempat)} · ${esc(s.status)}${s.zoom ? ` · <a href="${esc(s.zoom)}" target="_blank" rel="noopener">Masuk Zoom</a>` : ''}</div>
+    <div class="form" style="display:block"><label for="nmSetuju">Setelah membaca ketentuan, tulis namamu kalau kamu setuju</label><input id="nmSetuju" maxlength="80" autocomplete="name"><div class="acts"><button class="btn" data-op="setuju">Saya setuju</button></div></div></div>`;
+  const aktif = D.sesi.filter(s => ['Menunggu bayar', 'Terjadwal'].includes(s.status)).sort((a,b)=>Date.parse(a.mulai)-Date.parse(b.mulai));
+  if (aktif.length) h += `<div class="card"><div class="eyebrow">Jadwalmu · WIB</div><h2>Jadwal sesi berikutnya</h2>${aktif.map(s => `<div class="row"><div><div class="m">${esc(waktu(s.mulai))}</div><div class="s">${esc(s.tempat)} · ${esc(s.status)}${s.zoom ? ` · <a href="${esc(s.zoom)}" target="_blank" rel="noopener">Masuk Zoom</a>` : ''}</div>
       ${s.tagihan ? `<div class="s">Tagihan ${esc(s.tagihan.no)}: <b>${rp(s.tagihan.jumlah)}</b>, dibayar sebelum ${esc(waktu(s.tagihan.batas))}. Cara bayar dikirim lewat WhatsApp.</div>` : ''}</div>
-      <div>${s.bolehBatal ? `<button class="btn alt" data-op="batal" data-id="${esc(s.id)}">Batalkan</button>` : ''}${s.bolehUlang ? `<button class="btn alt" data-ulang="${esc(s.id)}">Pindah jadwal</button>` : ''}</div></div><div id="u-${esc(s.id)}"></div>`).join('')}</div>`;
+      <div>${s.bolehBatal ? `<button class="btn alt" data-op="batal" data-id="${esc(s.id)}">Batalkan</button>` : ''}${s.bolehUlang ? `<button class="btn alt" data-ulang="${esc(s.id)}">Ganti jadwal</button>` : ''}</div></div><div id="u-${esc(s.id)}"></div>`).join('')}</div>`;
   if (D.bolehPilih) h += `<div class="card"><h2>Pilih jadwal sesi</h2>${D.sisaPaket ? `<p class="note" style="margin-top:0">Sisa sesi paketmu: ${D.sisaPaket}, berlaku sampai ${esc(D.paketSampai)}.</p>` : ''}${pilihSlot('pilih')}</div>`;
+  if (D.setuju) h += `<div class="card"><h2>Ketentuan layanan</h2><p class="note" style="margin-top:0">Kamu menyetujuinya pada ${esc(D.setuju)}.</p><details><summary class="note">Baca ketentuan</summary><ul class="syarat">${D.persetujuan.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details></div>`;
   const lalu = D.sesi.filter(s => !['Menunggu bayar', 'Terjadwal'].includes(s.status));
   if (lalu.length) h += `<div class="card"><h2>Riwayat sesi</h2>${lalu.map(s => `<div class="row"><div class="m">${esc(waktu(s.mulai))}</div><span class="pill">${esc(s.status)}</span></div>`).join('')}</div>`;
-  if (D.nilai) h += `<div class="card"><h2>Bagaimana layanan kami?</h2><p class="note" style="margin-top:0">Tanpa nama. Hanya dibaca tim Terang.</p><div class="form" style="display:block">
+  if (D.nilai) h += `<div class="card"><h2>Bagaimana layanan kami?</h2><p class="note" style="margin-top:0">Tim Terang memakai masukanmu untuk memperbaiki layanan.</p><div class="form" style="display:block">
     ${D.nilai.map((q, i) => q ? `<label for="n${i}">${esc(q)}</label><select id="n${i}" data-n="${i + 1}"><option value="">Pilih 1 sampai 5</option>${[5,4,3,2,1].map(n => `<option>${n}</option>`).join('')}</select>` : '').join('')}
     <label for="rek">Seberapa mungkin kamu merekomendasikan Terang kepada teman? (0 sampai 10)</label><select id="rek"><option value="">Pilih</option>${[10,9,8,7,6,5,4,3,2,1,0].map(n => `<option>${n}</option>`).join('')}</select>
     <label for="saran">Saran (tidak wajib)</label><textarea id="saran" rows="2" maxlength="800"></textarea><div class="acts"><button class="btn" data-op="nilai">Kirim</button></div></div></div>`;
   if (['Diterima', 'Aktif'].includes(D.status)) h += `<div class="card"><details><summary class="note">Ingin berhenti dari layanan ini?</summary><p class="note">Kamu boleh berhenti kapan saja.</p><div class="acts" style="margin-top:8px"><button class="btn alt" data-op="berhenti">Saya ingin berhenti</button></div></details></div>`;
   if (['Selesai', 'Dirujuk', 'Berhenti', 'Ditolak'].includes(D.status) && !D.nilai) h += `<div class="card"><h2>Terima kasih</h2><p>Layanan ini sudah ditutup. Apabila kamu ingin konseling lagi, hubungi Terang lewat <a href="https://wa.me/6285157781125" target="_blank" rel="noopener">WhatsApp</a>.</p></div>`;
-  h += '<p class="note" id="m" style="text-align:center"></p>';
+  h += '<p class="note" id="m" role="status" style="text-align:center"></p>';
   $('#isi').innerHTML = h;
   document.querySelectorAll('[data-ulang]').forEach(b => b.onclick = () => { $('#u-' + b.dataset.ulang).innerHTML = '<p class="note">Pilih jadwal pengganti:</p>' + pilihSlot('ulang', b.dataset.ulang); pasang(); });
   pasang();
@@ -145,12 +172,12 @@ function pasang() {
       if ([...document.querySelectorAll('[data-n]')].some(x => !x.value) || arg.rekomendasi === '') { $('#m').textContent = 'Mohon isi semua nilai.'; return; } }
     b.disabled = true; $('#m').textContent = 'Memproses...';
     try { const j = await kirim(arg); $('#m').textContent = j.pesan || ''; if (j.ok) setTimeout(muat, 1500); else b.disabled = false; }
-    catch (e) { $('#m').textContent = 'Koneksi terputus. Silakan coba lagi.'; b.disabled = false; }
+    catch (e) { $('#m').textContent = 'Koneksi terputus. Kami belum bisa memastikan perubahanmu tersimpan. Cek dulu dengan tim Terang sebelum mengirim lagi.'; b.disabled = false; }
   });
 }
 async function muat() {
-  if (!/^[a-f0-9]{32}$/.test(k)) return gagal('Tautan ini tidak lengkap.');
-  try { tampil(await (await fetch(ALAMAT_DATA + '?kp=' + k)).json()); } catch (e) { gagal('Halaman belum dapat dimuat. Coba lagi sebentar lagi.'); }
+  if (!/^[a-f0-9]{32}$/.test(k)) return gagal('Link ini belum lengkap. Coba buka lagi dari pesan tim Terang.');
+  try { tampil(await (await fetch(ALAMAT_DATA + '?kp=' + k,{cache:'no-store'})).json()); } catch (e) { gagal('Halaman belum dapat dimuat. Coba lagi sebentar lagi.'); }
 }
 muat();
 </script>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>(function(){var p=location.pathname,q=location.search,c=p.replace(/\/index\.html$/,"/").replace(/\.html$/,""),s=q.replace(/([?&])v=[^&]*&?/,"$1").replace(/[?&]$/,"");if(c!==p||s!==q)history.replaceState(null,"",c+s+location.hash);})();</script>
 <title>Harga Kehilangan Karyawan | Terang Consulting</title>
-<meta name="description" content="Permainan singkat untuk pemilik usaha. Tebak dulu biaya kehilangan satu karyawan, lalu lihat berapa sebenarnya di usaha Bapak/Ibu.">
+<meta name="description" content="Permainan singkat untuk pemilik usaha. Tebak dulu biaya kehilangan satu karyawan, lalu lihat berapa sebenarnya di usaha Anda.">
 <link rel="canonical" href="https://terang.consulting/thinking-lab/harga-kehilangan-karyawan">
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/favicon.png?v=2">
@@ -16,10 +16,10 @@
 <meta property="og:url" content="https://terang.consulting/thinking-lab/harga-kehilangan-karyawan">
 <meta property="og:image" content="https://terang.consulting/hero.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/thinking-lab/panggung.css?v=5">
+
+
+
+<link rel="stylesheet" href="/thinking-lab/panggung.css?v=51">
 <style>
 /* Ruang usaha Bayu: toples uang dan tiga benda yang menyimpan biaya */
 .benda{position:absolute;border:0;background:none;padding:0;cursor:pointer;transition:filter .3s,opacity .6s}
@@ -64,6 +64,7 @@ input[type=range]{width:100%;height:40px;margin:0;accent-color:#F5B82E;cursor:po
 .isi p{line-height:1.5}
 .isi details+.btn{margin-top:10px}
 </style>
+<link rel="stylesheet" href="/assets/t51/ui.css">
 </head>
 <body class="b0">
 <div class="ruang">
@@ -82,7 +83,7 @@ input[type=range]{width:100%;height:40px;margin:0;accent-color:#F5B82E;cursor:po
 <main class="bawah"><div id="panel"></div></main>
 <script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
 <script src="/thinking-lab/suara.js?v=5"></script>
-<script src="/thinking-lab/panggung.js?v=5"></script>
+<script src="/thinking-lab/panggung.js?v=51"></script>
 <script src="/thinking-lab/hitung-kehilangan.js"></script>
 <script src="/thinking-lab/orang.js?v=5"></script>
 <script>
@@ -151,7 +152,7 @@ const setelahAngka = { keluar: () => S.keluar ? 'dini' : 'minggu', dini: () => '
 const ingat = () => S.cara === 'cepat' ? (S.k ? `Tadi ${BI} memperkirakan ${kata(S.k)} orang akan berhenti lagi.` : `Tadi ${BI} memperkirakan tidak ada yang berhenti lagi.`) : S.k ? `Tadi ${BI} memperkirakan ${kata(S.k)} orang akan bertahan.` : `Tadi ${BI} memperkirakan tidak ada yang bertahan.`;
 
 const ADEGAN = {
-  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Seorang karyawan berhenti. Berapa uang yang ikut hilang? Ayo kita cari tahu bersama.', isi: tombol('Mulai bermain', 'pamit') }),
+  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Berapa biaya saat satu karyawan keluar?', isi: '<p class="tl-tip">Coba pakai angka perkiraan. Temukan tiga sumber biaya, lalu ubah asumsi untuk melihat pengaruhnya.</p>' + tombol('Hitung biaya karyawan keluar', 'pamit') }),
   pamit: () => ({ bab: 1, bunyi: 'pintu', tamu: 'bayu', nama: 'Bayu berpamitan', jawab: 'Permisi, Pak, Bu. Mulai bulan depan saya tidak bekerja di sini lagi. Terima kasih banyak, ya.', kata: `Ini Bayu, karyawan ${BI}. Hari ini ia datang untuk berpamitan.`, isi: tombol('Lalu, apa yang terjadi?', 'toples') }),
   toples: () => ({ bab: 1, bunyi: 'koin', kelas: 'lihatToples', kata: 'Sekarang Bayu sudah pergi. Coba lihat toples uang di meja itu. Selama penggantinya belum lancar bekerja, isinya berkurang sedikit demi sedikit, padahal tidak ada yang menagih.', isi: tombol('Berkurang berapa?', 'tebak') }),
   tebak: () => ({ bab: 1, kata: `Menurut ${BI}, berapa uang yang hilang sampai pengganti Bayu lancar bekerja? Geser saja angkanya, kira-kira juga boleh.`,
@@ -172,9 +173,9 @@ const ADEGAN = {
   temu_cari: () => ({ bab: 3, bunyi: 'koin', kata: `Tadi ${BI} bilang, gaji satu karyawan ${rp(S.gaji)} sebulan. Nah, untuk mengganti Bayu, ${BI} memasang lowongan, membaca lamaran, lalu wawancara. Uang dan waktunya kira-kira ${bagi(S.a.cari) || S.a.cari + '%'} dari gaji itu.`, isi: uang('cari', `${besar(bagi(S.a.cari) || S.a.cari + '%')} dari ${rp(S.gaji)}`) }),
   temu_kosong: () => ({ bab: 3, bunyi: 'koin', kata: S.minggu ? `Tadi ${BI} bilang, butuh ${S.minggu} minggu sampai dapat pengganti. Jadi, selama ${S.minggu} minggu celemek Bayu ini tidak ada yang pakai. Pekerjaannya dibagi ke teman-temannya, dan kira-kira ${bagi(S.a.tutup) ? bagi(S.a.tutup) + 'nya' : S.a.tutup + '%'} tidak sempat dikerjakan.` : `Tadi ${BI} bilang, penggantinya langsung tersedia. Jadi, celemek Bayu langsung ada yang pakai, tidak ada pekerjaan yang tertunda, dan biayanya nol.`, isi: uang('kosong', S.minggu ? `${besar(bagi(S.a.tutup) || S.a.tutup + '%')} dari gaji ${S.minggu} minggu` : '') }),
   temu_belajar: () => ({ bab: 3, bunyi: 'koin', tamu: 'sekar', mimik: 'senang', kata: `${S.minggu ? `Tadi ${BI} bilang, butuh ${S.minggu} minggu sampai dapat pengganti. Nah, ini orangnya, Sekar.` : `Tadi ${BI} bilang, penggantinya langsung tersedia. Nah, ini orangnya, Sekar.`} Gajinya sama seperti Bayu, ${rp(S.gaji)}, tetapi ia masih sering membuka buku panduan. Selama ${S.a.bulan} bulan pertama, kira-kira ${S.a.belajar}% pekerjaannya belum lancar.`, isi: uang('belajar', `${S.a.belajar}% dari gaji ${S.a.bulan} bulan`) }),
-  struk: () => ({ bab: 3, bunyi: 'struk', senang: true, kata: `Ini dia tagihannya. Selama ini, tidak pernah ada yang mengirimnya ke ${BI}.`,
-    isi: `<div class="struk" id="struk">${struk()}</div>` + tombol('Bandingkan dengan tebakan saya', 'banding') +
-      `<details><summary>Angkanya terasa kurang pas? Ubah di sini</summary><p class="small muted">Ini perkiraan awal dari kami, bukan hasil penelitian. ${BI} yang paling tahu keadaan usahanya.</p>${ANGGAPAN.map(([i, l, min, max, st, f]) => `<div class="geser"><label for="a-${i}">${l}</label><output id="o-${i}" for="a-${i}">${f(S.a[i])}</output><input type="range" id="a-${i}" data-a="${i}" min="${min}" max="${max}" step="${st}" value="${S.a[i]}"></div>`).join('')}<button type="button" class="linkbtn" id="pulihkan">Kembalikan ke angka awal</button></details>
+  struk: () => ({ bab: 3, bunyi: 'struk', senang: true, kata: `Ini perkiraan biaya mengganti satu orang. Bagian mana yang paling besar?`,
+    isi: `<details class="tl-note"><summary>Angka yang Anda pakai</summary><p>Gaji per bulan <b>${rp(S.gaji)}</b>. Dalam setahun, ${S.keluar} orang keluar, termasuk ${S.dini} orang sebelum enam bulan bekerja. Perkiraan waktu mencari pengganti ${S.minggu} minggu.</p><button type="button" class="linkbtn" data-ke="gaji">Ubah angka dan hitung ulang</button></details><div class="struk" id="struk">${struk()}</div>` + tombol('Bandingkan dengan tebakan saya', 'banding') +
+      `<details><summary>Lihat dan ubah asumsi biaya</summary><p class="small muted">Geser angkanya sesuai kondisi usaha Anda. Perkiraan biaya di atas ikut berubah.</p>${ANGGAPAN.map(([i, l, min, max, st, f]) => `<div class="geser"><label for="a-${i}">${l}</label><output id="o-${i}" for="a-${i}">${f(S.a[i])}</output><input type="range" id="a-${i}" data-a="${i}" min="${min}" max="${max}" step="${st}" value="${S.a[i]}"></div>`).join('')}<button type="button" class="linkbtn" id="pulihkan">Kembalikan ke angka awal</button></details>
       <details><summary>Apakah angka ini pasti?</summary><p class="small">Belum tentu, ini perkiraan. Sebagai perbandingan, sebuah kajian di Amerika menghitung biaya mengganti karyawan bergaji rendah, dan hasilnya sekitar 16% dari gaji setahun (<a href="https://www.americanprogress.org/article/there-are-significant-business-costs-to-replacing-employees/" target="_blank" rel="noopener">Center for American Progress</a>). Dengan gaji yang ${BI} isi, itu sekitar ${jt(S.gaji * 12 * .16)} per orang.</p></details>` }),
   banding: () => { const { satu, r } = H(), m = Math.max(S.tebak, r.tinggi, 1), dekat = S.tebak >= r.rendah && S.tebak <= r.tinggi;
     return { bab: 3, senang: dekat, bunyi: dekat ? 'hore' : 'bel', kata: banding(), isi: `<div class="bars"><div><span>Tebakan ${BI} <b>${teksTebak()}</b></span><div class="track"><i style="width:${S.tebak / m * 100}%;--bar:#FBF8F2"></i></div></div><div><span>Hasil hitungan <b>${jt(r.rendah)} sampai ${jt(r.tinggi)}</b></span><div class="track"><i style="margin-left:${r.rendah / m * 100}%;width:${(r.tinggi - r.rendah) / m * 100}%;--bar:var(--sun)"></i></div></div></div>` + tombol(S.keluar ? 'Lalu, kalau setahun?' : 'Lanjut', S.keluar ? 'setahun' : 'cara') }; },

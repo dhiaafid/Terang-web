@@ -187,3 +187,17 @@ summary::-webkit-details-marker{display:none}
   .gulir .ruang{flex:1 1 0;height:auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Petunjuk dan ringkasan di semua permainan */
+#panel .tl-tip{font-size:1rem;line-height:1.52;color:var(--muted);margin:0 auto 18px;max-width:44ch;text-wrap:pretty}
+#panel .tl-note{text-align:left;color:var(--ink);background:var(--field);padding:14px 18px;margin:12px 0 16px;border-radius:18px;line-height:1.5;overflow-wrap:anywhere;font-size:1rem}
+#panel .tl-note summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:800;color:var(--mark)}
+#panel .tl-note p{margin:6px 0 10px;font-size:.96rem;line-height:1.55}
+#panel .tl-note ol,#panel .tl-note ul{padding-left:1.3em;margin:8px 0 14px}
+#panel .tl-note li+li{margin-top:10px}
+#panel .tl-note details{margin:0;border-top:1px solid var(--hair)}
+#panel .tl-note b{font-weight:800}
+.sampul #panel h1{letter-spacing:-.04em;text-wrap:balance}
+@media(max-width:380px){.sampul #panel h1{font-size:1.65rem}.sampul #panel .tl-tip{font-size:.9375rem}}
+
+@media(max-width:350px){.sampul .atas .keLab{padding-inline:9px;font-size:.78rem}.sampul .atas .keBeranda{padding-inline:7px}.sampul .keBeranda .utuh{height:26px}}

@@ -16,10 +16,10 @@
 <meta property="og:url" content="https://terang.consulting/thinking-lab/gaji-pertama">
 <meta property="og:image" content="https://terang.consulting/hero.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/thinking-lab/panggung.css?v=5">
+
+
+
+<link rel="stylesheet" href="/thinking-lab/panggung.css?v=51">
 <style>
 /* Kamar pemain */
 .jendela{top:16%;height:36%}
@@ -90,6 +90,7 @@
 @media(max-height:680px) and (max-width:899px){#hud{top:54px;height:30px}}
 @media(max-width:380px){#hud span{padding:0 11px 1px 8px;font-size:.9rem}}
 </style>
+<link rel="stylesheet" href="/assets/t51/ui.css">
 </head>
 <body class="b0">
 <div class="ruang">
@@ -113,7 +114,7 @@
 <main class="bawah"><div id="panel"></div></main>
 <script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
 <script src="/thinking-lab/suara.js?v=5"></script>
-<script src="/thinking-lab/panggung.js?v=5"></script>
+<script src="/thinking-lab/panggung.js?v=51"></script>
 <script>
 /* Isi permainan Gaji Pertama. Semua angka, tempat, dan kejadiannya rekaan.
    Harga dalam ribuan rupiah. rasa = semangat, dari 0 sampai 10. laju = perubahan semangat setiap hari.
@@ -288,7 +289,7 @@ const diKamar = () => ({ bab: 1, tamu: S.tokoh });
 const ongkosNya = v => { const b = KENDARAAN[v].bulan[TEMPAT[S.tempat].jarak], t = KENDARAAN[v].tetap; return b === null ? null : b + t; };
 
 const ADEGAN = {
-  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Dua tawaran kerja datang di hari yang sama. Pilih satu, jalani satu bulan, lalu lihat berapa uang yang tersisa.', isi: tombol('Mulai bermain', 'halo') }),
+  sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Kalau gajinya lebih besar, apakah sisanya juga lebih banyak?', isi: '<p class="tl-tip">Pilih satu tawaran kerja, atur pengeluaran selama sebulan, lalu bandingkan dengan tawaran satunya.</p>' + tombol('Bandingkan dua tawaran', 'halo') }),
   halo: () => ({ bab: 1, bunyi: 'bel', kelas: 'jajar', kata: 'Selamat, kamu diterima kerja! Sebelum mulai, pilih dulu tokoh yang akan berjalan untukmu.', isi: '<p class="muted">Ketuk salah satu tokohnya.</p>' }),
   tawaran: () => ({ ...diKamar(), mimik: 'senang', bunyi: 'lampu', kata: 'Ada dua tempat yang menerimamu. Kamu mau bekerja di mana?', isi: pilihan('kota', Object.entries(KOTA).map(([k, v]) => [k, v.tombol, v.ket])) }),
   tempat: () => ({ ...diKamar(), kata: KOTA[S.kota].tanya, isi: pilihan('tempat', Object.entries(TEMPAT).filter(([, v]) => v.kota === S.kota).map(([k, v]) => [k, v.nama, `${rb(v.harga)} sebulan. ${v.ket}`])) }),
@@ -306,7 +307,7 @@ const ADEGAN = {
 
   kejadian: () => { const e = E(); return { ...jalanan(), ...laporan(), bunyi: e.pilih ? 'bel' : e.rasa < 0 ? 'redup' : e.uang > 0 ? 'koin' : 'lampu', kata: e.kata,
     isi: e.pilih ? e.pilih.map((p, i) => `<button type="button" class="pilih" data-pilih="${i}"><b>${p[0]}</b><small>${uangTeks(p[1])}</small></button>`).join('') : tanda(e.uang, e.rasa) + tDadu() }; },
-  hasil: () => { const p = E().pilih[S.pilih]; return { ...jalanan(), oleh: `Tanggal ${S.tgl}`, soal: `Pilihanmu: ${kecil(p[0])}.`, bunyi: p[2] < 0 ? 'redup' : p[1] > 0 ? 'koin' : 'lampu', kata: p[3], isi: tanda(p[1], p[2]) + tDadu() }; },
+  hasil: () => { const p = E().pilih[S.pilih]; return { ...jalanan(), oleh: `Tanggal ${S.tgl}`, soal: `Pilihanmu: ${kecil(p[0])}.`, bunyi: p[2] < 0 ? 'redup' : p[1] > 0 ? 'koin' : 'lampu', kata: p[3], isi: tanda(p[1], p[2]) + `<p class="tl-note">Saldo sebelum memilih <b>${S.uang-p[1]<0?'−':''}${rb(S.uang-p[1])}</b> → sekarang <b>${S.uang<0?'−':''}${rb(S.uang)}</b>${S.utang ? '. Pinjaman '+rb(S.utang):''}.</p>` + tDadu() }; },
   simpang: () => ({ ...jalanan(), ...laporan(), bunyi: 'bel', kata: 'Kamu sampai di persimpangan. Lima hari ke depan, kamu mau lewat jalan yang mana?', isi: pilihan('jalur', [['ramai', 'Jalan yang ramai', 'Banyak teman dan hiburan, tetapi banyak godaan belanja'], ['tenang', 'Jalan yang tenang', 'Tidak banyak acara, jadi uangmu lebih aman']]) }),
   kejalur: () => ({ ...jalanan(), bunyi: 'lampu', kata: S.jalur === 'ramai' ? 'Kamu memilih jalan yang ramai. Dari sini sudah terdengar suara musik.' : 'Kamu memilih jalan yang tenang. Udaranya sejuk, dan jalannya sepi.', isi: tDadu() }),
   habis: () => { const a = perlu(jumlah(harian())), b = perlu(hHemat());
@@ -323,7 +324,7 @@ const ADEGAN = {
     const G = punyaku(), D = [['Tempat tinggal', G.rumah, '#5F78B4'], ['Makan', S.buat.makan, '#E06A1B'], ['Ongkos dan cicilan', S.buat.ongkos + G.tetap, '#F5B82E'], ['Hiburan', S.buat.hobi, '#C9A7F5'], ['Kejadian di jalan', S.buat.lain, '#FF9A78']], maks = Math.max(...D.map(d => d[1]), n, 1);
     return { bab: 4, tamu: S.tokoh, mimik: n >= 0 && r >= 4 ? 'senang' : 'cemas', bunyi: n >= 0 ? 'koin' : 'redup', kelas: 'kecilkan',
       kata: (n > 0 ? `Dari gaji ${rb(G.gaji)}, uangmu tersisa ${rb(n)}` : n === 0 ? `Gajimu ${rb(G.gaji)}, dan uangnya habis tepat di akhir bulan` : `Gajimu ${rb(G.gaji)}, tetapi di akhir bulan kamu punya utang ${rb(n)}`) + (r >= 7 ? ', dan semangatmu masih penuh.' : r >= 4 ? ', dan semangatmu masih cukup.' : n > 0 ? ', tetapi semangatmu tinggal sedikit.' : ', dan semangatmu tinggal sedikit.'),
-      isi: `<p>Tadi kamu menebak uangnya ${{ cukup: 'cukup sampai gajian', tengah: 'habis di tanggal 20-an', awal: 'habis sebelum tanggal 20' }[S.tebak]}. ${betul ? 'Tebakanmu tepat!' : S.habis ? `Ternyata, uangnya habis di tanggal ${S.habis}.` : 'Ternyata, uangnya cukup.'}</p><div class="bars">${D.filter(d => d[1] > 0).map(([t, v, w], i) => `<div><span>${t}<b>${rb(v)}</b></span><div class="track"><i style="--bar:${w};--i:${i * 4};width:${Math.max(2, v / maks * 100).toFixed(1)}%"></i></div></div>`).join('')}${S.buat.lain < 0 ? `<div><span>Tambahan dari kejadian di jalan<b>${rb(S.buat.lain)}</b></span></div>` : ''}</div>` + tombol('Bagaimana dengan tawaran satunya?', 'banding') }; },
+      isi: `<p>Tadi kamu menebak uangnya ${{ cukup: 'cukup sampai gajian', tengah: 'habis di tanggal 20-an', awal: 'habis sebelum tanggal 20' }[S.tebak]}. ${betul ? 'Tebakanmu tepat!' : S.habis ? `Ternyata, uangnya habis di tanggal ${S.habis}.` : 'Ternyata, uangnya cukup.'}</p><p class="tl-note"><b>Pengeluaran terbesar</b> · ${D.filter(d=>d[1]===Math.max(...D.map(x=>x[1]))).map(d=>d[0]+' ('+rb(d[1])+')').join(' dan ')}</p><div class="bars">${D.filter(d => d[1] > 0).map(([t, v, w], i) => `<div><span>${t}<b>${rb(v)}</b></span><div class="track"><i style="--bar:${w};--i:${i * 4};width:${Math.max(2, v / maks * 100).toFixed(1)}%"></i></div></div>`).join('')}${S.buat.lain < 0 ? `<div><span>Tambahan dari kejadian di jalan<b>${rb(S.buat.lain)}</b></span></div>` : ''}</div>` + tombol('Bagaimana dengan tawaran satunya?', 'banding') }; },
   banding: () => { const T = duaTawaran(), b = T.besar, k = T.sendiri, beda = b.sisa - k.sisa, L = [['Gaji', 'gaji'], ['Tempat tinggal', 'rumah'], ['Makan', 'makan'], [S.kendaraan === 'motor' ? 'Ongkos dan cicilan' : 'Ongkos', 'ongkos'], ['Hiburan', 'hobi'], ['Sisanya', 'sisa']], a = v => v < 0 ? `kurang ${rb(v)}` : rb(v);
     return { bab: 4, tamu: S.tokoh, kelas: 'kecilkan', bunyi: 'kertas', kata: `Gaji di kota besar lebih banyak ${rb(b.gaji - k.gaji)}. ${beda > 50 ? `Tetapi kalau gaya hidupmu sama, sisanya hanya lebih banyak ${rb(beda)}.` : beda < -50 ? 'Tetapi kalau gaya hidupmu sama, sisanya justru lebih sedikit.' : 'Tetapi kalau gaya hidupmu sama, sisanya hampir sama.'}`,
       isi: `<table class="adu"><thead><tr><th><span class="sr">Biaya sebulan</span></th><th scope="col">Kota besar</th><th scope="col">Kotamu sendiri</th></tr></thead><tbody>${L.map(([t, f]) => `<tr${f === 'sisa' ? ' class="sisa"' : ''}><th scope="row">${t}</th><td>${a(b[f])}</td><td>${a(k[f])}</td></tr>`).join('')}</tbody></table><p class="small muted">Untuk ${T.lain === 'besar' ? 'kota besar, kita pakai kontrakan berdua teman' : 'kotamu sendiri, kita pakai rumah orang tua'}${T.bus ? ' dan naik bus' : ''}. Kejadian di jalan belum dihitung.</p>` + tombol('Lanjut', 'pagi') + '<button type="button" class="linkbtn tengah" id="ulangHidup">Coba hidup yang lain</button>' }; },
@@ -349,9 +350,9 @@ function isiLembar() {
   ${S.salin === 'gagal' ? `<textarea id="salinTeks" readonly aria-label="Hitungan dan pertanyaan">${teksLembar()}</textarea>` : ''}
   <h2>Mau tahu tawaran mana yang lebih cocok untukmu?</h2>
   <p>Kita timbang bersama gajinya, pekerjaannya, dan rencanamu ke depan. Gratis untuk mahasiswa semester akhir, lulusan baru, dan pencari kerja.</p>
-  <a class="btn" href="${DAFTAR}" target="_blank" rel="noopener">Daftar konsultasi karir</a>
+  <a class="btn" href="${DAFTAR}" target="_blank" rel="noopener">Daftar konsultasi karier</a>
   <p class="small muted" style="margin-top:8px">Di formulirnya, pilih "Konsultasi arah karir".</p>
-  <a class="btn line" href="${HUB}#karir"${LUAR}>Kembali ke Jalan Karir</a>
+  <a class="btn line" href="${HUB}#karir"${LUAR}>Kembali ke Jalan Karier</a>
   <button class="btn line" type="button" id="ulang">Main lagi</button>
   <p class="small muted kaki">Tokoh, harga, dan kejadian di permainan ini tidak nyata, dan jawabanmu tidak dikirim ke Terang. Permainan ini untuk belajar, bukan nasihat keuangan.</p>`;
 }
