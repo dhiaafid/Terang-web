@@ -73,8 +73,21 @@
 @media(prefers-reduced-motion:reduce){.contohGeser i{transform:rotate(6deg)}}
 </style>
 <link rel="stylesheet" href="/assets/t51/ui.css">
+<link rel="stylesheet" href="/assets/beranda/menu-utama.css?v=menu4r2">
 </head>
-<body class="b0">
+<body class="b0" data-simulasi>
+<header id="atas" class="terang-top">
+ <div class="terang-bar">
+  <a class="terang-home" href="/?v=menu4r2" aria-label="Terang Consulting, ke beranda"><img src="/assets/beranda/logo.png" alt="Terang Consulting" width="88" height="40"></a>
+  <nav aria-label="Menu utama">
+   <a href="/?v=menu4r2">Beranda</a>
+   <a href="/organisasi?v=menu4r2">Organisasi</a>
+   <a href="/personal?v=menu4r2">Personal</a>
+   <a class="terang-lab" href="/thinking-lab/?v=menu4r2" aria-current="location"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 1v3" stroke="#F5B82E" stroke-width="2" stroke-linecap="round"/><path d="M3 12a7 7 0 0 1 14 0z" fill="#F5B82E"/><path d="M10 14.500v3.500M5 14.500l-1.500 2.500M15 14.500l1.500 2.500" stroke="#F5B82E" stroke-width="2" stroke-linecap="round"/></svg><span>Thinking Lab</span></a>
+  </nav>
+  <a class="terang-kontak" href="/kerjasama?v=menu4r2">Hubungi kami</a>
+ </div>
+</header>
 <div class="ruang">
   <div class="lantai"></div>
   <div class="jendela" aria-hidden="true"><i class="malam"></i><i class="fajar"></i><b></b></div>
@@ -83,10 +96,10 @@
   <div id="tamu"></div>
   <div id="besar" class="maskot"><img src="/thinking-lab/maskot.png" alt="" class="m1" width="411" height="268"><img src="/thinking-lab/maskot-senang.png" alt="" class="m2" width="560" height="333"></div>
   <div class="meja"></div>
-  <div class="atas"><button type="button" id="kembali" aria-label="Kembali satu layar" hidden><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#141A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="keBeranda" href="/" aria-label="Terang Consulting, ke halaman utama"><img src="/logo.png" alt="" class="utuh" width="265" height="120"><img src="/logo-mark.png" alt="" class="lambang" width="123" height="160"></a><a class="keLab" href="/thinking-lab/#karir" aria-label="Thinking Lab, ke pilihan simulasi"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 10L11 2l9 8v12H2z" fill="#142B5C" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 11h4v4H6zM12 11h4v4h-4z" fill="#F5B82E"/><path d="M9 17.5h4V22H9z" fill="#E06A1B"/></svg><span>Thinking Lab</span></a><div class="papanBabak"><span id="babak"></span><div id="titik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" id="lewati" hidden>Lewati</button><button type="button" id="suara"></button></div>
+  <div class="atas"><button type="button" id="kembali" aria-label="Kembali satu layar" hidden><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#141A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="keLab" href="/thinking-lab/?v=menu4r2#karir" aria-label="Kembali ke Jalan Karier"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 10L11 2l9 8v12H2z" fill="#142B5C" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 11h4v4H6zM12 11h4v4h-4z" fill="#F5B82E"/><path d="M9 17.5h4V22H9z" fill="#E06A1B"/></svg><span>Jalan Karier</span></a><div class="papanBabak"><span id="babak"></span><div id="titik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" id="lewati" hidden>Lewati</button><button type="button" id="suara"></button></div>
 </div>
 <main class="bawah"><div id="panel"></div></main>
-<script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
+<script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/?v=menu4r2', LUAR = '';</script>
 <script src="/thinking-lab/suara.js?v=5"></script>
 <script src="/thinking-lab/panggung.js?v=51"></script>
 <script>
@@ -152,7 +165,7 @@ const BAIK = 'Tandanya baik. Simpan iklan dan percakapannya, dan tetap berhenti 
 <script src="/thinking-lab/orang.js?v=5"></script>
 <script>
 {
-const JUDUL = 'Lowongan Ini Asli?', DAFTAR = '/daftar';
+const JUDUL = 'Lowongan Ini Asli?', DAFTAR = '/daftar?v=menu4r2';
 ORANG.raka = { kulit: '#D89B6E', baju: '#8FD3F5', rambut: '#22181A', depan: ORANG.damar.depan };
 const AWAL = 3; // tiga kartu pertama hanya dilihat iklannya, sisanya diperiksa dulu
 const baru = () => ({ di: 'sampul', i: 0, pilih: {}, buka: [], yakin: false, chat: [], n: 0, jawab: [] });

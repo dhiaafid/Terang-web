@@ -1,4 +1,4 @@
-/* Navigasi bersama di empat halaman utama */
+/* Navigasi bersama situs publik */
 html { scroll-padding-top: 84px }
 #atas.terang-top {
   position: sticky;
@@ -92,4 +92,24 @@ html { scroll-padding-top: 84px }
   .terang-top nav { grid-template-columns: repeat(2,1fr) }
   .terang-top .terang-lab span { max-width: none }
   html { scroll-padding-top: 168px }
+}
+
+/* Simulasi mempertahankan area permainan dan kontrol setiap babak. */
+body[data-simulasi] > .terang-top { flex: none; grid-column: 1 / -1 }
+body[data-simulasi].dimeja > .terang-top { display: none }
+@media(min-width:900px){
+  body[data-simulasi]:not(.dimeja) {
+    display: grid;
+    grid-template-rows: auto minmax(0,1fr);
+    grid-template-columns: minmax(0,1fr) clamp(420px,40vw,560px);
+  }
+  body[data-simulasi] > .bawah { min-height: 0 }
+}
+@media(max-width:899px) {
+  body[data-simulasi]:not(.gulir) > .bawah { max-height: min(76%,calc(100% - 248px)) }
+}
+@media(max-width:899px) and (max-height:550px){
+  body[data-simulasi]:not(.dimeja) { height:auto; min-height:100dvh; overflow:auto }
+  body[data-simulasi] > .ruang { flex:none; height:196px }
+  body[data-simulasi]:not(.dimeja):not(.gulir) > .bawah { flex:none; max-height:none }
 }

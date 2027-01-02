@@ -14,11 +14,6 @@
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
-nav{background:var(--deep)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;max-width:1100px}
-.logo{display:inline-flex;background:#FBF8F2;border-radius:12px;padding:5px 12px}
-.logo img{height:38px;width:auto;display:block}
-.tag{color:rgba(251,248,242,.85);font-weight:600;font-size:.9rem}
 .hero{background:var(--deep);color:#FBF8F2;padding:34px 0 110px;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;right:-120px;top:-60px;width:460px;height:460px;background:radial-gradient(circle,rgba(245,184,46,.30),rgba(245,184,46,0) 65%);pointer-events:none}
 .eyebrow{position:relative;color:var(--sun);font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
@@ -108,19 +103,31 @@ main .rule{margin:22px 0;border:0;border-top:1px solid var(--hair)}
 main .form .eyebrow,main .card .eyebrow{color:#905108;margin-bottom:6px;font-size:.79rem}
 main :focus-visible{outline:3px solid #3665ad;outline-offset:3px}main #m:not(:empty){padding:12px;background:#fff2ce;color:#142b5c;border-radius:12px}
 footer{padding:12px 20px 32px}.tag{text-align:right}
-@media(max-width:420px){nav .wrap{padding:0 14px;gap:10px}.tag{font-size:.82rem}.hero h1{font-size:1.72rem}.hero{padding:20px 0 60px}.hero p{font-size:.94rem}}
+@media(max-width:420px){.hero h1{font-size:1.72rem}.hero{padding:20px 0 60px}.hero p{font-size:.94rem}}
 .cover{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:22px;max-width:800px}
 .cover img{width:100%;height:100%;min-height:220px;max-height:330px;object-fit:cover;border-radius:52% 48% 48% 18% / 50% 50% 25% 16%}
 @media(max-width:600px){.cover{grid-template-columns:1fr;gap:16px}.cover img{min-height:0;height:136px;object-position:50% 38%;border-radius:24px 24px 8px 8px}}
 </style>
 <link rel="stylesheet" href="/assets/t51/ui.css">
+<link rel="stylesheet" href="/assets/beranda/menu-utama.css?v=menu4r2">
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="Terang Consulting"></a><span class="tag">Konseling pribadi</span></div></nav>
+<header id="atas" class="terang-top">
+ <div class="terang-bar">
+  <a class="terang-home" href="/?v=menu4r2" aria-label="Terang Consulting, ke beranda"><img src="/assets/beranda/logo.png" alt="Terang Consulting" width="88" height="40"></a>
+  <nav aria-label="Menu utama">
+   <a href="/?v=menu4r2">Beranda</a>
+   <a href="/organisasi?v=menu4r2">Organisasi</a>
+   <a href="/personal?v=menu4r2" aria-current="location">Personal</a>
+   <a class="terang-lab" href="/thinking-lab/?v=menu4r2"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 1v3" stroke="#F5B82E" stroke-width="2" stroke-linecap="round"/><path d="M3 12a7 7 0 0 1 14 0z" fill="#F5B82E"/><path d="M10 14.500v3.500M5 14.500l-1.500 2.500M15 14.500l1.500 2.500" stroke="#F5B82E" stroke-width="2" stroke-linecap="round"/></svg><span>Thinking Lab</span></a>
+  </nav>
+  <a class="terang-kontak" href="/kerjasama?v=menu4r2">Hubungi kami</a>
+ </div>
+</header>
 <section class="hero"><div class="wrap cover"><div><div class="eyebrow">Untuk usia dewasa</div><h1>Konseling pribadi <em>bersama psikolog</em></h1>
 <p>Kamu bisa ngobrol dengan psikolog tentang pekerjaan, pilihan karier, atau hal yang ingin kamu ubah dalam dirimu.</p></div><img src="foto-psikolog.jpg" alt="" width="440" height="330"></div></section>
 <main class="wrap" id="isi"><div class="card"><div class="sk"></div><div class="sk"></div></div></main>
-<footer><div class="sos"><a href="https://www.instagram.com/terang.consulting/" target="_blank" rel="noopener" aria-label="Instagram Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a><a href="https://www.threads.com/@terang.consulting" target="_blank" rel="noopener" aria-label="Threads Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.4 7"/></svg></a><a href="https://www.tiktok.com/@terang.consulting" target="_blank" rel="noopener" aria-label="TikTok Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3a5 5 0 0 0 5 5"/></svg></a><a href="https://www.youtube.com/@terangconsulting" target="_blank" rel="noopener" aria-label="YouTube Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a></div>© 2026 Terang Consulting · Semarang · <a href="/privasi">Kebijakan Privasi</a></footer>
+<footer><div class="sos"><a href="https://www.instagram.com/terang.consulting/" target="_blank" rel="noopener" aria-label="Instagram Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a><a href="https://www.threads.com/@terang.consulting" target="_blank" rel="noopener" aria-label="Threads Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.4 7"/></svg></a><a href="https://www.tiktok.com/@terang.consulting" target="_blank" rel="noopener" aria-label="TikTok Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3a5 5 0 0 0 5 5"/></svg></a><a href="https://www.youtube.com/@terangconsulting" target="_blank" rel="noopener" aria-label="YouTube Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a></div>© 2026 Terang Consulting · Semarang · <a href="/privasi?v=menu4r2">Kebijakan Privasi</a></footer>
 <script>
 const ALAMAT_DATA = 'https://script.google.com/macros/s/AKfycbwzf9vQHV1TeO6wQh08FXN0Ivr8mgKsRuvN9wwxu5gMQRbukcv5-GfjfSlgDpsZES8Adg/exec';
 const $ = s => document.querySelector(s);
@@ -144,7 +151,7 @@ async function muat() {
     $('#isi').innerHTML = `<div class="card"><h2>Pendaftaran konseling pribadi belum dibuka.</h2>
     <p class="note">Kamu bisa cek lagi di halaman ini.</p><hr class="rule">
     <h2>Butuh bantuan untuk cari kerja?</h2><p>Kalau kamu mahasiswa semester akhir, lulusan baru, atau sedang mencari kerja, kamu bisa ikut konsultasi karier gratis.</p>
-    <p style="margin-top:14px"><a class="btn" href="/daftar">Lihat konsultasi karier gratis →</a></p></div>`;
+    <p style="margin-top:14px"><a class="btn" href="/daftar?v=menu4r2">Lihat konsultasi karier gratis →</a></p></div>`;
     return;
   }
   const L=d.data.layanan, min=Number(d.data.usiaMin);
