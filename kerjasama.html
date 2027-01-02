@@ -65,6 +65,10 @@ footer a{color:var(--muted)}
 .switch-note a{color:var(--navy);font-weight:700}
 .sos{display:flex;gap:10px;justify-content:center;margin:0 0 14px}.sos a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;color:#142B5C;background:rgba(20,43,92,.08);transition:color .2s,background .2s}.sos a:hover,.sos a:focus-visible{color:#FBF8F2;background:#E06A1B}
 #ringkas{scroll-margin-top:16px;margin-bottom:20px}#ringkas h2{color:var(--navy);letter-spacing:-.03em;font-size:1.35rem}#ringkas dl{margin:16px 0;padding:18px 20px;border-radius:18px;background:#e9eff8;color:#0e1a35}#ringkas dt{font-size:13px;font-weight:700;color:#475875}#ringkas dd{white-space:pre-line;overflow-wrap:anywhere;font-weight:650;margin:0 0 11px}#ringkas dd:last-child{margin:0}#ubah{margin-top:0;min-height:44px}#ubah:disabled{opacity:.55}
+.done img{width:84px;height:84px}.done h2{font-size:1.4rem}.rtbox{background:#f4f6fb;border-radius:22px;padding:20px 16px;margin:20px auto}
+.rtbox strong{font-size:1.2rem;color:var(--navy)}.rtbox a.btn{text-decoration:none}
+.rtbox .ghost,#err button{font:inherit;font-weight:700;background:#fff;cursor:pointer;border:0;margin-top:12px}
+.rtbox input{width:100%;min-width:0;font-size:16px}
 </style>
 <link rel="stylesheet" href="/assets/t51/ui.css">
 <link rel="stylesheet" href="/assets/beranda/menu-utama.css?v=menu4r2">
@@ -154,8 +158,14 @@ footer a{color:var(--muted)}
 
     <div class="done" id="done" role="status">
       <img src="maskot-4.jpg" alt="" width="132" height="132">
-      <h2>Terima kasih, kebutuhan Anda sudah kami terima.</h2>
+      <h2>Pengajuan sudah masuk.</h2>
       <p>Kami akan menghubungi Anda dalam waktu dekat untuk mengatur waktu diskusi awal.</p>
+      <section class="rtbox" id="rt" hidden>
+        <strong>Ruang Terang</strong><p>Simpan link ini untuk memantau progres pengajuan Anda.</p>
+        <a class="btn" id="pantau" rel="noreferrer">Buka Ruang Terang →</a>
+        <button type="button" id="salin" class="ghost">Salin link</button>
+        <input id="manual" aria-label="Link Ruang Terang" readonly hidden>
+      </section>
       <a class="ghost" href="/?v=menu4r2">Kembali ke web Terang</a>
     </div>
   </div>
@@ -164,8 +174,7 @@ footer a{color:var(--muted)}
 <footer><div class="sos"><a href="https://www.instagram.com/terang.consulting/" target="_blank" rel="noopener" aria-label="Instagram Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a><a href="https://www.threads.com/@terang.consulting" target="_blank" rel="noopener" aria-label="Threads Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.4 7"/></svg></a><a href="https://www.tiktok.com/@terang.consulting" target="_blank" rel="noopener" aria-label="TikTok Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3a5 5 0 0 0 5 5"/></svg></a><a href="https://www.youtube.com/@terangconsulting" target="_blank" rel="noopener" aria-label="YouTube Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a></div>© 2026 Terang Consulting · Semarang · <a href="/privasi?v=menu4r2">Kebijakan Privasi</a></footer>
 
 <script>
-// Ganti dengan alamat web app Apps Script setelah diterbitkan (diakhiri /exec).
-const ALAMAT_PENERIMA = 'https://script.google.com/macros/s/AKfycbwju9gIehTGsoZ7HNNtXmu6ajaRT5z-PmlJzkauRrUP834dOC7RXZlQ3oKBai2zfjNe/exec';
+const ALAMAT_PENERIMA = 'https://script.google.com/macros/s/AKfycbwzf9vQHV1TeO6wQh08FXN0Ivr8mgKsRuvN9wwxu5gMQRbukcv5-GfjfSlgDpsZES8Adg/exec';
 
 const form = document.getElementById('form');
 form.sumber.addEventListener('change', () => {
@@ -224,8 +233,9 @@ async function konfirmasi(alamat, opsi) {
     const respons = await fetch(alamat, { ...opsi, mode: 'cors', signal: kontrol.signal });
     if (!respons.ok) throw new Error('status');
     const hasil = await respons.json();
-    if (hasil?.ok === false) return false;
-    if (hasil?.ok !== true) throw new Error('format');
+    if (hasil?.ruang !== 1) throw new Error('versi');
+    if (hasil.ok === false) return false;
+    if (hasil?.ok !== true || !hasil.tahap) throw new Error('format');
     return true;
   } finally {
     clearTimeout(batas);
@@ -271,27 +281,42 @@ form.addEventListener('submit', async (e) => {
   if (!d.get('setuju')) return salah('Centang persetujuan penggunaan data terlebih dahulu.', form.setuju);
 
   if(!periksa(d))return;
-  const labelAwal = labelCek;
-  kunci(true, 'Mengirim...');
-  try {
-    const diterima = await konfirmasi(ALAMAT_PENERIMA, {
-      method: 'POST', body: new URLSearchParams(d)
-    });
-    if (!diterima) {
-      kunci(false, labelAwal);ubahIsian();
-      salah('Sistem menolak isian. Periksa kembali formulir atau hubungi tim Terang.');
-      hubungiTim(err);
-      return;
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  const tiket = Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+  const data = {...Object.fromEntries(d), bantuan:d.getAll('bantuan').join(', '), tiket};
+  async function kirim(cek=false) {
+    kunci(true, cek?'Mengecek pengajuan…':'Mengirim…');
+    err.style.display='none';
+    try {
+      const body=cek?{aksi:'ruangCek',tiket}:{...data,aksi:'ruangDaftar'};
+      const diterima=await konfirmasi(ALAMAT_PENERIMA,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify(body)});
+      if(!diterima){
+        if(cek)throw Error('cek');
+        kunci(false,labelCek);ubahIsian();
+        salah('Periksa kembali data organisasi dan nomor WhatsApp Anda.');
+        hubungiTim(err);return;
+      }
+      const link=location.origin+'/ruang-organisasi#'+tiket;
+      document.getElementById('pantau').href=link;
+      const salin=document.getElementById('salin');
+      salin.onclick=async()=>{
+        try{await navigator.clipboard.writeText(link);salin.textContent='Link disalin'}
+        catch{const input=document.getElementById('manual');input.value=link;input.hidden=false;input.focus();input.select();salin.textContent='Salin link di bawah ini'}
+      };
+      document.getElementById('rt').hidden=false;
+      form.style.display='none';document.getElementById('pindah').style.display='none';
+      document.getElementById('done').style.display='block';
+      document.querySelector('.card').scrollIntoView({block:'start',behavior:'smooth'});
+    } catch {
+      if(!cek)return kirim(true);
+      kunci(true,'Menunggu konfirmasi');
+      salah('Kami belum bisa memastikan pengajuan Anda sudah masuk. Cek status dulu agar data tidak tercatat dua kali.');
+      const cekLagi=document.createElement('button');cekLagi.type='button';cekLagi.className='ghost';cekLagi.textContent='Cek status pengiriman';
+      cekLagi.onclick=()=>{cekLagi.disabled=true;kirim(true)};
+      err.append(document.createElement('br'),cekLagi);hubungiTim(err);
     }
-    form.style.display = 'none';
-    document.getElementById('pindah').style.display = 'none';
-    document.getElementById('done').style.display = 'block';
-    document.querySelector('.card').scrollIntoView({block:'start',behavior:'smooth'});
-  } catch {
-    kunci(true, 'Menunggu konfirmasi');
-    salah('Status pengiriman belum dapat dipastikan. Agar data tidak tercatat dua kali, hubungi kami sebelum mengirim ulang.');
-    hubungiTim(err);
   }
+  await kirim();
 });
 </script>
 <script src="chatbot-data.js?v=51"></script>
