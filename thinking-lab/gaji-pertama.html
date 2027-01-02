@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>(function(){var p=location.pathname,q=location.search,c=p.replace(/\/index\.html$/,"/").replace(/\.html$/,""),s=q.replace(/([?&])v=[^&]*&?/,"$1").replace(/[?&]$/,"");if(c!==p||s!==q)history.replaceState(null,"",c+s+location.hash);})();</script>
 <title>Gaji Pertama | Terang Consulting</title>
-<meta name="description" content="Permainan papan untuk pencari kerja. Pilih tawaran kerja dan gaya hidupmu, lempar dadunya, lalu lihat berapa gaji yang tersisa di akhir bulan.">
+<meta name="description" content="Simulasi untuk pencari kerja. Pilih tawaran kerja dan gaya hidupmu, lempar dadunya, lalu lihat berapa gaji yang tersisa di akhir bulan.">
 <link rel="canonical" href="https://terang.consulting/thinking-lab/gaji-pertama">
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/favicon.png?v=2">
@@ -109,14 +109,14 @@
   <svg id="dadu" viewBox="-22 -22 44 44" aria-hidden="true"><rect x="-20" y="-20" width="40" height="40" rx="10" fill="#FBF8F2" stroke="#142B5C" stroke-width="3"/><g id="mata" fill="#142B5C"></g></svg>
   <button type="button" id="lihat"></button>
   <div id="hud" role="img"><span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="#F5B82E" stroke="#FBF8F2" stroke-width="2"/><path d="M11 6.500v9M7.500 11h7" stroke="#142B5C" stroke-width="2.200" stroke-linecap="round"/></svg><b id="hudUang"></b></span><span><small>Semangat</small><em><i id="hudRasa"></i></em></span></div>
-  <div class="atas"><button type="button" id="kembali" aria-label="Kembali satu layar" hidden><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#141A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="keBeranda" href="/" aria-label="Terang Consulting, ke halaman utama"><img src="/logo.png" alt="" class="utuh" width="265" height="120"><img src="/logo-mark.png" alt="" class="lambang" width="123" height="160"></a><a class="keLab" href="/thinking-lab/#karir" aria-label="Thinking Lab, ke pilihan permainan"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 10L11 2l9 8v12H2z" fill="#142B5C" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 11h4v4H6zM12 11h4v4h-4z" fill="#F5B82E"/><path d="M9 17.5h4V22H9z" fill="#E06A1B"/></svg><span>Thinking Lab</span></a><div class="papanBabak"><span id="babak"></span><div id="titik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" id="lewati" hidden>Lewati</button><button type="button" id="suara"></button></div>
+  <div class="atas"><button type="button" id="kembali" aria-label="Kembali satu layar" hidden><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#141A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="keBeranda" href="/" aria-label="Terang Consulting, ke halaman utama"><img src="/logo.png" alt="" class="utuh" width="265" height="120"><img src="/logo-mark.png" alt="" class="lambang" width="123" height="160"></a><a class="keLab" href="/thinking-lab/#karir" aria-label="Thinking Lab, ke pilihan simulasi"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 10L11 2l9 8v12H2z" fill="#142B5C" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 11h4v4H6zM12 11h4v4h-4z" fill="#F5B82E"/><path d="M9 17.5h4V22H9z" fill="#E06A1B"/></svg><span>Thinking Lab</span></a><div class="papanBabak"><span id="babak"></span><div id="titik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" id="lewati" hidden>Lewati</button><button type="button" id="suara"></button></div>
 </div>
 <main class="bawah"><div id="panel"></div></main>
 <script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
 <script src="/thinking-lab/suara.js?v=5"></script>
 <script src="/thinking-lab/panggung.js?v=51"></script>
 <script>
-/* Isi permainan Gaji Pertama. Semua angka, tempat, dan kejadiannya rekaan.
+/* Isi simulasi Gaji Pertama. Semua angka, tempat, dan kejadiannya rekaan.
    Harga dalam ribuan rupiah. rasa = semangat, dari 0 sampai 10. laju = perubahan semangat setiap hari.
    Penjelasan mulai dari yang tadi dipilih pemain: "Tadi kamu memilih ..., jadi ...". */
 const KOTA = {
@@ -331,7 +331,7 @@ const ADEGAN = {
 
   pagi: () => { const n = S.uang - S.utang, g = punyaku().gaji, T = duaTawaran(), beda = T.besar.sisa - T.sendiri.sisa;
     return { bab: 5, senang: true, bunyi: 'pagi', kata: beda > 50 ? `Tadi gaji di kota besar lebih banyak ${rb(T.besar.gaji - T.sendiri.gaji)}, tetapi sisanya hanya lebih banyak ${rb(beda)}. Jadi, hitung dulu sisanya sebelum menerima tawaran kerja.` : 'Gaji yang lebih besar belum tentu sisanya lebih banyak. Jadi, hitung dulu sebelum menerima tawaran kerja.',
-      isi: `<p>${S.habis ? `Tadi gajimu ${rb(g)}, tetapi uangnya habis di tanggal ${S.habis}. Kalau dihitung sejak awal, kamu bisa memilih tempat tinggal, kendaraan, atau tawaran yang lain.` : `Tadi dari gaji ${rb(g)}, yang tersisa ${rb(n)}. Angka itulah yang bisa kamu tabung, atau kamu kirim ke rumah.`}</p><p>Kalau sisanya kecil, bukan berarti tawarannya harus ditolak. Pengalaman kerjanya juga berharga. Pakai hitungan ini untuk mengatur hidupmu dengan gaji itu.</p><details><summary>Apakah biaya hidup setiap kota memang berbeda?</summary><p class="small">Ya. Menurut survei BPS tahun 2022, satu keluarga di Jakarta rata-rata mengeluarkan Rp14,88 juta sebulan. Di Cilacap, rata-ratanya Rp5,37 juta (<a href="https://indonesiabaik.id/infografis/berapa-biaya-hidup-di-kota-sohib-ya" target="_blank" rel="noopener">Indonesia Baik</a>).</p><p class="small">Itu biaya satu keluarga, bukan satu orang. Semua harga di permainan ini hanya contoh, jadi pakai harga di kotamu sendiri, ya.</p></details>` + tombol('Hitung tawaranku sendiri', 'milik') }; },
+      isi: `<p>${S.habis ? `Tadi gajimu ${rb(g)}, tetapi uangnya habis di tanggal ${S.habis}. Kalau dihitung sejak awal, kamu bisa memilih tempat tinggal, kendaraan, atau tawaran yang lain.` : `Tadi dari gaji ${rb(g)}, yang tersisa ${rb(n)}. Angka itulah yang bisa kamu tabung, atau kamu kirim ke rumah.`}</p><p>Kalau sisanya kecil, bukan berarti tawarannya harus ditolak. Pengalaman kerjanya juga berharga. Pakai hitungan ini untuk mengatur hidupmu dengan gaji itu.</p><details><summary>Apakah biaya hidup setiap kota memang berbeda?</summary><p class="small">Ya. Menurut survei BPS tahun 2022, satu keluarga di Jakarta rata-rata mengeluarkan Rp14,88 juta sebulan. Di Cilacap, rata-ratanya Rp5,37 juta (<a href="https://indonesiabaik.id/infografis/berapa-biaya-hidup-di-kota-sohib-ya" target="_blank" rel="noopener">Indonesia Baik</a>).</p><p class="small">Itu biaya satu keluarga, bukan satu orang. Semua harga di simulasi ini hanya contoh, jadi pakai harga di kotamu sendiri, ya.</p></details>` + tombol('Hitung tawaranku sendiri', 'milik') }; },
   milik: () => ({ bab: 5, gulir: true, kata: 'Sekarang, isi dengan tawaran kerjamu. Kalau belum ada, pakai gaji yang kamu harapkan.', isi: `<div class="form">${Object.entries(ISIAN).map(([k, [t, c]]) => `<label for="i-${k}"><span>${t}</span><span class="rp">Rp<input id="i-${k}" data-isi="${k}" inputmode="numeric" autocomplete="off" placeholder="${c}" value="${titik(S.hitung[k])}"></span></label>`).join('')}</div><p class="hasilKu" id="hasilKu" role="status">${teksSisa()}</p><button type="button" class="btn" id="simpan">Simpan hitungannya</button><p class="warn" id="kurang" role="status"></p><p class="small muted" style="margin-top:10px">Ongkos dihitung untuk ${HARI_KERJA} hari kerja. Angkanya tidak dikirim ke Terang.</p>` }),
   lembar: () => ({ bab: 5, gulir: true, senang: true, bunyi: 'kertas', kata: 'Ini hitunganmu. Sebelum menerima tawarannya, tanyakan juga tiga hal ini ke HR.', isi: isiLembar() })
 };
@@ -353,8 +353,8 @@ function isiLembar() {
   <a class="btn" href="${DAFTAR}" target="_blank" rel="noopener">Daftar konsultasi karier</a>
   <p class="small muted" style="margin-top:8px">Di formulirnya, pilih "Konsultasi arah karir".</p>
   <a class="btn line" href="${HUB}#karir"${LUAR}>Kembali ke Jalan Karier</a>
-  <button class="btn line" type="button" id="ulang">Main lagi</button>
-  <p class="small muted kaki">Tokoh, harga, dan kejadian di permainan ini tidak nyata, dan jawabanmu tidak dikirim ke Terang. Permainan ini untuk belajar, bukan nasihat keuangan.</p>`;
+  <button class="btn line" type="button" id="ulang">Ulangi</button>
+  <p class="small muted kaki">Tokoh, harga, dan kejadian di simulasi ini tidak nyata, dan jawabanmu tidak dikirim ke Terang. Simulasi ini untuk belajar, bukan nasihat keuangan.</p>`;
 }
 
 /* Papan jalan */

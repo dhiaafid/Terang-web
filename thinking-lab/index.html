@@ -111,7 +111,7 @@ footer p{margin:0 0 8px}footer a{color:inherit;text-underline-offset:3px}
 
 @media(min-width:760px){.sky{height:334px}h1{font-size:2.9rem}h2{font-size:1.5rem}.simpang .sky{height:262px}.untuk{font-size:1.05rem;min-height:74px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
-/* Dua jalur Terang, dengan pintasan ke setiap permainan */
+/* Dua jalur Terang, dengan pintasan ke setiap simulasi */
 :root{--cream:#FBF8F2}
 .simpang .sky{height:auto;padding-bottom:32px}
 .simpang .judul{padding-top:12px;padding-bottom:40px;text-align:center}
@@ -181,15 +181,15 @@ body:not(.simpang) .judul p{max-width:min(72%,34ch)}
     <a class="kembali" id="kembali" href="#" data-ke="" hidden>&#8249; Thinking Lab</a>
     <h1 id="h1" tabindex="-1">Thinking Lab</h1>
     <p id="ajak">Coba ambil keputusan. Lihat apa yang terjadi setelahnya.</p>
-    <p class="lampu" id="lampu" aria-live="polite">Pilih satu dari dua jalur permainan.</p>
+    <p class="lampu" id="lampu" aria-live="polite">Pilih satu dari dua jalur.</p>
   </div>
 </div>
 
 <main>
 <section id="simpang">
   <div class="cabang"><div class="dua">
-    <a href="#usaha" data-ke="usaha"><span class="papan">Jalan Usaha</span><span class="untuk">Siapa yang akan Anda pilih dari lima pelamar?</span><span class="muka" id="m-usaha"></span><span class="tbl">Lihat 3 permainan <span aria-hidden="true">→</span></span><span class="hitung" id="h-usaha"></span></a>
-    <a href="#karir" data-ke="karir"><span class="papan">Jalan Karier</span><span class="untuk">Dari dua tawaran kerja, mana yang kamu ambil?</span><span class="muka" id="m-karir"></span><span class="tbl">Lihat 4 permainan <span aria-hidden="true">→</span></span><span class="hitung" id="h-karir"></span></a>
+    <a href="#usaha" data-ke="usaha"><span class="papan">Jalan Usaha</span><span class="untuk">Siapa yang akan Anda pilih dari lima pelamar?</span><span class="muka" id="m-usaha"></span><span class="tbl">Lihat 3 simulasi <span aria-hidden="true">→</span></span><span class="hitung" id="h-usaha"></span></a>
+    <a href="#karir" data-ke="karir"><span class="papan">Jalan Karier</span><span class="untuk">Dari dua tawaran kerja, mana yang kamu ambil?</span><span class="muka" id="m-karir"></span><span class="tbl">Lihat 4 simulasi <span aria-hidden="true">→</span></span><span class="hitung" id="h-karir"></span></a>
   </div></div>
   <div class="bawah">
     <svg class="garpu" viewBox="0 0 390 190" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#2B3F7C" stroke-width="38"><path d="M98 0C98 90 150 90 160 190" vector-effect="non-scaling-stroke"/><path d="M292 0C292 90 240 90 230 190" vector-effect="non-scaling-stroke"/></g><g fill="none" stroke="#7E90C4" stroke-width="3" stroke-dasharray="14 14"><path d="M98 0C98 90 150 90 160 190" vector-effect="non-scaling-stroke"/><path d="M292 0C292 90 240 90 230 190" vector-effect="non-scaling-stroke"/></g></svg>
@@ -197,13 +197,13 @@ body:not(.simpang) .judul p{max-width:min(72%,34ch)}
   </div>
 </section>
 <section id="isi" hidden>
-  <details id="cepat"><summary>Lihat semua permainan</summary><div id="daftar"></div></details>
+  <details id="cepat"><summary>Lihat semua simulasi</summary><div id="daftar"></div></details>
   <ul class="jalan" id="jalan"></ul>
   <p id="nanti" hidden></p><div class="seberang"><a id="seberang" href="#"><span id="tanya"></span><span class="papan" id="kejalan"></span></a></div>
 </section>
 </main>
 <footer>
-  <p>Gunakan permainan ini untuk berlatih mengambil keputusan. Hasilnya tidak menilai kepribadian atau kemampuanmu.</p>
+  <p>Gunakan simulasi ini untuk berlatih mengambil keputusan. Hasilnya tidak menilai kepribadian atau kemampuanmu.</p>
 </footer>
 <script>
 {
@@ -315,7 +315,7 @@ const duaPintu = on => {
   <text x="120" y="37" text-anchor="middle" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="800" font-size="19" fill="${N}">Rp</text>
   <path d="M8 236h224" stroke="${N}" stroke-width="5" stroke-linecap="round"/></svg>`;
 };
-// Ruang konsultasi Terang. Bukan permainan, jadi lampunya selalu menyala.
+// Ruang konsultasi Terang. Bukan simulasi, jadi lampunya selalu menyala.
 const ruangTerang = () => {
   const { N, K, O, C, B } = WARNA(true);
   return `<svg viewBox="0 0 240 212" aria-hidden="true"><g stroke="${N}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
@@ -326,7 +326,7 @@ const ruangTerang = () => {
   <rect x="156" y="104" width="44" height="100" fill="${K}"/><rect x="165" y="114" width="26" height="34" rx="3" fill="#FFF3D0" stroke-width="3"/><circle cx="192" cy="164" r="3" fill="${N}" stroke="none"/>
   <path d="M10 204h220" stroke-width="5"/></g></svg>`;
 };
-// Kantor Terang di ujung Jalan Usaha. Bukan permainan, lampunya selalu menyala.
+// Kantor Terang di ujung Jalan Usaha. Bukan simulasi, lampunya selalu menyala.
 const kantorTerang = () => {
   const { N, K, O, C, B } = WARNA(true), w = '#FFE3A0';
   return `<svg viewBox="0 0 240 250" aria-hidden="true"><image href="/thinking-lab/maskot.png" x="62" y="2" width="116" height="76"/>
@@ -344,12 +344,12 @@ const kantorTerang = () => {
 };
 const warung = on => `<img src="/thinking-lab/warung${on ? '' : '-gelap'}.png" alt="" width="556" height="440">${on ? '<span class="bohlam"></span>' : ''}`;
 
-// Menambah permainan cukup dengan satu baris di sini. Jalannya memanjang sendiri.
+// Menambah simulasi cukup dengan satu baris di sini. Jalannya memanjang sendiri.
 const JALAN = {
   usaha: {
     nama: 'Jalan Usaha', sapa: 'Anda', muka: warung, awal: 'Dari satu orang keluar sampai memilih penggantinya.', mulai: 'Ketuk warung untuk mulai bermain.',
     tanya: 'Sedang mencari kerja?', lain: 'karir',
-    permainan: [
+    simulasi: [
       { id: 'harga-kehilangan-karyawan', tahap: 'Memahami biayanya', nama: 'Harga Kehilangan Karyawan', isi: 'Satu orang keluar. Berapa biaya sebenarnya?', url: '/thinking-lab/harga-kehilangan-karyawan', gambar: warung },
       { id: 'wawancara', tahap: 'Menyiapkan wawancara', nama: 'Lima Pertanyaan yang Tepat', isi: 'Pertanyaan apa yang membantu memilih orang?', url: '/thinking-lab/lima-pertanyaan-yang-tepat', gambar: kantor },
       { id: 'memilih', tahap: 'Memilih orangnya', nama: 'Memilih Satu dari Lima', isi: 'Lima pelamar, satu tempat. Siapa yang dipilih?', url: '/thinking-lab/memilih-satu-dari-lima', gambar: rumah }
@@ -357,9 +357,9 @@ const JALAN = {
     ujung: { tahap: 'Mengambil langkah', nama: 'Bicarakan dengan Terang', isi: 'Ceritakan kebutuhan usaha Anda. Kami bantu mencari langkah pertamanya.', url: '/kerjasama', tombol: 'Diskusikan kebutuhan tim', gambar: kantorTerang }
   },
   karir: {
-    nama: 'Jalan Karier', sapa: 'kamu', muka: gedung, awal: 'Dari mengecek lowongan sampai memilih tawaran kerja.', mulai: 'Pilih permainan yang ingin kamu coba.',
+    nama: 'Jalan Karier', sapa: 'kamu', muka: gedung, awal: 'Dari mengecek lowongan sampai memilih tawaran kerja.', mulai: 'Pilih simulasi yang ingin kamu coba.',
     tanya: 'Memiliki usaha atau mengurus karyawan?', lain: 'usaha',
-    permainan: [
+    simulasi: [
       { id: 'coba-sehari-kerja', tahap: 'Mencari arah', nama: 'Coba Sehari Kerja', isi: 'Kerjakan tugas kecil dari beberapa pekerjaan. Mana yang ingin kamu ulang?', gambar: gedung },
       { id: 'lowongan-ini-asli', tahap: 'Mencari lowongan', nama: 'Lowongan Ini Asli?', isi: 'Iklannya meyakinkan. Apa yang perlu kamu cek?', url: '/thinking-lab/lowongan-ini-asli', gambar: kios },
       { id: 'satu-menit-di-meja-hr', tahap: 'Menyiapkan CV', nama: 'Satu Menit di Meja HR', isi: 'Kalau kamu jadi HR, bagian CV mana yang terlihat duluan?', url: '/thinking-lab/satu-menit-di-meja-hr', gambar: mejaHR },
@@ -382,7 +382,7 @@ const ruas = k => Array.from({ length: k }, (_, i) => {
   if (i === k - 1) return `M${dari} ${y}H${genap ? 420 : -30}`;
   return genap ? `M${dari} ${y}H300C396 ${y} 396 ${z} 300 ${z}` : `M${dari} ${y}H90C-6 ${y}-6 ${z} 90 ${z}`;
 });
-const tersedia = j => JALAN[j].permainan.filter(p => p.url);
+const tersedia = j => JALAN[j].simulasi.filter(p => p.url);
 const nyala = j => tersedia(j).filter(p => selesai.includes(p.id)).length;
 let kini = '';
 
@@ -390,12 +390,12 @@ function simpang() {
   document.body.className = 'simpang'; document.body.style.setProperty('--fajar', 0);
   $('h1').textContent = 'Thinking Lab';
   $('ajak').textContent = 'Coba ambil keputusan. Lihat apa yang terjadi setelahnya.';
-  $('lampu').textContent = 'Pilih satu dari dua jalur permainan.';
+  $('lampu').textContent = 'Pilih satu dari dua jalur.';
   for (const j in JALAN) {
     const n = nyala(j), m = $('m-' + j);
     m.className = 'muka' + (n ? ' on' : '');
     m.innerHTML = '<span class="cahaya"></span>' + JALAN[j].muka(n > 0);
-    $('h-' + j).textContent = n ? `${n} dari ${tersedia(j).length} selesai` : `${tersedia(j).length} permainan`;
+    $('h-' + j).textContent = n ? `${n} dari ${tersedia(j).length} selesai` : `${tersedia(j).length} simulasi`;
   }
 }
 
@@ -404,21 +404,21 @@ function jalan() {
   document.body.className = penuh ? 'penuh' : n > P.length / 2 ? 'mulai ramai' : n ? 'mulai' : '';
   document.body.style.setProperty('--fajar', penuh ? 0 : n / P.length);
   $('h1').textContent = J.nama;
-  $('ajak').textContent = penuh ? 'Semua lampu menyala. Jalannya sudah terang.' : `${J.awal} Selesaikan satu permainan untuk menyalakan satu lampu.`;
-  $('lampu').textContent = n ? `${n} dari ${P.length} lampu sudah menyala.` : P.filter(p => p.url).length > 1 ? 'Pilih permainan di bawah ini.' : J.mulai;
+  $('ajak').textContent = penuh ? 'Semua lampu menyala. Jalannya sudah terang.' : `${J.awal} Selesaikan satu simulasi untuk menyalakan satu lampu.`;
+  $('lampu').textContent = n ? `${n} dari ${P.length} lampu sudah menyala.` : P.filter(p => p.url).length > 1 ? 'Pilih simulasi di bawah ini.' : J.mulai;
   const semua = J.ujung ? [...P, J.ujung] : P, ada = semua.map(p => p === J.ujung || selesai.includes(p.id)), garis = ruas(semua.length), t = TINGGI * semua.length + 30;
   const cat = (w, on, off, x) => garis.map((d, i) => `<path d="${d}" fill="none" stroke="${ada[i] ? on : penuh ? on : off}" stroke-width="${w}"${x} vector-effect="non-scaling-stroke"/>`).join('');
   $('cepat').open = false;
-  $('daftar').innerHTML = P.map(p => `<a href="${p.url}"><span>${p.nama}</span><small>${selesai.includes(p.id) ? 'Main lagi' : 'Main'} →</small></a>`).join('');
+  $('daftar').innerHTML = P.map(p => `<a href="${p.url}"><span>${p.nama}</span><small>${selesai.includes(p.id) ? 'Ulangi' : 'Mulai'} →</small></a>`).join('');
   $('jalan').style.height = t + 'px';
   $('jalan').innerHTML = `<svg viewBox="0 0 390 ${t}" preserveAspectRatio="none" aria-hidden="true">${cat(38, penuh ? '#C4D3EF' : '#5B6FB0', '#2B3F7C', '')}${cat(3, penuh ? '#FFFFFF' : '#FFD873', '#7E90C4', ' stroke-dasharray="14 14"')}</svg>` + semua.map((p, i) => {
     const on = ada[i], ujung = p === J.ujung, kelas = (ujung ? 'ujung nyala' : on ? 'nyala' : p.url ? 'belum' : 'segera') + (i % 2 ? ' balik' : '');
     const isi = `<span class="rumah"><span class="cahaya"></span>${p.gambar(on)}</span><span class="teks"><h2>${p.nama}</h2><p>${p.isi}</p>` +
       (on && !ujung ? '<span class="ok">Lampu menyala</span>' : '') +
-      (p.url ? `<span class="tbl">${ujung ? p.tombol : on ? 'Main lagi' : 'Main sekarang'}</span>` : on ? '' : '<span class="tanda">Segera</span>') + '</span>';
+      (p.url ? `<span class="tbl">${ujung ? p.tombol : on ? 'Ulangi' : 'Mulai sekarang'}</span>` : on ? '' : '<span class="tanda">Segera</span>') + '</span>';
     return `<li class="stop ${kelas}" style="top:${TINGGI * i}px">${p.url ? `<a href="${p.url}"${p.url.startsWith('/') ? '' : ' target="_blank" rel="noopener"'}>${isi}</a>` : `<div>${isi}</div>`}<span class="tahap">${p.tahap}</span></li>`;
   }).join('');
-  const nanti = J.permainan.filter(p => !p.url);
+  const nanti = J.simulasi.filter(p => !p.url);
   $('nanti').hidden = !nanti.length;
   $('nanti').textContent = nanti.map(p => p.nama + ' sedang disiapkan.').join(' ');
   $('tanya').textContent = J.tanya;
@@ -447,7 +447,7 @@ document.addEventListener('click', e => {
 });
 addEventListener('popstate', () => pergi(dariAlamat()));
 addEventListener('hashchange', () => pergi(dariAlamat()));
-// Lampu dibaca ulang saat pengunjung kembali dari permainan
+// Lampu dibaca ulang saat pengunjung kembali dari simulasi
 addEventListener('pageshow', e => { if (e.persisted) { selesai = baca(); lukis(); } });
 kini = dariAlamat();
 lukis();

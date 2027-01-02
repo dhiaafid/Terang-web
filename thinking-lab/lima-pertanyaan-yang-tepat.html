@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>(function(){var p=location.pathname,q=location.search,c=p.replace(/\/index\.html$/,"/").replace(/\.html$/,""),s=q.replace(/([?&])v=[^&]*&?/,"$1").replace(/[?&]$/,"");if(c!==p||s!==q)history.replaceState(null,"",c+s+location.hash);})();</script>
 <title>Lima Pertanyaan yang Tepat | Terang Consulting</title>
-<meta name="description" content="Permainan singkat untuk pemilik usaha. Wawancarai pelamar rekaan, temukan lima pertanyaan yang tepat, lalu bawa pulang lembar wawancaranya.">
+<meta name="description" content="Simulasi singkat untuk pemilik usaha. Wawancarai pelamar rekaan, temukan lima pertanyaan yang tepat, lalu bawa pulang lembar wawancaranya.">
 <link rel="canonical" href="https://terang.consulting/thinking-lab/lima-pertanyaan-yang-tepat">
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/favicon.png?v=2">
@@ -50,7 +50,7 @@
   <div id="besar" class="maskot"><img src="/thinking-lab/maskot.png" alt="" class="m1" width="411" height="268"><img src="/thinking-lab/maskot-senang.png" alt="" class="m2" width="560" height="333"></div>
   <div class="meja"></div>
   <svg id="mejaLampu" viewBox="0 0 70 104" aria-hidden="true"><defs><radialGradient id="cahaya"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".8"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs><circle class="sinar" cx="35" cy="42" r="74" fill="url(#cahaya)"/><g stroke="#142B5C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M35 44v48"/><circle class="bohlam" cx="35" cy="44" r="11"/><path d="M20 10h30l13 32H7z" fill="#F5B82E"/><rect x="16" y="91" width="38" height="11" rx="4" fill="#FBF8F2"/></g></svg>
-  <div class="atas"><button type="button" id="kembali" aria-label="Kembali satu layar" hidden><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#141A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="keBeranda" href="/" aria-label="Terang Consulting, ke halaman utama"><img src="/logo.png" alt="" class="utuh" width="265" height="120"><img src="/logo-mark.png" alt="" class="lambang" width="123" height="160"></a><a class="keLab" href="/thinking-lab/#usaha" aria-label="Thinking Lab, ke pilihan permainan"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 10L11 2l9 8v12H2z" fill="#142B5C" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 11h4v4H6zM12 11h4v4h-4z" fill="#F5B82E"/><path d="M9 17.5h4V22H9z" fill="#E06A1B"/></svg><span>Thinking Lab</span></a><div class="papanBabak"><span id="babak"></span><div id="titik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" id="lewati" hidden>Lewati</button><button type="button" id="suara"></button></div>
+  <div class="atas"><button type="button" id="kembali" aria-label="Kembali satu layar" hidden><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#141A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="keBeranda" href="/" aria-label="Terang Consulting, ke halaman utama"><img src="/logo.png" alt="" class="utuh" width="265" height="120"><img src="/logo-mark.png" alt="" class="lambang" width="123" height="160"></a><a class="keLab" href="/thinking-lab/#usaha" aria-label="Thinking Lab, ke pilihan simulasi"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 10L11 2l9 8v12H2z" fill="#142B5C" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 11h4v4H6zM12 11h4v4h-4z" fill="#F5B82E"/><path d="M9 17.5h4V22H9z" fill="#E06A1B"/></svg><span>Thinking Lab</span></a><div class="papanBabak"><span id="babak"></span><div id="titik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" id="lewati" hidden>Lewati</button><button type="button" id="suara"></button></div>
 </div>
 <main class="bawah"><div id="panel"></div></main>
 <p class="sr" id="lampuKet" role="status"></p>
@@ -58,7 +58,7 @@
 <script src="/thinking-lab/suara.js?v=5"></script>
 <script src="/thinking-lab/panggung.js?v=51"></script>
 <script>
-// Isi permainan: posisi, sifat yang dicari, pertanyaan, dan jawaban rekaan
+// Isi simulasi: posisi, sifat yang dicari, pertanyaan, dan jawaban rekaan
 const POSISI = {
   kasir: { nama: 'Kasir', ket: 'Melayani pembayaran dan menghitung uang.',
     situasi: { a: ['Kalau antreannya panjang, sanggup?', 'Sanggup.'],
@@ -178,14 +178,14 @@ const pakai = i => i === 4 || S.ganti[i] ? 'b' : S.tanya[i];
 const uji = () => SIFAT[S.sifat[0]]; // sifat pertama dipakai untuk latihan menilai
 const ukuran = () => `<ol class="ukuran">${[1, 2, 3].map(v => `<li>${NILAI[v]}</li>`).join('')}</ol>`;
 const skor = siapa => `<div class="skor">${[1, 2, 3].map(v => `<button type="button" id="n-${siapa}${v}" data-nilai="${siapa}" data-v="${v}" aria-pressed="${S.nilai[siapa] === v}"><b>${v}</b><span>${NILAI_PENDEK[v]}</span></button>`).join('')}</div>`;
-const waLain = () => waTeks(`Halo Terang, saya baru bermain "${JUDUL}" di Thinking Lab. Posisi yang saya cari belum ada di permainannya. Apakah pertanyaan wawancaranya bisa kita susun bersama?`);
+const waLain = () => waTeks(`Halo Terang, saya baru mencoba "${JUDUL}" di Thinking Lab. Posisi yang saya cari belum ada di simulasinya. Apakah pertanyaan wawancaranya bisa kita susun bersama?`);
 
 const ADEGAN = {
   sampul: () => ({ bab: 0, judul: JUDUL, kata: 'Pertanyaan mana yang mengungkap cara kerja pelamar?', isi: '<p class="tl-tip">Pilih posisi dan dua sifat yang Anda cari. Bandingkan jawaban pelamar, lalu susun lima pertanyaan wawancara.</p>' + tombol('Susun pertanyaan wawancara', 'misi') }),
   misi: () => ({ bab: 1, bunyi: 'pintu', kata: `Halo, ${BI}! Ceritanya, hari ini ${BI} sedang mencari karyawan baru, dan ada pelamar yang datang untuk diwawancarai. ${BI} yang bertanya, saya temani dari samping.`, isi: tombol('Baik, saya siap', 'lampu') }),
   lampu: () => ({ bab: 1, kelas: 'tunjuk', kata: 'Coba lihat lima lampu di atas. Semuanya masih mati. Nanti, setiap kali pelamar memberi jawaban yang membantu kita mengenalnya, satu lampu akan menyala. Tugas kita menyalakan kelimanya.', isi: tombol('Saya mengerti', 'posisi') }),
   posisi: () => ({ bab: 1, kata: `Untuk posisi apa ${BI} mencari karyawan?`, isi: `<div class="petak">${Object.entries(POSISI).map(([k, x]) => `<button type="button" id="p-${k}" class="pilih" data-posisi="${k}" aria-pressed="${S.posisi === k}"><b>${x.nama}</b><small>${x.ket}</small></button>`).join('')}</div><button type="button" class="linkbtn tengah" data-ke="lain">Posisi yang saya cari tidak ada</button>` }),
-  lain: () => ({ bab: 1, kata: `Di permainan ini memang baru ada empat posisi. Untuk posisi lain, kita bisa menyusun pertanyaannya bersama lewat WhatsApp. Kalau ${BI} ingin mencoba permainannya dulu, silakan pilih posisi yang paling mirip.`, isi: tombol('Pilih posisi yang mirip', 'posisi') + `<a class="btn line" id="waLain" href="${waLain()}" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>` }),
+  lain: () => ({ bab: 1, kata: `Di simulasi ini memang baru ada empat posisi. Untuk posisi lain, kita bisa menyusun pertanyaannya bersama lewat WhatsApp. Kalau ${BI} ingin mencoba simulasinya dulu, silakan pilih posisi yang paling mirip.`, isi: tombol('Pilih posisi yang mirip', 'posisi') + `<a class="btn line" id="waLain" href="${waLain()}" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>` }),
   sifat: () => ({ bab: 1, kata: `Baik, kita cari ${posisi()}. Dari enam sifat ini, mana dua yang paling ${BI} butuhkan?`,
     isi: `<div class="chips">${Object.entries(SIFAT).map(([k, x]) => `<button type="button" id="s-${k}" data-sifat="${k}" aria-pressed="${S.sifat.includes(k)}">${x.nama}</button>`).join('')}</div><button type="button" class="btn" id="sifatOk" aria-disabled="${S.sifat.length < 2}">${['Pilih dua sifat dulu', 'Pilih satu lagi', 'Lanjut'][S.sifat.length]}</button><p class="warn" id="warn" role="status"></p>` }),
   tebak: () => ({ bab: 1, kata: `Jadi, ${BI} mencari ${posisi()} yang ${S.sifat.map(sifat).join(' dan ')}. Sebelum pelamarnya masuk, saya ingin tahu pendapat ${BI}. Apa yang paling bisa menunjukkan bahwa seseorang akan bekerja dengan baik?`,
@@ -204,7 +204,7 @@ const ADEGAN = {
     return { bab: 3, tamu: 'pelamar', bunyi: t === 'b' ? 'lampu' : 'redup', mimik: t === 'b' ? 'senang' : akhir ? 'cemas' : 'biasa', senang: t === 'b', soal: q[t][0], jawab: q[t][1], kata: q['n' + t],
       isi: (t === 'a' ? `<button type="button" class="btn" data-tanya="b">Coba pertanyaan yang satunya</button>` : '') + `<button type="button" class="btn${t === 'a' ? ' line' : ''}" id="lanjut">${akhir ? 'Selesai bertanya' : t === 'a' ? 'Lanjut saja' : 'Pertanyaan berikutnya'}</button>` }; },
   ringkas: () => { const n = nyala();
-    return { bab: 3, tamu: 'pelamar', bunyi: n > 2 ? 'hore' : '', mimik: 'senang', senang: n > 2, kata: n === 5 ? `Kelima lampunya menyala! Artinya, semua jawaban tadi bisa ${BI} bandingkan dengan jawaban pelamar lain.` : n ? `Wawancaranya selesai, dan ${n} dari 5 lampu menyala. Untuk lampu yang masih mati, pertanyaannya bisa kita perbaiki bersama di akhir permainan.` : 'Wawancaranya selesai, tetapi belum ada lampu yang menyala. Tidak apa-apa. Di akhir permainan, pertanyaannya bisa kita perbaiki bersama.', isi: `<details class="tl-note"><summary>Tinjau lima pertanyaan Anda</summary><ol>${lima().map((q,i) => `<li><b>${q[S.tanya[i]][0]}</b><p>Yang ingin digali • ${[sifat(S.sifat[0]), sifat(S.sifat[1]),'cara menangani situasi sulit','kemampuan menjalankan tugas','kesiapan mengikuti jadwal kerja'][i]}.</p>${S.tanya[i]==='a' ? `<p>Coba ganti dengan “${q.b[0]}”</p>` : ''}</li>`).join('')}</ol></details>` + tombol('Masuk babak berikutnya', 'babakNilai') }; },
+    return { bab: 3, tamu: 'pelamar', bunyi: n > 2 ? 'hore' : '', mimik: 'senang', senang: n > 2, kata: n === 5 ? `Kelima lampunya menyala! Artinya, semua jawaban tadi bisa ${BI} bandingkan dengan jawaban pelamar lain.` : n ? `Wawancaranya selesai, dan ${n} dari 5 lampu menyala. Untuk lampu yang masih mati, pertanyaannya bisa kita perbaiki bersama di akhir simulasi.` : 'Wawancaranya selesai, tetapi belum ada lampu yang menyala. Tidak apa-apa. Di akhir simulasi, pertanyaannya bisa kita perbaiki bersama.', isi: `<details class="tl-note"><summary>Tinjau lima pertanyaan Anda</summary><ol>${lima().map((q,i) => `<li><b>${q[S.tanya[i]][0]}</b><p>Yang ingin digali • ${[sifat(S.sifat[0]), sifat(S.sifat[1]),'cara menangani situasi sulit','kemampuan menjalankan tugas','kesiapan mengikuti jadwal kerja'][i]}.</p>${S.tanya[i]==='a' ? `<p>Coba ganti dengan “${q.b[0]}”</p>` : ''}</li>`).join('')}</ol></details>` + tombol('Masuk babak berikutnya', 'babakNilai') }; },
 
   babakNilai: () => ({ bab: 4, bunyi: 'bel', kata: `Sekarang kita masuk babak baru. Tadi ${BI} belajar bertanya. Di babak ini, tugas ${BI} adalah menilai jawaban pelamar.`, isi: tombol('Baik, lanjut', 'kandidat') }),
   kandidat: () => ({ bab: 4, bunyi: 'pintu', tamu: 'duo', kata: `Bayangkan ada dua kandidat untuk posisi ${posisi()}: Damar yang duduk di kiri, dan Laras di kanan. Keduanya mendapat pertanyaan yang sama, yaitu:`, isi: `<p class="kartu diam-saja">${uji().b[0]}</p>` + tombol('Lalu, bagaimana menilainya?', 'cara') }),
@@ -220,7 +220,7 @@ const ADEGAN = {
   gali: () => ({ bab: 4, tamu: 'damar', kata: 'Belum tentu. Bisa jadi Damar hanya lupa menceritakan bagiannya. Kalau jawaban pelamar belum jelas, tanyakan sekali lagi. Coba ketuk pertanyaan ini.', isi: `<button type="button" class="kartu" data-ke="sela">${uji().gali || GALI}</button>` }),
   sela: () => ({ bab: 4, tamu: 'damar', oleh: `${BI} bertanya lagi`, soal: uji().gali || GALI, nama: 'Damar menjawab', jawab: uji().lanjut, kata: S.nilai.damar === 3 ? `Sekarang kita tahu apa yang Damar lakukan, jadi nilai 3 dari ${BI} memang cocok untuknya.` : `Sekarang kita tahu apa yang Damar lakukan. Setelah mendengar ini, apakah ${BI} ingin menaikkan nilainya?`,
     isi: S.nilai.damar === 3 ? `<button type="button" class="btn" data-naik="tetap">Lanjut</button>` : `<div class="dua"><button type="button" class="btn line" data-naik="naik">Ya, saya naikkan</button><button type="button" class="btn line" data-naik="tetap">Tidak, tetap</button></div>` }),
-  hikmah: () => ({ bab: 4, tamu: 'duo', senang: true, bunyi: 'lampu', kata: (S.naik === 'naik' ? 'Kami juga akan menaikkannya. ' : S.nilai.damar === 3 ? '' : 'Tidak masalah, asalkan alasannya dari isi jawaban Damar. ') + 'Dari mereka berdua kita belajar bahwa orang yang lancar bicara belum tentu melebih-lebihkan, dan orang yang gugup belum tentu tidak mampu. Jadi, dengarkan isi jawabannya.', isi: tombol('Selesaikan permainan', 'pagi') }),
+  hikmah: () => ({ bab: 4, tamu: 'duo', senang: true, bunyi: 'lampu', kata: (S.naik === 'naik' ? 'Kami juga akan menaikkannya. ' : S.nilai.damar === 3 ? '' : 'Tidak masalah, asalkan alasannya dari isi jawaban Damar. ') + 'Dari mereka berdua kita belajar bahwa orang yang lancar bicara belum tentu melebih-lebihkan, dan orang yang gugup belum tentu tidak mampu. Jadi, dengarkan isi jawabannya.', isi: tombol('Selesaikan simulasi', 'pagi') }),
 
   pagi: () => ({ bab: 5, senang: true, bunyi: 'pagi', kata: `Tidak terasa, hari sudah pagi dan semua wawancara selesai. ${BI} masih ingat pertanyaan saya di awal tadi, tentang apa yang bisa menunjukkan seseorang akan bekerja dengan baik?`, isi: tombol('Lihat jawabannya', 'buka') }),
   buka: () => ({ bab: 5, senang: true, bunyi: 'hore', kata: S.tebak === 'lama' ? `Tadi ${BI} memilih pengalaman kerja yang lama. Menurut penelitian, lamanya saja ternyata hampir tidak membantu. Yang lebih membantu adalah memberi pertanyaan yang sama kepada semua pelamar.`
@@ -230,7 +230,7 @@ const ADEGAN = {
       `<div><span>${l}${k === S.tebak ? ` (pilihan ${BI})` : ''} <b>${String(v).replace('.', ',')}</b></span><div class="track"><i style="width:${v * 100}%;--bar:${k === 'sama' ? 'var(--orange)' : '#8FA3CF'}"></i></div></div>`).join('')}</div>
       <p class="small muted">Makin panjang garisnya, makin membantu. Angka 0 berarti tidak membantu sama sekali, dan 1 berarti selalu tepat.</p>` + tombol('Ambil lembar wawancaranya', 'lembar') +
       `<details><summary>Dari mana angka ini?</summary><p class="small">Dari kajian yang merangkum banyak penelitian tentang cara memilih karyawan (<a href="https://ink.library.smu.edu.sg/lkcsb_research/6894" target="_blank" rel="noopener">Sackett dan rekan, 2022</a>). Penelitiannya tidak khusus tentang usaha di Indonesia.</p>
-      <p class="small">Cara bertanya dan menilai seperti di permainan ini juga dijelaskan dalam <a href="https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/structured-interviews/" target="_blank" rel="noopener">panduan lembaga kepegawaian Amerika</a>.</p></details>` }),
+      <p class="small">Cara bertanya dan menilai seperti di simulasi ini juga dijelaskan dalam <a href="https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/structured-interviews/" target="_blank" rel="noopener">panduan lembaga kepegawaian Amerika</a>.</p></details>` }),
   lembar: () => ({ bab: 5, gulir: true, senang: true, bunyi: 'kertas', kata: `Ini lembar wawancara yang ${BI} susun tadi. Kalau nanti ada pelamar, tanyakan kelimanya dengan urutan yang sama, lalu beri nilai setiap kali satu pertanyaan selesai dijawab.`, isi: isiLembar() })
 };
 
@@ -241,7 +241,7 @@ function teksLembar() {
     `\n\n${GALI_LEMBAR}\n\nCara memberi nilai\n1 = ${NILAI[1]}\n2 = ${NILAI[2]}\n3 = ${NILAI[3]}\nUntuk pertanyaan 3 dan 4, yang dinilai adalah langkah dan hasil kerjanya.`).replace(/\u2060/g, '');
 }
 function isiLembar() {
-  const ps = `Halo Terang, saya baru bermain "${JUDUL}" di Thinking Lab. Saya sedang mencari ${posisi()} yang ${S.sifat.map(sifat).join(' dan ')}. Apakah lembar wawancaranya bisa disesuaikan dengan usaha saya?`;
+  const ps = `Halo Terang, saya baru mencoba "${JUDUL}" di Thinking Lab. Saya sedang mencari ${posisi()} yang ${S.sifat.map(sifat).join(' dan ')}. Apakah lembar wawancaranya bisa disesuaikan dengan usaha saya?`;
   return `<div class="lembar" id="lembar" tabindex="-1"><h2>Wawancara ${posisi()}</h2><ol>` + lima().map((q, i) => {
     const p = pakai(i);
     return `<li><p>${q[p][0]}</p><small>Perhatikan ${q.cari}.</small>${q.siap ? `<small>${q.siap}</small>` : ''}` +
@@ -258,8 +258,8 @@ function isiLembar() {
   <a class="btn" id="wa" href="${waTeks(ps)}" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
   <p class="small muted" style="margin-top:8px">Pesannya baru terkirim setelah ${BI} menekan kirim di WhatsApp.</p>
   <a class="btn line" href="${HUB}#usaha"${LUAR}>Kembali ke Jalan Usaha</a>
-  <button class="btn line" type="button" id="ulang">Main lagi dengan posisi lain</button>
-  <p class="small muted kaki">Pelamar di permainan ini tidak nyata, dan pilihan ${BI} tidak dikirim ke Terang. Permainan ini untuk belajar, bukan tes psikologi.</p>`;
+  <button class="btn line" type="button" id="ulang">Ulangi dengan posisi lain</button>
+  <p class="small muted kaki">Pelamar di simulasi ini tidak nyata, dan pilihan ${BI} tidak dikirim ke Terang. Simulasi ini untuk belajar, bukan tes psikologi.</p>`;
 }
 
 const LAMPU = i => `<svg class="lp" style="--u:${i}" viewBox="0 0 64 84"><defs><radialGradient id="c${i}"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".85"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs><circle class="sinar" cx="32" cy="66" r="52" fill="url(#c${i})"/><g stroke="#142B5C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M32-20v64"/><circle class="bohlam" cx="32" cy="66" r="10"/><path class="tudung" d="M24 40h16l16 24H8z" fill="#E06A1B"/></g></svg>`;

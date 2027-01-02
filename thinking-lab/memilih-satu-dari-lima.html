@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>(function(){var p=location.pathname,q=location.search,c=p.replace(/\/index\.html$/,"/").replace(/\.html$/,""),s=q.replace(/([?&])v=[^&]*&?/,"$1").replace(/[?&]$/,"");if(c!==p||s!==q)history.replaceState(null,"",c+s+location.hash);})();</script>
 <title>Memilih Satu dari Lima | Terang Consulting</title>
-<meta name="description" content="Permainan singkat untuk pemilik usaha. Temui lima pelamar kasir, cek cara kerjanya, lalu lihat apa yang terjadi satu bulan kemudian.">
+<meta name="description" content="Simulasi singkat untuk pemilik usaha. Temui lima pelamar kasir, cek cara kerjanya, lalu lihat apa yang terjadi satu bulan kemudian.">
 <link rel="canonical" href="https://terang.consulting/thinking-lab/memilih-satu-dari-lima">
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/favicon.png?v=2">
@@ -83,14 +83,14 @@
   <div class="meja"></div>
   <svg id="kasir" viewBox="0 0 100 84" aria-hidden="true"><g stroke="#142B5C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M22 34L30 8h40l8 26z" fill="#DCE6F7"/><rect x="36" y="14" width="28" height="12" rx="2" fill="#8EDB9F"/><rect x="8" y="34" width="84" height="26" rx="5" fill="#8FA3CF"/><rect x="4" y="60" width="92" height="20" rx="4" fill="#5F78B4"/><path d="M42 70h16" fill="none"/></g><g fill="#FBF8F2"><circle cx="28" cy="43" r="3"/><circle cx="42" cy="43" r="3"/><circle cx="56" cy="43" r="3"/><circle cx="70" cy="43" r="3"/><circle cx="28" cy="52" r="3"/><circle cx="42" cy="52" r="3"/><circle cx="56" cy="52" r="3"/><circle cx="70" cy="52" r="3"/></g></svg>
   <div id="baris" role="group" aria-label="Lima pelamar"></div>
-  <div class="atas"><button type="button" id="kembali" aria-label="Kembali satu layar" hidden><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#141A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="keBeranda" href="/" aria-label="Terang Consulting, ke halaman utama"><img src="/logo.png" alt="" class="utuh" width="265" height="120"><img src="/logo-mark.png" alt="" class="lambang" width="123" height="160"></a><a class="keLab" href="/thinking-lab/#usaha" aria-label="Thinking Lab, ke pilihan permainan"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 10L11 2l9 8v12H2z" fill="#142B5C" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 11h4v4H6zM12 11h4v4h-4z" fill="#F5B82E"/><path d="M9 17.5h4V22H9z" fill="#E06A1B"/></svg><span>Thinking Lab</span></a><div class="papanBabak"><span id="babak"></span><div id="titik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" id="lewati" hidden>Lewati</button><button type="button" id="suara"></button></div>
+  <div class="atas"><button type="button" id="kembali" aria-label="Kembali satu layar" hidden><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="#141A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="keBeranda" href="/" aria-label="Terang Consulting, ke halaman utama"><img src="/logo.png" alt="" class="utuh" width="265" height="120"><img src="/logo-mark.png" alt="" class="lambang" width="123" height="160"></a><a class="keLab" href="/thinking-lab/#usaha" aria-label="Thinking Lab, ke pilihan simulasi"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 10L11 2l9 8v12H2z" fill="#142B5C" stroke="#142B5C" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 11h4v4H6zM12 11h4v4h-4z" fill="#F5B82E"/><path d="M9 17.5h4V22H9z" fill="#E06A1B"/></svg><span>Thinking Lab</span></a><div class="papanBabak"><span id="babak"></span><div id="titik" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" id="lewati" hidden>Lewati</button><button type="button" id="suara"></button></div>
 </div>
 <main class="bawah"><div id="panel"></div></main>
 <script>const ASET = '/thinking-lab/', HUB = '/thinking-lab/', LUAR = '';</script>
 <script src="/thinking-lab/suara.js?v=5"></script>
 <script src="/thinking-lab/panggung.js?v=51"></script>
 <script>
-/* Isi permainan Memilih Satu dari Lima. Toko, pelamar, dan ceritanya rekaan.
+/* Isi simulasi Memilih Satu dari Lima. Toko, pelamar, dan ceritanya rekaan.
    k menghitung kembalian, l melayani pembeli, t cerita atasan lama. true berarti baik, false berarti ada yang kurang.
    Setiap pelamar punya satu kekurangan. Yang berbeda hanya apakah pemain sudah tahu sebelum menerimanya.
    Penjelasan selalu mulai dari yang tadi dilakukan pemain: "Tadi Anda ..., jadi ...". */
@@ -233,7 +233,7 @@ const langkah = () => [...POSISI[S.posisi].slice(2), TANYA_ATASAN];
 const ADIL = 'Cukup 10 sampai 15 menit. Pakai contoh saja, jangan pekerjaan sungguhan, karena pelamar belum dibayar.';
 const teksLembar = () => `Sebelum menerima ${POSISI[S.posisi][1]} baru\n\n` + langkah().map((t, i) => `${i + 1}. ${t}`).join('\n') + `\n\n${ADIL}`;
 function isiLembar() {
-  const pos = POSISI[S.posisi][1], ps = `Halo Terang, saya baru bermain "${JUDUL}" di Thinking Lab. Saya sedang mencari ${pos} dan ingin dibantu memilihnya.`;
+  const pos = POSISI[S.posisi][1], ps = `Halo Terang, saya baru mencoba "${JUDUL}" di Thinking Lab. Saya sedang mencari ${pos} dan ingin dibantu memilihnya.`;
   return `<div class="lembar"><h2>Sebelum menerima ${pos} baru</h2><ol>${langkah().map(t => `<li><p>${t}</p></li>`).join('')}</ol><p class="lanjutan">${ADIL}</p></div>
   <button class="btn" type="button" id="salin">${S.salin === 'ya' ? 'Sudah disalin' : 'Salin daftar ini'}</button>
   <p class="baik small" role="status">${S.salin === 'ya' ? 'Silakan tempel di WhatsApp atau catatan.' : S.salin === 'gagal' ? 'Daftarnya belum bisa disalin otomatis. Silakan salin sendiri dari kotak ini.' : ''}</p>
@@ -244,8 +244,8 @@ function isiLembar() {
   <a class="btn" id="wa" href="${waTeks(ps)}" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
   <p class="small muted" style="margin-top:8px">Pesannya baru terkirim setelah ${BI} menekan kirim di WhatsApp.</p>
   <a class="btn line" href="${HUB}#usaha"${LUAR}>Kembali ke Jalan Usaha</a>
-  <button class="btn line" type="button" id="ulang">Main lagi</button>
-  <p class="small muted kaki">Toko dan pelamar di permainan ini tidak nyata, dan pilihan ${BI} tidak dikirim ke Terang. Permainan ini untuk belajar, bukan tes psikologi.</p>`;
+  <button class="btn line" type="button" id="ulang">Ulangi</button>
+  <p class="small muted kaki">Toko dan pelamar di simulasi ini tidak nyata, dan pilihan ${BI} tidak dikirim ke Terang. Simulasi ini untuk belajar, bukan tes psikologi.</p>`;
 }
 
 function gambar(A) {
