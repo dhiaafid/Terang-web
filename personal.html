@@ -161,42 +161,7 @@ body .tb-panel{bottom:16px;height:min(535px,calc(100dvh - 40px))}}
 
 
 </style><style>
-.ruang{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:6%;margin:36px auto 12px;padding:clamp(32px,4.6vw,75px);border-radius:38px;color:#fbf8f2;background:radial-gradient(ellipse at 93% 118%,#395c9d 0,transparent 46%),#10254f;isolation:isolate;overflow:hidden;position:relative}
-.ruang:before,.ruang:after{content:"";position:absolute;z-index:-1;bottom:-60%;width:52%;aspect-ratio:1;border-radius:50%;border:2px solid #f8b63055;right:-8%;box-shadow:0 0 0 20px #f8b6300c,0 0 0 42px #f8b63009}
-.ruang:after{width:36%;right:-3%;top:-53%;bottom:auto;border-color:#8baade40;box-shadow:none}
-.rtbrand{display:flex;align-items:center;gap:10px;color:#ffc34a;font-size:clamp(20px,1.75vw,27px);font-weight:800;letter-spacing:-.04em}
-.rtcopy h2{font-weight:800;line-height:1.13;margin:20px 0;font-size:clamp(32px,3.32vw,54px);letter-spacing:-.04em;max-width:18ch;text-wrap:initial}
-.rtcopy p{font-size:clamp(16px,1.23vw,20px);color:#f1f4fa;line-height:1.6;margin:0 0 28px;max-width:45ch}
-.ruang button{cursor:pointer;font-family:inherit}
-.rtcopy button span{font-size:22px;line-height:1}
-.rtsample{background:#fffcf6;color:#10254f;border-radius:26px;padding:clamp(22px,2.55vw,48px);box-shadow:0 14px 0 -6px #f5b82e,0 28px 0 -12px #e27a2d,0 30px 65px -18px #07122e;position:relative;rotate:1.4deg;margin-bottom:12px}
-.rtmini,.rtline,.rtatas{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.rtmini{font-size:clamp(20px,1.75vw,30px);line-height:1.22;letter-spacing:-.03em}
-.rtmini b{font-weight:800}
-.rtmini span,.rttag{font-size:13px;letter-spacing:0;font-weight:750;padding:5px 11px;background:#e2ebfd;border-radius:24px;color:#142b5c;white-space:nowrap}
-.rtcaption{font-size:14px;font-weight:600;color:#535e6f;margin-top:6px}
-.rtmeter{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:21px 0 8px}.rtmeter i{background:#dee4ed;height:10px;border-radius:4px}.rtmeter i:nth-child(-n+4){background:#193569}.rtmeter i:nth-child(5){background:#ef9919}
-.rtline{padding:13px 0;border-top:1px solid #d9dfe6;font-weight:600;line-height:1.3;font-size:15px}
-.rtcaption+.rtline{margin-top:24px}.rtsample .rtline:last-child{padding-bottom:0}
-.rtline b{background:#d9f1e5;color:#18523f;padding:6px 11px;border-radius:20px;font-size:13px;white-space:nowrap}.rtline b.rtwait{background:#ffe4a4;color:#6b3607}
-#rtdemo{width:min(640px,94vw);max-width:none;max-height:90dvh;border:0;border-radius:25px;padding:0;background:#fffcf6;color:#10254f;overscroll-behavior:contain;line-height:1.5;scrollbar-width:thin}
-#rtdemo::backdrop{background:#06132ad9}body:has(#rtdemo[open]){overflow:hidden}
-.rtatas{background:#10254f;color:#ffc34a;font-size:21px;letter-spacing:-.04em;position:sticky;top:0;z-index:1;padding:13px 26px}
-#rtdemo button,#rtdemo select{cursor:pointer;font-family:inherit;line-height:1.25;font-size:14px;border:1px solid #162d5a;border-radius:24px;font-weight:750;color:#10254f;background:transparent;min-height:44px;padding:9px 17px}
-#rtdemo button:focus-visible,#rtdemo select:focus-visible,.ruang button:focus-visible{outline:3px solid #f2a824;outline-offset:2px}
-#rtdemo #rtclose{color:white;border-color:#ffffff70;min-height:38px}
-.rtinside{padding:28px}.rtinside h2{margin-top:12px;line-height:1.22;font-size:clamp(23px,3vw,29px)}.rtinside h3{font-size:19px}
-.rtinside p{margin:6px 0 18px;color:#3b495e}.rtinside small{font-size:13px;display:block;line-height:1.5;margin-top:14px;color:#475264}
-.rtmenu,.rtbuttons{display:flex;gap:8px;flex-wrap:wrap}
-.rtmenu{margin:20px 0 25px;border-bottom:1px solid #d9dfe6;padding-bottom:16px}
-#rtdemo .rtmenu button{border-color:transparent;flex:1;background:#e5ecfa}
-#rtdemo .rtmenu button[aria-pressed=true],#rtdemo #rty,#rtdemo #rtaskchange{background:#142b5c;color:#fff}
-.rtnext{padding:21px;border-radius:19px;background:#fff0cb;margin:16px 0}
-#rtask,#rtresult:not(:empty){border-top:1px solid #d5b06d;padding-top:14px}
-#rtreason{margin:20px 0 5px}#rtreason select{width:100%;margin:8px 0 14px;border-radius:10px;padding:10px;background:white}
-#rtreset{margin-top:14px}#rtresult{font-weight:700}#rtdemo summary{cursor:pointer;padding:15px 0;font-weight:800}
-#rtdemo details{border-top:1px solid #d9dfe6}#rtdemo h3+.rtline{margin-top:14px}
-#rtsteps{padding-left:20px;margin:0 0 15px}#rtsteps li{padding:5px 0}#rtsteps li span{float:right;font-size:14px;color:#506178}#rtsteps li:nth-child(5),#rtsteps li:nth-child(5) span{font-weight:800;color:#9d420b}
+
 #untuk .wrap{width:88%;padding:0;max-width:1440px}
 #untuk .aud{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;overflow:visible;grid-auto-flow:row;padding:0}
 #untuk .ac .body{display:flex;flex-direction:column;flex:auto;padding:22px}
@@ -205,13 +170,10 @@ body .tb-panel{bottom:16px;height:min(535px,calc(100dvh - 40px))}}
 #untuk .go{margin-top:auto;font-size:15px;line-height:1.4}
 #untuk .a4{background:#ffceab;color:#10254f}
 #untuk .a4 .art svg{width:100%;height:auto}
-#karir .badge{background:#ae470e}#karir .tier span{color:var(--ink)}
-#karir .karir-why{color:#172c48;background:#fffaf2}
-@media(max-width:1050px){#untuk .aud{grid-template-columns:repeat(2,minmax(0,1fr))}#untuk .ac .body h3{font-size:22px}.ruang{gap:4%;padding:36px}}
-@media(max-width:810px){.ruang{grid-template-columns:1fr;gap:30px;padding:32px 7% 46px;max-width:590px;border-radius:28px;margin:23px auto 0}.rtcopy h2{font-size:clamp(28px,6.7vw,38px);margin:14px 0}.rtcopy p{font-size:15px;margin-bottom:20px}.rtbrand svg{width:32px;height:32px}.rtcopy .btn{font-size:15px;padding:11px 20px}.rtline{font-size:14px}.rtsample{padding:19px;border-radius:20px}.rtmini{font-size:18px}.rtmini span,.rtline b{font-size:12px;padding:5px 8px}.rtcaption{font-size:13px}.rtcaption+.rtline{margin-top:16px}.rtmeter{margin-top:16px}.rtmeter i{height:8px}.rtinside{padding:22px 16px}.rtatas{padding:12px 17px}.rtmenu{gap:5px}#rtdemo .rtmenu button{font-size:13px;padding:7px}.rtnext{padding:17px}.rtinside p{font-size:15px}#rtdemo{max-height:94dvh}#untuk{padding:58px 0!important}#untuk .h2{font-size:clamp(27px,6vw,35px)}#untuk .lead{font-size:16px}}
+@media(max-width:1050px){#untuk .aud{grid-template-columns:repeat(2,minmax(0,1fr))}#untuk .ac .body h3{font-size:22px}}
+@media(max-width:810px){#untuk{padding:58px 0!important}#untuk .h2{font-size:clamp(27px,6vw,35px)}#untuk .lead{font-size:16px}}
 @media(max-width:630px){#untuk .aud{grid-template-columns:1fr;margin-top:28px;gap:15px}#untuk .ac{flex-direction:row;align-items:center;border-radius:22px}#untuk .ac .art{flex:0 0 37%;width:37%}#untuk .ac .body{padding:20px 14px 20px 5px}#untuk .ac .body h3{font-size:18px}#untuk .ac .body p{font-size:14px;line-height:1.42;margin:8px 0 12px}#untuk .ac .go{font-size:14px}}
-@media(max-width:375px){.ruang{padding:24px 5% 36px}.rtsample{padding:15px}.rtmini{font-size:16px}#rtdemo .rtmenu button{font-size:12px;padding:6px}.rtline{font-size:13px}}
-.rtcopy h2{text-wrap:balance} @media(max-width:810px){.rtcopy h2{max-width:100%}}
+
 </style><style>.pr-terang{background:#ffceab;color:#10254f;width:88%;max-width:1440px;margin:0 auto 68px;display:grid;grid-template-columns:0.92fr 1.18fr;align-items:center;padding:clamp(22px,4.4vw,65px);gap:clamp(24px,4vw,64px);border-radius:32px}
 .pr-intro strong{font-weight:800;display:inline-block;background:#142b5c;color:#fff8e9;padding:6px 14px;border-radius:23px;font-size:14px}
 .pr-intro h2{font-size:clamp(28px,3.35vw,51px);line-height:1.12;letter-spacing:-.04em;margin:16px 0;font-weight:800}
@@ -258,13 +220,91 @@ body .tb-panel{bottom:16px;height:min(535px,calc(100dvh - 40px))}}
 .kpsos a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#FBF8F2;background:rgba(251,248,242,.13)}
 .kpsos a:hover{background:#F5B82E;color:#0E1A35}
 .kp .wrap,.cerita .wrap,.kpfoot .wrap{max-width:1200px;margin:0 auto;padding-left:20px;padding-right:20px;width:100%}.cerita .wrap{max-width:760px}.kp a,.kpfoot a,.cerita a{text-decoration:none}.kp .btn,.cerita .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;font-weight:700;background:#F5B82E;color:#141A2B;white-space:nowrap;box-shadow:none}.cerita .btn{padding:10px 24px}.cerita .h2{color:#FBF8F2}.kpfoot p,.kpfoot nav{margin:0}.cerita .lead{max-width:none;margin:12px 0 0}html{scroll-padding-top:92px}@media(max-width:860px){.kp nav{transform:none!important;visibility:visible!important;position:static!important;grid-column:1/-1}.kp .wrap{flex-wrap:wrap;gap:0 14px;padding-top:11px}.kp nav{flex:0 0 calc(100% + 40px);margin:11px -20px 0;order:3}html{scroll-padding-top:132px}}.kp nav a[aria-current]{color:#F5B82E}</style>
+<style>
+#karir{--ink:#10254f;--gold:#ffc342;--paper:#fbf8f2;--hair:#dedfdc;color:var(--ink);width:min(90%,1184px);margin:60px auto;scroll-margin-top:8px;line-height:1.55;font-size:16px}
+#karir *{box-sizing:border-box;margin:0;padding:0;scroll-margin-top:8px}
+#karir [hidden]{display:none!important}
+#karir button{cursor:pointer;font:inherit;font-weight:760;border:none;background:none;color:inherit;min-height:44px}
+#karir button:focus-visible{outline:3px solid #e57121;outline-offset:4px}
+#karir button:hover:not(:disabled){filter:brightness(.94)}
+#karir button:disabled{cursor:default}
+#karir .tools,#karir .tags{display:flex;align-items:center;gap:12px}
+#karir .tools{justify-content:space-between}
+#karir h2,#karir h3,#karir h4{font-weight:800;letter-spacing:-.04em;text-wrap:balance;line-height:1.14}
+#karir h2{font-size:clamp(36px,4.25vw,62px)}
+#karir h3{font-size:clamp(21px,2vw,27px)}
+#karir h4{font-size:18px}
+#karir p{margin-top:12px}
+#karir small{font-size:13px}
+#karir .feature{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:6%;margin:clamp(20px,4vw,60px) auto 25px;padding:clamp(26px,4.5vw,68px);border-radius:38px;overflow:hidden}
+#karir .copy>p{font-size:clamp(16px,1.45vw,20px);line-height:1.6;margin:20px 0;max-width:39ch}
+#karir .dash{background:var(--paper);color:var(--ink);padding:clamp(20px,2.2vw,34px);border-radius:26px;box-shadow:0 14px 32px #061c401f;min-width:0}
+#karir .demo{font-weight:760;font-size:12px;display:inline-block;line-height:1.4;letter-spacing:0;background:#dce7fb;padding:6px 11px;border-radius:10px}
+#karir .dash>small{display:block;margin-top:6px;color:#51627e}
+#karir .step p{font-size:15px;margin-top:8px}
+#karir .mini{font-size:13px;text-decoration:underline;text-underline-offset:4px}
+#karir .tools{max-width:96%;margin:0 auto 28px;gap:8px;color:#4b5d78}
+#karir .tools small{max-width:72%}
+#karir .sky{background:#dce6f7}
+#karir .sky .copy>p{margin:14px 0}
+#karir .sky img{width:160px;height:auto;display:block;border-radius:50%;margin:20px 0 0}
+#karir .sky .demo{background:#ffcc66;margin-bottom:13px}
+#karir .sky h2{font-size:clamp(34px,3.8vw,54px)}
+#karir .step{padding:14px 0;border-bottom:1px solid var(--hair)}
+#karir .step:last-child{border:0;padding-bottom:0}
+#karir .step>button{display:flex;align-items:center;gap:12px;font-size:16px;width:100%;text-align:left}
+#karir .step>button:after{content:'+';margin-left:auto;font-size:23px}
+#karir .step>button[aria-expanded=true]:after{content:'−'}
+#karir .step>button span{display:grid;place-items:center;border-radius:50%;width:32px;height:32px;flex:none;font-size:14px;background:#dce6f7}
+#karir .step>button[aria-expanded=true] span{background:var(--gold)}
+#karir .step article{padding:2px 1px 10px}
+#karir .example{padding:14px;border-left:4px solid #efa728;background:#fff3d4;border-radius:0 12px 12px 0;font-size:14px;margin-top:14px}
+#karir .tags{flex-wrap:wrap;gap:8px;margin-top:14px}
+#karir .tags button{padding:8px 14px;border-radius:14px;background:#e0e9f7;font-size:14px}
+#karir .tags button[aria-pressed=true]{background:#132d58;color:#fff}
+#karir .tags button:disabled{opacity:.66;background:#e4e4e4}
+#karir .copy,#karir .feature>*{min-width:0}
+#karir .tools .mini{color:inherit}
+#karir .tools{padding-block:8px}
+#karir .tools small{max-width:68%}
+#karir .copy .btn{padding:12px 22px;max-width:100%;text-align:center;margin:8px 0 0;background:#10254f;color:white;font-size:16px}
+#karir .copy details{margin-top:14px;font-size:15px}
+#karir .copy details summary{min-height:40px;padding-block:8px;font-weight:750;cursor:pointer}
+#karir .copy details p{margin:8px 0}
+#karir .copy img{height:auto}
+#karir .step input{width:18px;height:18px;accent-color:#10254f;vertical-align:middle}
+#karir .example label{cursor:pointer;display:block;padding:4px 0}
+#karir .mini,#karir small{font-size:14px}
+#karir .mini{line-height:1.45}
+#karir .tools button{line-height:1.4}
+#karir .dash p{line-height:1.55}
+@media(max-width:1050px){#karir .feature{gap:4%;padding:32px}}
+@media(max-width:860px){#karir .feature{grid-template-columns:1fr;max-width:590px;gap:24px;border-radius:28px;padding:28px 6%}
+#karir .copy>p{margin:12px 0}
+#karir .dash{border-radius:19px}
+#karir .sky img{height:auto}
+#karir .tools{max-width:590px}
+#karir .step>button{font-size:15px}}
+@media(max-width:520px){#karir .feature{margin:0;padding:26px 5% 30px;border-radius:0 0 28px 28px;gap:18px}
+#karir .tools{padding:10px 5%}
+#karir h2{font-size:32px}
+#karir .copy>p{font-size:15px;line-height:1.5}
+#karir .dash{padding:18px}
+#karir .sky img{display:none}
+#karir .sky .copy>p{font-size:15px}
+#karir .tools small{font-size:12px}}
+@media(max-width:365px){#karir .dash{padding:14px}
+#karir .demo{font-size:11px}}
+@media(max-width:520px){#karir{width:100%;margin-block:42px}#karir .feature{border-radius:24px}}
+@media(prefers-color-scheme:dark){#karir .tools{color:var(--ink-tools,#dce6f7)}}
+</style>
 </head>
 <body>
 <header class="kp" id="atas"><div class="wrap"><a class="kplogo" href="/"><img src="/assets/beranda/logo.png" alt="Terang Consulting" width="88" height="40"></a>
 <nav aria-label="Menu utama"><a href="/organisasi">Organisasi</a><a href="/personal" aria-current="page">Personal</a><a href="/thinking-lab/">Thinking Lab</a></nav>
 <a class="btn sun" href="/kerjasama">Hubungi kami</a></div></header>
 <main>
-<style>.pr-intro strong{margin-bottom:14px!important}@media(max-width:860px){#karir .stack{display:none}}.pr-intro h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;font-weight:800;letter-spacing:-.045em;margin:0 0 14px}.pr-terang{margin-top:44px!important}@media(max-width:860px){.pr-terang{width:auto!important;margin:20px 16px 44px!important}}</style><section class="pr-terang" id="personal" aria-labelledby="pers-title">
+<style>.pr-intro strong{margin-bottom:14px!important}.pr-intro h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;font-weight:800;letter-spacing:-.045em;margin:0 0 14px}.pr-terang{margin-top:44px!important}@media(max-width:860px){.pr-terang{width:auto!important;margin:20px 16px 44px!important}}</style><section class="pr-terang" id="personal" aria-labelledby="pers-title">
  <div class="pr-intro">
   <strong>Layanan personal</strong>
   <h1 id="pers-title">Kamu butuh bantuan apa?</h1>
@@ -289,61 +329,25 @@ body .tb-panel{bottom:16px;height:min(535px,calc(100dvh - 40px))}}
   </details>
  </div>
 </section>
-<style>
-.karir{background:var(--sky);padding:96px 0;overflow:hidden}
-.karir-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-@media (max-width:900px){.karir-grid{grid-template-columns:1fr}}
-.badge{display:inline-block;background:var(--orange);color:#FFFFFF;border-radius:999px;padding:6px 16px;font-weight:800;font-size:.85rem;margin-bottom:18px}
-.karir .lead{color:var(--muted)}
-.tiers{display:grid;grid-template-columns:1fr;gap:12px;margin-top:24px}
-.karir-why{margin:14px 0 0;padding:14px 18px;border-left:3px solid #E06A1B;background:rgba(255,255,255,.55);border-radius:0 14px 14px 0;font-size:.95rem;line-height:1.55;color:var(--ink)}
-.karir-why b{display:block;margin-bottom:4px}
-.tier{background:var(--surface);border-radius:18px;padding:16px 18px;box-shadow:0 14px 30px -24px rgba(20,26,43,.5)}
-.tier b{display:block;font-size:.98rem;line-height:1.35}
-.tier span{display:block;margin-top:6px;color:#E06A1B;font-weight:800}
-.stack{position:relative;height:420px;max-width:520px;width:100%;justify-self:center}
-.mc{position:absolute;width:250px;background:#FFFFFF;color:#141A2B;border-radius:24px;padding:22px;box-shadow:0 30px 60px -30px rgba(20,26,43,.45)}
-.mc .t{font-size:.8rem;font-weight:700;color:#525A6E;text-transform:uppercase;letter-spacing:.06em}
-.mc h4{margin:6px 0 14px;font-size:1.15rem;font-weight:800}
-.bar{height:10px;border-radius:999px;background:#EEF1F7;margin-top:10px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:999px}
-.m1{left:0;top:40px;transform:rotate(-7deg)}
-.m2{left:30%;top:0;transform:rotate(3deg);z-index:2}
-.m3{right:0;top:170px;transform:rotate(-2deg);z-index:3}
-@media (max-width:520px){.stack{height:470px}.mc{width:230px}.m1{left:0;top:0}.m2{left:auto;right:0;top:120px}.m3{left:10%;right:auto;top:260px}}
-</style><section id="karir" class="karir">
-  <div class="wrap karir-grid">
-    <div>
-      <span class="badge">Sabtu · Lewat Zoom</span>
-      <h2 class="h2">Konsultasi karier gratis</h2>
-      <p class="lead">Kamu bisa mulai dengan satu pertanyaan. “Pekerjaan apa yang cocok buatku?” atau “Kenapa aku belum dipanggil wawancara?” Kita bahas bersama, lalu pilih satu langkah yang bisa kamu coba minggu ini.</p>
-      <div class="tiers">
-        <div class="tier"><b>Mahasiswa semester akhir, baru lulus, atau sedang mencari kerja</b><span>Pilih jadwal yang tersedia setelah mendaftar.</span></div>
-      </div>
-      <p class="karir-why"><b>Kenapa gratis?</b>Sebagai psikolog, kami punya tanggung jawab untuk membagikan ilmu kepada masyarakat. Konsultasi ini salah satu caranya. Tidak ada biaya apa pun di belakangnya.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
-        <a class="btn btn-orange" href="/daftar">Daftar konsultasi gratis</a><a class="btn btn-line" href="/karir?k=contoh">Coba pilih jadwal</a>
-      </div>
-      <!-- Disembunyikan sampai pendaftaran konseling dibuka: <p style="margin:18px 0 0;color:var(--muted);font-size:.95rem">Tersedia juga konseling individu dan psikotes untuk studi lanjut atau beasiswa.</p> -->
-    </div>
-    <div class="stack" aria-hidden="true">
-      <div class="mc m1"><span class="t">Tes minat bakat</span><h4>Kekuatanmu</h4>
-        <div style="font-size:.85rem">Analitis</div><div class="bar"><i style="width:82%;background:#142B5C"></i></div>
-        <div style="font-size:.85rem;margin-top:10px">Sosial</div><div class="bar"><i style="width:64%;background:#E06A1B"></i></div>
-        <div style="font-size:.85rem;margin-top:10px">Kreatif</div><div class="bar"><i style="width:48%;background:#F5B82E"></i></div>
-      </div>
-      <div class="mc m2"><span class="t">Review CV</span><h4>CV yang dilirik</h4>
-        <div class="bar" style="background:#EEF1F7;height:8px;width:90%"></div><div class="bar" style="height:8px;width:70%"></div><div class="bar" style="height:8px;width:82%"></div>
-        <div style="display:flex;align-items:center;gap:8px;margin-top:16px;font-weight:700;font-size:.9rem;color:#142B5C"><span style="width:22px;height:22px;border-radius:50%;background:#F5B82E;display:grid;place-items:center">&#10003;</span>Siap dikirim</div>
-      </div>
-      <div class="mc m3"><span class="t">Simulasi wawancara</span><h4>Latihan dulu, tenang nanti</h4>
-        <div style="background:#F3F5FA;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:.88rem">Ceritakan tentang dirimu.</div>
-        <div style="background:#142B5C;color:#FBF8F2;border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:.88rem;margin-top:8px;margin-left:24px">Saya senang memecahkan masalah dengan data...</div>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="karir" aria-labelledby="karir-judul"><div class="feature sky"><div class="copy"><span class="demo">Sabtu · Lewat Zoom</span><h2 id="karir-judul">Konsultasi karier gratis</h2><p>Masih kuliah di semester akhir, baru lulus, atau sedang mencari kerja? Kamu bisa mulai dari satu pertanyaan tentang masa depanmu.</p><p>Setelah daftar, kamu dapat link pribadi untuk menyiapkan sesi dan mencatat langkah berikutnya.</p><a class="btn" href="/daftar">Daftar konsultasi gratis</a><details><summary>Kenapa gratis?</summary><p>Sebagai psikolog, kami punya tanggung jawab untuk membagikan ilmu kepada masyarakat. Konsultasi ini salah satu caranya. Tidak ada biaya apa pun di belakangnya.</p></details><img width="160" height="160" loading="lazy" src="/assets/beranda/maskot-1.jpg" alt="Maskot Terang sedang mencatat"></div>
+<div class="dash"><h3>Intip perjalanan Rina</h3><small>Contoh rekaan · Coba buka setiap langkah</small>
+<div class="step"><button type="button" aria-expanded="true" aria-controls="refleksi"><span>1</span>Menentukan fokus</button><article id="refleksi"><p>“Aku sudah kirim banyak lamaran, tapi belum pernah dipanggil. Apa yang bisa kuperbaiki?”</p><div class="example">Rina ingin membahas cara menulis pengalaman organisasi di CV.</div><button type="button" class="mini" data-next="cv">Lihat latihan CV →</button></article></div>
+<div class="step"><button type="button" aria-expanded="false" aria-controls="cv"><span>2</span>Latihan CV</button><article id="cv" hidden><p>Rina mengunggah CV. Salah satu kalimatnya berbunyi “Membantu acara kampus.”</p><p><b>Apa yang Rina lakukan, dan berapa orang yang terlibat?</b></p><button type="button" id="showcv" aria-controls="aftercv" class="mini" aria-expanded="false">Lihat hasil revisi →</button><div id="aftercv" class="example" hidden>“Saya mengatur jadwal 12 relawan untuk melayani 180 peserta seminar kampus.”</div><button type="button" class="mini" data-next="slots">Coba pilih jadwal →</button></article></div>
+<div class="step"><button type="button" aria-expanded="false" aria-controls="slots"><span>3</span>Memilih jadwal</button><article id="slots" hidden><p>Setelah mengisi refleksi dan mengunggah CV, Rina bisa memilih jadwal yang masih tersedia.</p><div class="tags"><button type="button" disabled>9 Jan · 10.00 penuh</button><button type="button" aria-pressed="false" data-time="9 Januari, 13.00">9 Jan · 13.00</button><button type="button" aria-pressed="false" data-time="16 Januari, 10.00">16 Jan · 10.00</button></div><p id="chosen" role="status">Waktu dalam WIB. Jadwal ini hanya contoh.</p></article></div>
+<div class="step"><button type="button" aria-expanded="false" aria-controls="after"><span>4</span>Setelah sesi</button><article id="after" hidden><p>Rina dan psikolog menyepakati satu langkah untuk minggu ini.</p><div class="example"><label><input type="checkbox" id="done"> Perbarui CV dengan dua pengalaman organisasi.</label></div><p id="finish" role="status"></p></article></div></div></div>
+<div class="tools"><small>Simulasi tanpa unggah CV atau pemesanan sesi.</small><button type="button" class="mini" id="restart">Mulai ulang</button></div></section>
+<script>
+(()=>{
+const root=document.getElementById("karir"), $=id=>root.querySelector("#"+id),all=s=>[...root.querySelectorAll(s)];
+function step(key){for(const b of all('.step>button')){let id=b.getAttribute('aria-controls');$(id).hidden=id!==key;b.setAttribute('aria-expanded',id===key)}}
+for(const b of all('.step>button,[data-next]'))b.onclick=()=>{let key=b.dataset.next||b.getAttribute('aria-controls');step(b.getAttribute('aria-expanded')==='true'?'':key);if(key){const head=$(key).previousElementSibling;if(b.dataset.next)head.focus({preventScroll:true});if(head.getBoundingClientRect().top<140 || head.getBoundingClientRect().bottom>innerHeight-100)head.scrollIntoView({block:'start'})}};
+$('showcv').onclick=()=>{let x=$('aftercv');x.hidden=!x.hidden;$('showcv').textContent=x.hidden?'Lihat hasil revisi →':'Tutup revisi';$('showcv').setAttribute('aria-expanded',!x.hidden)};
+for(const b of all('[data-time]'))b.onclick=()=>{for(const a of all('[data-time]'))a.setAttribute('aria-pressed',a===b);$('chosen').textContent='Contoh pilihan Rina untuk Sabtu, '+b.dataset.time+' WIB. Tidak ada sesi yang dipesan.'};
+$('done').onchange=()=>{$('finish').textContent=$('done').checked?'Selesai! Rina siap mencoba CV barunya.':''};
+$('restart').onclick=()=>{step('refleksi');$('done').checked=false;$('done').onchange();if(!$('aftercv').hidden)$('showcv').click();for(const b of all('[data-time]'))b.setAttribute('aria-pressed','false');$('chosen').textContent='Waktu dalam WIB. Jadwal ini hanya contoh.'}
 
+})();
+</script>
 <style>
 .end{position:relative;overflow:hidden;background:#0E1A35;color:#FBF8F2;text-align:center;padding:110px 0 130px}
 .end .h2{color:#FBF8F2}

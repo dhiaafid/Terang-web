@@ -161,42 +161,7 @@ body .tb-panel{bottom:16px;height:min(535px,calc(100dvh - 40px))}}
 
 
 </style><style>
-.ruang{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:6%;margin:36px auto 12px;padding:clamp(32px,4.6vw,75px);border-radius:38px;color:#fbf8f2;background:radial-gradient(ellipse at 93% 118%,#395c9d 0,transparent 46%),#10254f;isolation:isolate;overflow:hidden;position:relative}
-.ruang:before,.ruang:after{content:"";position:absolute;z-index:-1;bottom:-60%;width:52%;aspect-ratio:1;border-radius:50%;border:2px solid #f8b63055;right:-8%;box-shadow:0 0 0 20px #f8b6300c,0 0 0 42px #f8b63009}
-.ruang:after{width:36%;right:-3%;top:-53%;bottom:auto;border-color:#8baade40;box-shadow:none}
-.rtbrand{display:flex;align-items:center;gap:10px;color:#ffc34a;font-size:clamp(20px,1.75vw,27px);font-weight:800;letter-spacing:-.04em}
-.rtcopy h2{font-weight:800;line-height:1.13;margin:20px 0;font-size:clamp(32px,3.32vw,54px);letter-spacing:-.04em;max-width:18ch;text-wrap:initial}
-.rtcopy p{font-size:clamp(16px,1.23vw,20px);color:#f1f4fa;line-height:1.6;margin:0 0 28px;max-width:45ch}
-.ruang button{cursor:pointer;font-family:inherit}
-.rtcopy button span{font-size:22px;line-height:1}
-.rtsample{background:#fffcf6;color:#10254f;border-radius:26px;padding:clamp(22px,2.55vw,48px);box-shadow:0 14px 0 -6px #f5b82e,0 28px 0 -12px #e27a2d,0 30px 65px -18px #07122e;position:relative;rotate:1.4deg;margin-bottom:12px}
-.rtmini,.rtline,.rtatas{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.rtmini{font-size:clamp(20px,1.75vw,30px);line-height:1.22;letter-spacing:-.03em}
-.rtmini b{font-weight:800}
-.rtmini span,.rttag{font-size:13px;letter-spacing:0;font-weight:750;padding:5px 11px;background:#e2ebfd;border-radius:24px;color:#142b5c;white-space:nowrap}
-.rtcaption{font-size:14px;font-weight:600;color:#535e6f;margin-top:6px}
-.rtmeter{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:21px 0 8px}.rtmeter i{background:#dee4ed;height:10px;border-radius:4px}.rtmeter i:nth-child(-n+4){background:#193569}.rtmeter i:nth-child(5){background:#ef9919}
-.rtline{padding:13px 0;border-top:1px solid #d9dfe6;font-weight:600;line-height:1.3;font-size:15px}
-.rtcaption+.rtline{margin-top:24px}.rtsample .rtline:last-child{padding-bottom:0}
-.rtline b{background:#d9f1e5;color:#18523f;padding:6px 11px;border-radius:20px;font-size:13px;white-space:nowrap}.rtline b.rtwait{background:#ffe4a4;color:#6b3607}
-#rtdemo{width:min(640px,94vw);max-width:none;max-height:90dvh;border:0;border-radius:25px;padding:0;background:#fffcf6;color:#10254f;overscroll-behavior:contain;line-height:1.5;scrollbar-width:thin}
-#rtdemo::backdrop{background:#06132ad9}body:has(#rtdemo[open]){overflow:hidden}
-.rtatas{background:#10254f;color:#ffc34a;font-size:21px;letter-spacing:-.04em;position:sticky;top:0;z-index:1;padding:13px 26px}
-#rtdemo button,#rtdemo select{cursor:pointer;font-family:inherit;line-height:1.25;font-size:14px;border:1px solid #162d5a;border-radius:24px;font-weight:750;color:#10254f;background:transparent;min-height:44px;padding:9px 17px}
-#rtdemo button:focus-visible,#rtdemo select:focus-visible,.ruang button:focus-visible{outline:3px solid #f2a824;outline-offset:2px}
-#rtdemo #rtclose{color:white;border-color:#ffffff70;min-height:38px}
-.rtinside{padding:28px}.rtinside h2{margin-top:12px;line-height:1.22;font-size:clamp(23px,3vw,29px)}.rtinside h3{font-size:19px}
-.rtinside p{margin:6px 0 18px;color:#3b495e}.rtinside small{font-size:13px;display:block;line-height:1.5;margin-top:14px;color:#475264}
-.rtmenu,.rtbuttons{display:flex;gap:8px;flex-wrap:wrap}
-.rtmenu{margin:20px 0 25px;border-bottom:1px solid #d9dfe6;padding-bottom:16px}
-#rtdemo .rtmenu button{border-color:transparent;flex:1;background:#e5ecfa}
-#rtdemo .rtmenu button[aria-pressed=true],#rtdemo #rty,#rtdemo #rtaskchange{background:#142b5c;color:#fff}
-.rtnext{padding:21px;border-radius:19px;background:#fff0cb;margin:16px 0}
-#rtask,#rtresult:not(:empty){border-top:1px solid #d5b06d;padding-top:14px}
-#rtreason{margin:20px 0 5px}#rtreason select{width:100%;margin:8px 0 14px;border-radius:10px;padding:10px;background:white}
-#rtreset{margin-top:14px}#rtresult{font-weight:700}#rtdemo summary{cursor:pointer;padding:15px 0;font-weight:800}
-#rtdemo details{border-top:1px solid #d9dfe6}#rtdemo h3+.rtline{margin-top:14px}
-#rtsteps{padding-left:20px;margin:0 0 15px}#rtsteps li{padding:5px 0}#rtsteps li span{float:right;font-size:14px;color:#506178}#rtsteps li:nth-child(5),#rtsteps li:nth-child(5) span{font-weight:800;color:#9d420b}
+
 #untuk .wrap{width:88%;padding:0;max-width:1440px}
 #untuk .aud{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;overflow:visible;grid-auto-flow:row;padding:0}
 #untuk .ac .body{display:flex;flex-direction:column;flex:auto;padding:22px}
@@ -205,13 +170,10 @@ body .tb-panel{bottom:16px;height:min(535px,calc(100dvh - 40px))}}
 #untuk .go{margin-top:auto;font-size:15px;line-height:1.4}
 #untuk .a4{background:#ffceab;color:#10254f}
 #untuk .a4 .art svg{width:100%;height:auto}
-#karir .badge{background:#ae470e}#karir .tier span{color:var(--ink)}
-#karir .karir-why{color:#172c48;background:#fffaf2}
-@media(max-width:1050px){#untuk .aud{grid-template-columns:repeat(2,minmax(0,1fr))}#untuk .ac .body h3{font-size:22px}.ruang{gap:4%;padding:36px}}
-@media(max-width:810px){.ruang{grid-template-columns:1fr;gap:30px;padding:32px 7% 46px;max-width:590px;border-radius:28px;margin:23px auto 0}.rtcopy h2{font-size:clamp(28px,6.7vw,38px);margin:14px 0}.rtcopy p{font-size:15px;margin-bottom:20px}.rtbrand svg{width:32px;height:32px}.rtcopy .btn{font-size:15px;padding:11px 20px}.rtline{font-size:14px}.rtsample{padding:19px;border-radius:20px}.rtmini{font-size:18px}.rtmini span,.rtline b{font-size:12px;padding:5px 8px}.rtcaption{font-size:13px}.rtcaption+.rtline{margin-top:16px}.rtmeter{margin-top:16px}.rtmeter i{height:8px}.rtinside{padding:22px 16px}.rtatas{padding:12px 17px}.rtmenu{gap:5px}#rtdemo .rtmenu button{font-size:13px;padding:7px}.rtnext{padding:17px}.rtinside p{font-size:15px}#rtdemo{max-height:94dvh}#untuk{padding:58px 0!important}#untuk .h2{font-size:clamp(27px,6vw,35px)}#untuk .lead{font-size:16px}}
+@media(max-width:1050px){#untuk .aud{grid-template-columns:repeat(2,minmax(0,1fr))}#untuk .ac .body h3{font-size:22px}}
+@media(max-width:810px){#untuk{padding:58px 0!important}#untuk .h2{font-size:clamp(27px,6vw,35px)}#untuk .lead{font-size:16px}}
 @media(max-width:630px){#untuk .aud{grid-template-columns:1fr;margin-top:28px;gap:15px}#untuk .ac{flex-direction:row;align-items:center;border-radius:22px}#untuk .ac .art{flex:0 0 37%;width:37%}#untuk .ac .body{padding:20px 14px 20px 5px}#untuk .ac .body h3{font-size:18px}#untuk .ac .body p{font-size:14px;line-height:1.42;margin:8px 0 12px}#untuk .ac .go{font-size:14px}}
-@media(max-width:375px){.ruang{padding:24px 5% 36px}.rtsample{padding:15px}.rtmini{font-size:16px}#rtdemo .rtmenu button{font-size:12px;padding:6px}.rtline{font-size:13px}}
-.rtcopy h2{text-wrap:balance} @media(max-width:810px){.rtcopy h2{max-width:100%}}
+
 </style><style>.pr-terang{background:#ffceab;color:#10254f;width:88%;max-width:1440px;margin:0 auto 68px;display:grid;grid-template-columns:0.92fr 1.18fr;align-items:center;padding:clamp(22px,4.4vw,65px);gap:clamp(24px,4vw,64px);border-radius:32px}
 .pr-intro strong{font-weight:800;display:inline-block;background:#142b5c;color:#fff8e9;padding:6px 14px;border-radius:23px;font-size:14px}
 .pr-intro h2{font-size:clamp(28px,3.35vw,51px);line-height:1.12;letter-spacing:-.04em;margin:16px 0;font-weight:800}
@@ -258,6 +220,88 @@ body .tb-panel{bottom:16px;height:min(535px,calc(100dvh - 40px))}}
 .kpsos a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#FBF8F2;background:rgba(251,248,242,.13)}
 .kpsos a:hover{background:#F5B82E;color:#0E1A35}
 .kp .wrap,.cerita .wrap,.kpfoot .wrap{max-width:1200px;margin:0 auto;padding-left:20px;padding-right:20px;width:100%}.cerita .wrap{max-width:760px}.kp a,.kpfoot a,.cerita a{text-decoration:none}.kp .btn,.cerita .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;font-weight:700;background:#F5B82E;color:#141A2B;white-space:nowrap;box-shadow:none}.cerita .btn{padding:10px 24px}.cerita .h2{color:#FBF8F2}.kpfoot p,.kpfoot nav{margin:0}.cerita .lead{max-width:none;margin:12px 0 0}html{scroll-padding-top:92px}@media(max-width:860px){.kp nav{transform:none!important;visibility:visible!important;position:static!important;grid-column:1/-1}.kp .wrap{flex-wrap:wrap;gap:0 14px;padding-top:11px}.kp nav{flex:0 0 calc(100% + 40px);margin:11px -20px 0;order:3}html{scroll-padding-top:132px}}.kp nav a[aria-current]{color:#F5B82E}</style>
+<style>
+#ruang{--ink:#10254f;--gold:#ffc342;--paper:#fbf8f2;--hair:#dedfdc;color:var(--ink);width:min(90%,1184px);margin:60px auto;scroll-margin-top:8px;line-height:1.55;font-size:16px}
+#ruang *{box-sizing:border-box;margin:0;padding:0;scroll-margin-top:8px}
+#ruang [hidden]{display:none!important}
+#ruang button{cursor:pointer;font:inherit;font-weight:760;border:none;background:none;color:inherit;min-height:44px}
+#ruang button:focus-visible{outline:3px solid #e57121;outline-offset:4px}
+#ruang button:hover:not(:disabled){filter:brightness(.94)}
+#ruang button:disabled{cursor:default}
+#ruang .row,#ruang .rtbrand,#ruang .tools{display:flex;align-items:center;gap:12px}
+#ruang .row,#ruang .tools{justify-content:space-between}
+#ruang h2,#ruang h3,#ruang h4{font-weight:800;letter-spacing:-.04em;text-wrap:balance;line-height:1.14}
+#ruang h2{font-size:clamp(36px,4.25vw,62px)}
+#ruang h3{font-size:clamp(21px,2vw,27px)}
+#ruang h4{font-size:18px}
+#ruang p{margin-top:12px}
+#ruang small{font-size:13px}
+#ruang .feature{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:6%;margin:clamp(20px,4vw,60px) auto 25px;padding:clamp(26px,4.5vw,68px);border-radius:38px;overflow:hidden}
+#ruang .rtbrand{color:#ffc34a;font-size:23px;letter-spacing:-.04em;font-weight:800;margin-bottom:24px}
+#ruang .copy>p{font-size:clamp(16px,1.45vw,20px);line-height:1.6;margin:20px 0;max-width:39ch}
+#ruang .copy small{display:block;margin-top:20px;color:#dde8fc;max-width:43ch}
+#ruang .dash{background:var(--paper);color:var(--ink);padding:clamp(20px,2.2vw,34px);border-radius:26px;box-shadow:0 14px 32px #061c401f;min-width:0}
+#ruang .demo{font-weight:760;font-size:12px;display:inline-block;line-height:1.4;letter-spacing:0;background:#dce7fb;padding:6px 11px;border-radius:10px}
+#ruang .dash .row{margin-bottom:10px}
+#ruang .dash .row small{font-weight:680}
+#ruang .dash>small{display:block;margin-top:6px;color:#51627e}
+#ruang .track{display:flex;gap:5px;margin:17px 0 9px}
+#ruang .track i{border-radius:4px;background:#dce3ee;height:7px;flex:1}
+#ruang .track i:nth-child(-n+4){background:#345996}
+#ruang .track i:nth-child(5){background:#f4ae0f}
+#ruang .tabs{margin:22px 0 16px;display:flex;border-bottom:1px solid var(--hair);gap:20px}
+#ruang .tabs button{font-size:14px;border-bottom:3px solid transparent;color:#536481}
+#ruang .tabs button[aria-pressed=true]{border-color:#ed8a27;color:var(--ink)}
+#ruang .detail{min-height:190px}
+#ruang .detail p{font-size:15px;margin-top:8px}
+#ruang .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#ruang .pill,#ruang .secondary{padding:11px 18px;border-radius:30px;font-size:14px;line-height:1.35}
+#ruang .pill{background:var(--gold);color:#101f39}
+#ruang .secondary{box-shadow:inset 0 0 0 1.4px #bfc7d5}
+#ruang .mini{font-size:13px;text-decoration:underline;text-underline-offset:4px}
+#ruang .ok{color:#196445;font-weight:760}
+#ruang .detail .row{border-bottom:1px solid var(--hair);padding-block:8px;font-size:14px}
+#ruang .detail .row b{text-align:right}
+#ruang .tools{max-width:96%;margin:0 auto 28px;gap:8px;color:#4b5d78}
+#ruang .tools small{max-width:72%}
+#ruang .copy,#ruang .feature>*{min-width:0}
+#ruang .tools .mini{color:inherit}
+#ruang .tools{padding-block:8px}
+#ruang .tools small{max-width:68%}
+#ruang .mini,#ruang small{font-size:14px}
+#ruang .detail h4{line-height:1.4}
+#ruang .tabs button,#ruang .mini{line-height:1.45}
+#ruang .tools button{line-height:1.4}
+#ruang .dash p{line-height:1.55}
+@media(max-width:1050px){#ruang .feature{gap:4%;padding:32px}
+#ruang .tabs{gap:13px}
+#ruang .tabs button{font-size:13px}}
+@media(max-width:860px){#ruang .feature{grid-template-columns:1fr;max-width:590px;gap:24px;border-radius:28px;padding:28px 6%}
+#ruang .copy>p{margin:12px 0}
+#ruang .copy small{margin-top:10px}
+#ruang .rtbrand{margin-bottom:12px;font-size:20px}
+#ruang .rtbrand svg{width:32px;height:32px}
+#ruang .dash{border-radius:19px}
+#ruang .detail{min-height:0}
+#ruang .tools{max-width:590px}
+#ruang .tabs{justify-content:space-between}}
+@media(max-width:520px){#ruang .feature{margin:0;padding:26px 5% 30px;border-radius:0 0 28px 28px;gap:18px}
+#ruang .tools{padding:10px 5%}
+#ruang .rtbrand{font-size:18px;gap:8px}
+#ruang h2{font-size:32px}
+#ruang .copy>p{font-size:15px;line-height:1.5}
+#ruang .dash{padding:18px}
+#ruang .tabs{margin:14px 0}
+#ruang .tools small{font-size:12px}
+#ruang .tabs button{font-size:14px}}
+@media(max-width:365px){#ruang .dash{padding:14px}
+#ruang .tabs button{font-size:13px}
+#ruang .tabs{gap:6px}
+#ruang .pill,#ruang .secondary{padding:10px 13px;font-size:13px}
+#ruang .demo{font-size:11px}}
+@media(max-width:520px){#ruang{width:100%;margin-block:42px}#ruang .feature{border-radius:24px}}
+@media(prefers-color-scheme:dark){#ruang .tools{color:var(--ink-tools,#dce6f7)}}
+</style>
 </head>
 <body>
 <header class="kp" id="atas"><div class="wrap"><a class="kplogo" href="/"><img src="/assets/beranda/logo.png" alt="Terang Consulting" width="88" height="40"></a>
@@ -350,74 +394,15 @@ body .tb-panel{bottom:16px;height:min(535px,calc(100dvh - 40px))}}
 .slide h3{font-size:1.35rem;font-weight:800;line-height:1.2}
 .slide p{margin:8px 0 0}
 </style>
-<div style="height:72px"></div>
-<section class="ruang tepi" id="ruang" aria-labelledby="rtjudul">
- <div class="rtcopy">
-  <div class="rtbrand"><svg width="40" height="40" viewBox="0 0 42 42" aria-hidden="true"><g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M5 36V21a16 16 0 0 1 32 0v15ZM12 36h26M20 14v3m-9 2 2 2m15-2-2 2"/></g><path fill="currentColor" d="M12 31a9 9 0 1 1 18 0Z"/></svg>Ruang Terang</div>
-  <h2 id="rtjudul">Cek progres kerja&nbsp;sama di&nbsp;satu&nbsp;tempat.</h2>
-  <p>Cek jadwal, status dokumen, dan tagihan lewat satu link dari tim Terang. Jadwal juga dapat disetujui atau diubah dari sana.</p>
-  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px"><a class="btn btn-sun" href="/progres?k=contoh">Coba Ruang Terang →</a><button id="cobart" type="button" aria-haspopup="dialog" style="border:0;background:none;color:#fff;font-weight:700;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:4px">Lihat sekilas</button></div>
- </div>
- <div class="rtsample">
-  <div class="rtmini"><b>Asesmen promosi</b><span>Contoh</span></div>
-  <div class="rtcaption">24 peserta</div>
-  <div class="rtmeter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="rtcaption">Tahap 5 dari 10 · Persiapan</div>
-  <div class="rtline"><span>Penawaran</span><b>Disetujui</b></div>
-  <div class="rtline"><span>Uang muka</span><b>Lunas</b></div>
-  <div class="rtline"><span>Jadwal tes</span><b class="rtwait">Perlu dicek</b></div>
- </div>
-</section>
-<dialog id="rtdemo" aria-labelledby="djudul">
- <div class="rtatas"><strong>Ruang Terang</strong><button type="button" id="rtclose" aria-label="Tutup contoh">Tutup ×</button></div>
- <div class="rtinside">
-  <span class="rttag">Simulasi · Data fiktif</span>
-  <h2 id="djudul">Asesmen promosi supervisor</h2>
-  <p>Universitas Contoh Semarang · 24 peserta</p>
-  <a href="/progres?k=contoh" style="display:inline-block;margin:10px 0;font-size:14px;color:inherit;font-weight:800;text-decoration:underline">Buka contoh lengkap →</a><div class="rtmenu" role="group" aria-label="Bagian Ruang Terang">
-   <button aria-pressed="true" aria-controls="rthome">Progres</button>
-   <button aria-pressed="false" aria-controls="rtdok">Dokumen</button>
-   <button aria-pressed="false" aria-controls="rtbiaya">Tagihan</button>
-  </div>
-  <div id="rthome" class="rtpane">
-   <h3>Tahap 5 dari 10 · Persiapan</h3>
-   <div class="rtmeter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-   <p>Tim Terang sudah menyesuaikan materi tes dengan tugas supervisor di tempat Anda.</p>
-   <div class="rtnext">
-    <h3>Siapkan daftar peserta dan jadwal ruangan</h3>
-    <p>Kirim keduanya ke tim Terang paling lambat <b>15 Januari 2027</b>.</p>
-    <div id="rtask"><b>Jadwal tes sudah sesuai?</b>
-     <p>Senin, 18 Januari 2027 · 09.00–12.00 WIB</p>
-     <div class="rtbuttons"><button id="rty">Setujui jadwal</button><button id="rtn">Minta perubahan</button></div>
-     <div id="rtreason" hidden><label for="rtnote">Pilih contoh catatan</label><select id="rtnote"><option>Ruang tes baru tersedia pukul 10.00.</option><option>Peserta ada rapat di hari Senin.</option></select><button id="rtaskchange">Coba kirim catatan</button></div>
-    </div>
-    <div role="status" id="rtresult"></div>
-    <button id="rtreset" hidden>Ulangi simulasi</button>
-    <small>Ini hanya contoh. Pilihan Anda tidak dikirim atau disimpan.</small>
-   </div>
-   <details><summary>Semua tahap kerja sama</summary><ol id="rtsteps">
-   <li>Kebutuhan</li><li>Penawaran</li><li>Perjanjian</li><li>Uang muka</li><li>Persiapan</li><li>Pelaksanaan</li><li>Berita acara</li><li>Laporan</li><li>Pelunasan</li><li>Arsip</li></ol></details>
-   <details><summary>Peserta dan laporan</summary>
-    <div class="rtline">Peserta yang setuju ikut tes<b>24</b></div><div class="rtline">Sudah ikut tes<b>0</b></div><div class="rtline">Laporan diserahkan<b>0</b></div>
-    <p>Target penyerahan laporan 5 Februari 2027. Psikolog menyerahkan hasil langsung kepada penerima yang ditunjuk. Nama dan hasil tiap peserta tidak tampil di sini.</p></details>
-  </div>
-  <div id="rtdok" class="rtpane" hidden>
-   <h3>Dokumen kerja sama</h3>
-   <div class="rtline">Penawaran<b>Disetujui</b></div>
-   <div class="rtline">Perjanjian kerja sama<b>Berlaku</b></div>
-   <div class="rtline">Jadwal tes<b id="rts" class="rtwait">Perlu dicek</b></div>
-   <p>Tim Terang mengirim dokumen lengkap secara terpisah. Di sini Anda bisa melihat statusnya.</p>
-   <button id="rttohome">Lihat jadwal tes</button>
-  </div>
-  <div id="rtbiaya" class="rtpane" hidden>
-   <h3>Uang muka</h3>
-   <div class="rtline"><strong>Rp9.000.000</strong><b>Lunas</b></div>
-   <p>Dibayar 11 Januari 2027. Belum ada tagihan lain.</p>
-   <details open><summary>Rincian penawaran</summary><div class="rtline">24 × Rp850.000<strong>Rp20.400.000</strong></div><div class="rtline">Diskon<strong>−Rp2.400.000</strong></div><div class="rtline">Total sebelum pajak<strong>Rp18.000.000</strong></div></details>
-   <small>Angka di atas hanya untuk simulasi. Biaya layanan disesuaikan dengan kebutuhan Anda.</small>
-  </div>
- </div>
-</dialog>
+<section id="ruang" aria-labelledby="ruang-judul"><div class="feature navy"><div class="copy"><div class="rtbrand"><svg width="40" height="40" viewBox="0 0 42 42" aria-hidden="true"><g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M5 36V21a16 16 0 0 1 32 0v15ZM12 36h26M20 14v3m-9 2 2 2m15-2-2 2"/></g><path fill="currentColor" d="M12 31a9 9 0 1 1 18 0Z"/></svg>Ruang Terang</div><h2 id="ruang-judul">Jadwal tesnya sudah disetujui?</h2><p>Di Ruang Terang, Anda bisa mengecek progres, menyetujui jadwal, dan melihat tagihan lewat satu link dari tim kami.</p><small>Coba cek jadwal di contoh proyek ini. Anda bisa menyetujuinya atau meminta perubahan.</small></div>
+<div class="dash"><div class="row"><span class="demo">Proyek rekaan</span><small>24 peserta</small></div><h3>Asesmen promosi supervisor</h3><div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Tahap 5 dari 10 · Persiapan tes</small>
+<div class="tabs" role="group" aria-label="Informasi proyek"><button type="button" aria-pressed="true" data-panel="jadwal" aria-controls="jadwal">Jadwal</button><button type="button" aria-pressed="false" data-panel="dok" aria-controls="dok">Dokumen</button><button type="button" aria-pressed="false" data-panel="tagih" aria-controls="tagih">Tagihan</button></div>
+<div class="detail" id="jadwal"><div id="request"><h4>Senin, 18 Januari 2027</h4><p>09.00–12.00 WIB · Tes online</p><p>Apakah jadwal ini sesuai untuk tim Anda?</p><div class="actions"><button type="button" class="pill" id="yes">Setujui jadwal</button><button type="button" class="secondary" id="change">Minta perubahan</button></div></div>
+<div id="alternate" hidden><h4>Usulkan jadwal lain</h4><p>Tim Terang akan mengecek ketersediaannya.</p><div class="actions"><button type="button" class="pill" data-day="Selasa, 19 Januari">Selasa, 19 Jan</button><button type="button" class="pill" data-day="Rabu, 20 Januari">Rabu, 20 Jan</button><button type="button" class="mini" id="cancel">Kembali</button></div></div>
+<div id="result" hidden role="status" tabindex="-1"><h3 class="ok" id="state"></h4><p id="response"></p><p>Simulasi selesai. Tidak ada pesan yang dikirim.</p><button type="button" class="mini" data-reset>Ulangi contoh</button></div></div>
+<div class="detail" id="dok" hidden><h4>Dokumen kerja sama</h4><div class="row"><span>Penawaran</span><b class="ok">Disetujui</b></div><div class="row"><span>Perjanjian</span><b class="ok">Berlaku</b></div><div class="row"><span>Daftar peserta</span><b>Belum diterima</b></div><small>Kirim daftar peserta kepada psikolog pendamping paling lambat 15 Januari.</small></div>
+<div class="detail" id="tagih" hidden><h4>Tagihan uang muka</h4><div class="row"><span>Rp9.000.000</span><b class="ok">Lunas</b></div><p>Pembayaran tercatat pada 11 Januari 2027.</p><small>Nominal hanya untuk simulasi.</small></div></div></div>
+<div class="tools"><small>Contoh interaktif dengan data rekaan.</small><button type="button" class="mini" data-reset>Mulai ulang</button></div></section>
 
 <div style="height:72px"></div>
 <section class="cerita" id="cerita"><div class="sinar" aria-hidden="true"></div><div class="wrap"><h2 class="h2">Ceritakan keputusanmu</h2><p class="lead">Satu kalimat juga cukup. Nanti kita cari jalannya bersama.</p>
@@ -426,32 +411,16 @@ body .tb-panel{bottom:16px;height:min(535px,calc(100dvh - 40px))}}
 </main>
 <footer class="kpfoot"><div class="wrap"><nav aria-label="Menu bawah"><a href="/organisasi">Organisasi</a><a href="/personal">Personal</a><a href="/thinking-lab/">Thinking Lab</a><a href="/kerjasama">Kerja sama</a><a href="/daftar">Konsultasi karier</a><a href="/privasi">Privasi</a></nav><p>© 2027 Terang Consulting, Semarang · Ikon oleh Phosphor Icons (lisensi MIT)</p></div></footer><script>{const i=document.getElementById('isi'),k=document.getElementById('kirim');i.addEventListener('input',()=>{const s=i.value.trim();k.href='https://wa.me/6285157781125?text='+encodeURIComponent(s?'Halo Terang, saya ingin bercerita. '+s:'Halo Terang')})}</script><script>
 (()=>{
- const q=id=>document.getElementById(id),d=q('rtdemo');
- const toggles=[...d.querySelectorAll('.rtmenu button')];
- function page(tab){
-  for(const b of toggles){b.setAttribute('aria-pressed',String(b===tab));q(b.getAttribute('aria-controls')).hidden=b!==tab}
-  d.scrollTop=0;
- }
- function reset(){
-  q('rtask').hidden=false;q('rtresult').textContent='';q('rtreset').hidden=true;
-  q('rtreason').hidden=true;q('rtnote').selectedIndex=0;
-  q('rts').className='rtwait';q('rts').textContent='Perlu dicek';
- }
- function choose(ok){
-  q('rtask').hidden=true;q('rtreset').hidden=false;
-  q('rtresult').textContent=ok?'Jadwal disetujui. Langkah berikutnya, siapkan daftar peserta dan pastikan ruang tes tersedia.':'Anda meminta perubahan jadwal. Tim Terang akan mengecek pilihan waktu lain.';
-  q('rts').className=ok?'':'rtwait';q('rts').textContent=ok?'Disetujui':'Minta perubahan';
-  q('rtreset').focus({preventScroll:true});q('rtresult').scrollIntoView({block:'nearest'});
- }
- q('cobart').onclick=()=>{reset();d.showModal();page(toggles[0])};
- q('rtclose').onclick=()=>d.close();
- for(const b of toggles)b.onclick=()=>page(b);
- q('rttohome').onclick=()=>{page(toggles[0]);toggles[0].focus()};
- q('rty').onclick=()=>choose(true);
- q('rtn').onclick=()=>{q('rtreason').hidden=false;q('rtnote').focus()};
- q('rtaskchange').onclick=()=>choose(false);
- q('rtreset').onclick=()=>{reset();q('rty').focus()};
- d.querySelectorAll('#rtsteps li').forEach((l,i)=>{const s=document.createElement('span');s.textContent=i<4?'Selesai':i===4?'Sedang berjalan':'Belum mulai';l.append(s)});
+const root=document.getElementById("ruang"), $=id=>root.querySelector("#"+id),all=s=>[...root.querySelectorAll(s)];
+function tab(v){for(const s of all('.detail'))s.hidden=s.id!==v;for(const b of all('[data-panel]'))b.setAttribute('aria-pressed',b.dataset.panel===v)}
+for(const b of all('[data-panel]'))b.onclick=()=>tab(b.dataset.panel);
+function statusView(key){for(const k of ['request','alternate','result'])$(k).hidden=k!==key}
+function result(text,p){$('state').textContent=text;$('response').textContent=p;statusView('result');$('result').focus({preventScroll:true})}
+$('yes').onclick=()=>result('Jadwal disetujui','Tes online dijadwalkan pada Senin, 18 Januari 2027 pukul 09.00–12.00 WIB.');
+$('change').onclick=()=>{statusView('alternate');all('[data-day]')[0].focus({preventScroll:true})};$('cancel').onclick=()=>{statusView('request');$('change').focus({preventScroll:true})};
+for(const b of all('[data-day]'))b.onclick=()=>result('Menunggu konfirmasi','Usulan baru untuk '+b.dataset.day+' pukul 09.00 WIB masih perlu dikonfirmasi tim Terang.');
+for(const b of all('[data-reset]'))b.onclick=()=>{statusView('request');tab('jadwal');$('yes').focus()};
+
 })();
 </script><script>(()=>{
  const a=document.getElementById('ajukantim');
@@ -464,7 +433,7 @@ body .tb-panel{bottom:16px;height:min(535px,calc(100dvh - 40px))}}
    a.href='/kerjasama'+(topik?'?topik='+topik:'');
  }));
 })();
-</script><script>{const buka=()=>{const d=location.hash&&document.querySelector(location.hash);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'center'})}if(location.hash==='#progres'){document.getElementById('ruang').scrollIntoView();document.getElementById('cobart').click()}};addEventListener('hashchange',buka);buka()}</script><script src="/chatbot-data.js?v=60"></script><script src="/chatbot.js?v=60"></script>
+</script><script>{const buka=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'center'})}if(location.hash==='#progres'){document.getElementById('ruang').scrollIntoView()}};addEventListener('hashchange',buka);buka()}</script><script src="/chatbot-data.js?v=60"></script><script src="/chatbot.js?v=60"></script>
 <script defer src="/jejak.js?v=1"></script>
 </body>
 </html>
