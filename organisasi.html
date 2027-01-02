@@ -221,86 +221,106 @@ body .tb-panel{bottom:16px;height:min(535px,calc(100dvh - 40px))}}
 .kpsos a:hover{background:#F5B82E;color:#0E1A35}
 .kp .wrap,.cerita .wrap,.kpfoot .wrap{max-width:1200px;margin:0 auto;padding-left:20px;padding-right:20px;width:100%}.cerita .wrap{max-width:760px}.kp a,.kpfoot a,.cerita a{text-decoration:none}.kp .btn,.cerita .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;font-weight:700;background:#F5B82E;color:#141A2B;white-space:nowrap;box-shadow:none}.cerita .btn{padding:10px 24px}.cerita .h2{color:#FBF8F2}.kpfoot p,.kpfoot nav{margin:0}.cerita .lead{max-width:none;margin:12px 0 0}html{scroll-padding-top:92px}@media(max-width:860px){.kp nav{transform:none!important;visibility:visible!important;position:static!important;grid-column:1/-1}.kp .wrap{flex-wrap:wrap;gap:0 14px;padding-top:11px}.kp nav{flex:0 0 calc(100% + 40px);margin:11px -20px 0;order:3}html{scroll-padding-top:132px}}.kp nav a[aria-current]{color:#F5B82E}</style>
 <style>
-#ruang{--ink:#10254f;--gold:#ffc342;--paper:#fbf8f2;--hair:#dedfdc;color:var(--ink);width:min(90%,1184px);margin:60px auto;scroll-margin-top:8px;line-height:1.55;font-size:16px}
-#ruang *{box-sizing:border-box;margin:0;padding:0;scroll-margin-top:8px}
+/* Ruang Terang — meja proyek */
+#ruang{--biru:#142B5C;--garis:#162B50;--emas:#FFD45E;--kertas:#FFFDF7;--aksen:#F4762B;color-scheme:light;isolation:isolate;position:relative;padding:64px 0 0;background-color:#DCE6F7;background-image:linear-gradient(#f4f8fe 2px,transparent 2px),linear-gradient(90deg,#f4f8fe 2px,transparent 2px);background-size:64px 64px;color:#141A2B;line-height:1.52;scroll-margin-top:4px}
+#ruang *{box-sizing:border-box}
+#ruang :is(h2,h3,h4,p,button){margin:0}
 #ruang [hidden]{display:none!important}
-#ruang button{cursor:pointer;font:inherit;font-weight:760;border:none;background:none;color:inherit;min-height:44px}
-#ruang button:focus-visible{outline:3px solid #e57121;outline-offset:4px}
-#ruang button:hover:not(:disabled){filter:brightness(.94)}
-#ruang button:disabled{cursor:default}
-#ruang .row,#ruang .rtbrand,#ruang .tools{display:flex;align-items:center;gap:12px}
-#ruang .row,#ruang .tools{justify-content:space-between}
-#ruang h2,#ruang h3,#ruang h4{font-weight:800;letter-spacing:-.04em;text-wrap:balance;line-height:1.14}
-#ruang h2{font-size:clamp(36px,4.25vw,62px)}
-#ruang h3{font-size:clamp(21px,2vw,27px)}
-#ruang h4{font-size:18px}
-#ruang p{margin-top:12px}
-#ruang small{font-size:13px}
-#ruang .feature{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:6%;margin:clamp(20px,4vw,60px) auto 25px;padding:clamp(26px,4.5vw,68px);border-radius:38px;overflow:hidden}
-#ruang .rtbrand{color:#ffc34a;font-size:23px;letter-spacing:-.04em;font-weight:800;margin-bottom:24px}
-#ruang .copy>p{font-size:clamp(16px,1.45vw,20px);line-height:1.6;margin:20px 0;max-width:39ch}
-#ruang .copy small{display:block;margin-top:20px;color:#dde8fc;max-width:43ch}
-#ruang .dash{background:var(--paper);color:var(--ink);padding:clamp(20px,2.2vw,34px);border-radius:26px;box-shadow:0 14px 32px #061c401f;min-width:0}
-#ruang .demo{font-weight:760;font-size:12px;display:inline-block;line-height:1.4;letter-spacing:0;background:#dce7fb;padding:6px 11px;border-radius:10px}
-#ruang .dash .row{margin-bottom:10px}
-#ruang .dash .row small{font-weight:680}
-#ruang .dash>small{display:block;margin-top:6px;color:#51627e}
-#ruang .track{display:flex;gap:5px;margin:17px 0 9px}
-#ruang .track i{border-radius:4px;background:#dce3ee;height:7px;flex:1}
-#ruang .track i:nth-child(-n+4){background:#345996}
-#ruang .track i:nth-child(5){background:#f4ae0f}
-#ruang .tabs{margin:22px 0 16px;display:flex;border-bottom:1px solid var(--hair);gap:20px}
-#ruang .tabs button{font-size:14px;border-bottom:3px solid transparent;color:#536481}
-#ruang .tabs button[aria-pressed=true]{border-color:#ed8a27;color:var(--ink)}
-#ruang .detail{min-height:190px}
-#ruang .detail p{font-size:15px;margin-top:8px}
-#ruang .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
-#ruang .pill,#ruang .secondary{padding:11px 18px;border-radius:30px;font-size:14px;line-height:1.35}
-#ruang .pill{background:var(--gold);color:#101f39}
-#ruang .secondary{box-shadow:inset 0 0 0 1.4px #bfc7d5}
-#ruang .mini{font-size:13px;text-decoration:underline;text-underline-offset:4px}
-#ruang .ok{color:#196445;font-weight:760}
-#ruang .detail .row{border-bottom:1px solid var(--hair);padding-block:8px;font-size:14px}
-#ruang .detail .row b{text-align:right}
-#ruang .tools{max-width:96%;margin:0 auto 28px;gap:8px;color:#4b5d78}
-#ruang .tools small{max-width:72%}
-#ruang .copy,#ruang .feature>*{min-width:0}
-#ruang .tools .mini{color:inherit}
-#ruang .tools{padding-block:8px}
-#ruang .tools small{max-width:68%}
-#ruang .mini,#ruang small{font-size:14px}
-#ruang .detail h4{line-height:1.4}
-#ruang .tabs button,#ruang .mini{line-height:1.45}
-#ruang .tools button{line-height:1.4}
-#ruang .dash p{line-height:1.55}
-@media(max-width:1050px){#ruang .feature{gap:4%;padding:32px}
-#ruang .tabs{gap:13px}
-#ruang .tabs button{font-size:13px}}
-@media(max-width:860px){#ruang .feature{grid-template-columns:1fr;max-width:590px;gap:24px;border-radius:28px;padding:28px 6%}
-#ruang .copy>p{margin:12px 0}
-#ruang .copy small{margin-top:10px}
-#ruang .rtbrand{margin-bottom:12px;font-size:20px}
-#ruang .rtbrand svg{width:32px;height:32px}
-#ruang .dash{border-radius:19px}
+#ruang button{font:inherit;font-weight:750;color:inherit;cursor:pointer;background:none;border:0;padding:0;min-height:44px;touch-action:manipulation}
+#ruang button:focus-visible{outline:3px solid #174daf;outline-offset:5px}
+#ruang .rt-kepala{text-align:center}
+#ruang .rt-papan{display:inline-flex;align-items:center;gap:12px;background:#142B5C;color:var(--emas);border:4px solid var(--garis);box-shadow:0 0 0 4px #F5B82E,0 12px 26px -10px #142b5c99;border-radius:14px;padding:7px 18px;font-size:1.15rem;font-weight:800;margin-bottom:24px;letter-spacing:-.025em}
+#ruang .rt-papan svg{width:29px;height:29px}
+#ruang .rt-papan:before,#ruang .rt-papan:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--emas);box-shadow:0 0 10px var(--emas)}
+#ruang h2{font-size:clamp(2rem,3.85vw,3rem);line-height:1.13;letter-spacing:-.04em;font-weight:800;text-wrap:balance}
+#ruang .rt-kepala p{font-size:1.1rem;margin:13px auto 0;color:#303f5d;text-wrap:balance}
+#ruang .rt-meja{display:grid;grid-template-columns:1.12fr 1fr;align-items:end;gap:clamp(36px,5vw,72px);margin:52px auto 0;max-width:1120px}
+#ruang:after{content:"";position:absolute;bottom:0;left:0;right:0;height:74px;background:var(--biru);border-top:12px solid #ED7223;box-shadow:0 -3px 0 var(--garis);z-index:-1}
+#ruang .rt-pilih{min-width:0;padding:0 0 83px}
+#ruang .rt-adegan{display:flex;align-items:center;justify-content:center;gap:2%;padding:0 1%;position:relative}
+#ruang .rt-adegan img{width:54%;max-width:312px;height:auto;display:block}
+#ruang .rt-pesan{position:relative;width:44%;background:#fffdf7;border:3px solid var(--garis);border-radius:23px;padding:16px 17px;font-weight:750;font-size:clamp(.95rem,1.4vw,1.1rem);line-height:1.4;box-shadow:0 5px 0 #162b5030;transform:rotate(-3deg);margin-bottom:34px;text-wrap:pretty}
+#ruang .rt-pesan:before{content:"";position:absolute;left:-11px;bottom:21%;width:17px;height:17px;background:var(--kertas);border:solid var(--garis);border-width:0 0 3px 3px;transform:skew(-18deg) rotate(45deg)}
+#ruang .rt-pesan b{display:block;font-size:.89em;font-weight:800;color:#914010;margin-bottom:3px}
+#ruang .rt-map{display:flex;gap:2%;position:relative;align-items:end;margin-top:-6px;padding-top:5px;border-bottom:4px solid var(--garis)}
+#ruang .rt-map:before{content:"";position:absolute;left:0;right:0;top:-4px;height:26px;background:#b9692f;border:3px solid var(--garis);border-radius:8px;box-shadow:inset 0 6px 0 #ea9751}
+#ruang .rt-map button{position:relative;width:32%;isolation:isolate;border-radius:12px 12px 0 0;color:#101f3c;line-height:1.15;font-size:clamp(.92rem,1.35vw,1.12rem);font-weight:800;padding-top:20px}
+#ruang .rt-map button:before{content:"";position:absolute;inset:8px 0 0;border-radius:9px 14px 2px 2px;background:var(--map);border:3px solid var(--garis);z-index:-1}
+#ruang .rt-map button:after{content:"";position:absolute;left:0;top:0;height:12px;width:48%;background:var(--map);border:3px solid var(--garis);border-bottom:0;border-radius:9px 12px 0 0;z-index:-1}
+#ruang .rt-map .rt-kartu{position:absolute;inset:18px 7% 6px;background:white;border:3px solid var(--garis);border-radius:8px;transform:rotate(-3deg);transition:transform .3s cubic-bezier(.3,1.45,.55,1)}
+#ruang .rt-kartu:before{content:"";display:block;background:#9db0cd;width:57%;height:3px;border-radius:3px;margin:8px;box-shadow:0 7px #c7d2e1}
+#ruang .rt-sampul{position:relative;display:flex;align-items:center;flex-direction:column;gap:7px;background:var(--map);border:3px solid var(--garis);border-bottom:0;border-radius:13px 13px 0 0;padding:14px 1px 18px;box-shadow:inset 0 5px #ffffff70;transition:transform .25s,box-shadow .25s;transform-origin:bottom}
+#ruang .rt-sampul svg{width:clamp(34px,4vw,48px);height:auto}
+#ruang .rt-map [aria-pressed=true] .rt-kartu{transform:translateY(-31px) rotate(4deg)}
+#ruang .rt-map [aria-pressed=true] .rt-sampul{box-shadow:inset 0 6px #ffffff80,inset 0 -9px var(--garis);transform:perspective(420px) rotateX(-11deg) scaleX(.95)}
+#ruang .rt-map [aria-pressed=true] .rt-sampul:after{content:"";position:absolute;right:8px;top:10px;border-radius:50%;height:10px;width:10px;background:#142b5c}
+@media(hover:hover){#ruang .rt-map button[aria-pressed=false]:hover .rt-kartu{transform:translateY(-18px) rotate(-6deg)}#ruang .rt-map button:hover .rt-sampul{transform:translateY(-3px)}}
+#ruang .rt-buku{min-width:0;position:relative;margin-bottom:32px;color:#141a2b;background:var(--kertas);border:11px solid #B9692F;outline:3px solid var(--garis);padding:32px clamp(18px,2.2vw,30px) 21px;border-radius:22px;box-shadow:0 22px 34px -18px #0e1a3599}
+#ruang .rt-jepit{position:absolute;top:-28px;left:50%;transform:translateX(-50%);width:122px;height:40px;border-radius:12px 12px 8px 8px;border:3px solid var(--garis);background:#dce6f7;display:grid;place-items:center}
+#ruang .rt-jepit:after{content:"";background:var(--kertas);width:13px;height:13px;border:3px solid var(--garis);border-radius:50%}
+#ruang .rt-baris{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#414c64;font-size:.9rem;font-weight:650}
+#ruang .rt-label{background:#ffe49a;padding:3px 9px;color:#142b5c;border-radius:6px;font-weight:800}
+#ruang h3{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.2;margin:12px 0 10px;font-weight:800;letter-spacing:-.035em}
+#ruang .rt-meter{display:flex;gap:4px;margin:12px 0 6px}
+#ruang .rt-meter i{flex:1;height:7px;border-radius:5px;background:#dce6f7}
+#ruang .rt-meter i:nth-child(-n+4){background:#345996}
+#ruang .rt-meter i:nth-child(5){background:#ed7223}
+#ruang small{display:block;font-size:.895rem;line-height:1.5;color:#45516b}
+#ruang .detail{margin-top:16px;padding:14px 0 6px;border-top:2px dashed #bcc9db;min-height:186px}
+#ruang h4{line-height:1.3;font-size:1.17rem;font-weight:800;margin:4px 0}
+#ruang .detail p{font-size:.98rem;line-height:1.45;margin:6px 0}
+#ruang .actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 6px}
+#ruang .actions button:not(.mini){background:#fff;border:2px solid var(--garis);padding:10px 15px;font-size:.92rem;border-radius:15px;box-shadow:0 3px 0 var(--garis);transition:transform .15s,box-shadow .15s}
+#ruang .actions button.pill{background:var(--emas)}
+#ruang .actions button:hover{background:#ffe9b0;transform:translateY(-2px)}
+#ruang .actions button:active{transform:translateY(2px);box-shadow:none}
+#ruang .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.94rem;border-bottom:1px solid #d6deed;padding:8px 0}
+#ruang .row b{text-align:right}
+#ruang .detail small{margin-top:8px}
+#ruang .ok{color:#106348}
+#ruang .rt-stempel{display:inline-block;transform:rotate(-3deg);transform-origin:center;border:2px solid currentColor;border-radius:7px;padding:5px 10px;font-size:1rem;text-transform:uppercase;letter-spacing:.03em;line-height:1.2;color:#106348;max-width:calc(100% - 14px);margin-inline:6px;font-weight:800}
+#ruang .rt-stempel[data-tunggu]{color:#924005}
+#ruang #result p{margin-top:12px}
+#ruang .tools{border-top:2px dashed #bcc9db;display:flex;align-items:center;gap:10px;justify-content:space-between;padding-top:7px;margin-top:5px}
+#ruang .tools small{font-size:.83rem;max-width:70%}
+#ruang button.mini{font-size:.89rem;text-decoration:underline;text-underline-offset:4px;color:#142b5c;flex:none}
+@keyframes rt-lembar{from{transform:translateY(7px) rotate(.8deg);opacity:.35}to{transform:none;opacity:1}}
+@keyframes rt-cap{from{transform:scale(.85) rotate(-8deg);opacity:.2}to{transform:scale(1) rotate(-3deg);opacity:1}}
+@media(prefers-reduced-motion:no-preference){#ruang .detail:not([hidden]){animation:rt-lembar .25s ease-out}#ruang .rt-stempel{animation:rt-cap .28s ease-out}#ruang .rt-pesan span{display:block;animation:rt-lembar .25s ease-out}}
+@media(max-width:860px){
+#ruang{padding-top:46px;background-size:44px 44px}
+#ruang .rt-meja{display:block;max-width:565px;margin-top:26px}
+#ruang .rt-pilih{padding-bottom:0}
+#ruang .rt-adegan img{width:43%;max-width:195px}
+#ruang .rt-pesan{width:49%;font-size:1rem;padding:12px;margin-bottom:23px}
+#ruang .rt-map button{padding-top:16px;font-size:1rem}
+#ruang .rt-sampul{padding:10px 0 14px;gap:5px}
+#ruang .rt-map{margin-top:2px}
+#ruang .rt-map [aria-pressed=true] .rt-kartu{transform:translateY(-20px) rotate(4deg)}
+#ruang .rt-buku{margin:34px 0 0;padding:26px 18px 12px;border-width:9px}
+#ruang:after{height:calc(100% - var(--batas,55%));border-top-width:9px}
+#ruang .rt-meja{padding-bottom:32px}
+#ruang .rt-jepit{width:100px;height:32px;top:-23px}
+#ruang .rt-kepala p{font-size:1rem}
 #ruang .detail{min-height:0}
-#ruang .tools{max-width:590px}
-#ruang .tabs{justify-content:space-between}}
-@media(max-width:520px){#ruang .feature{margin:0;padding:26px 5% 30px;border-radius:0 0 28px 28px;gap:18px}
-#ruang .tools{padding:10px 5%}
-#ruang .rtbrand{font-size:18px;gap:8px}
-#ruang h2{font-size:32px}
-#ruang .copy>p{font-size:15px;line-height:1.5}
-#ruang .dash{padding:18px}
-#ruang .tabs{margin:14px 0}
-#ruang .tools small{font-size:12px}
-#ruang .tabs button{font-size:14px}}
-@media(max-width:365px){#ruang .dash{padding:14px}
-#ruang .tabs button{font-size:13px}
-#ruang .tabs{gap:6px}
-#ruang .pill,#ruang .secondary{padding:10px 13px;font-size:13px}
-#ruang .demo{font-size:11px}}
-@media(max-width:520px){#ruang{width:100%;margin-block:42px}#ruang .feature{border-radius:24px}}
-@media(prefers-color-scheme:dark){#ruang .tools{color:var(--ink-tools,#dce6f7)}}
+}
+@media(max-width:520px){
+#ruang .rt-papan{font-size:1rem;padding:5px 12px;margin-bottom:21px}
+#ruang h2{font-size:1.85rem}
+#ruang .rt-kepala p{font-size:.94rem}
+#ruang .rt-adegan{align-items:end}
+#ruang .rt-pesan{font-size:.9rem;border-width:2px;margin-bottom:22px;border-radius:16px;padding:10px 11px}
+#ruang .rt-pesan:before{width:13px;height:13px;left:-8px;border-width:0 0 2px 2px}
+#ruang .rt-pesan b{font-size:.84rem}
+#ruang .rt-sampul svg{width:30px}
+#ruang .rt-map button{font-size:.9rem}
+#ruang .rt-map [aria-pressed=true] .rt-sampul:after{width:7px;height:7px;top:8px;right:6px}
+#ruang .actions button:not(.mini){flex:1 1 126px;padding:10px 6px;font-size:.875rem}
+#ruang .tools small{max-width:63%}
+#ruang .rt-buku{padding-inline:14px}
+#ruang .rt-baris,#ruang .row{font-size:.85rem}
+}
+@media(max-width:360px){#ruang .rt-map button{font-size:.8rem}#ruang .rt-pesan{font-size:.81rem}#ruang .rt-baris{font-size:.77rem}#ruang .rt-map{gap:1%}#ruang .rt-map button{width:32.66%}#ruang .rt-sampul{border-width:2px}}
 </style>
 </head>
 <body>
@@ -394,17 +414,41 @@ body .tb-panel{bottom:16px;height:min(535px,calc(100dvh - 40px))}}
 .slide h3{font-size:1.35rem;font-weight:800;line-height:1.2}
 .slide p{margin:8px 0 0}
 </style>
-<section id="ruang" aria-labelledby="ruang-judul"><div class="feature navy"><div class="copy"><div class="rtbrand"><svg width="40" height="40" viewBox="0 0 42 42" aria-hidden="true"><g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M5 36V21a16 16 0 0 1 32 0v15ZM12 36h26M20 14v3m-9 2 2 2m15-2-2 2"/></g><path fill="currentColor" d="M12 31a9 9 0 1 1 18 0Z"/></svg>Ruang Terang</div><h2 id="ruang-judul">Jadwal tesnya sudah disetujui?</h2><p>Di Ruang Terang, Anda bisa mengecek progres, menyetujui jadwal, dan melihat tagihan lewat satu link dari tim kami.</p><small>Coba cek jadwal di contoh proyek ini. Anda bisa menyetujuinya atau meminta perubahan.</small></div>
-<div class="dash"><div class="row"><span class="demo">Proyek rekaan</span><small>24 peserta</small></div><h3>Asesmen promosi supervisor</h3><div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Tahap 5 dari 10 · Persiapan tes</small>
-<div class="tabs" role="group" aria-label="Informasi proyek"><button type="button" aria-pressed="true" data-panel="jadwal" aria-controls="jadwal">Jadwal</button><button type="button" aria-pressed="false" data-panel="dok" aria-controls="dok">Dokumen</button><button type="button" aria-pressed="false" data-panel="tagih" aria-controls="tagih">Tagihan</button></div>
+<section id="ruang" aria-labelledby="ruang-judul">
+<div class="wrap">
+ <div class="rt-kepala">
+  <div class="rt-papan"><svg width="40" height="40" viewBox="0 0 42 42" aria-hidden="true"><g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M5 36V21a16 16 0 0 1 32 0v15ZM12 36h26M20 14v3m-9 2 2 2m15-2-2 2"/></g><path fill="currentColor" d="M12 31a9 9 0 1 1 18 0Z"/></svg>Ruang Terang</div>
+  <h2 id="ruang-judul">Sudah sampai mana proyek Anda?</h2>
+  <p>Cukup satu link untuk cek jadwal, dokumen, dan tagihan. Coba buka salah satu map.</p>
+ </div>
+ <div class="rt-meja">
+  <div class="rt-pilih">
+   <div class="rt-adegan">
+    <img src="/assets/beranda/maskot.png" width="411" height="268" alt="" loading="lazy">
+    <div class="rt-pesan" aria-live="polite" aria-atomic="true"><b id="rt-topik">Jadwal tes</b><span id="rt-ucap">Coba cek jadwal tim Anda.</span></div>
+   </div>
+   <div class="rt-map" role="group" aria-label="Buka map proyek">
+<button type="button" style="--map:#FFD45E" data-panel="jadwal" aria-controls="jadwal" aria-pressed="true"><span aria-hidden="true" class="rt-kartu"></span><span class="rt-sampul"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#162B50" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="9" width="38" height="34" rx="6" fill="#fffdf7"/><path fill="#F4762B" d="M5 19v-4q0-6 6-6h26q6 0 6 6v4Z"/><path d="M15 5v8m18-8v8M17 30l5 5 10-10"/></svg>Jadwal</span></button>
+<button type="button" style="--map:#84B6F8" data-panel="dok" aria-controls="dok" aria-pressed="false"><span aria-hidden="true" class="rt-kartu"></span><span class="rt-sampul"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#162B50" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="10" width="29" height="33" rx="4" fill="#ffc342" transform="rotate(-9 21 26)"/><path d="M14 5h19l9 9v26H14Z" fill="#fffdf7"/><path d="M33 5v10h9M20 21h15M20 27h15M20 33h9"/></svg>Dokumen</span></button>
+<button type="button" style="--map:#FF9857" data-panel="tagih" aria-controls="tagih" aria-pressed="false"><span aria-hidden="true" class="rt-kartu"></span><span class="rt-sampul"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#162B50" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path fill="#fffdf7" d="M8 4h32v40l-6-4-5 4-5-4-5 4-5-4-6 4Z"/><path d="M15 12h18M15 18h10M15 32h5"/><circle cx="33" cy="30" r="10" fill="#FFD45E"/><path d="M29 30l3 3 5-6"/></svg>Tagihan</span></button>
+   </div>
+  </div>
+  <div class="rt-buku" role="group" aria-label="Contoh proyek asesmen">
+   <div class="rt-baris"><span class="rt-label">Contoh proyek</span><span>24 peserta</span></div>
+   <span class="rt-jepit" aria-hidden="true"></span>
+   <h3>Asesmen promosi supervisor</h3>
+   <div class="rt-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <small>Tahap 5 dari 10 · Persiapan tes</small>
 <div class="detail" id="jadwal"><div id="request"><h4>Senin, 18 Januari 2027</h4><p>09.00–12.00 WIB · Tes online</p><p>Apakah jadwal ini sesuai untuk tim Anda?</p><div class="actions"><button type="button" class="pill" id="yes">Setujui jadwal</button><button type="button" class="secondary" id="change">Minta perubahan</button></div></div>
 <div id="alternate" hidden><h4>Usulkan jadwal lain</h4><p>Tim Terang akan mengecek ketersediaannya.</p><div class="actions"><button type="button" class="pill" data-day="Selasa, 19 Januari">Selasa, 19 Jan</button><button type="button" class="pill" data-day="Rabu, 20 Januari">Rabu, 20 Jan</button><button type="button" class="mini" id="cancel">Kembali</button></div></div>
-<div id="result" hidden role="status" tabindex="-1"><h3 class="ok" id="state"></h4><p id="response"></p><p>Simulasi selesai. Tidak ada pesan yang dikirim.</p><button type="button" class="mini" data-reset>Ulangi contoh</button></div></div>
+<div id="result" hidden role="status" tabindex="-1"><h4 class="rt-stempel" id="state"></h4><p id="response"></p></div></div>
 <div class="detail" id="dok" hidden><h4>Dokumen kerja sama</h4><div class="row"><span>Penawaran</span><b class="ok">Disetujui</b></div><div class="row"><span>Perjanjian</span><b class="ok">Berlaku</b></div><div class="row"><span>Daftar peserta</span><b>Belum diterima</b></div><small>Kirim daftar peserta kepada psikolog pendamping paling lambat 15 Januari.</small></div>
-<div class="detail" id="tagih" hidden><h4>Tagihan uang muka</h4><div class="row"><span>Rp9.000.000</span><b class="ok">Lunas</b></div><p>Pembayaran tercatat pada 11 Januari 2027.</p><small>Nominal hanya untuk simulasi.</small></div></div></div>
-<div class="tools"><small>Contoh interaktif dengan data rekaan.</small><button type="button" class="mini" data-reset>Mulai ulang</button></div></section>
-
-<div style="height:72px"></div>
+<div class="detail" id="tagih" hidden><h4>Tagihan uang muka</h4><div class="row"><span>Rp9.000.000</span><b class="rt-stempel">Lunas</b></div><p>Pembayaran tercatat pada 11 Januari 2027.</p><small>Nominal hanya untuk simulasi.</small></div>
+   <div class="tools"><small>Simulasi. Pilihan Anda tidak dikirim.</small><button type="button" class="mini" data-reset>Mulai ulang</button></div>
+  </div>
+ </div>
+</div>
+</section>
 <section class="cerita" id="cerita"><div class="sinar" aria-hidden="true"></div><div class="wrap"><h2 class="h2">Ceritakan keputusanmu</h2><p class="lead">Satu kalimat juga cukup. Nanti kita cari jalannya bersama.</p>
 <div class="tulis"><label class="sr" for="isi">Keputusan yang sedang dihadapi</label><textarea id="isi" rows="2" maxlength="400" placeholder="Saya sedang bingung memilih..."></textarea><a class="btn sun" id="kirim" target="_blank" rel="noopener" href="https://wa.me/6285157781125?text=Halo%20Terang">Kirim lewat WhatsApp</a></div>
 <div class="ikuti"><span>Mau melihat-lihat dulu? Ikuti Titik Terang.</span><div class="kpsos"><a href="https://www.instagram.com/terang.consulting/" target="_blank" rel="noopener" aria-label="Instagram Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a><a href="https://www.threads.com/@terang.consulting" target="_blank" rel="noopener" aria-label="Threads Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M15.6 12v1.4a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.4 7"/></svg></a><a href="https://www.tiktok.com/@terang.consulting" target="_blank" rel="noopener" aria-label="TikTok Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3a5 5 0 0 0 5 5"/></svg></a><a href="https://www.youtube.com/@terangconsulting" target="_blank" rel="noopener" aria-label="YouTube Terang Consulting"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a></div></div></div></section>
@@ -412,15 +456,52 @@ body .tb-panel{bottom:16px;height:min(535px,calc(100dvh - 40px))}}
 <footer class="kpfoot"><div class="wrap"><nav aria-label="Menu bawah"><a href="/organisasi">Organisasi</a><a href="/personal">Personal</a><a href="/thinking-lab/">Thinking Lab</a><a href="/kerjasama">Kerja sama</a><a href="/daftar">Konsultasi karier</a><a href="/privasi">Privasi</a></nav><p>© 2027 Terang Consulting, Semarang · Ikon oleh Phosphor Icons (lisensi MIT)</p></div></footer><script>{const i=document.getElementById('isi'),k=document.getElementById('kirim');i.addEventListener('input',()=>{const s=i.value.trim();k.href='https://wa.me/6285157781125?text='+encodeURIComponent(s?'Halo Terang, saya ingin bercerita. '+s:'Halo Terang')})}</script><script>
 (()=>{
 const root=document.getElementById("ruang"), $=id=>root.querySelector("#"+id),all=s=>[...root.querySelectorAll(s)];
-function tab(v){for(const s of all('.detail'))s.hidden=s.id!==v;for(const b of all('[data-panel]'))b.setAttribute('aria-pressed',b.dataset.panel===v)}
-for(const b of all('[data-panel]'))b.onclick=()=>tab(b.dataset.panel);
-function statusView(key){for(const k of ['request','alternate','result'])$(k).hidden=k!==key}
-function result(text,p){$('state').textContent=text;$('response').textContent=p;statusView('result');$('result').focus({preventScroll:true})}
-$('yes').onclick=()=>result('Jadwal disetujui','Tes online dijadwalkan pada Senin, 18 Januari 2027 pukul 09.00–12.00 WIB.');
-$('change').onclick=()=>{statusView('alternate');all('[data-day]')[0].focus({preventScroll:true})};$('cancel').onclick=()=>{statusView('request');$('change').focus({preventScroll:true})};
-for(const b of all('[data-day]'))b.onclick=()=>result('Menunggu konfirmasi','Usulan baru untuk '+b.dataset.day+' pukul 09.00 WIB masih perlu dikonfirmasi tim Terang.');
-for(const b of all('[data-reset]'))b.onclick=()=>{statusView('request');tab('jadwal');$('yes').focus()};
-
+const map=all('[data-panel]'), buku=root.querySelector('.rt-buku');
+const pesan={
+ request:['Jadwal tes','Coba cek jadwal tim Anda.'],
+ alternate:['Usulan jadwal','Hari apa yang lebih sesuai?'],
+ setuju:['Jadwal disetujui','Sekarang, cek daftar peserta di map Dokumen.'],
+ tunggu:['Menunggu konfirmasi','Jadwal baru perlu dicek dulu, ya.'],
+ dok:['Dokumen','Tinggal daftar peserta yang belum masuk.'],
+ tagih:['Tagihan','Uang muka sudah lunas.']
+};
+let jadwal='request';
+function ucap(k){
+ $('rt-topik').textContent=pesan[k][0];
+ $('rt-ucap').textContent=pesan[k][1];
+}
+function tab(k){
+ for(const panel of all('.detail'))panel.hidden=panel.id!==k;
+ for(const b of map)b.setAttribute('aria-pressed',String(b.dataset.panel===k));
+ ucap(k==='jadwal'?jadwal:k);
+}
+for(const b of map)b.onclick=()=>{
+ tab(b.dataset.panel);
+ if(matchMedia('(max-width:860px)').matches && buku.getBoundingClientRect().bottom>innerHeight){
+  root.querySelector('.rt-map').scrollIntoView({block:'start'});
+ }
+};
+function statusView(k){
+ jadwal=k;
+ for(const id of ['request','alternate','result'])$(id).hidden=id!==((k==='tunggu'||k==='setuju')?'result':k);
+ ucap(k);
+}
+function result(k,teks){
+ $('state').textContent=pesan[k][0];
+ $('state').toggleAttribute('data-tunggu',k==='tunggu');
+ $('response').textContent=teks;
+ statusView(k);$('result').focus({preventScroll:true});
+}
+$('yes').onclick=()=>result('setuju','Tes online dijadwalkan pada Senin, 18 Januari 2027 pukul 09.00–12.00 WIB.');
+$('change').onclick=()=>{statusView('alternate');all('[data-day]')[0].focus({preventScroll:true})};
+$('cancel').onclick=()=>{statusView('request');$('change').focus({preventScroll:true})};
+for(const b of all('[data-day]'))b.onclick=()=>result('tunggu','Usulan Anda untuk '+b.dataset.day+' pukul 09.00 WIB masih perlu dikonfirmasi tim Terang.');
+root.querySelector('[data-reset]').onclick=()=>{statusView('request');tab('jadwal');$('yes').focus()};
+if('ResizeObserver' in window){
+ const pilih=root.querySelector('.rt-pilih');
+ const ukur=()=>root.style.setProperty('--batas',(pilih.offsetTop+pilih.offsetHeight)+'px');
+ const ob=new ResizeObserver(ukur);ob.observe(root);ob.observe(pilih);ukur();
+}
 })();
 </script><script>(()=>{
  const a=document.getElementById('ajukantim');
