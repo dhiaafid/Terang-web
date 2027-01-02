@@ -6,9 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0E1A35">
 <title>Kantor Terang</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/t51/ui.css">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{--bg:#FBF8F2;--ink:#141A2B;--muted:#525A6E;--hair:#E3DCCD;--navy:#142B5C;--deep:#0E1A35;--orange:#E06A1B;--sun:#F5B82E;--sky:#DCE6F7;--soft:#FCEBDD}
@@ -77,50 +75,222 @@ ul{padding-left:18px;margin:4px 0}
 button.kecil,a.kecil{text-decoration:none;display:inline-block;}
 button.kecil,a.kecil{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10px;font:inherit;font-size:14px}
+
+/* Kantor Terang */
+:root{--bg:#f4f6fa;--ink:#132342;--muted:#53637b;--hair:#dee4ee;--orange:#b4500f;--sun:#ffbe35;--soft:#fff1db;--sky:#eaf1fc;--side:246px;--header:68px;--shadow:0 2px 3px #142b5c05}
+html{scroll-padding-top:88px}
+body{font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+button,summary{font:inherit;cursor:pointer;color:inherit}
+button{background:none;border:0;padding:0}
+button:disabled{cursor:wait;opacity:.55}
+a{color:var(--navy)}.ui{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;flex:none;vertical-align:middle}
+#masuk{min-height:100dvh;padding:24px;justify-content:center;background:#eff2f8}
+.gate{width:min(910px,100%);display:grid;grid-template-columns:1fr 1fr;background:white;border-radius:24px;overflow:hidden;box-shadow:0 20px 66px #142b5c18}
+.welcome{background:linear-gradient(145deg,#0e1a35,#153674);min-height:505px;position:relative;isolation:isolate;overflow:hidden;padding:44px;color:white}
+.gatecopy{margin-top:52px;font-weight:800;font-size:42px;line-height:1.12;letter-spacing:-.055em}
+.dawn{width:125%;aspect-ratio:1;position:absolute;bottom:0;left:55%;transform:translate(-50%,57%);border-radius:100%;background:#29519a;z-index:-1;box-shadow:0 0 0 38px #2a51964a,0 0 0 78px #2a519636}
+.dawn i{border-radius:100%;position:absolute;inset:9%;background:#4877b5}.dawn i:nth-child(2){inset:17%;background:#ef883f}.dawn i:nth-child(3){inset:25%;background:#ffc045}.dawn i:nth-child(4){inset:33%;background:#fff7de}
+.signin{margin:auto;padding:48px 34px;text-align:center}#masuk h1{font-size:27px;letter-spacing:-.04em;margin:34px 0 10px}#masuk p{margin:0 auto 28px;max-width:35ch}
+.signin a{display:inline-block;margin-top:36px;font-size:13px;text-decoration:none;font-weight:650}
+#kantor{padding-left:var(--side);min-height:100dvh}
+#bilah{position:fixed;left:0;top:0;bottom:0;width:var(--side);background:#0e1a35;display:flex;flex-direction:column;color:white;z-index:30}
+.sidebrand,.brand,.head,.crumb,.finder,#akun summary,.deskhead,.cap,.toolrow,.cmd,.plain,.find,.square,.statline{display:flex;align-items:center}
+.sidebrand{height:var(--header);padding:0 20px;justify-content:space-between;flex:none;border-bottom:1px solid #ffffff14}
+.brand{font-size:19px;font-weight:750;letter-spacing:-.045em;gap:11px}.brand b{color:#ffc14a}
+.mark{display:block;width:37px;height:37px;border-radius:11px;position:relative;overflow:hidden;background:#fbf8f2;flex:none}
+.mark img{position:absolute;width:78px;height:auto;top:1px;left:4px;clip-path:inset(0 61% 0 0)}
+nav.tab{display:block;overflow:auto;scrollbar-width:thin;scrollbar-color:#40516e transparent;background:none;border:0;padding:5px 12px 24px;overscroll-behavior:contain}
+.groupname{color:#91a4c8;text-transform:uppercase;font-size:10px;font-weight:750;letter-spacing:.13em;padding:0 12px;margin:18px 0 6px}
+.modgroup:not(:has(button:not([hidden]))){display:none}
+nav.tab button{display:flex;align-items:center;width:100%;min-height:39px;border:0;background:none;color:#d4def1;gap:12px;font-size:13px;font-weight:550;border-radius:8px;padding:9px 12px;text-align:left;margin:2px 0;line-height:1.3}
+nav.tab button .ui{color:#a5b8dd}
+nav.tab button:hover{background:#192d53;color:white}nav.tab button.on{background:#253a62;color:white;font-weight:750;box-shadow:inset 3px 0 var(--sun)}
+nav.tab button.on .ui{color:var(--sun)}nav.tab .jml{margin-left:auto;background:var(--sun);color:var(--ink);padding:3px 7px}
+.head{height:var(--header);background:#fff;padding:0 clamp(16px,3vw,46px);color:var(--ink);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--hair);gap:20px}
+.crumb{color:var(--muted);gap:10px;font-size:13px}.crumb .ui{width:14px;color:#8594ac}.crumb b{color:var(--ink)}
+.finder,.find{gap:10px;background:#fff;border:1px solid var(--hair);border-radius:9px;color:var(--muted);padding:0 12px;font-weight:500;font-size:13px;height:39px}
+.finder{margin-left:auto;width:clamp(175px,22vw,290px);background:#f6f8fc}.finder kbd{margin-left:auto;border:1px solid var(--hair);border-radius:5px;background:white;font:inherit;font-size:11px;padding:1px 5px}
+.square{justify-content:center;width:40px;height:40px;border-radius:8px}.square:hover,.finder:hover,.plain:hover{background:#eef3fc}
+#tutup,#menuK{display:none}
+#akun{position:relative}
+#akun summary{gap:9px;list-style:none;font-weight:650;font-size:13px}
+.avatar,.spot{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;font-size:12px;font-weight:800;background:#e3edff;color:#19418b}
+#inisial{border-radius:50%;background:#ffe7af;color:#6d4109;font-size:15px}
+.profile{position:absolute;right:0;top:46px;background:#fff;box-shadow:0 12px 40px #0e1a3524;padding:18px;border:1px solid var(--hair);border-radius:12px;font-size:13px;min-width:210px;overflow-wrap:anywhere;max-width:87vw}
+#keluar{display:block;margin-top:12px;color:#af281d;font-weight:750}
+#memuat{position:absolute;bottom:-2px;left:0;right:0;height:3px;overflow:hidden}#memuat:before{content:'';display:block;width:35%;height:100%;background:var(--sun);animation:cargar 1.4s linear infinite}
+@keyframes cargar{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+#finder{padding:0;color:var(--ink);width:min(92vw,540px);margin:10vh auto;border:0;border-radius:16px;box-shadow:0 24px 100px #0e1a3544}
+#finder::backdrop,#layar{background:#08132d80;backdrop-filter:blur(3px)}
+.cmd{gap:10px;padding:10px 14px;border-bottom:1px solid var(--hair)}
+.cmd input,.find input{background:transparent;border:0;outline:none;padding:0;min-width:0;font-size:inherit}.cmd input{font-size:16px}
+.find:focus-within{box-shadow:0 0 0 3px #2366ef33;border-color:#4064af}
+#temuan{max-height:60vh;overflow:auto;padding:12px}#temuan button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;text-align:left;padding:10px;border-radius:8px}#temuan button:hover,#temuan button:focus-visible{background:var(--sky)}
+#ruangKerja{max-width:1530px;padding:0 clamp(16px,3vw,46px)}
+section{padding:28px 0 64px;overflow-wrap:anywhere}
+h1,section>h2:first-child{font-weight:800;letter-spacing:-.04em;line-height:1.23;font-size:clamp(24px,2.5vw,32px);margin:0 0 8px}h2{font-size:17px;letter-spacing:-.03em}
+.lead{margin-bottom:20px;max-width:85ch;line-height:1.65}
+#tanggal,.jumlah,#krJumlah{color:var(--muted);font-size:13px}
+.deskhead,.cap{justify-content:space-between;gap:12px}.plain{font-size:13px;font-weight:700;gap:8px;background:white;min-height:40px;justify-content:center;padding:8px 14px;border-radius:8px;border:1px solid var(--hair);white-space:nowrap;box-shadow:var(--shadow)}.plain .ui{width:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:25px 0 22px}
+.stats button,.panel,.fold,.box,.pst,#ringkasPagi:not(:empty){background:white;border:1px solid var(--hair);border-radius:14px;box-shadow:var(--shadow)}
+.stats button{display:grid;grid-template-columns:36px 1fr 16px;text-align:left;column-gap:10px;align-items:center;font-size:13px;font-weight:650;padding:19px}
+.stats button:hover,.record:hover{border-color:#9aadca}
+.stats button>svg{width:16px;color:#7c8aa2}
+.stats button:first-child .spot{background:#ffedc6;color:#975514}.stats button:last-child .spot{background:#dcf6ea;color:#107452}
+.stats b,.stats small{grid-column:1/-1}.stats b{font-size:32px;line-height:1.25;margin:14px 0 4px;letter-spacing:-.045em}
+.stats small,.recordtitle small,#daftarF small{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(315px,1fr);gap:20px;align-items:start}
+.panel{padding:19px 21px;min-width:0}.lajur{display:grid;gap:18px;min-width:0}.cap h2{margin:0}.cap select,.toolrow select{width:auto;font-size:13px;min-height:36px;padding:6px 9px;border-radius:8px;max-width:100%}
+.find{margin:16px 0 8px}.find .ui,.finder .ui{width:17px}
+#daftarSetuju .pst{border:none;box-shadow:none;border-radius:0;border-bottom:1px solid #e8edf4;margin:0;padding:0}
+#daftarSetuju .pst:last-child{border-bottom:0}
+#daftarSetuju summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:6px 12px;padding:16px 0;align-items:center}
+summary::-webkit-details-marker{display:none}
+#daftarSetuju .meta,time{color:var(--muted);font-size:12px}
+#daftarSetuju .yang{font-size:14px;margin:0;grid-column:1/3}
+#daftarSetuju summary .ui{grid-column:3;grid-row:1/4;color:var(--muted)}
+[open]>summary>.ui{transform:rotate(180deg)}
+.state{grid-column:1/3;justify-self:start;background:#eef2fa;color:#455b82;padding:3px 9px;border-radius:6px;font-size:11.5px;font-weight:700}
+.state.mine{background:#fff0d1;color:#8c4c03}
+.inside,.recordinside{padding:16px;background:#f7f9fd;border-radius:10px;margin:0 0 14px}
+.inside label{font-size:13px}.inside textarea{margin-top:6px}
+.currency{color:var(--muted);font-size:11px;letter-spacing:.09em}
+.switcher{display:flex;background:#f0f3f8;border-radius:9px;margin:16px 0 4px;padding:4px}.switcher button{flex:1;min-height:32px;border-radius:6px;font-size:12px;color:var(--muted);font-weight:650}
+.switcher button[aria-pressed=true]{background:white;color:var(--navy);box-shadow:0 1px 4px #13234222}
+#daftarF{max-height:342px;overflow:auto}
+#daftarF button,#cepat button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:13px 0;font-weight:650;border-bottom:1px solid #e9eef6;font-size:13px}
+#daftarF button:last-child,#cepat button:last-child{border:0;padding-bottom:6px}
+#daftarF b,#cepat button svg:last-child{margin-left:auto}
+#daftarF small{font-size:11.5px;margin-top:3px}
+#daftarF .ui,#cepat .ui{color:#647da8;width:16px}
+#daftarF button:hover,#cepat button:hover,summary:hover{color:#1d56a8}
+#ringkasPagi:not(:empty){margin-top:20px;padding:18px 21px}
+#ringkasPagi pre{overflow-wrap:anywhere}
+#sMsg{margin:10px 0;font-size:13px}.msg:empty,#sMsg:empty{display:none}
+section:not(#setuju):not(#karir):not(#klienTab):not(#pengunjung):not(#pemilik){max-width:920px}
+#tagihan,#masukUang,#keluarUang,#laporan{margin:28px 0;padding:clamp(18px,3vw,36px);background:white;border:1px solid var(--hair);border-radius:16px;max-width:795px!important}
+input,select,textarea{border-radius:8px;font-size:14px;max-width:100%;min-width:0;padding:10px 12px;border:1px solid #ccd6e6}
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--navy)}label{font-weight:650;font-size:13px;margin:18px 0 5px}
+.help{line-height:1.55}.dua-kol{gap:16px}.dua-kol>*,.box .r>*,.pst .atas>*{min-width:0}
+.box .r{align-items:baseline;flex-wrap:wrap}.box .r b,button.kecil,a.kecil{white-space:normal}
+.btn,.pst .aksi button,button.kecil,a.kecil{border-radius:8px;font-size:13px;min-height:38px;font-weight:700}
+.btn,.solid{background:var(--navy);color:white;border:1px solid var(--navy);width:fit-content;padding:11px 18px}
+.btn:hover:not(:disabled),.solid:hover{background:#214680;color:white}
+.btn.dua,button.kecil,a.kecil{border-color:#c2cde0}
+.btn.dua:hover:not(:disabled),button.kecil:hover,a.kecil:hover{background:#edf3fc;color:var(--navy)}
+.pst .aksi{flex-wrap:wrap}.pst .aksi button{flex:1 1 108px}.pst .aksi [data-k=Tolak]{color:#a62c20}
+.sub{border-bottom:1px solid var(--hair);margin:16px 0;gap:4px 10px}
+.sub button{border-radius:0;background:none;border:0;border-bottom:3px solid transparent;padding:10px 9px;color:var(--muted);min-height:42px}
+.sub button.on{background:none;border-color:var(--sun);color:var(--navy)}
+.box,.pst{padding:18px}.pg-t{table-layout:auto}.pg-angka{grid-template-columns:repeat(auto-fit,minmax(162px,1fr))}
+#kRingkas .box{display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:12px}
+#kRingkas .r{flex:1 1 260px;display:grid;color:var(--muted);font-size:13px}#kRingkas b{font-size:20px;color:var(--navy)}
+.toolrow{flex-wrap:wrap;gap:10px;margin:18px 0 12px}.toolrow .find{margin:0;flex:1 1 210px}.toolrow select{height:40px}
+.record summary{display:flex;align-items:center;gap:16px;list-style:none;min-height:64px;padding:12px 18px}
+.record{padding:0;margin-top:8px;border-radius:10px}
+.record summary>.ui{width:16px}.record .lencana{min-width:102px;text-align:center}
+.record:nth-child(3n) .avatar{background:#fff0d2;color:#885319}.record:nth-child(3n+2) .avatar{background:#dff4ee;color:#166452}
+.recordtitle{flex:1}.recordcount{font-size:13px;color:var(--muted)}.recordinside{margin:0 12px 12px}.recordinside .help{flex-wrap:wrap}
+.recordinside .yang,.recordinside .atas .lencana{display:none}.recordinside .help>span{flex-wrap:wrap}
+.fold{margin-top:12px;border-radius:10px}.fold summary{font-weight:700;padding:16px 18px}.formbody{padding:0 18px 20px;max-width:800px}
+#krSabtu{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+#krSabtu h3{grid-column:1/-1}#krSabtu .box{margin:0!important}
+#krDaftar .box{margin-top:10px}
+.kr-guide{font-size:13px;color:var(--muted);margin-bottom:20px;max-width:720px}.kr-guide summary{color:#234887;cursor:pointer;font-weight:650}
+#krDaftar .kr-card{padding:0;border-radius:10px}
+.kr-card>summary{display:flex;align-items:center;gap:12px;padding:14px 18px;list-style:none;cursor:pointer}
+.kr-card>summary .ui{width:16px;flex-shrink:0}.kr-card .lencana{white-space:normal;max-width:45%;text-align:center}
+.kr-body{padding:14px 18px 18px;border-top:1px solid var(--hair)}
+#masukUang,#keluarUang{max-width:970px!important}.uang-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;margin:20px 0 10px}
+.uang-form>div{min-width:0}.uang-form label{margin-top:0}.uang-form .help{margin-top:5px;font-size:12px}.uang-form .panjang{grid-column:1/-1}
+.uang-form input,.uang-form select{height:44px;width:100%}.uang-form input[type=file]{padding:8px;border-style:dashed;background:#f7f9fc;font-size:13px}
+@media(max-width:680px){.uang-form{grid-template-columns:minmax(0,1fr)}.kr-card>summary{padding:13px;gap:7px}.kr-card .lencana{font-size:11px}.kr-card small{display:block}}
+#krDaftar input[type=text]{display:block}
+@media(min-width:941px) and (max-height:930px){nav.tab button{min-height:34px;padding:7px 11px;margin:0}.groupname{margin:12px 0 4px}}
+@media(max-width:1120px){:root{--side:222px}.workspace{grid-template-columns:1fr}.lajur{grid-template-columns:1fr 1fr}.stats{gap:10px}.stats button{padding:14px;column-gap:5px}.sidebrand{padding:0 14px}}
+@media(max-width:940px){
+ :root{--header:60px;--side:261px}#kantor{padding-left:0}
+ #bilah{transform:translateX(-105%);visibility:hidden}#bilah.terbuka{transform:none;visibility:visible}
+ #layar{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:22}
+ #menuK,#tutup{display:flex}nav.tab button{min-height:44px}.head{gap:10px;padding-inline:12px}.crumb b{font-size:15px}
+ #areaK,.crumb svg,.finder kbd,#namaAkun{display:none}.finder{width:auto}
+ select,input,textarea,.find input,.toolrow select{font-size:16px}.find{height:44px}
+}
+@media(max-width:720px){
+ .gate{grid-template-columns:1fr}.welcome{min-height:152px;padding:22px}.dawn{width:76%;left:88%;bottom:22%}.gatecopy{font-size:22px;margin-top:16px}.signin{padding:24px 14px}.signin img{display:none}#masuk h1{margin-top:6px;font-size:23px}#masuk{padding:10px}
+ .stats{grid-template-columns:1fr;margin:20px 0 14px;border:1px solid var(--hair);border-radius:14px;background:white;gap:0;padding:0 14px}
+ .stats button{grid-template-columns:32px 1fr auto 14px;gap:0 10px;background:none;box-shadow:none;border:none;border-radius:0;padding:12px 0;font-size:13px}
+ .stats button+button{border-top:1px solid var(--hair)}
+ .stats .spot{grid-row:1/3;width:32px;height:32px}.stats button>svg{grid-row:1/3;grid-column:4}
+ .stats b{grid-row:1/3;grid-column:3;font-size:22px;margin:0}.stats small{grid-column:2;font-size:12px}
+ .workspace,.lajur{grid-template-columns:100%;gap:14px}.panel{padding:15px}
+ .finder span,#akun summary svg{display:none}.finder{width:40px;padding:0;justify-content:center;background:none;border:0}.head{gap:6px}
+ .crumb b{font-size:14px}.plain{font-size:12px;padding:9px 10px}
+ section{padding-top:20px}.dua-kol{flex-direction:column;gap:2px}.dua-kol>button{flex:auto}
+ .record summary{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:5px 10px;padding:12px}
+ .record .avatar{grid-row:1/3}.record summary>.ui{grid-row:1/3;grid-column:3}.record .lencana{grid-column:2;justify-self:start;min-width:0}.recordcount{display:none}
+ .toolrow .find{flex:1 0 100%}.toolrow select{flex:1 1 135px;min-width:0}
+ .btn{width:100%}.sub{gap:0 6px}.sub button{padding:9px 6px}.box,.pst:not(.record){padding:14px}
+ .cap{flex-wrap:wrap}.pg-t{display:block;overflow:auto}.pg-angka{grid-template-columns:1fr 1fr}
+ #tanggal{font-size:12px}#daftarSetuju summary{gap:5px 8px}#daftarSetuju .meta,time{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <span class="logo"><img src="logo.png" alt="Terang Consulting"></span>
-  <div class="akun" id="akun" hidden><span id="email"></span><br><button id="keluar">Keluar</button></div>
-</div></header>
-
-<div id="masuk"><div class="wrap"><div class="kartu">
-  <h1>Kantor Terang</h1>
-  <p>Masuk dengan akun Google yang terdaftar untuk membuka tagihan, uang masuk, pengeluaran, dan persetujuan.</p>
-  <div id="tombolGoogle"></div>
-  <div class="msg err" id="masukMsg"></div>
-</div></div></div>
-
+<div id="masuk"><div class="gate">
+<div class="welcome"><div class="brand"><span class="mark"><img alt="" width="110" height="50" src="/assets/beranda/logo.png"></span><span>Kantor <b>Terang</b></span></div><div class="dawn" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="gatecopy">Ruang kerja<br>tim Terang.</div></div>
+<div class="signin"><img src="/assets/beranda/logo.png" width="112" alt="Terang Consulting"><h1>Selamat datang</h1><p>Gunakan akun Google yang terdaftar untuk masuk ke Kantor Terang.</p><div id="tombolGoogle"></div><div class="msg err" role="alert" id="masukMsg"></div><a href="/">← Kembali ke beranda</a></div></div></div>
 <div id="kantor" hidden>
-<nav class="tab">
-  <button data-t="setuju" class="on">Persetujuan<span class="jml" id="jmlSetuju" hidden></span></button>
-  <button data-t="tagihan">Buat tagihan</button>
-  <button data-t="masukUang">Uang masuk</button>
-  <button data-t="keluarUang">Pengeluaran</button>
-  <button data-t="tim">Tim</button>
-  <button data-t="asesmen">Asesmen</button>
-  <button data-t="klienTab">Klien</button>
-  <button data-t="laporan">Laporan</button>
-  <button data-t="karir">Konsultasi karir</button>
-  <button data-t="sesudah">Sesudah order</button>
-  <button data-t="pelatihan">Pelatihan</button>
-  <button data-t="pribadi" id="tabPribadi" hidden>Klien pribadi</button>
-  <button data-t="kepatuhan">Kepatuhan</button>
-  <button data-t="pengunjung" id="tabPengunjung" hidden>Pengunjung</button>
-  <button data-t="pemilik" id="tabPemilik" hidden>Pemilik</button>
-  <button data-t="mutasi" id="tabMutasi" hidden>Mutasi bank</button>
-</nav>
-<div class="wrap">
-
+<button id="layar" aria-label="Tutup menu" hidden></button>
+<aside id="bilah"><div class="sidebrand"><div class="brand"><span class="mark"><img alt="" width="110" height="50" src="/assets/beranda/logo.png"></span><span>Kantor <b>Terang</b></span></div><button id="tutup" class="square" aria-label="Tutup menu"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<nav class="tab" aria-label="Modul Kantor"><div class="modgroup"><div class="groupname">Ruang kerja</div><button data-t="setuju" class="on" aria-controls="setuju"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Ringkasan</span><span class="jml" id="jmlSetuju" hidden></span></button>
+<button data-t="klienTab" aria-controls="klienTab"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 20v-1a5 5 0 00-5-5H7a5 5 0 00-5 5v1M12 7a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0M16 4a3.5 3.5 0 010 7M17 14q5 1 5 6"/></svg><span>Klien & penawaran</span></button>
+<button data-t="karir" aria-controls="karir"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1M7 3v4m10-4v4M3 10h18m-14 5h3m4 0h3"/></svg><span>Konsultasi karier</span></button>
+<button data-t="pribadi" id="tabPribadi" hidden aria-controls="pribadi"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0M4 21a8 7 0 0116 0"/></svg><span>Klien pribadi</span></button>
+</div><div class="modgroup"><div class="groupname">Operasional</div><button data-t="asesmen" aria-controls="asesmen"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8.5 14l2.5 2.5 5-5"/></svg><span>Asesmen</span></button>
+<button data-t="pelatihan" aria-controls="pelatihan"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v8"/></svg><span>Pelatihan</span></button>
+<button data-t="tim" aria-controls="tim"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6a3 3 0 11-6 0 3 3 0 016 0M6 20v-3a6 5 0 0112 0v3M4 6a3 3 0 010 6m16-6a3 3 0 000 6M2 20v-2q0-2 2-3m18 5v-2q0-2-2-3"/></svg><span>Tim & honor</span></button>
+<button data-t="sesudah" aria-controls="sesudah"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v5H3zM5 9v11h14V9m-9 4h4"/></svg><span>Penutupan order</span></button>
+</div><div class="modgroup"><div class="groupname">Keuangan</div><button data-t="tagihan" aria-controls="tagihan"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6m-6 5h3"/></svg><span>Buat tagihan</span></button>
+<button data-t="masukUang" aria-controls="masukUang"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5L5 19M5 7v12h12"/></svg><span>Uang masuk</span></button>
+<button data-t="keluarUang" aria-controls="keluarUang"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M7 5h12v12"/></svg><span>Pengeluaran</span></button>
+<button data-t="mutasi" id="tabMutasi" hidden aria-controls="mutasi"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6zM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/></svg><span>Mutasi bank</span></button>
+</div><div class="modgroup"><div class="groupname">Pengelolaan</div><button data-t="laporan" aria-controls="laporan"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10h3v10zM11 20V4h3v16zM18 20v-7h3v7z"/></svg><span>Laporan bulanan</span></button>
+<button data-t="pemilik" id="tabPemilik" hidden aria-controls="pemilik"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM9 7V4h6v3M3 12q9 4 18 0m-9 0v4"/></svg><span>Laporan pemilik</span></button>
+<button data-t="kepatuhan" aria-controls="kepatuhan"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v5q0 7-8 11-8-10-8-11V6zM8 12l3 3 5-6"/></svg><span>Kepatuhan</span></button>
+<button data-t="pengunjung" id="tabPengunjung" hidden aria-controls="pengunjung"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 11-20 0 10 10 0 0120 0M2 12h20M12 2q8 10 0 20-8-10 0-20"/></svg><span>Pengunjung web</span></button>
+</div></nav>
+</aside>
+<header class="head"><button id="menuK" class="square" aria-expanded="false" aria-controls="bilah" aria-label="Buka menu"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="crumb"><span id="areaK"></span><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><b id="modK">Ringkasan</b></div>
+<button class="finder" id="bukaCari" aria-label="Cari menu"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6"/></svg><span>Cari menu</span><kbd>Ctrl K</kbd></button>
+<details id="akun" hidden><summary aria-label="Menu akun"><span id="inisial" class="avatar"></span><span id="namaAkun"></span><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="profile"><span id="email"></span><button id="keluar">Keluar</button></div></details>
+<div id="memuat" hidden role="status" aria-label="Memuat data"></div>
+</header>
+<dialog id="finder" aria-label="Cari menu"><div class="cmd"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6"/></svg><input id="kata" type="search" placeholder="Cari modul atau halaman…" aria-label="Cari modul atau halaman"><button class="square" aria-label="Tutup pencarian" id="tutupCari"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="temuan"></div></dialog>
+<div class="wrap" id="ruangKerja">
 <section id="setuju" class="on">
-  <h2>Menunggu persetujuan</h2>
-  <p class="lead">Tagihan, pengeluaran, dan dokumen order yang perlu diputuskan.</p>
-  <div id="daftarSetuju"></div>
-  <div class="msg" id="sMsg"></div>
-  <div id="ringkasPagi" style="margin-top:18px"></div>
+<div class="deskhead"><div><h1 id="sapaan">Ringkasan kerja</h1><div id="tanggal"></div></div><button class="plain" id="segar"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11a9 9 0 10-2 7M21 4v7h-7"/></svg> Perbarui</button></div>
+<div class="stats">
+<button data-box="mine"><span class="spot"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8.5 14l2.5 2.5 5-5"/></svg></span><span>Perlu keputusan Anda</span><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><b id="punya">—</b><small id="semua"></small></button>
+<button data-box="order"><span class="spot"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM9 7V4h6v3M3 12q9 4 18 0m-9 0v4"/></svg></span><span>Order dengan sisa tagihan</span><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><b id="countO">—</b><small id="totalO"></small></button>
+<button data-box="inv"><span class="spot"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6m-6 5h3"/></svg></span><span>Menunggu pembayaran</span><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><b id="countI">—</b><small id="totalI"></small></button>
+</div>
+<div class="workspace">
+<div class="panel" id="queue"><div class="cap"><h2>Persetujuan</h2><select id="milik" aria-label="Filter persetujuan"><option value="all">Semua</option><option value="mine">Giliran saya</option><option value="other">Pihak lain</option></select></div>
+<label class="find"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6"/></svg><input id="cariP" type="search" aria-label="Cari persetujuan" placeholder="Cari dokumen atau nomor"></label>
+<div class="msg" id="sMsg" role="status"></div><div id="daftarSetuju"></div><div id="tidakAda" class="kosong" hidden></div>
+</div>
+<div class="lajur"><div class="panel" id="keuangan"><div class="cap"><h2>Keuangan</h2><span class="currency">IDR</span></div>
+<div class="switcher"><button id="tInv" aria-pressed="true">Tagihan terbuka</button><button id="tOrderK" aria-pressed="false">Sisa order</button></div>
+<div id="daftarF"></div></div>
+<div class="panel" id="cepat"><h2>Akses cepat</h2>
+<button data-pindah="klienTab"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 20v-1a5 5 0 00-5-5H7a5 5 0 00-5 5v1M12 7a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0M16 4a3.5 3.5 0 010 7M17 14q5 1 5 6"/></svg> Klien & penawaran <svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button data-pindah="karir"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1M7 3v4m10-4v4M3 10h18m-14 5h3m4 0h3"/></svg> Jadwal konsultasi <svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button data-pindah="keluarUang"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M7 5h12v12"/></svg> Catat pengeluaran <svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div></div>
+<div id="ringkasPagi"></div>
 </section>
-
 <section id="tagihan">
   <h2>Buat tagihan ke klien</h2>
   <p class="lead">Pilih order dan jenis tagihan. Jumlah dan pajak dihitung otomatis.</p>
@@ -138,23 +308,23 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
 <section id="masukUang">
   <h2>Catat uang masuk</h2>
   <p class="lead">Pakai setelah klien membayar. Kuitansi dan Buku Kas dibuat otomatis.</p>
-  <label for="mInv">Tagihan yang dibayar</label>
-  <select id="mInv"></select>
-  <label for="mTgl">Tanggal uang masuk</label>
-  <input type="date" id="mTgl">
-  <label for="mDiterima">Uang yang masuk ke rekening (Rp)</label>
-  <div class="help">Lihat di mutasi rekening. Biasanya tagihan dikurangi pajak yang dipotong klien.</div>
-  <input type="number" inputmode="numeric" id="mDiterima" min="0" step="1">
-  <label for="mPph">Pajak yang dipotong klien (Rp)</label>
-  <div class="help">Isi 0 apabila klien membayar penuh. Angka awal adalah perkiraan sistem.</div>
-  <input type="number" inputmode="numeric" id="mPph" min="0" step="1">
-  <label for="mNoBp">Nomor bukti potong</label>
-  <div class="help">Bukti potong adalah surat dari klien yang menyatakan pajak sudah mereka setorkan. Boleh dikosongkan dulu.</div>
-  <input type="text" id="mNoBp">
-  <label for="mTf">Bukti transfer</label>
-  <input type="file" id="mTf" accept="image/*,application/pdf">
-  <label for="mBp">Berkas bukti potong</label>
-  <input type="file" id="mBp" accept="image/*,application/pdf">
+  <div class="uang-form"><div><label for="mInv">Tagihan yang dibayar</label>
+  <select id="mInv"></select></div>
+<div><label for="mTgl">Tanggal uang masuk</label>
+  <input type="date" id="mTgl"></div>
+<div><label for="mDiterima">Uang yang masuk ke rekening (Rp)</label>
+  
+  <input type="number" inputmode="numeric" id="mDiterima" min="0" step="1"><div class="help">Cocokkan dengan mutasi rekening.</div></div>
+<div><label for="mPph">Pajak yang dipotong klien (Rp)</label>
+  
+  <input type="number" inputmode="numeric" id="mPph" min="0" step="1"><div class="help">Perkiraan awal. Isi 0 jika dibayar penuh.</div></div>
+<div class="panjang"><label for="mNoBp">Nomor bukti potong</label>
+  
+  <input type="text" id="mNoBp"><div class="help">Boleh dikosongkan jika bukti belum diterima.</div></div>
+<div><label for="mTf">Bukti transfer</label>
+  <input type="file" id="mTf" accept="image/*,application/pdf"></div>
+<div><label for="mBp">Berkas bukti potong</label>
+  <input type="file" id="mBp" accept="image/*,application/pdf"></div></div>
   <div id="mCek"></div>
   <button class="btn" id="mKirim">Catat sebagai lunas</button>
   <div class="msg" id="mMsg"></div>
@@ -163,20 +333,19 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
 <section id="keluarUang">
   <h2>Catat pengeluaran</h2>
   <p class="lead">Setiap uang keluar untuk Terang dicatat di sini, termasuk yang dibayar dari rekening pribadi.</p>
-  <label for="kTgl">Tanggal</label>
-  <input type="date" id="kTgl">
-  <label for="kKat">Untuk apa</label>
-  <select id="kKat"></select>
-  <label for="kUraian">Keterangan singkat</label>
-  <input type="text" id="kUraian" placeholder="Contoh: bensin ke kampus klien">
-  <label for="kOrder">Order terkait</label>
-  <div class="help">Boleh dikosongkan apabila bukan untuk order tertentu.</div>
-  <select id="kOrder"></select>
-  <label for="kJumlah">Jumlah (Rp)</label>
-  <input type="number" inputmode="numeric" id="kJumlah" min="0" step="1">
-  <div class="help" id="kBatas"></div>
-  <label for="kNota">Foto nota</label>
-  <input type="file" id="kNota" accept="image/*,application/pdf">
+  <div class="uang-form"><div><label for="kTgl">Tanggal</label>
+  <input type="date" id="kTgl"></div>
+<div><label for="kKat">Untuk apa</label>
+  <select id="kKat"></select></div>
+<div><label for="kUraian">Keterangan singkat</label>
+  <input type="text" id="kUraian" placeholder="Contoh: bensin ke kampus klien"></div>
+<div><label for="kOrder">Order terkait</label>
+  
+  <select id="kOrder"></select><div class="help">Opsional untuk biaya umum.</div></div>
+<div><label for="kJumlah">Jumlah (Rp)</label>
+  <input type="number" inputmode="numeric" id="kJumlah" min="0" step="1"><div class="help" id="kBatas"></div></div>
+<div><label for="kNota">Foto nota</label>
+  <input type="file" id="kNota" accept="image/*,application/pdf"></div></div>
   <button class="btn" id="kKirim">Catat pengeluaran</button>
   <div class="msg" id="kMsg"></div>
 </section>
@@ -413,11 +582,13 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
   </div>
 
   <div class="bag on" id="kLembaga">
-    <button class="btn dua" id="kTarik" style="margin-top:6px">Tarik isian formulir web sekarang</button>
+    <div class="toolrow"><label class="find"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6"/></svg><input type="search" placeholder="Cari klien, kontak atau order" aria-label="Cari klien, kontak atau order" id="kCari"></label><select id="kFilter" aria-label="Filter status"></select>
+<button class="plain" id="kTarik" title="Ambil pengajuan dari formulir web"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11a9 9 0 10-2 7M21 4v7h-7"/></svg> Ambil dari web</button>
+<button class="plain solid" id="tambahKl"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg> Tambah lembaga</button></div><div class="jumlah" id="jumlahLembaga"></div>
+
     <div class="msg" id="kTarikMsg"></div>
-    <div id="kDaftar"></div>
-    <div id="kHasilKirim"></div>
-    <h2 style="margin-top:22px" id="kFormJudul">Catat percakapan</h2>
+    <div id="kHasilKirim"></div><div id="kDaftar"></div><div class="kosong" id="kNihil" hidden>Tidak ada klien yang cocok.</div>
+    <details class="fold" id="f-percakapan"><summary id="kFormJudul">Catat percakapan</summary><div class="formbody">
     <label for="iKlien">Lembaga</label><select id="iKlien"></select>
     <div class="dua-kol">
       <div><label for="iSaluran">Saluran</label><select id="iSaluran"></select></div>
@@ -432,7 +603,8 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
     <button class="btn" id="iKirim">Simpan percakapan</button>
     <div class="msg" id="iMsg"></div>
 
-    <h2 style="margin-top:22px">Ubah status atau buat peluang</h2>
+    </div></details>
+<details class="fold" id="f-peluang"><summary>Ubah status atau buat peluang</summary><div class="formbody">
     <label for="sKlien2">Lembaga</label><select id="sKlien2"></select>
     <div class="dua-kol">
       <div><label for="sStatus2">Status</label><select id="sStatus2"></select></div>
@@ -444,7 +616,8 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
     <button class="btn dua" id="sPeluang2">Buat peluang</button>
     <div class="msg" id="sMsg2"></div>
 
-    <h2 style="margin-top:22px">Tambah kontak</h2>
+    </div></details>
+<details class="fold" id="f-kontak"><summary>Tambah kontak</summary><div class="formbody">
     <label for="tKlien">Lembaga</label><select id="tKlien"></select>
     <div class="dua-kol">
       <div><label for="tNama">Nama</label><input type="text" id="tNama"></div>
@@ -458,7 +631,8 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
     <button class="btn dua" id="ktKirim">Simpan kontak</button>
     <div class="msg" id="ktMsg"></div>
 
-    <h2 style="margin-top:22px">Tambah lembaga</h2>
+    </div></details>
+<details class="fold" id="f-lembaga"><summary>Tambah lembaga</summary><div class="formbody">
     <label for="lbNama">Nama lembaga</label><input type="text" id="lbNama">
     <div class="dua-kol">
       <div><label for="lbTarif">Tarif</label><select id="lbTarif"><option>Korporasi</option><option>Instansi dan kampus</option></select></div>
@@ -473,7 +647,8 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
       <div><label for="lbEmail">Email</label><input type="email" id="lbEmail"></div>
     </div>
     <button class="btn dua" id="lbKirim">Simpan lembaga</button>
-    <div class="msg" id="lbMsg"></div>
+    <div class="msg" id="lbMsg"></div></div></details>
+
   </div>
 
   <div class="bag" id="kPenawaran">
@@ -557,10 +732,12 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
 </section>
 
 <section id="karir">
-  <h2>Konsultasi karir</h2>
-  <p class="lead">Pendaftar konsultasi karir gratis. Tahap bergerak sendiri dari tindakan pendaftar di halaman perjalanannya. Pendaftar memilih sendiri Sabtu dan jamnya, dan mengerjakan Latihan CV sebelum sesi. Di sini cukup mengisi tautan Zoom setiap Sabtu, menetapkan penanggung jawab, membuka Bahan CV saat sesi, dan menandai sesi selesai.</p>
+  <h2>Konsultasi karier</h2>
+  <p class="lead">Atur jadwal Sabtu, isi link Zoom, dan buka nama pendaftar untuk menyiapkan sesi.</p>
+  <details class="kr-guide"><summary>Cara kerja konsultasi gratis</summary><p>Pendaftar memilih jam dan mengerjakan latihan CV di halaman mereka. Tahap konsultasi diperbarui otomatis. Tentukan pendamping, buka bahan CV saat sesi, lalu tandai sesi selesai.</p></details>
   <div class="msg" id="krMsg"></div>
   <div id="krSabtu"></div>
+  <div class="toolrow" id="krTools" hidden><label class="find"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6"/></svg><input type="search" id="krCari" aria-label="Cari pendaftar" placeholder="Cari nama atau pendamping"></label><select id="krTahap" aria-label="Tahap konsultasi"></select><span id="krJumlah"></span></div>
   <div id="krDaftar"></div>
 </section>
 
@@ -633,7 +810,7 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
     <label for="pgKe">Halaman tujuan</label><select id="pgKe"><option value="/organisasi">Organisasi</option><option value="/">Beranda</option><option value="/kerjasama">Formulir kerja sama</option><option value="/thinking-lab/">Thinking Lab</option><option value="/thinking-lab/harga-kehilangan-karyawan">Harga Kehilangan Karyawan</option><option value="/daftar">Formulir konsultasi karier</option></select>
     <label for="pgNama">Nama kampanye</label><input id="pgNama" maxlength="40" placeholder="email manufaktur januari">
     <div class="note" id="pgTaut" style="word-break:break-all" hidden></div>
-    <button class="btn dua" id="pgSalin" hidden>Salin tautan</button>
+    <button class="btn dua" id="pgSalin" hidden>Salin link</button>
   </details>
 </section>
 
@@ -681,13 +858,22 @@ function tokenMasihBerlaku(t) {
   catch (e) { return false; }
 }
 function tampilMasuk(pesan) {
+  const pernahMasuk = !$('#kantor').hidden;
   TOKEN = ''; sessionStorage.removeItem('kantorToken');
+  document.querySelectorAll('dialog[open]').forEach(x=>x.close());
+  if(pernahMasuk){sessionStorage.setItem('terangPesan',pesan||'Anda sudah keluar.');location.reload();}
   $('#kantor').hidden = true; $('#akun').hidden = true; $('#masuk').hidden = false;
-  $('#masukMsg').textContent = pesan || '';
+  $('#masukMsg').textContent = pesan || sessionStorage.getItem('terangPesan') || ''; sessionStorage.removeItem('terangPesan');
 }
-function tampilKantor() { $('#masuk').hidden = true; $('#kantor').hidden = false; $('#akun').hidden = false; }
+function tampilKantor() { $('#masuk').hidden = true; $('#kantor').hidden = false; $('#akun').hidden = false; panelKantor(DATA.bd ? 'klienTab' : $('nav.tab .on').dataset.t); }
 
-async function api(fn, arg) {
+let jumlahProses=0;
+async function api(fn,arg){
+  jumlahProses++; $('#memuat').hidden=false;
+  try {return await apiKantor(fn,arg)}
+  finally { if(!--jumlahProses)$('#memuat').hidden=true; }
+}
+async function apiKantor(fn, arg) {
   if (!TOKEN || !tokenMasihBerlaku(TOKEN)) { tampilMasuk('Sesi berakhir. Silakan masuk lagi.'); throw new Error('Sesi berakhir.'); }
   let r;
   try {
@@ -696,7 +882,7 @@ async function api(fn, arg) {
   } catch (e) { throw new Error('Tidak tersambung. Periksa internet lalu coba lagi.'); }
   if (!r.ok) { if (r.keluar) tampilMasuk(r.pesan); throw new Error(r.pesan || 'Gagal.'); }
   if (r.email) $('#email').textContent = r.email;
-  if (r.nama) { NAMA = r.nama; $('#tabPengunjung').hidden = $('#tabPemilik').hidden = $('#tabMutasi').hidden = $('#tabPribadi').hidden = !['dhia', 'annita'].includes(NAMA); }
+  if (r.nama) { NAMA = r.nama; $('#tabPengunjung').hidden = $('#tabPemilik').hidden = $('#tabMutasi').hidden = $('#tabPribadi').hidden = DATA.bd || !['dhia', 'annita'].includes(NAMA); }
   return r.hasil;
 }
 
@@ -706,7 +892,11 @@ function saatMasuk(resp) {
   muat().then(tampilKantor).catch(e => { if (!$('#masuk').hidden) $('#masukMsg').textContent = e.message; });
 }
 function siapkanGoogle() {
-  if (!window.google || !google.accounts) return setTimeout(siapkanGoogle, 200);
+  if (!window.google || !google.accounts) {
+    if(!TOKEN && performance.now()>12000 && !$('#masukMsg').textContent)$('#masukMsg').textContent='Google belum terhubung. Cek koneksi lalu muat ulang halaman.';
+    return setTimeout(siapkanGoogle, 400);
+  }
+  if($('#masukMsg').textContent.startsWith('Google belum'))$('#masukMsg').textContent='';
   google.accounts.id.initialize({client_id: ID_KLIEN_GOOGLE, callback: saatMasuk, auto_select: true, ux_mode: 'popup'});
   google.accounts.id.renderButton($('#tombolGoogle'), {theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', locale: 'id'});
   if (!TOKEN) google.accounts.id.prompt();
@@ -715,7 +905,8 @@ $('#keluar').onclick = () => { if (window.google) google.accounts.id.disableAuto
 
 document.querySelectorAll('nav.tab button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav.tab button, section').forEach(x => x.classList.remove('on'));
-  b.classList.add('on'); $('#' + b.dataset.t).classList.add('on'); window.scrollTo(0, 0);
+  b.classList.add('on'); $('#' + b.dataset.t).classList.add('on'); window.scrollTo(0, 0); panelKantor(b.dataset.t);
+  if (b.dataset.t === 'tagihan') hitungTagihan();
   if (b.dataset.t === 'tim') muatTim().catch(e => pesan('#gMsg', e.message, false));
   if (b.dataset.t === 'asesmen') muatAsesmen().catch(e => pesan('#rMsg', e.message, false));
   if (b.dataset.t === 'klienTab') muatKlien().catch(e => pesan('#kTarikMsg', e.message, false));
@@ -727,9 +918,10 @@ document.querySelectorAll('nav.tab button').forEach(b => b.onclick = () => {
 function pesan(id, teks, ok) { const m = $(id); m.textContent = teks; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
 async function jalankan(fn, arg, tombol, idMsg, setelah) {
   tombol.disabled = true; pesan(idMsg, 'Memproses...', true);
-  try { const r = await api(fn, arg); pesan(idMsg, r, true); setelah && setelah(); muat().catch(() => {}); }
-  catch (e) { pesan(idMsg, e.message, false); }
-  finally { tombol.disabled = false; }
+  try { const r = await api(fn, arg); pesan(idMsg, r, true); setelah && setelah();
+    try {await muat()} catch(e) {pesan(idMsg,'Data sudah tersimpan. Daftar belum diperbarui. Muat ulang sebelum melanjutkan.',false)} }
+  catch (e) { pesan(idMsg, e.message, false); if(tombol===$('#tKirim'))hitungTagihan(); }
+  finally { if(tombol!==$('#tKirim'))tombol.disabled=false; }
 }
 function bacaBerkas(input) {
   return new Promise((ok, gagal) => {
@@ -742,23 +934,184 @@ function bacaBerkas(input) {
   });
 }
 
-function isiPersetujuan() {
-  const d = DATA.persetujuan || [], milikku = d.filter(p => p.bolehKamu).length;
-  $('#jmlSetuju').hidden = !milikku; $('#jmlSetuju').textContent = milikku;
-  $('#daftarSetuju').innerHTML = d.length ? d.map(p => `<div class="pst" data-id="${esc(p.id)}">
-    <div class="atas"><span>${esc(p.jenis)} · ${esc(p.rujukan)}</span><span>${esc(p.tanggal)}</span></div>
-    <b class="yang">${esc(p.yang)}</b>
-    <div class="tunggu">Menunggu: ${esc(p.menunggu)}</div>
-    ${p.bolehKamu ? `<textarea rows="2" placeholder="Catatan, wajib apabila minta perbaikan atau menolak"></textarea>
-    <div class="aksi"><button class="ya" data-k="Setuju">Setuju</button><button data-k="Minta perbaikan">Perbaiki</button><button data-k="Tolak">Tolak</button></div>` : ''}
-  </div>`).join('') : '<div class="kosong">Tidak ada yang menunggu persetujuan.</div>';
-  document.querySelectorAll('.pst .aksi button').forEach(b => b.onclick = () => {
-    const kartu = b.closest('.pst');
-    jalankan('putuskan', {id: kartu.dataset.id, keputusan: b.dataset.k, catatan: kartu.querySelector('textarea').value}, b, '#sMsg');
-  });
+const kumpulan = sel=>Array.from(document.querySelectorAll(sel));
+const modulK=()=>kumpulan('nav.tab button[data-t]').filter(b=>!b.hidden);
+const kecilK=matchMedia('(max-width: 940px)');
+function bukaBilah(ya){
+  $('#bilah').classList.toggle('terbuka',ya);
+  $('#layar').hidden=!ya;
+  $('#menuK').setAttribute('aria-expanded',String(ya));
+  $('#bilah').inert=kecilK.matches&&!ya;
+  $('#ruangKerja').inert=ya;$('.head').inert=ya;
+  if(ya)$('#tutup').focus();
 }
+$('#menuK').onclick=()=>bukaBilah(true);
+$('#layar').onclick=$('#tutup').onclick=()=>{bukaBilah(false);$('#menuK').focus()};
+kecilK.addEventListener('change',()=>bukaBilah(false));
+function panelKantor(key){
+  const b=modulK().find(x=>x.dataset.t===key); if(!b)return;
+  $('#areaK').textContent=b.closest('.modgroup').querySelector('.groupname').textContent;
+  $('#modK').textContent=b.querySelector('span').textContent;
+  document.title=$('#modK').textContent+' · Kantor Terang';
+  kumpulan('nav.tab button').forEach(x=>x===b?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+  const nama=NAMA?NAMA[0].toUpperCase()+NAMA.slice(1):'Tim';
+  $('#namaAkun').textContent=nama;$('#inisial').textContent=nama.slice(0,1);
+  $('#sapaan').textContent='Halo, '+nama+'!';
+  $('#tanggal').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'});
+  $('#akun').open=false;bukaBilah(false);
+  if(!kecilK.matches)b.scrollIntoView({block:'nearest'});
+  if(key==='setuju' && !DATA.bd)gambarUang();
+}
+function goK(key,child){
+ const b=modulK().find(x=>x.dataset.t===key);if(!b)return;
+ if(!b.classList.contains('on'))b.click();else{bukaBilah(false);window.scrollTo(0,0)}
+ if(child)child.click();
+}
+kumpulan('[data-pindah]').forEach(b=>b.onclick=()=>goK(b.dataset.pindah));
+function cariMenu(){
+ const q=$('#kata').value.trim().toLowerCase(), results=$('#temuan');results.replaceChildren();
+ modulK().forEach(b=>{
+  const key=b.dataset.t,label=b.querySelector('span').textContent;
+  const entries=[null,...kumpulan('#'+key+' .sub button[data-b]').filter(x=>!x.hidden)];
+  entries.forEach(c=>{
+   const t=c?label+' / '+c.textContent:label;
+   const alias={setuju:'persetujuan beranda dashboard',tagihan:'invoice faktur',masukUang:'pembayaran pelunasan',karir:'karir',klienTab:'lembaga crm',keluarUang:'biaya belanja'};
+   if(!(t+' '+(c?'':alias[key]||'')).toLowerCase().includes(q))return;
+   const pilih=document.createElement('button');pilih.append(b.querySelector('svg').cloneNode(true),t);
+   pilih.onclick=()=>{$('#finder').close();goK(key,c)};results.append(pilih);
+  });
+ });
+ if(!results.childElementCount)results.textContent='Menu tidak ditemukan.';
+}
+$('#bukaCari').onclick=()=>{bukaBilah(false);$('#kata').value='';cariMenu();$('#finder').showModal();$('#kata').focus()};
+$('#tutupCari').onclick=()=>$('#finder').close();
+$('#kata').oninput=cariMenu;
+$('#finder').onkeydown=e=>{
+ const opts=[$('#kata'),...kumpulan('#temuan button')],i=opts.indexOf(document.activeElement);
+ if(e.key==='Enter'&&i===0){e.preventDefault();opts[1]?.click()}
+ if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();opts[(i+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length].focus()}
+};
+document.addEventListener('keydown',e=>{
+ if($('#kantor').hidden)return;
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!$('#finder').open)$('#bukaCari').click()}
+ if(e.key==='Escape'){if(!$('#layar').hidden)$('#tutup').click();$('#akun').open=false}
+});
+document.addEventListener('click',e=>{if(!e.target.closest('#akun'))$('#akun').open=false});
+const totalK=(a,f)=>rp(a.reduce((n,x)=>n+Number(x[f]||0),0)).replace('Rp','Rp ');
+let modeK='inv';
+function gambarUang(){
+ const inv=modeK==='inv',a=inv?DATA.tagihan:DATA.orders;
+ $('#tInv').setAttribute('aria-pressed',String(inv));$('#tOrderK').setAttribute('aria-pressed',String(!inv));
+ $('#daftarF').innerHTML=a.map((x,i)=>`<button data-fin="${i}"><span>${esc(inv?x.no:x.klien)}<small>${esc(inv?(x.klien||'Catat pembayaran'):x.id)}</small></span><b>${esc(totalK([x],inv?'jumlah':'sisa'))}</b><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>`).join('')||'<div class="kosong">'+(inv?'Tidak ada tagihan terbuka.':'Tidak ada sisa tagihan order.')+'</div>';
+ kumpulan('#daftarF button').forEach(b=>b.onclick=()=>{
+   const x=a[Number(b.dataset.fin)],el=$(inv?'#mInv':'#tOrder'),value=String(inv?x.no:x.id);
+   if(el.disabled || ![...el.options].some(o=>o.value===value))return;
+   el.value=value;if(inv)isiMasuk();goK(inv?'masukUang':'tagihan');
+ });
+}
+$('#tInv').onclick=()=>{modeK='inv';gambarUang()};
+$('#tOrderK').onclick=()=>{modeK='order';gambarUang()};
+kumpulan('[data-box]').forEach(b=>b.onclick=()=>{
+ const k=b.dataset.box;
+ if(k==='mine'){$('#milik').value='mine';$('#cariP').value='';saringP()}
+ else{modeK=k;gambarUang()}
+ const el=$(k==='mine'?'#queue':'#keuangan');el.scrollIntoView({block:'start'});el.querySelector('select,button').focus({preventScroll:true})
+});
+let putusanSibuk=false;
+function saringP(){
+ const q=$('#cariP').value.trim().toLowerCase(),m=$('#milik').value;
+ let n=0;kumpulan('#daftarSetuju .pst').forEach((el,i)=>{
+  const p=DATA.persetujuan[i];
+  el.hidden=(m==='mine'&&!p.bolehKamu)||(m==='other'&&!!p.bolehKamu)||![p.jenis,p.yang,p.tanggal,p.rujukan,p.menunggu].join(' ').toLowerCase().includes(q);
+  if(!el.hidden)n++;
+ });
+ $('#tidakAda').hidden=!!n;
+ $('#tidakAda').textContent=q?'Tidak ada dokumen yang cocok.':m==='mine'?'Semua keputusan Anda sudah beres.':'Tidak ada persetujuan yang menunggu.';
+}
+$('#milik').onchange=$('#cariP').oninput=saringP;
+$('#segar').onclick=async()=>{
+ if(putusanSibuk)return;
+ $('#segar').disabled=true;
+ try{await muat();pesan('#sMsg','Ringkasan diperbarui.',true)}catch(e){pesan('#sMsg',e.message,false)}
+ finally{$('#segar').disabled=false}
+};
+function isiPersetujuan(){
+ const d=DATA.persetujuan||[],mine=d.filter(x=>x.bolehKamu).length;
+ $('#jmlSetuju').hidden=!mine;$('#jmlSetuju').textContent=$('#punya').textContent=mine;
+ $('#semua').textContent=d.length+' permintaan terbuka';
+ $('#countO').textContent=DATA.orders.length;$('#totalO').textContent=totalK(DATA.orders,'sisa');
+ $('#countI').textContent=DATA.tagihan.length;$('#totalI').textContent=totalK(DATA.tagihan,'jumlah');
+ gambarUang();
+ const notes=new Map(kumpulan('#daftarSetuju textarea').map(x=>[x.closest('.pst').dataset.id,x.value]));
+ $('#daftarSetuju').innerHTML=d.map(p=>`<details class="pst" data-id="${esc(p.id)}">
+ <summary><span class="meta">${esc(p.jenis)} · ${esc(p.rujukan)}</span><time>${esc(p.tanggal)}</time>
+ <b class="yang">${esc(p.yang)}</b><span class="state ${p.bolehKamu?'mine':''}">${p.bolehKamu?'Giliran Anda':'Menunggu '+esc(p.menunggu)}</span><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+ <div class="inside"><div class="help">Menunggu persetujuan ${esc(p.menunggu)}</div>
+ ${p.bolehKamu?`<label>Catatan<textarea rows="2" placeholder="Wajib untuk permintaan perbaikan atau penolakan">${esc(notes.get(String(p.id))||'')}</textarea></label>
+ <div class="aksi"><button class="ya" data-k="Setuju">Setujui</button><button data-k="Minta perbaikan">Minta perbaikan</button><button data-k="Tolak">Tolak</button></div><div class="msg" role="status"></div>`:''}</div></details>`).join('');
+ saringP();
+ kumpulan('#daftarSetuju [data-k]').forEach(b=>b.onclick=async()=>{
+   if(putusanSibuk||$('#segar').disabled)return;
+   const row=b.closest('.pst'),note=row.querySelector('textarea'),msg=row.querySelector('.msg');
+   if(b.dataset.k!=='Setuju'&&!note.value.trim()){msg.className='msg err';msg.textContent='Isi catatan terlebih dahulu.';note.focus();return}
+   const arg={id:row.dataset.id,keputusan:b.dataset.k,catatan:note.value.trim()};
+   putusanSibuk=true;$('#segar').disabled=true;
+   const buttons=kumpulan('#daftarSetuju button');buttons.forEach(x=>x.disabled=true);
+   msg.textContent='Memproses…';
+   let selesai=false;
+   try{const r=await api('putuskan',arg);selesai=true;msg.textContent='Keputusan tersimpan.';row.dataset.done='1';pesan('#sMsg',String(r||'Keputusan tersimpan.'),true);await muat()}
+   catch(e){msg.className='msg err';msg.textContent=selesai?'Keputusan tersimpan. Perbarui ringkasan.':e.message}
+   finally{putusanSibuk=false;$('#segar').disabled=false;buttons.forEach(x=>x.disabled=!!x.closest('[data-done]'))}
+ });
+}
+function pilihanK(el,items,judul){
+ const old=el.value;
+ el.replaceChildren(new Option(judul,''),...[...new Set(items.filter(Boolean))].sort().map(t=>new Option(t,t)));
+ if(items.includes(old))el.value=old;
+}
+function filterKlien(baru=false){
+ if(!KL)return;
+ const status=k=>k.belumDibalas?'Belum dibalas':k.status;
+ if(baru===true)pilihanK($('#kFilter'),KL.klien.map(status),'Semua status');
+ const q=$('#kCari').value.trim().toLowerCase(),s=$('#kFilter').value;
+ let n=0;kumpulan('.record').forEach((el,i)=>{
+  const k=KL.klien[i];
+  el.hidden=(!!s&&s!==status(k))||![k.id,k.nama,...k.kontak.flatMap(x=>[x.nama,x.wa,x.email]),...k.orders.flatMap(x=>[x.id,x.layanan])].join(' ').toLowerCase().includes(q);
+  if(!el.hidden)n++;
+ });
+ $('#jumlahLembaga').textContent=n+' dari '+KL.klien.length+' lembaga';
+ $('#kNihil').hidden=!!n||!KL.klien.length;
+}
+$('#kFilter').onchange=$('#kCari').oninput=filterKlien;
+function keFormK(jenis,sel,id){
+ const f=$('#f-'+jenis);
+ if(sel){const el=$(sel);if(el.value!==id&&[...f.querySelectorAll('input,textarea')].some(x=>x.value.trim())){if(!confirm('Masih ada isian untuk lembaga lain. Hapus isian itu dan pindah lembaga?'))return;f.querySelectorAll('input,textarea').forEach(x=>x.value='')}
+ el.value=id;el.dispatchEvent(new Event('change'))}
+ f.open=true;f.scrollIntoView({block:'start'});f.querySelector('summary').focus({preventScroll:true})
+}
+$('#kDaftar').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.catat)keFormK('percakapan','#iKlien',b.dataset.catat);
+ if(b.dataset.ubahkl)keFormK('peluang','#sKlien2',b.dataset.ubahkl);
+ if(b.dataset.kontakkl)keFormK('kontak','#tKlien',b.dataset.kontakkl);
+};
+$('#tambahKl').onclick=()=>keFormK('lembaga');
+function filterKarier(baru=false){
+ if(!KR)return;
+ const status=x=>x.keadaan==='Aktif'?x.tahap:x.keadaan;
+ if(baru===true)pilihanK($('#krTahap'),KR.daftar.map(status),'Semua tahap');
+ const q=$('#krCari').value.trim().toLowerCase(),s=$('#krTahap').value;
+ let n=0;Array.from($('#krDaftar').children).forEach((el,i)=>{
+ const x=KR.daftar[i];if(!x)return;
+ el.hidden=(!!s&&status(x)!==s)||![x.nama,x.pjNama,x.bantuan].join(' ').toLowerCase().includes(q);
+ if(!el.hidden)n++});
+ $('#krJumlah').textContent=n+' dari '+KR.daftar.length+' pendaftar';
+}
+$('#krCari').oninput=$('#krTahap').onchange=filterKarier;
+
 
 function isiPilihan() {
+  const sebelumnya=['#mInv','#tOrder','#kKat','#kOrder'].map(s=>[$(s),$(s).value]);
   $('#tOrder').innerHTML = DATA.orders.length ? DATA.orders.map(o => `<option value="${esc(o.id)}">${esc(o.id)} · ${esc(o.klien)} · sisa ${rp(o.sisa)}</option>`).join('')
     : '<option value="">Tidak ada order dengan sisa tagihan</option>';
   $('#mInv').innerHTML = DATA.tagihan.length ? DATA.tagihan.map(t => `<option value="${esc(t.no)}">${esc(t.no)} · ${rp(t.jumlah)}</option>`).join('')
@@ -766,14 +1119,23 @@ function isiPilihan() {
   $('#kKat').innerHTML = DATA.kategori.map(k => `<option value="${esc(k[0])}">${esc(k[1])}</option>`).join('');
   $('#kOrder').innerHTML = '<option value="">Tidak terkait order</option>' + DATA.orders.map(o => `<option>${esc(o.id)}</option>`).join('');
   $('#kBatas').textContent = 'Pengeluaran di atas ' + rp(DATA.batasPersetujuan) + ' perlu disetujui dulu sebelum masuk Buku Kas.';
-  isiPersetujuan(); hitungTagihan(); isiMasuk();
+  for(const [el,id] of sebelumnya){
+    if(id && [...el.options].some(o=>o.value===id))el.value=id;
+  }
+  isiPersetujuan(); if($('#tagihan').classList.contains('on'))hitungTagihan(); isiMasuk();
+  $('#mKirim').disabled=$('#mInv').disabled||!DATA.tagihan.length;
+  if(!DATA.tagihan.length){$('#mPph').value=$('#mDiterima').value='';$('#mCek').innerHTML='<div class="note">Belum ada tagihan yang menunggu pembayaran.</div>'}
+  
 }
 
+let urutHitung=0;
 async function hitungTagihan() {
+  const giliran=++urutHitung;
   const id = $('#tOrder').value; $('#tKirim').disabled = true; $('#tHasil').innerHTML = '';
-  if (!id) return;
+  if (!id){$('#tHasil').innerHTML='<div class="note">Tidak ada order yang bisa ditagih.</div>';return;}
   try {
     const h = await api('hitung', {order: id, jenis: $('#tJenis').value});
+    if(giliran!==urutHitung)return;
     $('#tHasil').innerHTML = `<div class="box">
       <div class="r"><span>Jumlah tagihan</span><b>${rp(h.tagih)}</b></div>
       <div class="r"><span>Perkiraan pajak dipotong klien ${h.jenisPph ? '(' + esc(h.jenisPph) + ')' : ''}</span><b>${rp(h.pph)}</b></div>
@@ -781,14 +1143,24 @@ async function hitungTagihan() {
       <div class="note">${esc(h.keterangan)} Tidak ada PPN karena Terang belum PKP.</div>
       ${h.meterai ? '<div class="warn">Kuitansinya nanti perlu meterai Rp10.000 karena di atas Rp5 juta.</div>' : ''}`;
     $('#tKirim').disabled = false;
-  } catch (e) { $('#tHasil').innerHTML = `<div class="warn">${esc(e.message)}</div>`; }
+  } catch (e) { if(giliran!==urutHitung)return; $('#tHasil').innerHTML = `<div class="warn">${esc(e.message)}</div>`; }
 }
 $('#tOrder').onchange = hitungTagihan; $('#tJenis').onchange = hitungTagihan;
 $('#tKirim').onclick = () => jalankan('tagih', {order: $('#tOrder').value, jenis: $('#tJenis').value}, $('#tKirim'), '#tMsg');
 
+let invoiceAktif='', nilaiAktif='';
 function isiMasuk() {
+  const sekarang=$('#mInv').value;
+  if(invoiceAktif!==sekarang){
+    $('#mTf').value=$('#mBp').value=$('#mNoBp').value='';
+    $('#mTgl').value=hari.slice(0,10);
+    invoiceAktif=sekarang;nilaiAktif='';
+  }
   const t = DATA.tagihan.find(x => x.no === $('#mInv').value);
   if (!t) return;
+  const nilai=[t.jumlah,t.perkiraanPph].join('/');
+  if(nilai===nilaiAktif){cekSelisih();return}
+  nilaiAktif=nilai;
   $('#mPph').value = t.perkiraanPph; $('#mDiterima').value = t.jumlah - t.perkiraanPph; cekSelisih();
 }
 function cekSelisih() {
@@ -799,12 +1171,16 @@ function cekSelisih() {
 }
 $('#mInv').onchange = isiMasuk; $('#mPph').oninput = cekSelisih; $('#mDiterima').oninput = cekSelisih;
 $('#mKirim').onclick = async () => {
+  if($('#mKirim').disabled)return;
+  const inputs=kumpulan('#masukUang input, #masukUang select');
+  inputs.forEach(x=>x.disabled=true);$('#mKirim').disabled=true;
   try {
     const d = {noInvoice: $('#mInv').value, tanggal: $('#mTgl').value, diterima: $('#mDiterima').value, pph: $('#mPph').value,
       noBuktiPotong: $('#mNoBp').value.trim(), buktiTransfer: await bacaBerkas($('#mTf')), buktiPotong: await bacaBerkas($('#mBp'))};
     if (!d.noInvoice) return pesan('#mMsg', 'Belum ada tagihan yang dipilih.', false);
-    jalankan('masuk', d, $('#mKirim'), '#mMsg', () => { $('#mTf').value = ''; $('#mBp').value = ''; $('#mNoBp').value = ''; });
+    await jalankan('masuk', d, $('#mKirim'), '#mMsg', () => { $('#mTf').value = ''; $('#mBp').value = ''; $('#mNoBp').value = ''; });
   } catch (e) { pesan('#mMsg', e.message, false); }
+  finally {inputs.forEach(x=>x.disabled=false);$('#mKirim').disabled=!DATA.tagihan.length}
 };
 
 $('#kKirim').onclick = async () => {
@@ -833,7 +1209,7 @@ $('#lKirim').onclick = async () => {
 };
 
 
-document.querySelectorAll('.sub button').forEach(b => b.onclick = () => {
+document.querySelectorAll('.sub button[data-b]').forEach(b => b.onclick = () => {
   const bagian = b.closest('section');
   bagian.querySelectorAll('.sub button, .bag').forEach(x => x.classList.remove('on'));
   b.classList.add('on'); $('#' + b.dataset.b).classList.add('on');
@@ -1123,18 +1499,18 @@ function tombolKirim(r) {
     <textarea rows="4" readonly style="margin-top:8px">${esc(r.teks)}</textarea></div>`;
 }
 function isiDaftarKlien() {
-  $('#kDaftar').innerHTML = KL.klien.length ? KL.klien.map(k => `<div class="pst">
+  $('#kDaftar').innerHTML = KL.klien.length ? KL.klien.map(k => `<details class="pst record"><summary><span class="avatar">${esc(String(k.nama||'–').slice(0,2).toUpperCase())}</span><span class="recordtitle"><strong>${esc(k.nama)}</strong><small>${esc(k.id)} · ${esc(k.tarif||'Tarif belum diatur')}</small></span><span class="recordcount">${k.orders.length} order</span><span class="lencana ${k.belumDibalas?'oranye':''}">${esc(k.belumDibalas?'Belum dibalas':k.status||'Belum ada status')}</span><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="recordinside">
     <div class="atas"><span>${esc(k.id)} · ${esc(k.tarif || '')}${k.masuk ? ' · masuk ' + esc(k.masuk) : ''}</span><span class="lencana ${k.belumDibalas ? 'oranye' : ''}">${k.belumDibalas ? 'Belum dibalas' : esc(k.status || '-')}</span></div>
     <b class="yang">${esc(k.nama)}</b>
     ${k.kontak.map(c => `<div class="help">${esc(c.nama)}${c.jabatan ? ', ' + esc(c.jabatan) : ''} · ${esc(c.peran)}${c.wa ? ' · ' + esc(c.wa) : ''}${c.email ? ' · ' + esc(c.email) : ''}</div>`).join('')}
     ${k.orders.map(o => `<div class="help" style="display:flex;justify-content:space-between;gap:6px;align-items:center;margin-top:6px"><span>${esc(o.id)} · ${esc(o.layanan)} · <b>${esc(o.status)}</b></span>
-      ${o.status === 'Peluang' ? `<span style="display:flex;gap:4px"><button class="kecil" data-tautan="${esc(o.id)}">Kirim tautan</button><button class="kecil" data-tl-order="${esc(o.id)}">Tidak lanjut</button></span>` : ''}</div>`).join('')}
+      ${o.status === 'Peluang' ? `<span style="display:flex;gap:4px"><button class="kecil" data-tautan="${esc(o.id)}">Siapkan link</button><button class="kecil" data-tl-order="${esc(o.id)}">Tidak lanjut</button></span>` : ''}</div>`).join('')}
     ${k.tindakLanjut.map(t => `<div class="help" style="display:flex;justify-content:space-between;gap:6px;align-items:center;margin-top:6px"><span>${t.lewat ? '<b>Lewat:</b> ' : ''}${esc(t.teks)} · ${esc(t.tanggal)}</span><button class="kecil" data-selesai-tl="${esc(t.id)}">Selesai</button></div>`).join('')}
     ${k.interaksi.length ? `<details style="margin-top:6px"><summary class="help">Percakapan terakhir</summary>${k.interaksi.map(x => `<div class="help">${esc(x.tanggal)} · ${esc(x.saluran)} · ${esc(x.arah)}: ${esc(x.ringkas)}</div>`).join('')}</details>` : ''}
-    <div class="aksi"><button data-catat="${esc(k.id)}">Catat percakapan</button></div></div>`).join('') : '<div class="kosong">Belum ada lembaga.</div>';
-  document.querySelectorAll('[data-catat]').forEach(t => t.onclick = () => { $('#iKlien').value = t.dataset.catat; isiKontakInteraksi(); $('#kFormJudul').scrollIntoView({behavior: 'smooth'}); });
+    <div class="aksi"><button data-catat="${esc(k.id)}">Catat percakapan</button><button data-ubahkl="${esc(k.id)}">Status & peluang</button><button data-kontakkl="${esc(k.id)}">Tambah kontak</button></div></div></details>`).join('') : '<div class="kosong">Belum ada lembaga.</div>';
+  filterKlien(true);
   document.querySelectorAll('[data-selesai-tl]').forEach(t => t.onclick = () => jalankanKl('klTindakSelesai', {id: t.dataset.selesaiTl}, t, '#kTarikMsg'));
-  document.querySelectorAll('[data-tautan]').forEach(t => t.onclick = () => jalankanKl('klTautan', {order: t.dataset.tautan}, t, '#kTarikMsg', r => { $('#kHasilKirim').innerHTML = tombolKirim(r); }));
+  document.querySelectorAll('[data-tautan]').forEach(t => t.onclick = () => jalankanKl('klTautan', {order: t.dataset.tautan}, t, '#kTarikMsg', r => { $('#kHasilKirim').innerHTML = tombolKirim(r);$('#kHasilKirim').scrollIntoView({block:'center'}); }));
   document.querySelectorAll('[data-tl-order]').forEach(t => t.onclick = () => {
     const alasan = prompt('Alasan order ini tidak lanjut?'); if (!alasan) return;
     jalankanKl('klTidakLanjut', {order: t.dataset.tlOrder, alasan}, t, '#kTarikMsg');
@@ -1877,13 +2253,15 @@ function gambarSabtu() {
   if (!hari.length) { $('#krSabtu').innerHTML = ''; return; }
   $('#krSabtu').innerHTML = `<h3 style="margin:6px 0 8px">Sabtu yang akan datang</h3>` + hari.map(t => {
     const h = per[t];
-    return `<div class="box" style="margin-bottom:10px"><div class="r"><b>${esc(tglKr(h.mulai))}</b><span class="help">${h.zoom ? 'Tautan Zoom terisi' : 'Tautan Zoom belum diisi'}</span></div>
+    return `<div class="box" style="margin-bottom:10px"><div class="r"><b>${esc(tglKr(h.mulai))}</b><span class="help">${h.zoom ? 'Link Zoom terisi' : 'Link Zoom belum diisi'}</span></div>
       ${h.jam.map(z => `<div class="help" style="margin-top:4px"><b>${esc(jamKr(z.mulai))}</b>: ${z.kursi.map(k => esc(k.pj) + ' ' + (k.terisi ? (k.nama ? 'bersama ' + esc(k.nama) : 'terisi') + (k.konfirmasi ? ' &#10003;' : '') : 'kosong')).join(' · ')}</div>`).join('')}
-      ${KR.pendiri ? `<label style="margin-top:8px">Tautan Zoom untuk Sabtu ini (pendaftar masuk ke breakout room psikolognya)</label><input type="url" data-zoom="${esc(t)}" value="${esc(h.zoom)}" placeholder="https://zoom.us/j/..." maxlength="300"><button class="btn" data-zoomsimpan="${esc(t)}">Simpan tautan</button><div class="msg" id="krz${esc(t)}"></div>` : ''}</div>`;
+      ${KR.pendiri ? `<label style="margin-top:8px">Link Zoom untuk Sabtu ini (pendaftar masuk ke breakout room psikolognya)</label><input type="url" data-zoom="${esc(t)}" value="${esc(h.zoom)}" placeholder="https://zoom.us/j/..." maxlength="300"><button class="btn" data-zoomsimpan="${esc(t)}">Simpan link</button><div class="msg" id="krz${esc(t)}"></div>` : ''}</div>`;
   }).join('');
 }
 function gambarKarir() {
+  const terbuka=new Set(kumpulan('#krDaftar details[data-kr][open]').map(el=>el.dataset.kr).filter(Boolean));
   gambarSabtu();
+  $("#krTools").hidden=!KR.daftar.length;
   if (!KR.daftar.length) { $('#krDaftar').innerHTML = '<div class="box"><div class="help">Belum ada pendaftar lewat formulir baru.</div></div>'; return; }
   $('#krDaftar').innerHTML = KR.daftar.map((x, i) => {
     const wa = String(x.wa || '').replace(/\D/g, '');
@@ -1896,9 +2274,10 @@ function gambarKarir() {
       <label>Langkah kecil untuk pendaftar (ditulis untuknya, tampil di halamannya)</label>${[0, 1, 2].map(k => `<input type="text" data-l="${i}" style="margin-top:6px" maxlength="200" placeholder="Langkah ${k + 1}${k ? ' (boleh dikosongkan)' : ''}">`).join('')}
       <button class="btn" data-sesi="${i}">Sesi selesai</button>`;
     if (x.tahap === 'Langkah kecil') aksi += `<div class="help" style="margin-top:8px">Langkah dari sesi ${x.sesiKe}: ${x.langkah.map(l => (l.selesai ? '&#10003; ' : '&#9675; ') + esc(l.teks)).join('; ')}</div>`;
-    return `<div class="box" style="margin-bottom:12px">
-      <div class="r"><span><b>${esc(x.nama)}</b> <span class="help">${esc(x.status)}${x.bantuan ? ' · ' + esc(x.bantuan) : ''}</span></span><b>${esc(x.keadaan === 'Aktif' ? x.tahap : x.keadaan)}</b></div>
-      <div class="help">Daftar ${esc(x.masuk)} · gerak terakhir ${esc(x.gerak)} · ${x.pjNama ? 'ditemani ' + esc(x.pjNama) : 'belum ada penanggung jawab'} · pesan otomatis ${x.setujuWa === 'Ya' ? 'disetujui' : 'tidak disetujui'}${x.sesiKe ? ' · sesi ' + x.sesiKe : ''}</div>
+    return `<details class="kr-card box" data-kr="${esc(x.kode)}" ${terbuka.has(String(x.kode))?'open':''}>
+      <summary><span class="recordtitle"><strong>${esc(x.nama)}</strong><small>${esc(x.pjNama||'Belum ada pendamping')}${x.jadwal&&x.tahap==='Sesi terjadwal'?' · '+esc(waktuKr(x.jadwal))+' WIB':''}</small></span><span class="lencana">${esc(x.keadaan === 'Aktif' ? x.tahap : x.keadaan)}</span><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="kr-body"><div class="help">${esc(x.status)}${x.bantuan ? ' · ' + esc(x.bantuan) : ''}</div>
+      <div class="help">Daftar ${esc(x.masuk)} · aktivitas terakhir ${esc(x.gerak)} · ${x.pjNama ? 'ditemani ' + esc(x.pjNama) : 'belum ada penanggung jawab'} · pesan otomatis ${x.setujuWa === 'Ya' ? 'disetujui' : 'tidak disetujui'}${x.sesiKe ? ' · sesi ' + x.sesiKe : ''}</div>
       <div class="help">Refleksi ${x.refleksi ? '&#10003;' : 'belum'} · CV ${x.cv ? '&#10003;' : 'belum'}${x.latihan ? ' · Latihan CV ' + (x.latihan.dibuka ? x.latihan.selesai + ' dari ' + x.latihan.total + ' dikerjakan' : 'belum dibuka') + (x.latihan.lowongan ? ' · lowongan ' + esc(x.latihan.lowongan) + ' syarat terlihat' : '') + (x.latihan.terkirim ? ' · perbaikan CV terkirim' : '') : ''}${x.dihapus ? ' · data dihapus ' + esc(x.dihapus) : ''}</div>
       ${aksi}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
@@ -1908,8 +2287,9 @@ function gambarKarir() {
         ${x.cv ? `<button class="kecil" data-cv="${i}">Unduh CV</button><button class="kecil" data-bahan="${i}">Bahan CV</button>` : ''}
         ${x.keadaan === 'Dijeda' ? `<button class="kecil" data-lanjut="${i}">Lanjutkan</button>` : ''}
         ${x.keadaan === 'Aktif' ? `<button class="kecil" data-tutup="${i}">Tutup konsultasi</button>` : ''}
-      </div><div class="msg" id="krm${i}"></div><div id="krIsi${i}"></div></div>`;
+      </div><div class="msg" id="krm${i}"></div><div id="krIsi${i}"></div></div></details>`;
   }).join('');
+  filterKarier(true);
   const aksiKr = async (i, arg, tombol) => {
     try { tombol && (tombol.disabled = true); KR = await api('krAksi', Object.assign({kode: KR.daftar[i].kode}, arg)); gambarKarir(); pesan('#krMsg', 'Tersimpan.', true); }
     catch (e) { pesan('#krm' + i, e.message, false); tombol && (tombol.disabled = false); }
@@ -1922,7 +2302,7 @@ function gambarKarir() {
   });
   document.querySelectorAll('[data-zoomsimpan]').forEach(b => b.onclick = async () => {
     const t = b.dataset.zoomsimpan;
-    try { b.disabled = true; KR = await api('krAksi', {aksi: 'zoom', tanggal: t, tautan: document.querySelector(`[data-zoom="${t}"]`).value.trim()}); gambarKarir(); pesan('#krMsg', 'Tautan Zoom tersimpan.', true); }
+    try { b.disabled = true; KR = await api('krAksi', {aksi: 'zoom', tanggal: t, tautan: document.querySelector(`[data-zoom="${t}"]`).value.trim()}); gambarKarir(); pesan('#krMsg', 'Link Zoom tersimpan.', true); }
     catch (e) { pesan('#krz' + t, e.message, false); b.disabled = false; }
   });
   document.querySelectorAll('[data-sesi]').forEach(b => b.onclick = () => {
@@ -1958,7 +2338,7 @@ async function muat() {
     return muatKlien();
   }
   isiPilihan();
-  muatRingkasPagi().catch(() => {});
+  muatRingkasPagi().catch(() => {$('#ringkasPagi').textContent='Ringkasan pagi belum bisa dimuat.'});
 }
 async function muatRingkasPagi() {
   const r = await api('rkHariIni');
@@ -1970,7 +2350,7 @@ async function muatRingkasPagi() {
 const hari = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString();
 $('#mTgl').value = hari.slice(0, 10); $('#kTgl').value = hari.slice(0, 10); $('#gTgl').value = hari.slice(0, 10); $('#sTgl').value = hari.slice(0, 10); $('#lBulan').value = hari.slice(0, 7);
 
-if (TOKEN && tokenMasihBerlaku(TOKEN)) { tampilKantor(); muat().catch(e => pesan('#sMsg', e.message, false)); }
+if (TOKEN && tokenMasihBerlaku(TOKEN)) { $('#masukMsg').textContent='Membuka ruang kerja…'; muat().then(tampilKantor).catch(e => tampilMasuk(e.message)); }
 else tampilMasuk();
 siapkanGoogle();
 </script>
@@ -2104,13 +2484,13 @@ function gambarPribadi() {
       ${x.bahaya ? '<div class="warn">Pendaftar menyatakan sedang dalam bahaya. Hubungi segera. Pendaftar sudah melihat nomor 112 dan Healing119.</div>' : ''}
       <div class="help">${esc(x.layanan)} · masuk ${esc(x.masuk)}${x.usia ? ' · ' + esc(x.usia) + ' tahun' : ''}${x.pj ? ' · ' + esc(x.pj) : ''}${x.setuju ? ' · setuju layanan ' + esc(x.setuju) : ''}${x.sisa ? ' · sisa paket ' + x.sisa + ' sampai ' + esc(x.sampai) : ''}</div>
       ${x.catatan ? `<div class="help">${esc(x.catatan)}</div>` : ''}
-      <div class="chips">${wa ? `<a class="kecil" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${x.tautan ? `<button class="kecil" data-kpsalin="${i}">Salin tautan halaman</button>` : ''}${x.rekam ? `<a class="kecil" href="${esc(x.rekam)}" target="_blank" rel="noopener">Rekam konseling</a>` : ''}</div>
+      <div class="chips">${wa ? `<a class="kecil" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${x.tautan ? `<button class="kecil" data-kpsalin="${i}">Salin link halaman</button>` : ''}${x.rekam ? `<a class="kecil" href="${esc(x.rekam)}" target="_blank" rel="noopener">Rekam konseling</a>` : ''}</div>
       ${baru && KP.pendiri ? `<label>Psikolog yang menangani</label><select data-kppj>${opsiTim}</select>
         <div class="chips"><label><input type="checkbox" data-kphub> Psikolog tidak punya hubungan lain dengan pendaftar (kerja, keluarga, pertemanan)</label></div>
         <button class="btn" data-kpterima="${i}">Terima</button>
         <details><summary class="help">Tolak atau rujuk</summary><input data-kpalasan placeholder="Alasan umum, tanpa isi masalah" maxlength="200"><div class="chips"><label><input type="checkbox" data-kprujuk> Rujuk ke layanan lain</label></div><button class="btn dua" data-kptolak="${i}">Simpan</button></details>` : ''}
       ${x.sesi.length ? x.sesi.map(s => `<div class="pst"><div class="atas"><span>Sesi ${esc(s.ke)} · ${esc(s.mulai)} · ${esc(s.tempat)}</span><span>${esc(s.status)}${s.invoice ? ' · ' + esc(s.invoice) + (s.lunas ? ' lunas' : '') : ''}</span></div>
-        ${s.status === 'Terjadwal' ? `${s.tempat !== 'Luring' ? `<input type="url" data-kpzoom="${esc(s.id)}" value="${esc(s.zoom)}" placeholder="Tautan Zoom sesi ini" style="margin-top:6px"><button class="kecil" data-kpzoomsimpan="${esc(s.id)}">Simpan tautan</button>` : ''}
+        ${s.status === 'Terjadwal' ? `${s.tempat !== 'Luring' ? `<input type="url" data-kpzoom="${esc(s.id)}" value="${esc(s.zoom)}" placeholder="Link Zoom sesi ini" style="margin-top:6px"><button class="kecil" data-kpzoomsimpan="${esc(s.id)}">Simpan link</button>` : ''}
           <div class="dua-kol"><select data-kphadir="${esc(s.id)}"><option value="">Kehadiran</option><option>Hadir</option><option>Tidak hadir</option></select><select data-kplanjut="${esc(s.id)}"><option value="">Langkah berikutnya</option><option>Sesi lanjutan</option><option>Selesai</option><option>Rujuk</option></select></div>
           <div class="chips"><label><input type="checkbox" data-kprekam="${esc(s.id)}"> Rekam konseling sudah ditulis</label></div><button class="kecil" data-kptandai="${esc(s.id)}">Tandai sesi</button>` : ''}</div>`).join('') : ''}
       ${aktif ? `<div class="chips" style="margin-top:8px"><button class="kecil" data-kppaket="${i}">Buat tagihan paket</button><button class="kecil" data-kprujukdraf="${i}">Draf pesan rujukan</button>${KP.pendiri ? `<button class="kecil" data-kpuk="${i}">Ajukan uang kembali</button>` : ''}</div>` : ''}
@@ -2194,7 +2574,7 @@ $('#pgHari').onclick = e => { const b = e.target.closest('button'); if (!b) retu
 document.querySelector('[data-t="pengunjung"]').addEventListener('click', () => muatPengunjung().catch(x => pesan('#pgMsg', x.message, false)));
 const tautPg = () => { const n = $('#pgNama').value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); $('#pgTaut').hidden = $('#pgSalin').hidden = !n; $('#pgTaut').textContent = 'https://terang.consulting' + $('#pgKe').value + '?dari=' + n; };
 $('#pgNama').oninput = $('#pgKe').onchange = tautPg;
-$('#pgSalin').onclick = () => navigator.clipboard.writeText($('#pgTaut').textContent).then(() => { $('#pgSalin').textContent = 'Tersalin'; setTimeout(() => $('#pgSalin').textContent = 'Salin tautan', 1500); });
+$('#pgSalin').onclick = () => navigator.clipboard.writeText($('#pgTaut').textContent).then(() => { $('#pgSalin').textContent = 'Tersalin'; setTimeout(() => $('#pgSalin').textContent = 'Salin link', 1500); });
 </script>
 
 </body>
