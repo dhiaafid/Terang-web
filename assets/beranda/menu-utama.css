@@ -1,0 +1,95 @@
+/* Navigasi bersama di empat halaman utama */
+html { scroll-padding-top: 84px }
+#atas.terang-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #0E1A35;
+  color: #FBF8F2;
+  line-height: 1.35;
+}
+.terang-top .terang-bar {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 72px;
+  padding: 0 20px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.terang-top a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 650;
+}
+.terang-top .terang-home {
+  background: #FBF8F2;
+  border-radius: 12px;
+  margin-right: auto;
+  padding: 5px 12px;
+}
+.terang-top .terang-home img { display: block; width: 88px; height: 40px }
+.terang-top .terang-kontak {
+  background: #F5B82E;
+  color: #141A2B;
+  font-size: .94rem;
+  font-weight: 750;
+  padding: 8px 20px;
+  border-radius: 99px;
+}
+.terang-top .terang-kontak:hover { background: #FFD45E }
+.terang-top nav { display: flex; gap: 24px; align-items: stretch }
+.terang-top nav a { font-size: 1rem; gap: 7px; text-align: center }
+.terang-top nav a:is(:hover,[aria-current]) { color: #FFD45E }
+.terang-top .terang-lab {
+  box-shadow: inset 0 0 0 1.5px rgb(245 184 46 / 75%);
+  border-radius: 99px;
+  padding: 0 15px;
+  font-weight: 750;
+}
+.terang-top .terang-lab:is(:hover,[aria-current]) { background: rgb(245 184 46 / 12%) }
+.terang-top .terang-lab svg { flex: none; width: 20px; height: 20px }
+.terang-top a:focus-visible { outline: 3px solid #FFD45E; outline-offset: 2px }
+@media (max-width: 860px) {
+  html { scroll-padding-top: 124px }
+  .terang-top .terang-bar { padding: 9px 0 0; gap: 9px 0; flex-wrap: wrap }
+  .terang-top .terang-home { margin-left: 16px; padding: 4px 10px }
+  .terang-top .terang-home img { width: 79.5px; height: 36px }
+  .terang-top .terang-kontak { margin-right: 16px; padding-inline: 16px }
+  .terang-top nav {
+    order: 3;
+    flex: 0 0 100%;
+    display: grid;
+    grid-template-columns: 1fr 1.16fr 1fr 1.52fr;
+    border-top: 1px solid #2B3A5E;
+    gap: 0;
+  }
+  .terang-top nav a {
+    font-size: clamp(.8125rem, 3.6vw, .97rem);
+    letter-spacing: -.025em;
+    min-height: 48px;
+    padding: 4px 1px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .terang-top nav a + a { border-left: 1px solid #2B3A5E }
+  .terang-top nav a[aria-current] { box-shadow: inset 0 -3px #F5B82E; background: #152747 }
+  .terang-top nav a:focus-visible { outline-offset: -3px }
+  .terang-top .terang-lab { border-radius: 0; box-shadow: none; padding: 4px 1px; gap: 4px }
+  .terang-top .terang-lab svg { width: 17px; height: 17px }
+}
+@media(max-width: 359px) {
+  .terang-top nav { grid-template-columns: 1fr 1.16fr 1fr 1.25fr }
+  .terang-top .terang-lab span { max-width: 4.5em }
+  .terang-top .terang-lab { gap: 2px }
+}
+@media(max-width: 309px) {
+  .terang-top nav { grid-template-columns: repeat(2,1fr) }
+  .terang-top .terang-lab span { max-width: none }
+  html { scroll-padding-top: 168px }
+}

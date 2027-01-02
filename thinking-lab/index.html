@@ -42,9 +42,8 @@ body.penuh{--ground:#FBEFCB;--ink:#141A2B;--muted:#4A5268;--road:#C4D3EF;--dash:
 .sun{position:absolute;right:max(12px,calc(50% - 265px));bottom:34px;width:128px;height:auto;transform:translateY(150%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .mulai .sun{transform:translateY(54%)}.ramai .sun{transform:translateY(18%)}.penuh .sun{transform:translateY(-14px)}
 .bukit{position:absolute;left:-15%;right:-15%;bottom:-62px;height:122px;border-radius:50%;background:var(--ground);transition:background-color .9s}
-header{position:relative;max-width:560px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.logo{flex:none;display:block;background:#FBF8F2;border-radius:999px;padding:5px 13px}
-header img{display:block;height:30px;width:auto}
+.sky .pindah{position:relative;margin:14px auto 0;width:min(90%,315px)}
+.simpang .judul{margin-top:24px}
 .judul{position:relative;max-width:560px;margin:0 auto;padding:14px 18px}
 .pindah{display:flex;flex:0 1 250px;background:rgba(8,16,40,.55);border-radius:999px;padding:4px}
 .pindah a{flex:1;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:999px;color:#FBF8F2;text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap}
@@ -118,7 +117,7 @@ footer p{margin:0 0 8px}footer a{color:inherit;text-underline-offset:3px}
 .simpang .judul p{margin-inline:auto;max-width:34ch;text-wrap:balance}
 .simpang .judul h1{font-size:clamp(2.3rem,6vw,4.2rem);letter-spacing:-.055em}
 .simpang main{margin-top:-32px;position:relative}
-.simpang .cabang,.simpang .bawah,.simpang header{max-width:810px}
+.simpang .cabang,.simpang .bawah{max-width:810px}
 .simpang .dua{align-items:stretch;gap:clamp(10px,4vw,40px)}
 .dua>a{position:relative;padding:0 4px;border-radius:20px}
 .dua .muka{height:auto;aspect-ratio:240 / 224;max-width:210px;margin-top:auto;align-items:end;justify-content:center}
@@ -151,8 +150,6 @@ body:not(.simpang) .judul p{max-width:min(72%,34ch)}
  .dua .tbl{font-size:.88rem;padding:8px 4px}.dua .tbl span{display:none}
  .dua .untuk{font-size:.94rem}.dua .hitung{font-size:.83rem}
  .pindah a{font-size:.81rem}.pindah{gap:2px}.pindah a{padding:0 5px}
- body:not(.simpang) header{padding-inline:10px;gap:6px}
- body:not(.simpang) header img{height:23px}
  body:not(.simpang) .sun{width:88px}
  .stop .teks{padding-bottom:8px}.stop h2{font-size:1.13rem}.stop .teks p,.stop .tbl{font-size:.91rem}
  .stop .tbl{padding-inline:10px}.stop .ok{font-size:.86rem}
@@ -167,16 +164,26 @@ body:not(.simpang) .judul p{max-width:min(72%,34ch)}
 @media(max-width:420px){.pindah a{min-height:44px}.seberang a{justify-content:center;text-align:center}}
 </style>
 <link rel="stylesheet" href="/assets/t51/ui.css">
+<link rel="stylesheet" href="/assets/beranda/menu-utama.css">
 </head>
 <body class="simpang">
+<header id="atas" class="terang-top">
+ <div class="terang-bar">
+  <a class="terang-home" href="/" aria-label="Terang Consulting, ke beranda"><img src="/assets/beranda/logo.png" alt="Terang Consulting" width="88" height="40"></a>
+  <nav aria-label="Menu utama">
+   <a href="/">Beranda</a>
+   <a href="/organisasi">Organisasi</a>
+   <a href="/personal">Personal</a>
+   <a class="terang-lab" href="/thinking-lab/" aria-current="page"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 1v3" stroke="#F5B82E" stroke-width="2" stroke-linecap="round"/><path d="M3 12a7 7 0 0 1 14 0z" fill="#F5B82E"/><path d="M10 14.500v3.500M5 14.500l-1.500 2.500M15 14.500l1.500 2.500" stroke="#F5B82E" stroke-width="2" stroke-linecap="round"/></svg><span>Thinking Lab</span></a>
+  </nav>
+  <a class="terang-kontak" href="/kerjasama">Hubungi kami</a>
+ </div>
+</header>
 <div class="sky">
   <i class="malam"></i><i class="fajar"></i><i class="siang"></i><i class="bintang"></i>
   <img class="sun" id="sun" src="/thinking-lab/maskot.png" alt="" width="411" height="268" hidden>
   <div class="bukit"></div>
-  <header>
-    <a class="logo" href="/"><img src="/logo.png" alt="Terang Consulting, ke beranda" width="265" height="120"></a>
-    <nav class="pindah" id="pindah" aria-label="Pilih jalan" hidden><a href="#usaha" data-ke="usaha">Jalan Usaha</a><a href="#karir" data-ke="karir">Jalan Karier</a></nav>
-  </header>
+  <nav class="pindah" id="pindah" aria-label="Pilih jalan" hidden><a href="#usaha" data-ke="usaha">Jalan Usaha</a><a href="#karir" data-ke="karir">Jalan Karier</a></nav>
   <div class="judul">
     <a class="kembali" id="kembali" href="#" data-ke="" hidden>&#8249; Thinking Lab</a>
     <h1 id="h1" tabindex="-1">Thinking Lab</h1>
