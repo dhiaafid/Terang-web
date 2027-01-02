@@ -57,6 +57,11 @@ ul{padding-left:18px;margin:4px 0}
 .pst .aksi{display:flex;gap:8px;margin-top:10px}
 .pst .aksi button{flex:1;border-radius:999px;padding:10px 6px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;border:1.5px solid var(--hair);background:#fff}
 .pst .aksi .ya{background:var(--navy);border-color:var(--navy);color:#fff}
+.pg-angka{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.pg-angka div{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:12px 14px;font-size:13px;color:var(--muted)}.pg-angka b{display:block;font-size:1.7rem;line-height:1.15;color:var(--ink)}
+.pg-l{margin-top:10px}.pg-l>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:14px}.pg-l i{display:block;height:12px;border-radius:6px;background:var(--navy);min-width:3px;margin-top:3px}.pg-l .help{margin:2px 0 0}
+.pg-t{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}.pg-t th{text-align:right;font-size:12px;color:var(--muted);font-weight:600;padding:4px 0 4px 8px}.pg-t td{border-top:1px solid var(--hair);padding:8px 0 8px 8px;text-align:right;vertical-align:top}.pg-t th:first-child,.pg-t td:first-child{text-align:left;padding-left:0;font-weight:600}.pg-t .lencana{margin-top:3px}
+.pg-h{display:flex;align-items:flex-end;gap:2px;height:90px;margin-top:10px}.pg-h span{flex:1;min-width:2px;background:var(--sky);border-radius:3px 3px 0 0;position:relative}.pg-h span i{position:absolute;left:0;right:0;bottom:0;background:var(--orange);border-radius:3px 3px 0 0}
+.pg-r{border-top:1px solid var(--hair);padding:10px 0;font-size:13.5px}.pg-r:first-of-type{border:0}.pg-r .help{margin:0 0 2px}
 .kosong{color:var(--muted);text-align:center;padding:24px 0}
 [hidden]{display:none!important}
 .sub{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
@@ -102,6 +107,7 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
   <button data-t="pelatihan">Pelatihan</button>
   <button data-t="pribadi" id="tabPribadi" hidden>Klien pribadi</button>
   <button data-t="kepatuhan">Kepatuhan</button>
+  <button data-t="pengunjung" id="tabPengunjung" hidden>Pengunjung</button>
   <button data-t="pemilik" id="tabPemilik" hidden>Pemilik</button>
   <button data-t="mutasi" id="tabMutasi" hidden>Mutasi bank</button>
 </nav>
@@ -616,6 +622,21 @@ textarea{width:100%;border:1.5px solid var(--hair);border-radius:12px;padding:10
   <div id="kpDaftar"></div>
 </section>
 
+<section id="pengunjung">
+  <h2>Pengunjung web</h2>
+  <p class="lead">Dari mana mereka datang, apa yang mereka pakai, dan apa yang membuat mereka menghubungi kita.</p>
+  <div class="sub" id="pgHari"><button data-h="7">7 hari</button><button data-h="30" class="on">30 hari</button><button data-h="90">90 hari</button><button data-h="365">1 tahun</button><button id="pgSegar">Muat ulang</button></div>
+  <div class="msg" id="pgMsg"></div>
+  <div id="pgIsi"></div>
+  <details class="box"><summary><b>Buat tautan untuk email atau iklan</b></summary>
+    <p class="help">Satu tautan untuk satu kampanye atau bidang usaha, agar terlihat kiriman mana yang menghasilkan leads.</p>
+    <label for="pgKe">Halaman tujuan</label><select id="pgKe"><option value="/organisasi">Organisasi</option><option value="/">Beranda</option><option value="/kerjasama">Formulir kerja sama</option><option value="/thinking-lab/">Thinking Lab</option><option value="/thinking-lab/harga-kehilangan-karyawan">Harga Kehilangan Karyawan</option><option value="/daftar">Formulir konsultasi karier</option></select>
+    <label for="pgNama">Nama kampanye</label><input id="pgNama" maxlength="40" placeholder="email manufaktur januari">
+    <div class="note" id="pgTaut" style="word-break:break-all" hidden></div>
+    <button class="btn dua" id="pgSalin" hidden>Salin tautan</button>
+  </details>
+</section>
+
 <section id="kepatuhan">
   <h2>Kalender kepatuhan</h2>
   <p class="lead">Tenggat izin praktik, pajak, domain, dan langganan. Ringkasan pagi mengingatkan 30 hari sebelumnya, atau 7 hari untuk yang bulanan.</p>
@@ -675,7 +696,7 @@ async function api(fn, arg) {
   } catch (e) { throw new Error('Tidak tersambung. Periksa internet lalu coba lagi.'); }
   if (!r.ok) { if (r.keluar) tampilMasuk(r.pesan); throw new Error(r.pesan || 'Gagal.'); }
   if (r.email) $('#email').textContent = r.email;
-  if (r.nama) { NAMA = r.nama; $('#tabPemilik').hidden = $('#tabMutasi').hidden = $('#tabPribadi').hidden = !['dhia', 'annita'].includes(NAMA); }
+  if (r.nama) { NAMA = r.nama; $('#tabPengunjung').hidden = $('#tabPemilik').hidden = $('#tabMutasi').hidden = $('#tabPribadi').hidden = !['dhia', 'annita'].includes(NAMA); }
   return r.hasil;
 }
 
@@ -2141,6 +2162,39 @@ document.querySelectorAll('nav.tab button').forEach(b => b.addEventListener('cli
   if (b.dataset.t === 'pribadi') muatPribadi().catch(e => pesan('#kpMsg', e.message, false));
   if (b.dataset.t === 'kepatuhan') muatKepatuhan().catch(e => pesan('#kptMsg', e.message, false));
 }));
+
+/* ---- Pengunjung web ---- */
+const ALAMAT_JEJAK = window.JEJAK_UJI || 'https://script.google.com/macros/s/AKfycbyveMWwjSwP2SuiOYgXsZM0hfMWjRPEIJi3VChPSSD1C4XhCZHMygg7YU7LZNGrwtkk/exec';
+let PG_HARI = 30;
+async function muatPengunjung(segar) {
+  if (!ALAMAT_JEJAK) { $('#pgIsi').innerHTML = '<div class="kosong">Pelacak belum dipasang.</div>'; return; }
+  pesan('#pgMsg', 'Mengambil catatan...', true);
+  let r; try { r = await (await fetch(ALAMAT_JEJAK, {method: 'POST', body: JSON.stringify({aksi: 'laporan', token: TOKEN, hari: PG_HARI, segar: !!segar})})).json(); } catch (e) { throw new Error('Tidak tersambung. Periksa internet lalu coba lagi.'); }
+  if (!r.ok) throw new Error(r.pesan || 'Gagal.');
+  pesan('#pgMsg', '', true); gambarPengunjung(r.hasil);
+}
+const persen = x => (x * 100).toLocaleString('id-ID', {maximumFractionDigits: x < .1 ? 1 : 0}) + '%';
+function gambarPengunjung(d) {
+  const tabel = (kepala, baris) => `<table class="pg-t"><tr>${kepala.map(x => `<th>${x}</th>`).join('')}</tr>${baris.map(b => `<tr>${b.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`, kosong = '<div class="kosong">Belum ada catatan.</div>';
+  const maks = Math.max(1, ...d.harian.map(h => h.kunjungan)), cap = s => `<span class="lencana${s === 'Layak dijual' || s === 'Perbaiki' ? ' oranye' : ''}">${esc(s)}</span>`;
+  $('#pgIsi').innerHTML = (d.aktif ? '' : '<div class="warn">Pelacak sedang dimatikan.</div>') +
+  `<div class="pg-angka"><div><b>${d.kunjungan}</b>kunjungan</div><div><b>${d.leads}</b>leads (${d.kunjungan ? persen(d.leads / d.kunjungan) : '0%'})</div><div><b>${d.form}</b>formulir terkirim</div><div><b>${d.wa}</b>menekan WhatsApp</div></div>
+  <div class="help">Leads adalah kunjungan yang mengirim formulir atau menekan WhatsApp. Halaman konseling dibuka ${d.konseling} kali dan tidak masuk hitungan lain.</div>
+  <div class="box"><b>Kunjungan per hari</b>${d.harian.length ? `<div class="pg-h">${d.harian.map(h => `<span style="height:${Math.max(3, h.kunjungan / maks * 100)}%" title="${h.t}: ${h.kunjungan} kunjungan, ${h.leads} leads"><i style="height:${h.leads / h.kunjungan * 100}%"></i></span>`).join('')}</div><div class="help">${h1(d.harian[0].t)} sampai ${h1(d.harian.at(-1).t)}. Warna oranye adalah leads.</div>` : kosong}</div>` +
+  d.corong.map(c => `<div class="box"><b>Corong ${esc(c.nama)}</b>${c.langkah.map((l, i) => { const a = c.langkah[0].n, s = i ? c.langkah[i - 1].n : 0; return `<div class="pg-l"><div><span>${esc(l.nama)}</span><b>${l.n}</b></div><i style="width:${a ? l.n / a * 100 : 0}%"></i>${i && s ? `<div class="help">${persen(l.n / s)} lanjut dari langkah sebelumnya</div>` : ''}</div>`; }).join('')}</div>`).join('') +
+  `<div class="box"><b>Fitur mana yang menghasilkan leads?</b>${tabel(['Fitur', 'Dipakai', 'Leads', 'Hasil'], d.fitur.map(f => [esc(f.nama) + '<br>' + cap(f.saran), f.n, f.leads, persen(f.laju)]))}<div class="help">Saran muncul setelah sebuah fitur dipakai 30 kali dan ada minimal 5 leads. Angka ini menunjukkan hubungan, belum tentu penyebab.</div></div>
+  <div class="box"><b>Pengujian Thinking Lab</b>${tabel(['Pengujian', 'Dibuka', 'Selesai', 'Leads'], d.lab.map(f => [esc(f.nama) + '<br>' + cap(f.saran), f.n, f.selesai, f.leads]))}</div>
+  <div class="box"><b>Layanan yang paling sering dilihat</b>${d.layanan.length ? tabel(['Layanan', 'Dilihat', 'Leads'], d.layanan.map(f => [esc(f.nama), f.n, f.leads])) : kosong}</div>
+  <div class="box"><b>Dari mana mereka datang?</b>${d.asal.length ? tabel(['Asal', 'Kunjungan', 'Leads', 'Kerja sama'], d.asal.map(f => [esc(f.nama), f.n, f.leads, f.org])) : kosong}</div>
+  ${d.bulanan.length ? `<div class="box"><b>Riwayat per bulan</b>${tabel(['Bulan', 'Kunjungan', 'Formulir', 'WhatsApp'], d.bulanan.slice().reverse().map(b => [esc(b.bulan), b.kunjungan, b.form, b.wa]))}</div>` : ''}
+  <details class="box"><summary><b>Riwayat ${d.riwayat.length} kunjungan terakhir</b></summary>${d.riwayat.map(k => `<div class="pg-r"><div class="help">${esc(k.waktu)} · dari ${esc(k.asal)} · ${esc(k.alat)} · ${String(k.menit).replace('.', ',')} menit${k.lead ? ' <span class="lencana oranye">Lead</span>' : ''}</div>${k.langkah.map(esc).join(' &rarr; ')}</div>`).join('') || kosong}</details>`;
+}
+const h1 = t => new Date(t + 'T12:00:00+07:00').toLocaleDateString('id-ID', {timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short'});
+$('#pgHari').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.h) { PG_HARI = Number(b.dataset.h); document.querySelectorAll('#pgHari [data-h]').forEach(x => x.classList.toggle('on', x === b)); } muatPengunjung(!b.dataset.h).catch(x => pesan('#pgMsg', x.message, false)); };
+document.querySelector('[data-t="pengunjung"]').addEventListener('click', () => muatPengunjung().catch(x => pesan('#pgMsg', x.message, false)));
+const tautPg = () => { const n = $('#pgNama').value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); $('#pgTaut').hidden = $('#pgSalin').hidden = !n; $('#pgTaut').textContent = 'https://terang.consulting' + $('#pgKe').value + '?dari=' + n; };
+$('#pgNama').oninput = $('#pgKe').onchange = tautPg;
+$('#pgSalin').onclick = () => navigator.clipboard.writeText($('#pgTaut').textContent).then(() => { $('#pgSalin').textContent = 'Tersalin'; setTimeout(() => $('#pgSalin').textContent = 'Salin tautan', 1500); });
 </script>
 
 </body>
